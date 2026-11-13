@@ -1152,6 +1152,10 @@
     "trust_offline": "Verificador offline",
     "form_field_employees": "Quantas pessoas trabalham no terreno?",
     "form_field_employees_hint": "Facultativo. Serve para lhe escrevermos sobre o seu caso, não sobre um genérico.",
+    "form_field_sector": "A que se dedica a sua empresa?",
+    "form_field_sector_hint": "Assim ficam só as ferramentas do seu trabalho.",
+    "error_sector_required": "Escolha o setor da sua empresa.",
+    "form_sectors": {"security": "Segurança e vigilância", "cleaning": "Limpeza", "construction": "Construção", "electricians": "Eletricistas", "plumbing": "Canalização e aquecimento", "installers": "Instaladores", "maintenance": "Manutenção e facility", "logistics": "Logística", "other": "Outro"},
     "trust_gps": "Posição só na picagem",
     "trust_no_card": "Sem cartão de crédito"
   },

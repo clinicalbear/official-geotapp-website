@@ -28,6 +28,8 @@ export const TRIAL_ERROR_DICT_KEYS: Record<string, string> = {
   ip_blocked: 'error_too_many_attempts',
   bot_speed: 'error_bot_speed',
   captcha_failed: 'error_captcha',
+  sector_required: 'error_sector_required',
+  invalid_sector: 'error_sector_required',
   internal_error: 'error_message',
 };
 

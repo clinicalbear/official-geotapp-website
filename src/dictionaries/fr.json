@@ -1152,6 +1152,10 @@
     "trust_offline": "Vérificateur hors ligne",
     "form_field_employees": "Combien de personnes travaillent sur le terrain ?",
     "form_field_employees_hint": "Facultatif. Cela nous aide à vous écrire sur votre cas, pas sur un cas générique.",
+    "form_field_sector": "Que fait votre entreprise ?",
+    "form_field_sector_hint": "Cela ne garde que les outils de votre métier.",
+    "error_sector_required": "Choisissez le secteur de votre entreprise.",
+    "form_sectors": {"security": "Sécurité et gardiennage", "cleaning": "Nettoyage", "construction": "Bâtiment", "electricians": "Électriciens", "plumbing": "Plomberie et chauffage", "installers": "Installateurs", "maintenance": "Maintenance et facility", "logistics": "Logistique", "other": "Autre"},
     "trust_gps": "Position uniquement au pointage",
     "trust_no_card": "Aucune carte bancaire"
   },

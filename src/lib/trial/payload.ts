@@ -21,6 +21,30 @@ export const FASCE_OPERATORI = ['1-5', '6-20', '21-60', '60+'] as const;
 export type FasciaOperatori = (typeof FASCE_OPERATORI)[number];
 
 /**
+ * Settore dell'azienda (14/11/2026). OBBLIGATORIO nel modulo: in base a questo
+ * il CRM scrive `companies/{id}.sector` e Flow/TimeTracker accendono solo gli
+ * strumenti di quel settore. Gli id sono quelli di shared_services/sector_modules.json
+ * del monorepo (in inglese, uguali ovunque); i testi stanno nel dizionario
+ * `trial.form_sectors`.
+ */
+export const SETTORI = [
+  'security',
+  'cleaning',
+  'construction',
+  'electricians',
+  'plumbing',
+  'installers',
+  'maintenance',
+  'logistics',
+  'other',
+] as const;
+export type Settore = (typeof SETTORI)[number];
+
+export function isSettore(v: unknown): v is Settore {
+  return typeof v === 'string' && (SETTORI as readonly string[]).includes(v);
+}
+
+/**
  * Da dove e' arrivato chi apre il trial (29/09/2026). Fino a oggi il CRM non lo
  * sapeva per nessuno dei trial: `referralSource` era stato creato il 15/09 e
  * restava vuoto su tutte le aziende.
@@ -81,6 +105,8 @@ export type TrialPayload = {
   businessUsers: number;
   timetrackerSeats: number;
   language: string;
+  /** Settore dell'azienda: obbligatorio nel form. */
+  sector?: Settore;
   /** A19: facoltativo. Assente = la persona non ha risposto, non "zero". */
   fieldEmployeesBand?: FasciaOperatori;
   /** Da dove e' arrivato, se si sa. Assente = ingresso diretto o dato non disponibile. */
@@ -102,6 +128,7 @@ export function buildTrialPayload(
   antiBot?: { hp?: string; elapsedMs?: number; turnstileToken?: string },
   fieldEmployeesBand?: FasciaOperatori | '',
   origine?: TrialOrigine,
+  sector?: Settore | '',
 ): TrialPayload {
   return {
     email: email.trim(),
@@ -109,6 +136,7 @@ export function buildTrialPayload(
     businessUsers: TRIAL_DEFAULTS.businessUsers,
     timetrackerSeats: TRIAL_DEFAULTS.timetrackerSeats,
     language,
+    ...(sector ? { sector } : {}),
     ...(fieldEmployeesBand ? { fieldEmployeesBand } : {}),
     ...(origine ? { origine } : {}),
     hp: antiBot?.hp ?? '',

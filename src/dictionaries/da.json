@@ -893,6 +893,10 @@
     "trust_offline": "Offline-verifier",
     "form_field_employees": "Hvor mange arbejder i marken?",
     "form_field_employees_hint": "Frivilligt. Så skriver vi til dig om din situation, ikke en generisk.",
+    "form_field_sector": "Hvad arbejder jeres virksomhed med?",
+    "form_field_sector_hint": "Så vises kun værktøjerne til jeres arbejde.",
+    "error_sector_required": "Vælg virksomhedens branche.",
+    "form_sectors": {"security": "Vagt og sikkerhed", "cleaning": "Rengøring", "construction": "Byggeri", "electricians": "Elektrikere", "plumbing": "VVS", "installers": "Installatører", "maintenance": "Vedligehold og facility", "logistics": "Logistik", "other": "Andet"},
     "trust_gps": "Position kun ved stempling",
     "trust_no_card": "Intet kreditkort"
   },

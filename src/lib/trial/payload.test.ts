@@ -1,5 +1,7 @@
 import { describe, it, expect } from 'vitest';
-import { buildTrialPayload, leggiOrigine, TRIAL_DEFAULTS } from './payload';
+import { buildTrialPayload, leggiOrigine, TRIAL_DEFAULTS, SETTORI, isSettore } from './payload';
+import fs from 'node:fs';
+import path from 'node:path';
 
 describe('leggiOrigine (da dove arriva chi apre il trial)', () => {
   it('prende CTA, UTM e pagina di provenienza', () => {
@@ -57,5 +59,28 @@ describe('buildTrialPayload (form a sola email → accesso pieno)', () => {
     expect(TRIAL_DEFAULTS.plan).toBe('BUSINESS');
     expect(TRIAL_DEFAULTS.timetrackerSeats).toBe(50);
     expect(TRIAL_DEFAULTS.businessUsers).toBe(9999);
+  });
+});
+
+describe('settore del trial', () => {
+  it('entra nel payload quando c\'e\', non quando manca', () => {
+    expect(buildTrialPayload('a@b.com', 'it', undefined, '', undefined, 'security').sector).toBe('security');
+    expect('sector' in buildTrialPayload('a@b.com', 'it')).toBe(false);
+    expect('sector' in buildTrialPayload('a@b.com', 'it', undefined, '', undefined, '')).toBe(false);
+  });
+
+  it('i nove id sono quelli del catalogo', () => {
+    expect([...SETTORI]).toEqual(['security', 'cleaning', 'construction', 'electricians', 'plumbing', 'installers', 'maintenance', 'logistics', 'other']);
+    expect(isSettore('plumbing')).toBe(true);
+    expect(isSettore('idraulici')).toBe(false);
+  });
+
+  it('ogni lingua ha tutti e nove i testi del settore', () => {
+    const dir = path.join(__dirname, '..', '..', 'dictionaries');
+    for (const f of fs.readdirSync(dir).filter((x) => /^[a-z]{2}\.json$/.test(x))) {
+      const t = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')).trial;
+      expect(Object.keys(t.form_sectors).sort(), f).toEqual([...SETTORI].sort());
+      for (const k of ['form_field_sector', 'form_field_sector_hint', 'error_sector_required']) expect(t[k], `${f} ${k}`).toBeTruthy();
+    }
   });
 });

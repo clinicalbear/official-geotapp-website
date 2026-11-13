@@ -22,7 +22,7 @@ import Link from 'next/link';
 // nessuna rottura dei signup veri prima che le chiavi siano in env.
 const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || '';
 import { trackEvent, consumeTrialSource } from '@/lib/analytics';
-import { FASCE_OPERATORI, type FasciaOperatori, buildTrialPayload, leggiOrigine } from '@/lib/trial/payload';
+import { FASCE_OPERATORI, SETTORI, type FasciaOperatori, type Settore, buildTrialPayload, leggiOrigine } from '@/lib/trial/payload';
 import { trialErrorMessage, trialErrorForAnalytics } from '@/lib/trial/errors';
 import VideoTutorial from '@/components/VideoTutorial';
 import Reviews from '@/components/Reviews';
@@ -46,6 +46,8 @@ export default function TrialPage() {
   // Honeypot anti-bot: hidden from humans, only bots fill it (server drops the signup).
   const [hp, setHp] = useState('');
   const [fascia, setFascia] = useState<FasciaOperatori | ''>('');
+  // Settore: obbligatorio, decide quali strumenti di settore si accendono in Flow e TimeTracker.
+  const [settore, setSettore] = useState<Settore | ''>('');
 
   // Localize the trial to the user, not just to the page default ('it').
   // An explicit non-it URL locale (e.g. /fr/trial) wins; otherwise fall back
@@ -165,6 +167,11 @@ export default function TrialPage() {
     // `cf-turnstile-response` dentro il form: e' li' che vive il token.
     const formEl = e.currentTarget;
     setError(null);
+    if (!settore) {
+      setError((d as any).error_sector_required ?? 'Please choose your sector.');
+      trackEvent('trial_form_error', { error: 'sector_missing', cta_locale: locale || 'it' });
+      return;
+    }
     setLoading(true);
     const elapsedMs = Date.now() - pageLoadTime.current;
     const timeOnPage = Math.round(elapsedMs / 1000);
@@ -215,6 +222,7 @@ export default function TrialPage() {
             { hp, elapsedMs, turnstileToken },
             fascia,
             leggiOrigine(window.location.search, document.referrer, trialSource.current),
+            settore,
           ),
         ),
       });
@@ -233,7 +241,7 @@ export default function TrialPage() {
       }
       setSubmittedEmail(email);
       setSubmitted(true);
-      trackEvent('trial_form_success', { cta_locale: locale || 'it', fascia_operatori: fascia || 'non_risposto', ...(trialSource.current ? { cta_source: trialSource.current } : {}) });
+      trackEvent('trial_form_success', { cta_locale: locale || 'it', fascia_operatori: fascia || 'non_risposto', settore, ...(trialSource.current ? { cta_source: trialSource.current } : {}) });
     } catch (err: any) {
       // Qualunque sia il motivo del fallimento il token e' bruciato: senza questo reset il
       // prossimo tentativo torna indietro come `timeout-or-duplicate` e la persona resta
@@ -334,6 +342,43 @@ export default function TrialPage() {
                         className="in"
                       />
                       <p className="hint">{d.form_email_hint}</p>
+                    </div>
+
+                    {/* Settore (14/11/2026): obbligatorio, accanto all'email. Una riga di
+                        bottoni come la fascia operai; in base a questo si accendono solo
+                        gli strumenti del suo mestiere. */}
+                    <div className="fld">
+                      <label htmlFor="trial-settore">{(d as any).form_field_sector ?? 'What does your company do?'} *</label>
+                      <div
+                        id="trial-settore"
+                        role="radiogroup"
+                        aria-required="true"
+                        aria-label={(d as any).form_field_sector ?? 'What does your company do?'}
+                        style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}
+                      >
+                        {SETTORI.map((s) => (
+                          <button
+                            key={s}
+                            type="button"
+                            role="radio"
+                            aria-checked={settore === s}
+                            onClick={() => { trackFieldFocus('settore'); setSettore(s); setError(null); }}
+                            style={{
+                              padding: '8px 16px',
+                              borderRadius: 10,
+                              border: settore === s ? '2px solid #0E7C99' : '1.5px solid #d0d5dd',
+                              background: settore === s ? '#0E7C99' : 'transparent',
+                              color: settore === s ? '#fff' : 'inherit',
+                              fontWeight: 600,
+                              fontSize: 15,
+                              cursor: 'pointer',
+                            }}
+                          >
+                            {(d as any).form_sectors?.[s] ?? s}
+                          </button>
+                        ))}
+                      </div>
+                      <p className="hint">{(d as any).form_field_sector_hint ?? 'It keeps only the tools for your kind of work.'}</p>
                     </div>
 
                     {/* A19: quanti operai stanno sul campo. Facoltativo e su una

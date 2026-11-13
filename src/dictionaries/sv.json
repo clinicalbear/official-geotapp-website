@@ -1152,6 +1152,10 @@
     "trust_offline": "Offlineverifierare",
     "form_field_employees": "Hur många arbetar ute i fält?",
     "form_field_employees_hint": "Frivilligt. Då skriver vi till dig om ditt fall, inte ett allmänt.",
+    "form_field_sector": "Vad arbetar ert företag med?",
+    "form_field_sector_hint": "Då visas bara verktygen för ert arbete.",
+    "error_sector_required": "Välj företagets bransch.",
+    "form_sectors": {"security": "Bevakning och säkerhet", "cleaning": "Städning", "construction": "Bygg", "electricians": "Elektriker", "plumbing": "VVS", "installers": "Installatörer", "maintenance": "Underhåll och fastighetsservice", "logistics": "Logistik", "other": "Annat"},
     "trust_gps": "Plats bara vid stämpling",
     "trust_no_card": "Inget kreditkort"
   },

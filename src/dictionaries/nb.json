@@ -1152,6 +1152,10 @@
     "trust_offline": "Frakoblet verifikator",
     "form_field_employees": "Hvor mange jobber ute i felt?",
     "form_field_employees_hint": "Frivillig. Da skriver vi til deg om din situasjon, ikke en generisk.",
+    "form_field_sector": "Hva driver bedriften med?",
+    "form_field_sector_hint": "Da vises bare verktøyene for arbeidet deres.",
+    "error_sector_required": "Velg bedriftens bransje.",
+    "form_sectors": {"security": "Vakthold og sikkerhet", "cleaning": "Renhold", "construction": "Bygg og anlegg", "electricians": "Elektrikere", "plumbing": "Rørleggere og VVS", "installers": "Installatører", "maintenance": "Vedlikehold og facility", "logistics": "Logistikk", "other": "Annet"},
     "trust_gps": "Posisjon bare ved innstempling",
     "trust_no_card": "Ingen kredittkort"
   },

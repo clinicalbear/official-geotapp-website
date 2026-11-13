@@ -893,6 +893,10 @@
     "trust_offline": "Offline-Prüfer",
     "form_field_employees": "Wie viele Personen arbeiten im Außendienst?",
     "form_field_employees_hint": "Freiwillig. So schreiben wir Ihnen zu Ihrem Fall, nicht zu einem allgemeinen.",
+    "form_field_sector": "Was macht Ihr Unternehmen?",
+    "form_field_sector_hint": "So bleiben nur die Werkzeuge für Ihre Arbeit.",
+    "error_sector_required": "Bitte wählen Sie die Branche Ihres Unternehmens.",
+    "form_sectors": {"security": "Sicherheitsdienst", "cleaning": "Gebäudereinigung", "construction": "Bau", "electricians": "Elektro", "plumbing": "Sanitär und Heizung", "installers": "Installation und Anlagenbau", "maintenance": "Instandhaltung und Facility", "logistics": "Logistik", "other": "Sonstiges"},
     "trust_gps": "Standort nur beim Stempeln",
     "trust_no_card": "Keine Kreditkarte erforderlich"
   },

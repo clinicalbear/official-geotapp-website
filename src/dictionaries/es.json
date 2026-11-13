@@ -1152,6 +1152,10 @@
     "trust_offline": "Verificador sin conexión",
     "form_field_employees": "¿Cuántas personas trabajan en campo?",
     "form_field_employees_hint": "Opcional. Nos sirve para escribirte sobre tu caso, no sobre uno genérico.",
+    "form_field_sector": "¿A qué se dedica su empresa?",
+    "form_field_sector_hint": "Así solo quedan las herramientas de su trabajo.",
+    "error_sector_required": "Elija el sector de su empresa.",
+    "form_sectors": {"security": "Seguridad y vigilancia", "cleaning": "Limpieza", "construction": "Construcción", "electricians": "Electricistas", "plumbing": "Fontanería y calefacción", "installers": "Instaladores", "maintenance": "Mantenimiento y facility", "logistics": "Logística", "other": "Otro"},
     "trust_gps": "Ubicación solo al fichar",
     "trust_no_card": "Sin tarjeta de crédito"
   },

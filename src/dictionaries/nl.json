@@ -893,6 +893,10 @@
     "trust_offline": "Offline verificatie",
     "form_field_employees": "Hoeveel mensen werken er in het veld?",
     "form_field_employees_hint": "Optioneel. Zo kunnen we u over uw situatie schrijven, niet over een algemene.",
+    "form_field_sector": "Waar houdt uw bedrijf zich mee bezig?",
+    "form_field_sector_hint": "Zo blijven alleen de hulpmiddelen voor uw werk over.",
+    "error_sector_required": "Kies de sector van uw bedrijf.",
+    "form_sectors": {"security": "Beveiliging", "cleaning": "Schoonmaak", "construction": "Bouw", "electricians": "Elektriciens", "plumbing": "Loodgieters en verwarming", "installers": "Installateurs", "maintenance": "Onderhoud en facility", "logistics": "Logistiek", "other": "Anders"},
     "trust_gps": "Locatie alleen bij het inklokken",
     "trust_no_card": "Geen creditcard"
   },
