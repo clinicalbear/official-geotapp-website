@@ -61,6 +61,18 @@ export function pressRel(_item: PressItem): string {
 // VUOTI al lancio. Aggiungere una voce = la sezione compare da sola in pagina.
 export const PRESS_RELEASES: PressItem[] = [];
 export const PRESS_COVERAGE: PressItem[] = [
+  // PME Magazine (PT), secondo articolo a firma Michele Angelo Petraroli, online dal 26/11/2026 (via libera del
+  // 20/10, redazione Daniela Felicio). Nessun link a geotapp.com (letto sul grezzo il 26/11/2026, zero ancore),
+  // come da accordo: i link sono riservati agli sponsorizzati e non si richiede. Quindi niente `referrer`.
+  {
+    date: '2026-11-26',
+    outlet: 'PME Magazine',
+    title: 'Uma deliberação de 2014 para o trabalho de 2026',
+    url: 'https://pmemagazine.sapo.pt/uma-deliberacao-de-2014-para-o-trabalho-de-2026/',
+    locale: 'pt',
+    country: 'pt',
+    logo: '/press/pmemagazine.png',
+  },
   // Upphandling24 (SE), debattartikel a firma Michele Angelo Petraroli. Pubblicazione fissata dalla redazione
   // (Bettina Bieberstein Lee, 11/11/2026) per il 23/11/2026 alle 14:00: `visibleFrom` tiene la voce spenta fino a
   // quel momento, poi compare da sola in /stampa e nella fascia loghi (nessun deploy).
