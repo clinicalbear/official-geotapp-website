@@ -9,8 +9,6 @@ import HomeServer from '../HomeServer';
 import BlogHighlights from '@/components/BlogHighlights';
 import FaqFromSchema from '@/components/FaqFromSchema';
 import LocaleSuggestionBanner from '@/components/LocaleSuggestionBanner';
-import { REVIEWS } from '@/data/reviews';
-import { buildReviewsSchema } from '@/lib/seo/reviewsSchema';
 import { EUR_PRICES } from '@/lib/pricing';
 import RegionalNote from '@/components/RegionalNote';
 import { isRegionLocale, regionalHomeBlock, regionalHomeFaq, REGIONAL_HOME_META } from '@/content/regional-pages';
@@ -235,19 +233,15 @@ export default async function LocalePage({ params }: Props) {
   const { locale } = await params;
   const regional = isRegionLocale(locale);
   const faq = regional ? regionalHomeFaq(locale) : (HOMEPAGE_FAQ[locale] ?? null);
-  const reviewsSchema = buildReviewsSchema(REVIEWS);
   return (
     <>
       {/* NB: nessun preload di bg1.webp. Il TTBgCarousel che la usa è `hidden md:block`
           (solo desktop) e MOLTO sotto la fold (sezione TimeTracker, ~riga 528 dell'allora HomeClient).
           Preloadarla ad alta priorità su mobile scaricava 147KB mai mostrati, rubando banda
           all'LCP reale (l'h1 dell'hero). Rimosso il 2026-06-06. */}
-      {reviewsSchema && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(reviewsSchema) }}
-        />
-      )}
+      {/* Niente schema Review/AggregateRating (01/12/2026): le recensioni vengono da
+          Capterra e simili, e Google vieta di marcare sul proprio sito recensioni
+          raccolte su altri siti. Le recensioni restano visibili nella pagina. */}
       {/* Suggerimento IT per chi arriva su una pagina EN (generica o regionale)
           con browser in italiano. Il redirect geo del middleware non tocca gli
           URL EN espliciti di proposito (SEO/hreflang): qui la scelta resta

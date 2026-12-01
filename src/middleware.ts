@@ -382,7 +382,9 @@ function isSuspendedBlogPath(urlOrPath: string): boolean {
 async function buildFullSitemap(): Promise<string> {
   // Solo le lingue pubblicate: quelle sospese (SUSPENDED_LOCALES) restano fuori dalla sitemap.
   const locales = PUBLISHED_LOCALES as readonly string[];
-  const today = new Date().toISOString().split('T')[0];
+  // Niente <lastmod> sulle pagine del sito (01/12/2026): era sempre la data del giorno,
+  // e Google smette di fidarsi di un lastmod che non e' vero. Gli articoli del blog
+  // tengono il loro, che e' la data di modifica di WordPress.
 
   // 1. Locale pages: all locales × all routes with hreflang alternates.
   // URLs use translated slugs per locale (e.g. /de/preise/ not /de/pricing/).
@@ -409,7 +411,6 @@ async function buildFullSitemap(): Promise<string> {
       localeEntries.push(
         `  <url>\n` +
         `    <loc>${url}</loc>\n` +
-        `    <lastmod>${today}</lastmod>\n` +
         `    <changefreq>${changeFrequency}</changefreq>\n` +
         `    <priority>${p}</priority>\n` +
         `${hreflangLines}\n` +
@@ -1247,8 +1248,10 @@ export async function middleware(req: NextRequest) {
       let body = rewriteWpContent(text);
       if (isXml && /^\/blog\/(?:post|page)-sitemap\d*\.xml\/?$/.test(pathname)) {
         const fuori = new Set([`${SITE_ORIGIN}/blog/`, ...THEME_PAGES.map((p) => `${SITE_ORIGIN}/blog/${p}/`)]);
+        // Anche gli articoli delle lingue sospese (russo dall'11/11/2026): fanno 302 verso
+        // l'inglese, e una sitemap non deve elencare redirect.
         body = body.replace(/<url>\s*<loc>([^<]+)<\/loc>[\s\S]*?<\/url>\s*/g, (blocco, loc: string) =>
-          fuori.has(loc.trim()) ? '' : blocco,
+          fuori.has(loc.trim()) || isSuspendedBlogPath(loc.trim()) ? '' : blocco,
         );
       }
       if (isHtml && THEME_PAGES.some((p) => pathname === `/blog/${p}/` || pathname === `/blog/${p}`)) {

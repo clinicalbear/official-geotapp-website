@@ -155,7 +155,7 @@ Se aggiungi una variante regionale o cambi `regionalSelfCanonical()`, aggiorna
 **Regole KG**:
 - Ogni entità SoftwareApplication/Organization DEVE avere `@id` — senza `@id` Google crea un'entità anonima nel Knowledge Graph.
 - Le entità locale-specifiche DEVONO avere `sameAs` che punta all'entità canonica root.
-- NON aggiungere `aggregateRating` senza recensioni reali verificabili.
+- NON aggiungere `aggregateRating` ne' `Review` nello schema: le nostre recensioni vengono da Capterra e simili, e Google vieta di marcare sul proprio sito recensioni raccolte su altri siti (tolto il 01/12/2026).
 
 ### Sitemap (sharded)
 
@@ -269,7 +269,7 @@ I post tradotti pubblicati via REST in due fasi (crea post → imposta lingua do
 ## Aggiornamenti da eseguire manualmente
 
 - `sameAs` in Organization JSON-LD (`src/app/layout.tsx`): aggiungere URL LinkedIn verificato quando disponibile
-- `aggregateRating`: aggiungere solo quando si hanno dati recensioni reali (G2, Capterra o simili)
+- `aggregateRating`: NON si aggiunge con recensioni prese da G2, Capterra o simili (linee guida Google sulle recensioni); solo con recensioni raccolte sul nostro sito
 - Blog shard resilienza WP outage: considerare `throw` su `fetchWpPostsForLocale()` che ritorna array vuoto — evita che CF sovrascriva cache con sitemap blog vuota durante downtime WP
 - Set-Cookie condizionale: impostare `geotapp_locale` cookie solo quando cambia locale (non ad ogni request) — sblocca Cloudflare CDN cache sulle pagine HTML
 - Immagini: `images: { unoptimized: true }` disabilita WebP/AVIF — configurare Cloudflare Images come loader esterno per ottimizzazione formato

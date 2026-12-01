@@ -13,7 +13,6 @@ import {
   convertEurToLocale,
   getCurrencyForLocale,
 } from '@/lib/pricing';
-import { REVIEWS } from '@/data/reviews';
 
 import RegionalNote from '@/components/RegionalNote';
 import { isRegionLocale, regionalProductBlock } from '@/content/regional-pages';
@@ -370,21 +369,8 @@ function buildFlowSoftware(locale: AppLocale) {
   const soloMonthly = convertEurToLocale(EUR_PRICES.flow.solo.monthly, locale);
   const description = FLOW_DESCRIPTION[locale] ?? FLOW_DESCRIPTION.en;
   const featureList = FLOW_FEATURES[locale] ?? FLOW_FEATURES.en;
-  // Real reviews from the data file refer to "GeoTapp Flow" (see buildReviewsSchema).
-  // Attach the aggregateRating to the Flow product page only, never invent numbers.
-  const reviews = REVIEWS;
-  const aggregateRating =
-    reviews.length > 0
-      ? {
-          '@type': 'AggregateRating',
-          ratingValue: (
-            reviews.reduce((s, r) => s + r.rating, 0) / reviews.length
-          ).toFixed(1),
-          reviewCount: String(reviews.length),
-          bestRating: '5',
-          worstRating: '1',
-        }
-      : undefined;
+  // Niente aggregateRating (01/12/2026): le recensioni sono di Capterra e simili e
+  // Google vieta di marcare sul proprio sito valutazioni raccolte su altri siti.
   return {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
@@ -426,7 +412,6 @@ function buildFlowSoftware(locale: AppLocale) {
     },
     publisher: { '@id': 'https://geotapp.com/#organization' },
     url: `https://geotapp.com/${locale}/products/geotapp-flow/`,
-    ...(aggregateRating ? { aggregateRating } : {}),
   };
 }
 
