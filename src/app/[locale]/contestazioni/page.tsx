@@ -13,6 +13,7 @@ import RisorsaFaq from '@/components/risorse/RisorsaFaq';
 import DemoReportBanner from '@/components/DemoReportBanner';
 import { DEMO_REPORT_DISPONIBILE } from '@/lib/demo-report';
 import { JsonLd } from '@/components/seo/JsonLd';
+import { applyRegionalMeta } from '@/content/regional-pages';
 
 /**
  * "Quando qualcuno contesta il lavoro: cosa cambia con GeoTapp": la stessa contestazione vista da
@@ -38,7 +39,7 @@ function safeLocale(locale: string): AppLocale {
     : ('it' as AppLocale);
 }
 
-export async function generateMetadata({
+async function generateMetadataBase({
   params,
 }: {
   params: Promise<{ locale: string }>;
@@ -206,4 +207,14 @@ export default async function ContestazioniPage({
       </section>
     </div>
   );
+}
+
+
+// Title e description per mercato nelle varianti inglesi (audit SEO 01/12/2026).
+export async function generateMetadata(
+  props: Parameters<typeof generateMetadataBase>[0],
+): Promise<Awaited<ReturnType<typeof generateMetadataBase>>> {
+  const md = await generateMetadataBase(props);
+  const { locale } = await (props.params as Promise<{ locale: string }>);
+  return applyRegionalMeta(md, locale);
 }

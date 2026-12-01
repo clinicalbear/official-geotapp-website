@@ -156,6 +156,12 @@ function resolvePostData(post: WPPost, locale: string) {
   const media = post._embedded?.['wp:featuredmedia']?.[0];
   const sizes = media?.media_details?.sizes ?? {};
   const featuredImage = wpImmagine(sizes.large?.source_url ?? sizes.medium_large?.source_url ?? sizes.medium?.source_url ?? media?.source_url ?? null);
+  // srcset della copertina (01/12/2026, audit SEO: LCP mobile 5,2 s): il telefono
+  // prende la 768 (WebP da ~30-60 KB), il desktop la 1024. Solo se ci sono tutte e due.
+  const featuredSrcSet =
+    sizes.medium_large?.source_url && sizes.large?.source_url
+      ? `${wpImmagine(sizes.medium_large.source_url)} 768w, ${wpImmagine(sizes.large.source_url)} 1024w`
+      : null;
 
   const categories = post._embedded?.['wp:term']?.[0]?.map((t) => ({ id: t.id, slug: t.slug, name: t.name })) ?? [];
 
@@ -181,7 +187,7 @@ function resolvePostData(post: WPPost, locale: string) {
   const modified = post.modified;
   const categoryIds = post.categories ?? [];
 
-  return { title, content: contentWithIds, excerpt, date, modified, featuredImage, categories, categoryIds, yoastTitle, yoastDesc, readingTime, headings, locale };
+  return { title, content: contentWithIds, excerpt, date, modified, featuredImage, featuredSrcSet, categories, categoryIds, yoastTitle, yoastDesc, readingTime, headings, locale };
 }
 
 function normalizeUrl(link: string, slug: string): string {
@@ -373,7 +379,7 @@ export default async function BlogArticlePage({ params }: Props) {
   }
   const locale = detectPostLocale(post);
 
-  const { title, content: contentWithIds, excerpt, date, modified, featuredImage, categories, categoryIds, readingTime, headings } = resolvePostData(post, locale);
+  const { title, content: contentWithIds, excerpt, date, modified, featuredImage, featuredSrcSet, categories, categoryIds, readingTime, headings } = resolvePostData(post, locale);
 
   const canonicalUrl = `https://geotapp.com${canonicalPath}`;
 
@@ -456,6 +462,7 @@ export default async function BlogArticlePage({ params }: Props) {
       <ArticleHero
         title={title}
         image={featuredImage}
+        imageSrcSet={featuredSrcSet}
         categories={categories}
         date={date}
         readingTime={readingTime}

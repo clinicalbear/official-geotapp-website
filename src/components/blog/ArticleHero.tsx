@@ -9,6 +9,7 @@ import { CTA_LABELS } from './ArticleContent';
 interface ArticleHeroProps {
   title: string;
   image: string | null;
+  imageSrcSet?: string | null;
   categories: Array<{ slug: string; name: string }>;
   date: string;
   readingTime: number;
@@ -19,6 +20,7 @@ interface ArticleHeroProps {
 export default function ArticleHero({
   title,
   image,
+  imageSrcSet,
   categories,
   date,
   readingTime,
@@ -38,7 +40,19 @@ export default function ArticleHero({
 
   return (
     <section className={`ph${image ? ' img' : ''}`}>
-      {image && <img className="bg" src={image} alt="" aria-hidden="true" fetchPriority="high" />}
+      {/* Sfondo decorativo sotto la velatura: sui telefoni (fino a 700 px) basta la 768,
+          anche a densita' 3 (250 px x 3 = 750); "100vw" avrebbe fatto scegliere la 1024. */}
+      {image && (
+        <img
+          className="bg"
+          src={image}
+          srcSet={imageSrcSet ?? undefined}
+          sizes={imageSrcSet ? '(max-width: 700px) 250px, 100vw' : undefined}
+          alt=""
+          aria-hidden="true"
+          fetchPriority="high"
+        />
+      )}
       <div className="sc" />
       <div className="crumb">
         <div className="w">

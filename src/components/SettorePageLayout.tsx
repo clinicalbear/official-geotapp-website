@@ -359,10 +359,12 @@ export default function SettorePageLayout({ content, locale, settore, novita, he
           <JsonLd data={{
             '@context': 'https://schema.org',
             '@type': 'Service',
-            name: content.meta.title,
+            // Nome del servizio, non il title SEO intero; url = canonical localizzato
+            // (senza /{locale}/ rispondeva 302, audit SEO 01/12/2026).
+            name: content.meta.title.split(' | ')[0].trim(),
             description: content.meta.description,
             provider: { '@type': 'Organization', name: 'GeoTapp', url: 'https://geotapp.com' },
-            url: `https://geotapp.com/settori/${settore}/`,
+            url: `https://geotapp.com/${locale}/settori/${settore}/`,
           }} />
           <JsonLd data={{
             '@context': 'https://schema.org',

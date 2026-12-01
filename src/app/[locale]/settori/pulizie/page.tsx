@@ -1,4 +1,5 @@
 export { generateLocaleStaticParams as generateStaticParams } from '@/lib/i18n/static-params';
+import { applyRegionalMeta } from '@/content/regional-pages';
 
 import type { Metadata } from 'next';
 import { DEFAULT_LOCALE, type AppLocale } from '@/lib/i18n/config';
@@ -11,7 +12,7 @@ import { getCurrencyForLocale } from '@/lib/pricing';
 
 const pathname = '/settori/pulizie';
 
-export async function generateMetadata({
+async function generateMetadataBase({
   params,
 }: {
   params: Promise<{ locale: string }>;
@@ -83,4 +84,14 @@ export default async function PulizieLocalePage({
       </SettorePageLayout>
     </>
   );
+}
+
+
+// Title e description per mercato nelle varianti inglesi (audit SEO 01/12/2026).
+export async function generateMetadata(
+  props: Parameters<typeof generateMetadataBase>[0],
+): Promise<Awaited<ReturnType<typeof generateMetadataBase>>> {
+  const md = await generateMetadataBase(props);
+  const { locale } = await (props.params as Promise<{ locale: string }>);
+  return applyRegionalMeta(md, locale);
 }

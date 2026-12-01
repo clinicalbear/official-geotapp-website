@@ -1244,7 +1244,10 @@ export async function middleware(req: NextRequest) {
       // sitemap del blog, alcune anche vietate da robots.txt (Google lo segnala come
       // errore). Fuori dalla sitemap e noindex; WordPress non si tocca. Fuori anche
       // /blog/, che Yoast mette in post-sitemap ma e' un redirect con noindex.
-      const THEME_PAGES = ['home', 'pagina-di-esempio', 'cart', 'checkout', 'my-account', 'contact', 'portfolio', 'services', 'about-us'];
+      // Piu' le tre pagine legali di WordPress (01/12/2026, audit SEO): duplicano privacy e
+      // termini del sito (/it/privacy/, /it/terms/) e potevano uscire in ricerca al loro posto.
+      const THEME_PAGES = ['home', 'pagina-di-esempio', 'cart', 'checkout', 'my-account', 'contact', 'portfolio', 'services', 'about-us',
+        'privacy-policy-2', 'informativa-privacy-per-blog-geotapp-com', 'termini-di-servizio-per-blog-geotapp-com'];
       let body = rewriteWpContent(text);
       if (isXml && /^\/blog\/(?:post|page)-sitemap\d*\.xml\/?$/.test(pathname)) {
         const fuori = new Set([`${SITE_ORIGIN}/blog/`, ...THEME_PAGES.map((p) => `${SITE_ORIGIN}/blog/${p}/`)]);

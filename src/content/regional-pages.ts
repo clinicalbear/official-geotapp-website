@@ -391,6 +391,37 @@ function tagTitle(title: string, short: string): string {
  * Si applica sopra i metadati gia' calcolati dalla pagina, cosi' non cambia la
  * logica di nessuna. Le altre lingue passano senza modifiche.
  */
+/** Il paese e' gia' nel testo? (home e settori hanno title e description scritti per paese). */
+function hasMarket(text: string, tag: { short: string; adj: string }): boolean {
+  const esc = (w: string) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp(`\\b(${esc(tag.short)}|${esc(tag.adj)})\\b`).test(text);
+}
+
+/**
+ * Accorcia la description per far posto alla frase sul paese (01/12/2026): prima
+ * restava identica a /en/ ogni volta che non ci stava nei 160 caratteri, cioe' su
+ * 84 gruppi di description duplicate fra le varianti (audit SEO 30/11). Si toglie
+ * l'ultima frase intera; se la description e' una frase sola si taglia all'ultima
+ * virgola o all'ultimo spazio che ci stanno, e si chiude col punto.
+ */
+function fitDescription(base: string, add: string): string {
+  if (base.length + add.length <= DESC_MAX) return base + add;
+  const room = DESC_MAX - add.length;
+  const sentences = base.match(/[^.!?]+[.!?]+(\s|$)/g);
+  if (sentences && sentences.length > 1) {
+    let acc = '';
+    for (const sn of sentences) {
+      if ((acc + sn).trimEnd().length > room) break;
+      acc += sn;
+    }
+    if (acc.trim()) return acc.trimEnd() + add;
+  }
+  const cut = base.slice(0, room - 1);
+  const at = Math.max(cut.lastIndexOf(', '), cut.lastIndexOf(': '), cut.lastIndexOf('; '));
+  const head = (at > room * 0.5 ? cut.slice(0, at) : cut.slice(0, cut.lastIndexOf(' '))).replace(/[\s,;:–-]+$/, '');
+  return head + '.' + add;
+}
+
 export function applyRegionalMeta(md: Metadata, locale: string): Metadata {
   if (!isRegionLocale(locale)) return md;
   const tag = META_TAG[locale];
@@ -399,14 +430,13 @@ export function applyRegionalMeta(md: Metadata, locale: string): Metadata {
     typeof raw === 'string' ? raw : raw && 'absolute' in raw && raw.absolute ? raw.absolute : raw && 'default' in raw ? raw.default : null;
   const out: Metadata = { ...md };
   let newTitle: string | null = null;
-  if (oldTitle) {
+  if (oldTitle && !hasMarket(oldTitle, tag)) {
     newTitle = tagTitle(oldTitle, tag.short);
     out.title = typeof raw === 'string' ? newTitle : raw && 'absolute' in raw ? { absolute: newTitle } : { ...(raw as object), default: newTitle } as Metadata['title'];
   }
   let newDesc: string | undefined;
-  if (typeof md.description === 'string') {
-    const add = ` For ${tag.adj} field teams.`;
-    newDesc = md.description.length + add.length <= DESC_MAX ? md.description + add : md.description;
+  if (typeof md.description === 'string' && !hasMarket(md.description, tag)) {
+    newDesc = fitDescription(md.description, ` For ${tag.adj} field teams.`);
     out.description = newDesc;
   }
   if (md.openGraph) out.openGraph = { ...md.openGraph, ...(newTitle ? { title: newTitle } : {}), ...(newDesc ? { description: newDesc } : {}) } as Metadata['openGraph'];

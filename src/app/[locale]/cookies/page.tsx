@@ -3,6 +3,7 @@ import { buildLocaleAlternates } from '@/lib/i18n/locale-metadata';
 import { LegalMarkdownPage } from '@/components/legal/LegalMarkdownPage';
 import { getCookiesContent } from '@/content/legal/cookies-i18n';
 import type { AppLocale } from '@/lib/i18n/config';
+import { applyRegionalMeta } from '@/content/regional-pages';
 
 const META: Record<string, { title: string; description: string; pageTitle: string; subtitle: string }> = {
   it: { title: 'Informativa cookie | GeoTapp', description: 'Quali cookie usa geotapp.com, a cosa servono, quanto durano e come cambiare la tua scelta in qualsiasi momento.', pageTitle: 'Informativa cookie', subtitle: 'Versione 1.1 - 30 settembre 2026' },
@@ -19,7 +20,7 @@ const META: Record<string, { title: string; description: string; pageTitle: stri
   ru: { title: 'Политика cookie | GeoTapp', description: 'Какие cookie использует geotapp.com, для чего они нужны, как долго хранятся и как изменить свой выбор в любой момент.', pageTitle: 'Информация об использовании cookie', subtitle: 'Версия 1.1 - 30 сентября 2026' },
 };
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+async function generateMetadataBase({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const meta = META[locale] ?? META.en;
   return {
@@ -44,4 +45,14 @@ export default async function LocaleCookiesPage({ params }: { params: Promise<{ 
     slug: 'cookies',
     locale: locale as AppLocale,
   });
+}
+
+
+// Title e description per mercato nelle varianti inglesi (audit SEO 01/12/2026).
+export async function generateMetadata(
+  props: Parameters<typeof generateMetadataBase>[0],
+): Promise<Awaited<ReturnType<typeof generateMetadataBase>>> {
+  const md = await generateMetadataBase(props);
+  const { locale } = await (props.params as Promise<{ locale: string }>);
+  return applyRegionalMeta(md, locale);
 }

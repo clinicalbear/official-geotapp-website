@@ -6,6 +6,7 @@ import type { AppLocale } from '@/lib/i18n/config';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { buildPressOrganizationJsonLd } from '@/lib/press/jsonLd';
 import StampaView from '@/components/stampa/StampaView';
+import { applyRegionalMeta } from '@/content/regional-pages';
 
 /**
  * Ufficio stampa / press page. Press-kit snello (boilerplate, fondatore, fatti,
@@ -23,7 +24,7 @@ function safeLocale(locale: string): AppLocale {
     : ('it' as AppLocale);
 }
 
-export async function generateMetadata({
+async function generateMetadataBase({
   params,
 }: {
   params: Promise<{ locale: string }>;
@@ -52,4 +53,14 @@ export default async function StampaPage({
       <StampaView d={dict} locale={resolved} allResourcesLabel={full.risorseHub.h1} />
     </>
   );
+}
+
+
+// Title e description per mercato nelle varianti inglesi (audit SEO 01/12/2026).
+export async function generateMetadata(
+  props: Parameters<typeof generateMetadataBase>[0],
+): Promise<Awaited<ReturnType<typeof generateMetadataBase>>> {
+  const md = await generateMetadataBase(props);
+  const { locale } = await (props.params as Promise<{ locale: string }>);
+  return applyRegionalMeta(md, locale);
 }

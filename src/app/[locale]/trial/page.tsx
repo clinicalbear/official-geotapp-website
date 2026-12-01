@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { buildLocaleAlternates } from '@/lib/i18n/locale-metadata';
+import { applyRegionalMeta } from '@/content/regional-pages';
 
 const TRIAL_META: Record<string, { title: string; description: string }> = {
   it: { title: 'Prova GeoTapp gratis per 14 giorni | GeoTapp', description: 'Prova GeoTapp gratis per 14 giorni, senza carta di credito: timbrature con posizione, foto di prova e report che il cliente verifica da solo, dal primo giorno.' },
@@ -16,7 +17,7 @@ const TRIAL_META: Record<string, { title: string; description: string }> = {
   ru: { title: 'Начните бесплатный 14-дневный пробный период - GeoTapp', description: 'Попробуйте GeoTapp бесплатно 14 дней, без банковской карты: отметки с геопозицией, фотоподтверждения и отчёты, которые клиент проверяет сам, с первого дня.' },
 };
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+async function generateMetadataBase({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const meta = TRIAL_META[locale] ?? TRIAL_META.en;
   return {
@@ -39,3 +40,13 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
 export { generateLocaleStaticParams as generateStaticParams } from '@/lib/i18n/static-params';
 export { default } from '../../trial/page';
+
+
+// Title e description per mercato nelle varianti inglesi (audit SEO 01/12/2026).
+export async function generateMetadata(
+  props: Parameters<typeof generateMetadataBase>[0],
+): Promise<Awaited<ReturnType<typeof generateMetadataBase>>> {
+  const md = await generateMetadataBase(props);
+  const { locale } = await (props.params as Promise<{ locale: string }>);
+  return applyRegionalMeta(md, locale);
+}

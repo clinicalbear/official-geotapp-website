@@ -15,12 +15,13 @@ import {
 } from '@/lib/video-giro';
 import { GIRO_CONTENUTI } from '@/lib/video-giro-contenuti';
 import { giroVideoJsonLd } from '@/lib/video-giro-jsonld';
+import { applyRegionalMeta } from '@/content/regional-pages';
 
 export { generateLocaleStaticParams as generateStaticParams } from '@/lib/i18n/static-params';
 
 const BASE_URL = 'https://geotapp.com';
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+async function generateMetadataBase({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = getDictionary(locale as AppLocale).videoGiro;
   const url = `${BASE_URL}/${locale}${translatePath('/video/', locale as AppLocale)}`;
@@ -158,4 +159,14 @@ export default async function VideoPage({ params }: { params: Promise<{ locale: 
       </div>
     </>
   );
+}
+
+
+// Title e description per mercato nelle varianti inglesi (audit SEO 01/12/2026).
+export async function generateMetadata(
+  props: Parameters<typeof generateMetadataBase>[0],
+): Promise<Awaited<ReturnType<typeof generateMetadataBase>>> {
+  const md = await generateMetadataBase(props);
+  const { locale } = await (props.params as Promise<{ locale: string }>);
+  return applyRegionalMeta(md, locale);
 }

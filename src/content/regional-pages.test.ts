@@ -100,6 +100,24 @@ describe('testi regionali di home, prodotti, confronti e risorse', () => {
     expect((applyRegionalMeta({ title: 'Solo titolo' }, 'en-au').title as string)).toBe('Solo titolo (Australia)');
   });
 
+  it('description lunga: si toglie l\'ultima frase e il paese entra lo stesso', () => {
+    const base = 'Office plans for Flow, a seat for every worker on TimeTracker, 14 days free without a card. See what each plan includes and how seats are counted each month.';
+    const d = applyRegionalMeta({ description: base }, 'en-gb').description as string;
+    expect(d).toBe('Office plans for Flow, a seat for every worker on TimeTracker, 14 days free without a card. For UK field teams.');
+    const one = 'x'.repeat(40) + ', ' + 'y '.repeat(70);
+    const d1 = applyRegionalMeta({ description: one }, 'en-au').description as string;
+    expect(d1.length).toBeLessThanOrEqual(160);
+    expect(d1.endsWith('. For Australian field teams.')).toBe(true);
+  });
+
+  it('se il paese e\' gia\' nel testo non si aggiunge di nuovo', () => {
+    const md = { title: 'GPS Timesheet Software for UK Field Teams | GeoTapp', description: 'Clock-ins for UK cleaning crews.' };
+    const gb = applyRegionalMeta(md, 'en-gb');
+    expect(gb.title).toBe(md.title);
+    expect(gb.description).toBe(md.description);
+    expect(applyRegionalMeta({ title: 'Contact us | GeoTapp' }, 'en-us').title).toBe('Contact us (US) | GeoTapp');
+  });
+
   it('la description non supera mai i 160 caratteri', () => {
     const long = 'x'.repeat(150);
     expect((applyRegionalMeta({ description: long }, 'en-ie').description as string).length).toBeLessThanOrEqual(160);

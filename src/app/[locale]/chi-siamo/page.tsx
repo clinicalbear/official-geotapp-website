@@ -2,6 +2,7 @@
 
 import type { Metadata } from 'next';
 import { buildLocaleAlternates } from '@/lib/i18n/locale-metadata';
+import { applyRegionalMeta } from '@/content/regional-pages';
 
 const CHI_SIAMO_META: Record<string, { title: string; description: string }> = {
   it: { title: 'Chi siamo - Il team GeoTapp | GeoTapp', description: 'GeoTapp è un software italiano per dimostrare il lavoro sul campo. Scopri la nostra missione: rendere ogni intervento verificabile, riducendo le contestazioni per le aziende con operatori in mobilità.' },
@@ -18,7 +19,7 @@ const CHI_SIAMO_META: Record<string, { title: string; description: string }> = {
   ru: { title: 'О нас - Команда GeoTapp | GeoTapp', description: 'GeoTapp — итальянское программное обеспечение для подтверждения выездных работ. Наша миссия: сделать каждый выезд проверяемым и сократить споры в компаниях с выездными сотрудниками.' },
 };
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+async function generateMetadataBase({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const meta = CHI_SIAMO_META[locale] ?? CHI_SIAMO_META.en;
   return {
@@ -29,3 +30,13 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 }
 export { generateLocaleStaticParams as generateStaticParams } from '@/lib/i18n/static-params';
 export { default } from '../../chi-siamo/page';
+
+
+// Title e description per mercato nelle varianti inglesi (audit SEO 01/12/2026).
+export async function generateMetadata(
+  props: Parameters<typeof generateMetadataBase>[0],
+): Promise<Awaited<ReturnType<typeof generateMetadataBase>>> {
+  const md = await generateMetadataBase(props);
+  const { locale } = await (props.params as Promise<{ locale: string }>);
+  return applyRegionalMeta(md, locale);
+}

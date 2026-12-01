@@ -9,6 +9,7 @@ import type { ReactNode } from 'react';
 import { buildLocaleAlternates } from '@/lib/i18n/locale-metadata';
 import { translatePath } from '@/lib/i18n/slug-map';
 import type { AppLocale } from '@/lib/i18n/config';
+import { applyRegionalMeta } from '@/content/regional-pages';
 
 const META: Record<string, { title: string; description: string }> = {
   en: {
@@ -78,7 +79,7 @@ function metaPer(locale: string) {
   return META[locale] ?? META[locale.split('-')[0]] ?? META.en;
 }
 
-export async function generateMetadata({
+async function generateMetadataBase({
   params,
 }: {
   params: Promise<{ locale: string }>;
@@ -97,4 +98,14 @@ export async function generateMetadata({
 
 export default function Layout({ children }: { children: ReactNode }) {
   return children;
+}
+
+
+// Title e description per mercato nelle varianti inglesi (audit SEO 01/12/2026).
+export async function generateMetadata(
+  props: Parameters<typeof generateMetadataBase>[0],
+): Promise<Awaited<ReturnType<typeof generateMetadataBase>>> {
+  const md = await generateMetadataBase(props);
+  const { locale } = await (props.params as Promise<{ locale: string }>);
+  return applyRegionalMeta(md, locale);
 }

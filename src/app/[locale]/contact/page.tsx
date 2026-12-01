@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { buildLocaleAlternates, buildCanonicalUrl } from '@/lib/i18n/locale-metadata';
+import { applyRegionalMeta } from '@/content/regional-pages';
 
 const CONTACT_META: Record<string, { title: string; description: string }> = {
   it: { title: 'Contatta GeoTapp - Supporto clienti | GeoTapp', description: 'Hai domande su GeoTapp? Scrivici. Rispondiamo su supporto, collaborazioni e informazioni commerciali.' },
@@ -16,7 +17,7 @@ const CONTACT_META: Record<string, { title: string; description: string }> = {
   el: { title: 'Επικοινωνία με το GeoTapp - Υποστήριξη πελατών | GeoTapp', description: 'Έχεις ερωτήσεις για το GeoTapp; Γράψε μας. Απαντάμε σε ερωτήσεις για υποστήριξη, συνεργασίες και εμπορικές πληροφορίες.' },
 };
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+async function generateMetadataBase({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const meta = CONTACT_META[locale] ?? CONTACT_META.en;
   return {
@@ -39,3 +40,13 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 }
 export { generateLocaleStaticParams as generateStaticParams } from '@/lib/i18n/static-params';
 export { default } from '../../contact/page';
+
+
+// Title e description per mercato nelle varianti inglesi (audit SEO 01/12/2026).
+export async function generateMetadata(
+  props: Parameters<typeof generateMetadataBase>[0],
+): Promise<Awaited<ReturnType<typeof generateMetadataBase>>> {
+  const md = await generateMetadataBase(props);
+  const { locale } = await (props.params as Promise<{ locale: string }>);
+  return applyRegionalMeta(md, locale);
+}

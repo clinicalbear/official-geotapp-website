@@ -3,6 +3,7 @@ import { buildLocaleAlternates } from '@/lib/i18n/locale-metadata';
 import { LegalMarkdownPage } from '@/components/legal/LegalMarkdownPage';
 import { getPrivacyContent } from '@/content/legal/privacy-i18n';
 import type { AppLocale } from '@/lib/i18n/config';
+import { applyRegionalMeta } from '@/content/regional-pages';
 
 const META: Record<string, { title: string; description: string; pageTitle: string; subtitle: string }> = {
   it: { title: 'Informativa privacy | GeoTapp', description: 'Come GeoTapp raccoglie, usa e protegge i dati personali: cosa registra, per quanto tempo, dove stanno i dati e quali sono i tuoi diritti secondo il GDPR.', pageTitle: 'Informativa privacy', subtitle: 'Versione 1.4 - 19 ottobre 2026' },
@@ -19,7 +20,7 @@ const META: Record<string, { title: string; description: string; pageTitle: stri
   ru: { title: 'Политика конфиденциальности | GeoTapp', description: 'Как GeoTapp собирает, использует и защищает персональные данные: что фиксируется, как долго, где хранятся данные и какие у вас права по GDPR.', pageTitle: 'Политика конфиденциальности', subtitle: 'Версия 1.4 - 19 октября 2026' },
 };
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+async function generateMetadataBase({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const meta = META[locale] ?? (locale.startsWith('en-') ? META.en : META.it);
   return {
@@ -44,4 +45,14 @@ export default async function LocalePrivacyPage({ params }: { params: Promise<{ 
     slug: 'privacy',
     locale: locale as AppLocale,
   });
+}
+
+
+// Title e description per mercato nelle varianti inglesi (audit SEO 01/12/2026).
+export async function generateMetadata(
+  props: Parameters<typeof generateMetadataBase>[0],
+): Promise<Awaited<ReturnType<typeof generateMetadataBase>>> {
+  const md = await generateMetadataBase(props);
+  const { locale } = await (props.params as Promise<{ locale: string }>);
+  return applyRegionalMeta(md, locale);
 }

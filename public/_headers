@@ -35,6 +35,13 @@
 /*.ico
   Cache-Control: public, max-age=2592000
 
+# JS e CSS di Next hanno l'hash nel nome: un file cambiato e' un file nuovo.
+# Senza questa riga uscivano con max-age=0 e ogni visita di ritorno rifaceva
+# ~55 richieste di controllo (audit SEO 01/12/2026). Solo chunks/: i font in
+# media/ li prende gia' /*.woff2, e due regole sullo stesso file sommano l'header.
+/_next/static/chunks/*
+  Cache-Control: public, max-age=31536000, immutable
+
 # Security header on all paths (no Cache-Control here → won't concatenate)
 /*
   X-Content-Type-Options: nosniff

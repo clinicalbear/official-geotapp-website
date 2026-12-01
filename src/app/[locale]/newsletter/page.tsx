@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 import NewsletterSignup from '@/components/NewsletterSignup';
 import { NEWSLETTER, linguaNewsletter } from '@/lib/newsletter/content';
+import { applyRegionalMeta } from '@/content/regional-pages';
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+async function generateMetadataBase({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const c = NEWSLETTER[linguaNewsletter(locale)];
   const url = `https://geotapp.com/${locale}/newsletter/`;
@@ -38,4 +39,14 @@ export default async function NewsletterPage({ params }: { params: Promise<{ loc
       <NewsletterSignup locale={locale} />
     </main>
   );
+}
+
+
+// Title e description per mercato nelle varianti inglesi (audit SEO 01/12/2026).
+export async function generateMetadata(
+  props: Parameters<typeof generateMetadataBase>[0],
+): Promise<Awaited<ReturnType<typeof generateMetadataBase>>> {
+  const md = await generateMetadataBase(props);
+  const { locale } = await (props.params as Promise<{ locale: string }>);
+  return applyRegionalMeta(md, locale);
 }

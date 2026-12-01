@@ -10,6 +10,7 @@ import { JsonLd } from '@/components/seo/JsonLd';
 import { detectPostLocale } from '@/lib/blog-locale';
 import { mapLimit, sharedPeek, sharedSWR } from '@/lib/shared-swr';
 import { aggiornaElencoWebp, wpImmagine } from '@/lib/wp-webp';
+import { applyRegionalMeta } from '@/content/regional-pages';
 
 const WP = 'https://blog.geotapp.com';
 const HEADERS = { host: 'blog.geotapp.com', 'x-geotapp-proxy': '1', 'x-forwarded-proto': 'https' };
@@ -262,7 +263,7 @@ export { generateStaticParams };
 // force-dynamic skips SSG for this route so the build doesn't hang on WP API calls.
 export const dynamic = 'force-dynamic';
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+async function generateMetadataBase({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const b = getDictionary(locale as AppLocale).blog;
   return {
@@ -317,4 +318,14 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
       <BlogClient locale={locale as AppLocale} posts={posts} />
     </>
   );
+}
+
+
+// Title e description per mercato nelle varianti inglesi (audit SEO 01/12/2026).
+export async function generateMetadata(
+  props: Parameters<typeof generateMetadataBase>[0],
+): Promise<Awaited<ReturnType<typeof generateMetadataBase>>> {
+  const md = await generateMetadataBase(props);
+  const { locale } = await (props.params as Promise<{ locale: string }>);
+  return applyRegionalMeta(md, locale);
 }

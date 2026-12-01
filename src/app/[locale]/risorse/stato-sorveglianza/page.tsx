@@ -10,6 +10,7 @@ import { osservatorioStrings } from '@/lib/risorse/osservatorio/i18n';
 import registro from '@/lib/risorse/osservatorio/data.json';
 import '../osservatorio/l-page.css';
 import './l-page.css';
+import { applyRegionalMeta } from '@/content/regional-pages';
 
 /**
  * Risorsa "La sorveglianza sul lavoro in numeri": la lettura d'insieme dei provvedimenti
@@ -88,7 +89,7 @@ function calcola(voci: Voce[]) {
   };
 }
 
-export async function generateMetadata({
+async function generateMetadataBase({
   params,
 }: {
   params: Promise<{ locale: string }>;
@@ -251,4 +252,14 @@ export default async function StatoSorveglianzaPage({
       </section>
     </div>
   );
+}
+
+
+// Title e description per mercato nelle varianti inglesi (audit SEO 01/12/2026).
+export async function generateMetadata(
+  props: Parameters<typeof generateMetadataBase>[0],
+): Promise<Awaited<ReturnType<typeof generateMetadataBase>>> {
+  const md = await generateMetadataBase(props);
+  const { locale } = await (props.params as Promise<{ locale: string }>);
+  return applyRegionalMeta(md, locale);
 }
