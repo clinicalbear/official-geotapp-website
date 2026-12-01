@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 //          Also injects locale-specific SoftwareApplication JSON-LD.
 
 import type { ReactNode } from 'react';
+import WebVitals from '@/components/analytics/WebVitals';
 import { fontiPerLingua } from '@/lib/fonts';
 import { SCRIPT_VARIANTI } from '@/lib/esperimento';
 import '../globals.css';
@@ -349,6 +350,7 @@ export default async function LocaleLayout({ children, params }: Props) {
           'bg-background text-text-primary font-sans antialiased selection:bg-primary selection:text-black',
         )}
       >
+        <WebVitals />
         <DictionaryBridge locale={locale} dict={dizionarioComune(locale as AppLocale)}>
         <LEffetti />
         {/* ── Organization schema ───────────────────────────────────────────

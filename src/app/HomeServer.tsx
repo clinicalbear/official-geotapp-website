@@ -229,7 +229,7 @@ export default function Home({ locale, jrSlot, fqSlot }: { locale?: string; jrSl
               Nascosta su mobile (vedi l-mockup.css): niente spazio verticale
               da dare via sotto i 900px, stesso motivo dei badge sopra. */}
           <p className="aud">{L.audience}</p>
-          <h1><span><b>{L.h1a}</b></span><span><b>{L.h1b}</b></span></h1>
+          <h1><span><b>{L.h1a}</b></span>{' '}<span><b>{L.h1b}</b></span></h1>
           <div className="low">
             <p>{L.lede}</p>
             <div className="acts">

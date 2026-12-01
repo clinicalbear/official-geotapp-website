@@ -930,7 +930,9 @@ export async function middleware(req: NextRequest) {
     pathname === '/llms.txt' ||
     pathname === '/llms.txt/' ||
     pathname === '/llms-full.txt' ||
-    pathname === '/llms-full.txt/'
+    pathname === '/llms-full.txt/' ||
+    // security.txt (RFC 9116, audit SEO 01/12/2026): file statico in public/.well-known/.
+    pathname === '/.well-known/security.txt'
   ) {
     return NextResponse.next();
   }

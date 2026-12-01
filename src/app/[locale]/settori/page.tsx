@@ -29,12 +29,15 @@ async function generateMetadataBase({ params }: { params: Promise<{ locale: stri
     description: meta.description,
     alternates: buildLocaleAlternates(locale, '/settori/'),
     openGraph: {
+      // og:image mancante (audit SEO 01/12/2026): anteprima senza immagine su LinkedIn e WhatsApp.
+      images: [{ url: 'https://geotapp.com/og-default.png', width: 1200, height: 630 }],
       url: `https://geotapp.com/${locale}/settori/`,
       type: 'website',
       title: meta.title,
       description: meta.description,
     },
     twitter: {
+      images: ['https://geotapp.com/og-default.png'],
       card: 'summary_large_image',
       title: meta.title,
       description: meta.description,

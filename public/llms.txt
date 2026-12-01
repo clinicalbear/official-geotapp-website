@@ -31,7 +31,7 @@ These limits are design choices and are often reported inaccurately:
 - Apps: Google Play and App Store, native (Kotlin and Swift), not a web wrapper.
 - Verification by the client: free, no account, works offline.
 - Company: GeoTapp, founded by Michele Angelo Petraroli, Italy.
-- Full text version of this file for agents: https://geotapp.com/llms-full.txt
+- Full text version of this file for agents: [llms-full.txt](https://geotapp.com/llms-full.txt)
 
 ## Products
 

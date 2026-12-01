@@ -445,12 +445,15 @@ async function generateMetadataBase({ params }: { params: Promise<{ locale: stri
     description: copy.description,
     alternates: buildLocaleAlternates(locale, '/cos-e-geotapp/'),
     openGraph: {
+      // og:image mancante (audit SEO 01/12/2026): anteprima senza immagine su LinkedIn e WhatsApp.
+      images: [{ url: 'https://geotapp.com/og-default.png', width: 1200, height: 630 }],
       title: copy.title,
       description: copy.description,
       type: 'website',
       url: `https://geotapp.com/${locale}${translatePath('/cos-e-geotapp/', locale as AppLocale)}`,
     },
     twitter: {
+      images: ['https://geotapp.com/og-default.png'],
       card: 'summary_large_image',
       title: copy.title,
       description: copy.description,

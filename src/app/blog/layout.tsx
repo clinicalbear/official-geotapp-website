@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { cookies, headers } from 'next/headers';
+import WebVitals from '@/components/analytics/WebVitals';
 import { detectLocale } from '@/lib/i18n/detect-locale';
 import { fontiPerLingua } from '@/lib/fonts';
 import '../globals.css';
@@ -67,6 +68,7 @@ export default async function BlogLayout({ children }: { children: ReactNode }) 
             Saves ~75-90ms TBT on every blog page on top of the main site. */}
       </head>
       <body className={clsx(...fontiPerLingua(locale), 'font-sans bg-background text-text-primary antialiased')}>
+        <WebVitals />
         <DictionaryBridge locale={locale} dict={getDictionary(locale as AppLocale)}>
         <SiteAnalytics />
         {/* Navbar FUORI dal wrapper overflow: un antenato con overflow!=visible rompe position:sticky */}
