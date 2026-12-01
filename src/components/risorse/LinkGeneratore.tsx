@@ -23,7 +23,8 @@ const TESTI: Record<string, string> = {
 };
 
 export function testoLinkGeneratore(locale: string): string {
-  return TESTI[locale] ?? TESTI[locale.split('-')[0]] ?? TESTI.en;
+  const l = locale || 'it';
+  return TESTI[l] ?? TESTI[l.split('-')[0]] ?? TESTI.en;
 }
 
 export default function LinkGeneratore({
@@ -38,7 +39,7 @@ export default function LinkGeneratore({
   return (
     <p className={className} style={{ marginTop: 18, ...style }}>
       <Link
-        href={localizePath('/risorse/generatore-informativa-gps/', locale as AppLocale)}
+        href={localizePath('/risorse/generatore-informativa-gps/', (locale || 'it') as AppLocale)}
         data-traccia="resource_click"
         data-fonte="link_generatore"
         style={{ textDecoration: 'underline', textUnderlineOffset: 3 }}

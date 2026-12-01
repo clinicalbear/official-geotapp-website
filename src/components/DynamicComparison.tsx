@@ -107,7 +107,7 @@ export function DynamicComparison({ locale, copy, initialId }: Props) {
         <div className="mt-3 flex flex-wrap items-center gap-4 text-sm">
           <span className="font-semibold text-slate-700">
             {selected.pricingFromEur != null
-              ? copy.pricingLabel.replace('{eur}', selected.pricingFromEur.toLocaleString(locale))
+              ? copy.pricingLabel.replace('{eur}', selected.pricingFromEur.toLocaleString(locale || 'it'))
               : '-'}
           </span>
         </div>
@@ -139,7 +139,7 @@ export function DynamicComparison({ locale, copy, initialId }: Props) {
                   <span className="text-xs font-normal text-slate-500">
                     {/* Prima era «da X€/u/mese» fisso, in italiano su tutte le lingue. */}
                     {selected.pricingFromEur != null
-                      ? copy.pricingLabel.replace('{eur}', selected.pricingFromEur.toLocaleString(locale))
+                      ? copy.pricingLabel.replace('{eur}', selected.pricingFromEur.toLocaleString(locale || 'it'))
                       : ''}
                   </span>
                 </div>
@@ -197,7 +197,7 @@ export function DynamicComparison({ locale, copy, initialId }: Props) {
           </tbody>
         </table>
       </div>
-      <p className="mb-8 text-xs leading-relaxed text-slate-600">{NOTA_FONTI[locale] ?? NOTA_FONTI[locale.split('-')[0]] ?? NOTA_FONTI.en}</p>
+      <p className="mb-8 text-xs leading-relaxed text-slate-600">{NOTA_FONTI[locale ?? 'it'] ?? NOTA_FONTI[(locale ?? 'it').split('-')[0]] ?? NOTA_FONTI.en}</p>
 
       {/* Key difference callout */}
       <div className="mb-8 rounded-2xl border border-[#22B573]/30 bg-[#22B573]/5 p-6">
