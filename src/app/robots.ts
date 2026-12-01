@@ -48,6 +48,11 @@ export default function robots(): MetadataRoute.Robots {
         ],
       },
     ],
-    sitemap: 'https://geotapp.com/sitemap.xml',
+    // Anche la sitemap di WordPress (01/12/2026, audit SEO): il blog ha il suo
+    // robots.txt sotto /blog/, ma i motori leggono solo quello della radice.
+    sitemap: [
+      'https://geotapp.com/sitemap.xml',
+      'https://geotapp.com/blog/sitemap_index.xml',
+    ],
   };
 }
