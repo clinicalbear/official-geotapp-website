@@ -51,10 +51,19 @@ type KvLike = {
   put(key: string, value: string, options?: { expirationTtl?: number }): Promise<void>;
 };
 
+// Programmi automatici che si dichiarano (01/12/2026): aprono la pagina, il banner
+// compare e nessuno sceglie mai. Nei 14 giorni fino al 01/12 gli Stati Uniti
+// facevano 1.225 comparse su 1.480 con l'1,1% di scelte. Stesso filtro di
+// /api/funnel. Chi si presenta come un Chrome qualunque passa lo stesso.
+const BOT = /bot|crawl|spider|slurp|headless|phantom|puppeteer|playwright|selenium|lighthouse|python|curl|wget|httpclient|scrapy/i;
+
 export async function POST(req: NextRequest) {
   // 20 colpi al minuto per IP: un utente ne fa 2 (shown + scelta).
   if (!rateLimitOk(`cs:${clientIp(req)}`, 20, 60_000)) {
     return new NextResponse(null, { status: 429 });
+  }
+  if (BOT.test(req.headers.get('user-agent') || '')) {
+    return new NextResponse(null, { status: 204 });
   }
 
   let action = '';
