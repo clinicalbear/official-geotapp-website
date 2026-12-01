@@ -28,6 +28,7 @@ const TEMI = temiDati as Tema[];
 const PER_URL = new Map<string, { tema: Tema; indice: number }>();
 for (const tema of TEMI) tema.membri.forEach((m, indice) => PER_URL.set(m.url, { tema, indice }));
 
+const GENERATORE = '/it/risorse/generatore-informativa-gps/';
 const conSlash = (p: string) => (p.endsWith('/') ? p : `${p}/`);
 
 /** Il tema di un post, dal suo path (/blog/AAAA/MM/GG/slug/). */
@@ -82,6 +83,10 @@ export function inserisciLinkTema(html: string, path: string): string {
   if (f.length > 0) {
     const link = f.map((x) => `<a href="${x.url}">${esc(x.titolo)}</a>`).join(' e ');
     out += `<p class="tema-fratelli">Sullo stesso tema: ${link}.</p>`;
+  }
+  // Voce 13 (01/12/2026): nei temi GPS il generatore di informativa, se il post non lo linka gia'.
+  if ((t.tema.tema === 'gpsgdpr' || t.tema.tema === 'informativa') && !out.includes('generatore-informativa-gps')) {
+    out += `<p class="tema-strumento">Strumento gratuito: <a href="${GENERATORE}">crea l'informativa GPS per i lavoratori</a>.</p>`;
   }
   return out;
 }

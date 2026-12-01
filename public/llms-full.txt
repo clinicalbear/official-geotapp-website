@@ -46,7 +46,7 @@ Practically, the client receives a PDF with a QR code that leads to the verifica
 
 ### GeoTapp Flow (back office, web)
 
-- Jobs and interventions across multiple sites, task assignment to field technicians, real-time progress, live attendance view.
+- Jobs and interventions across multiple sites, task assignment to field technicians, job progress as each step is recorded, a "today's clock-ins" view (two points per shift: clock-in and clock-out, no current position).
 - Shift planning, leave and absence management, work session corrections.
 - CRM with a sales pipeline, quotes, and client onboarding portals.
 - Invoicing with payments and bank reconciliation, purchase orders and supplier costs, stock across multiple sites.

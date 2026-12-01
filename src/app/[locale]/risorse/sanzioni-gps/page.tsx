@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import LinkGeneratore from '@/components/risorse/LinkGeneratore';
 import { buildLocaleAlternates, buildCanonicalUrl } from '@/lib/i18n/locale-metadata';
 import { getDictionary } from '@/lib/i18n/dictionaries';
 import { SUPPORTED_LOCALES } from '@/lib/i18n/config';
@@ -127,6 +128,7 @@ export default async function CalcolatoreSanzioniPage({
 
       <section className="fq fq-wrap">
         <div className="w">
+          <LinkGeneratore locale={locale} />
           <RisorsaFaq title={dict.faq.title} items={dict.faq.items} />
         </div>
       </section>

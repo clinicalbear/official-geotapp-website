@@ -10,6 +10,8 @@ interface ArticleSidebarProps {
   locale: string;
   categories?: Array<{ slug: string; name: string }>;
   title?: string;
+  /** Bio breve dell'autore, calcolata lato server dal dizionario chi_siamo (01/12/2026). */
+  autore?: { ruolo: string; frase: string; chiSiamoHref: string; chiSiamoLabel: string };
 }
 
 const SIDEBAR_LABELS: Record<string, {
@@ -125,7 +127,7 @@ function ShareButtons({ title, copiedLabel, locale }: { title: string; copiedLab
   );
 }
 
-export default function ArticleSidebar({ headings, locale, categories = [], title = '' }: ArticleSidebarProps) {
+export default function ArticleSidebar({ headings, locale, categories = [], title = '', autore }: ArticleSidebarProps) {
   const [activeId, setActiveId] = useState<string>('');
   const [indiceAperto, setIndiceAperto] = useState(false);
   // Oltre le 12 voci l'indice elenca solo i capitoli: con i sottotitoli arrivava a 23 righe.
@@ -163,9 +165,21 @@ export default function ArticleSidebar({ headings, locale, categories = [], titl
         <img src="/michele-petraroli-closeup.webp" alt="Michele Angelo Petraroli" />
         <div>
           <b>Michele Angelo Petraroli</b>
-          <span>GeoTapp</span>
+          <span>{autore ? `${autore.ruolo} · GeoTapp` : 'GeoTapp'}</span>
         </div>
       </div>
+      {/* Bio con l'esperienza vera (audit SEO 01/12/2026, voce 15): prima il byline era
+          solo nome + GeoTapp. La frase e' la seconda della bio di /chi-siamo/. */}
+      {autore && (
+        <div className="au-bio" style={{ fontSize: 13.5, lineHeight: 1.5, color: '#475467', marginTop: 10 }}>
+          <p>{autore.frase}</p>
+          <p style={{ marginTop: 6 }}>
+            <a href="https://www.linkedin.com/in/mikepetraroli/" target="_blank" rel="noopener noreferrer me" style={{ textDecoration: 'underline' }}>LinkedIn</a>
+            {' · '}
+            <Link href={autore.chiSiamoHref} style={{ textDecoration: 'underline' }}>{autore.chiSiamoLabel}</Link>
+          </p>
+        </div>
+      )}
 
       {/* Indice: sul telefono e' chiuso, cosi' l'articolo comincia subito */}
       {voci.length > 0 && (

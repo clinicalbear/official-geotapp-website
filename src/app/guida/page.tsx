@@ -14,7 +14,9 @@ import ReactMarkdown from 'react-markdown';
 import type { Components } from 'react-markdown';
 import { usePathname } from 'next/navigation';
 import { getDictionary } from '@/lib/i18n/dictionaries';
-import { getLocaleFromPathname } from '@/lib/i18n/locale-routing';
+import { getLocaleFromPathname, localizePath } from '@/lib/i18n/locale-routing';
+import type { AppLocale } from '@/lib/i18n/config';
+import Link from 'next/link';
 import VideoTutorial from '@/components/VideoTutorial';
 import './l-page.css';
 
@@ -46,6 +48,8 @@ export default function GuidePage() {
   const pathname = usePathname();
   const locale = getLocaleFromPathname(pathname);
   const g = getDictionary(locale).guida;
+  const nav = getDictionary(locale).navbar;
+  const loc = (locale ?? 'it') as AppLocale;
 
   // La guida nella lingua della pagina, gia' nel bundle: niente fetch, e il testo c'e'
   // anche per chi legge la pagina senza eseguire JavaScript.
@@ -101,6 +105,17 @@ export default function GuidePage() {
                 className="mb-12 print:hidden"
               />
               <ReactMarkdown components={components}>{content}</ReactMarkdown>
+              {/* I moduli della guida, con link alle loro pagine (audit SEO 01/12/2026, voce 14:
+                  la guida aveva 0 link interni). Testi dalla barra di navigazione, gia' tradotti. */}
+              <nav className="print:hidden" aria-label={nav.products} style={{ marginTop: 48, paddingTop: 24, borderTop: '1px solid rgba(11,23,54,.14)' }}>
+                <h2 style={{ marginTop: 0 }}>{nav.products}</h2>
+                <ul>
+                  <li><Link href={localizePath('/products/geotapp-flow/', loc)}>GeoTapp Flow</Link>: {nav.product_flow_desc}</li>
+                  <li><Link href={localizePath('/products/geotapp-timetracker/', loc)}>GeoTapp TimeTracker</Link>: {nav.product_app_desc}</li>
+                  <li><Link href={localizePath('/products/geotapp-verifier/', loc)}>GeoTapp Verifier</Link>: {nav.product_verifier_desc}</li>
+                  <li><Link href={localizePath('/pricing/', loc)}>{nav.pricing}</Link></li>
+                </ul>
+              </nav>
             </div>
           </div>
         </div>

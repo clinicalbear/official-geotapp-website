@@ -232,15 +232,23 @@ export interface Competitor {
 }
 
 /**
- * 11 competitor profiles. Data derived from public pricing pages + the existing
- * static /confronto/geotapp-vs-{competitor}/ pages.
+ * 11 competitor profiles.
+ *
+ * RIVERIFICATI IL 01/12/2026 (audit SEO fase 3) sulle pagine pubbliche di ogni
+ * produttore (prodotto, help center, prezzi). Prima la tabella diceva "no" alla
+ * posizione alla timbratura e ai cantieri multipli per Connecteam, Hubstaff,
+ * Clockify, Jibble, Personio, Sage e Blink: le loro pagine dicono il contrario.
+ * Regole: "true" solo se il produttore lo scrive; "false" = non trovato sulle sue
+ * pagine pubbliche a quella data (non "non esiste"); prezzo solo se pubblicato in
+ * euro per utente senza quota base, altrimenti null. Fonti in
+ * docs/seo-audit-geotapp.com-2026-11-30/concorrenti-verifica-2026-12-01.md.
  */
 export const COMPETITORS: Competitor[] = [
   {
     id: 'connecteam',
     name: 'Connecteam',
     homepage: 'https://connecteam.com/',
-    pricingFromEur: 29,
+    pricingFromEur: null,
     tagline: {
       it: 'Comunicazione, gestione del personale e timbrature in un\'unica app per chi lavora fuori ufficio. Molto diffusa negli Stati Uniti.',
       en: 'Communication, HR and time tracking in one app for people who work away from a desk. Widely used in the United States.',
@@ -256,7 +264,7 @@ export const COMPETITORS: Competitor[] = [
       el: 'Επικοινωνία, διαχείριση προσωπικού και χτυπήματα κάρτας σε μία εφαρμογή για όσους δουλεύουν εκτός γραφείου. Πολύ διαδεδομένη στις Ηνωμένες Πολιτείες.',
     },
     features: {
-      gps_verified_at_site: false,
+      gps_verified_at_site: true,
       sealed_report: false,
       geo_timestamped_photos: false,
       client_verification: false,
@@ -265,7 +273,7 @@ export const COMPETITORS: Competitor[] = [
       builtin_messaging: true,
       payroll_export: true,
       free_plan: true,
-      multi_site_jobs: false,
+      multi_site_jobs: true,
       gdpr_geo_compliance: false,
       auto_gps_notice_signed: false,
     },
@@ -274,7 +282,7 @@ export const COMPETITORS: Competitor[] = [
     id: 'hubstaff',
     name: 'Hubstaff',
     homepage: 'https://hubstaff.com/',
-    pricingFromEur: 7,
+    pricingFromEur: null,
     tagline: {
       it: 'Registrazione del tempo con screenshot e monitoraggio dell\'attività. Pensato per team remoti al computer, non per chi lavora sul campo.',
       en: 'Time tracking with screenshots and activity monitoring. Built for remote teams at a computer, not for field work.',
@@ -290,7 +298,7 @@ export const COMPETITORS: Competitor[] = [
       el: 'Καταγραφή χρόνου με στιγμιότυπα οθόνης και παρακολούθηση δραστηριότητας. Φτιαγμένο για απομακρυσμένες ομάδες στον υπολογιστή, όχι για όσους δουλεύουν στο πεδίο.',
     },
     features: {
-      gps_verified_at_site: false,
+      gps_verified_at_site: true,
       sealed_report: false,
       geo_timestamped_photos: false,
       client_verification: false,
@@ -298,8 +306,8 @@ export const COMPETITORS: Competitor[] = [
       mobile_app: true,
       builtin_messaging: false,
       payroll_export: true,
-      free_plan: true,
-      multi_site_jobs: false,
+      free_plan: false,
+      multi_site_jobs: true,
       gdpr_geo_compliance: false,
       auto_gps_notice_signed: false,
     },
@@ -308,7 +316,7 @@ export const COMPETITORS: Competitor[] = [
     id: 'clockify',
     name: 'Clockify',
     homepage: 'https://clockify.me/',
-    pricingFromEur: 4,
+    pricingFromEur: null,
     tagline: {
       it: 'Registrazione del tempo gratuita e senza limiti. Ottimo per freelance e uffici, poco adatto al lavoro sul campo.',
       en: 'Free, unlimited time tracking. Great for freelancers and offices, a poor fit for field work.',
@@ -324,7 +332,7 @@ export const COMPETITORS: Competitor[] = [
       el: 'Δωρεάν και απεριόριστη καταγραφή χρόνου. Εξαιρετικό για ελεύθερους επαγγελματίες και γραφεία, λιγότερο κατάλληλο για δουλειά στο πεδίο.',
     },
     features: {
-      gps_verified_at_site: false,
+      gps_verified_at_site: true,
       sealed_report: false,
       geo_timestamped_photos: false,
       client_verification: false,
@@ -333,7 +341,7 @@ export const COMPETITORS: Competitor[] = [
       builtin_messaging: false,
       payroll_export: true,
       free_plan: true,
-      multi_site_jobs: false,
+      multi_site_jobs: true,
       gdpr_geo_compliance: false,
       auto_gps_notice_signed: false,
     },
@@ -342,7 +350,7 @@ export const COMPETITORS: Competitor[] = [
     id: 'jibble',
     name: 'Jibble',
     homepage: 'https://www.jibble.io/',
-    pricingFromEur: 3,
+    pricingFromEur: null,
     tagline: {
       it: 'Presenze con riconoscimento facciale e GPS di base. Piano gratuito generoso, ma niente prova del lavoro svolto.',
       en: 'Attendance with face recognition and basic GPS. Generous free plan, but no proof of the work done.',
@@ -358,16 +366,16 @@ export const COMPETITORS: Competitor[] = [
       el: 'Παρουσίες με αναγνώριση προσώπου και βασικό GPS. Γενναιόδωρο δωρεάν πακέτο, αλλά καμία απόδειξη της εργασίας που έγινε.',
     },
     features: {
-      gps_verified_at_site: false,
+      gps_verified_at_site: true,
       sealed_report: false,
-      geo_timestamped_photos: false,
+      geo_timestamped_photos: true,
       client_verification: false,
       time_tracking: true,
       mobile_app: true,
       builtin_messaging: false,
       payroll_export: true,
       free_plan: true,
-      multi_site_jobs: false,
+      multi_site_jobs: true,
       gdpr_geo_compliance: false,
       auto_gps_notice_signed: false,
     },
@@ -392,7 +400,7 @@ export const COMPETITORS: Competitor[] = [
       el: 'Ολοκληρωμένη πλατφόρμα HR: μητρώο προσωπικού, απουσίες, onboarding και μισθοδοσία. Δεν έχει σχεδιαστεί για την απόδειξη της εργασίας στο πεδίο.',
     },
     features: {
-      gps_verified_at_site: false,
+      gps_verified_at_site: true,
       sealed_report: false,
       geo_timestamped_photos: false,
       client_verification: false,
@@ -401,7 +409,7 @@ export const COMPETITORS: Competitor[] = [
       builtin_messaging: false,
       payroll_export: true,
       free_plan: false,
-      multi_site_jobs: false,
+      multi_site_jobs: true,
       gdpr_geo_compliance: false,
       auto_gps_notice_signed: false,
     },
@@ -426,7 +434,7 @@ export const COMPETITORS: Competitor[] = [
       el: 'Λογισμικό διαχείρισης: λογιστική, τιμολόγηση, μισθοδοσία και HR (Sage HR). Δεν έχει σχεδιαστεί για την απόδειξη της εργασίας στο πεδίο.',
     },
     features: {
-      gps_verified_at_site: false,
+      gps_verified_at_site: true,
       sealed_report: false,
       geo_timestamped_photos: false,
       client_verification: false,
@@ -435,8 +443,8 @@ export const COMPETITORS: Competitor[] = [
       builtin_messaging: false,
       payroll_export: true,
       free_plan: false,
-      multi_site_jobs: false,
-      gdpr_geo_compliance: false,
+      multi_site_jobs: true,
+      gdpr_geo_compliance: true,
       auto_gps_notice_signed: false,
     },
   },
@@ -444,7 +452,7 @@ export const COMPETITORS: Competitor[] = [
     id: 'libemax',
     name: 'Libemax',
     homepage: 'https://www.libemax.com/',
-    pricingFromEur: 12,
+    pricingFromEur: null,
     tagline: {
       it: 'App italiana di rilevazione presenze molto diffusa: GPS, QR, NFC e geofence. Niente report sigillato per il committente.',
       en: 'Widely used Italian attendance app: GPS, QR, NFC and geofence. No sealed report for the client.',
@@ -462,7 +470,7 @@ export const COMPETITORS: Competitor[] = [
     features: {
       gps_verified_at_site: true, // ha GPS ma non sealed/timestamped come GeoTapp
       sealed_report: false,
-      geo_timestamped_photos: false,
+      geo_timestamped_photos: true,
       client_verification: false,
       time_tracking: true,
       mobile_app: true,
@@ -470,7 +478,7 @@ export const COMPETITORS: Competitor[] = [
       payroll_export: true,
       free_plan: false,
       multi_site_jobs: true,
-      gdpr_geo_compliance: false,
+      gdpr_geo_compliance: true,
       auto_gps_notice_signed: false,
     },
   },
@@ -494,17 +502,17 @@ export const COMPETITORS: Competitor[] = [
       el: 'Γερμανικό λογισμικό για εταιρείες καθαρισμού: χτύπημα κάρτας, εργασίες και επικοινωνία της ομάδας. Καμία σφραγισμένη αναφορά για τον πελάτη.',
     },
     features: {
-      gps_verified_at_site: false,
+      gps_verified_at_site: true,
       sealed_report: false,
       geo_timestamped_photos: false,
       client_verification: false,
       time_tracking: true,
       mobile_app: true,
       builtin_messaging: true,
-      payroll_export: false,
+      payroll_export: true,
       free_plan: false,
       multi_site_jobs: true,
-      gdpr_geo_compliance: false,
+      gdpr_geo_compliance: true,
       auto_gps_notice_signed: false,
     },
   },
@@ -512,7 +520,7 @@ export const COMPETITORS: Competitor[] = [
     id: 'nobadge',
     name: 'NoBadge',
     homepage: 'https://nobadge.com/',
-    pricingFromEur: 5,
+    pricingFromEur: 5.04,
     tagline: {
       it: 'Timbrature digitali italiane con GPS e QR code. Semplice e leggero, ma niente foto di prova né sigillo.',
       en: 'Italian digital clock-in with GPS and QR code. Simple and lightweight, but no proof photos or seal.',
@@ -533,12 +541,12 @@ export const COMPETITORS: Competitor[] = [
       geo_timestamped_photos: false,
       client_verification: false,
       time_tracking: true,
-      mobile_app: true,
+      mobile_app: false,
       builtin_messaging: false,
       payroll_export: true,
       free_plan: false,
-      multi_site_jobs: false,
-      gdpr_geo_compliance: false,
+      multi_site_jobs: true,
+      gdpr_geo_compliance: true,
       auto_gps_notice_signed: false,
     },
   },
@@ -572,7 +580,7 @@ export const COMPETITORS: Competitor[] = [
       payroll_export: true,
       free_plan: false,
       multi_site_jobs: true,
-      gdpr_geo_compliance: false,
+      gdpr_geo_compliance: true,
       auto_gps_notice_signed: false,
     },
   },
@@ -580,7 +588,7 @@ export const COMPETITORS: Competitor[] = [
     id: 'factorial',
     name: 'Factorial',
     homepage: 'https://factorialhr.com/',
-    pricingFromEur: 6,
+    pricingFromEur: 8,
     tagline: {
       it: 'Piattaforma HR spagnola per le PMI, con ferie e assenze in ordine. Geolocalizzazione facoltativa sulla timbratura, senza controllo delle posizioni simulate.',
       en: 'Spanish HR platform for SMEs, keeping leave and absences in order. Optional geolocation on clock-in, with no check for spoofed locations.',

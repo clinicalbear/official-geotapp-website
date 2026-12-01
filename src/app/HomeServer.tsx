@@ -12,6 +12,7 @@
  */
 
 import type { ReactNode } from 'react';
+import { testoLinkGeneratore } from '@/components/risorse/LinkGeneratore';
 import Link from 'next/link';
 import { getDictionary } from '@/lib/i18n/dictionaries';
 import FounderViewTracker from '@/components/analytics/FounderViewTracker';
@@ -482,6 +483,12 @@ export default function Home({ locale, jrSlot, fqSlot }: { locale?: string; jrSl
               {dict.landing.hero_cta_primary}
             </Link>
           </div>
+          {/* Voce 13 dell'audit SEO (01/12/2026): il generatore non era linkato dalla home. */}
+          <p className="r d3" style={{ marginTop: 22 }}>
+            <Link href={getLink('/risorse/generatore-informativa-gps/')} data-traccia="resource_click" data-fonte="homepage_generatore" style={{ textDecoration: 'underline', textUnderlineOffset: 3 }}>
+              {testoLinkGeneratore(currentLocale)} →
+            </Link>
+          </p>
         </div>
       </section>
 

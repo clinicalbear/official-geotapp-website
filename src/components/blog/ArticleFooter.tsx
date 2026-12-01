@@ -12,6 +12,8 @@ interface RelatedPost {
   date: string;
   url: string;
   image: string | null;
+  imageW?: number;
+  imageH?: number;
 }
 
 interface ArticleFooterProps {
@@ -51,7 +53,7 @@ function PostGrid({ posts, locale }: { posts: RelatedPost[]; locale: string }) {
           {post.image && (
             <figure className="ib-cover">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={post.image} alt="" loading="lazy" decoding="async" />
+              <img src={post.image} alt="" width={post.imageW} height={post.imageH} loading="lazy" decoding="async" />
             </figure>
           )}
           <span className="nn">{formatDate(post.date, locale)}</span>

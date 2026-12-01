@@ -2,7 +2,7 @@
 
 // 24/09/2026: le entrate non usano piu' framer-motion (34 KB a ogni prima visita per una
 // dissolvenza) ma le classi .r di LEffetti, che fanno lo stesso in CSS su tutto il sito.
-import { hasPress, pressRel } from '@/lib/press/data';
+import { hasPress, pressRel, LOGO_SIZE } from '@/lib/press/data';
 import { useCopertura } from '@/lib/press/use-copertura';
 import { FEATURED_LABEL, featuredLabel } from '@/lib/press/labels';
 
@@ -125,6 +125,8 @@ export default function FeaturedIn({ locale }: { locale: string }) {
                   <img
                     src={item.logo}
                     alt={copy === 0 ? item.outlet : ''}
+                    width={LOGO_SIZE[item.logo]?.[0]}
+                    height={LOGO_SIZE[item.logo]?.[1]}
                     // loading="lazy": senza, React 19 hoista un preload in <head> per ognuno dei
                     // 5 loghi (~142 KB) sul percorso critico mobile. La striscia è un marquee
                     // duplicato, non è mai l'elemento LCP. Fix 2026-07-27.

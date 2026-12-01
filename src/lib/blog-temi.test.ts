@@ -31,7 +31,9 @@ describe('temi del blog italiano', () => {
     expect(out).toContain(`href="${pil}"`);
     expect(out).toContain('<p>tre</p><p>quattro</p>');
     expect(out).toMatch(/<p class="tema-fratelli">Sullo stesso tema: <a href="\/blog\/[^"]+">[^<]+<\/a>/);
-    expect(out.split('<p').length - 1).toBe(6);
+    // 4 paragrafi + pilastro + fratelli + generatore (tema GPS)
+    expect(out.split('<p').length - 1).toBe(7);
+    expect(out).toContain('href="/it/risorse/generatore-informativa-gps/"');
   });
 
   it('se il pilastro e\' gia\' linkato nel testo non si aggiunge di nuovo', () => {

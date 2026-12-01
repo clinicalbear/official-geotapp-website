@@ -121,7 +121,7 @@ const ROWS_LABELS: Record<string, string[]> = {
 };
 
 const ROWS_GEO =   [true, true, true, true, true, true, true, true, false, true, true, true];
-const ROWS_COMP =  [false, false, false, false, true, true, false, true, false, false, false, false];
+const ROWS_COMP =  [true, false, false, false, true, true, false, true, false, true, true, false] // riverificati 01/12/2026, vedi src/content/competitors.ts;
 
 // Riassunto neutro ed estraibile, subito sotto la tabella: frase fattuale citabile
 // dai motori AI senza doverla ricostruire dalla tabella. Neutro per scelta.

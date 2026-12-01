@@ -71,7 +71,7 @@ export const PRESS_COVERAGE: PressItem[] = [
     url: 'https://pmemagazine.sapo.pt/uma-deliberacao-de-2014-para-o-trabalho-de-2026/',
     locale: 'pt',
     country: 'pt',
-    logo: '/press/pmemagazine.png',
+    logo: '/press/pmemagazine.webp',
   },
   // Upphandling24 (SE), debattartikel a firma Michele Angelo Petraroli. Pubblicazione fissata dalla redazione
   // (Bettina Bieberstein Lee, 11/11/2026) per il 23/11/2026 alle 14:00: `visibleFrom` tiene la voce spenta fino a
@@ -89,7 +89,7 @@ export const PRESS_COVERAGE: PressItem[] = [
     url: 'https://upphandling24.se/?p=119533',
     locale: 'sv',
     country: 'se',
-    logo: '/press/upphandling24.png',
+    logo: '/press/upphandling24.webp',
   },
   // Computerworld (DK), klumme (rubrica d'opinione) a firma Michele Angelo Petraroli, online dal 12/11/2026
   // alle 13:15 (redattore Qendrim Fazliu, debat@cw.dk; pitch del 26/10). Il pezzo NON ha link a noi: GeoTapp e'
@@ -105,7 +105,7 @@ export const PRESS_COVERAGE: PressItem[] = [
     url: 'https://www.computerworld.dk/art/297496/jeres-it-systemer-ved-mere-om-medarbejderne-end-i-maaske-tror',
     locale: 'da',
     country: 'dk',
-    logo: '/press/computerworld.png',
+    logo: '/press/computerworld.webp',
   },
   // BygTek (DK), debatindlæg a firma Michele Angelo Petraroli, online dal 10/11/2026 (mail di
   // Daniel Christensen, journalist, 10/11 13:44). Proposto il 06/11 a redaktionen@odsgard.dk, solo per
@@ -119,7 +119,7 @@ export const PRESS_COVERAGE: PressItem[] = [
     url: 'https://bygtek.dk/artikel/debat/debat-hvad-taeller-som-dokumentation-naar-det-er-en-anden-der-har-udfoert-arbejdet',
     locale: 'da',
     country: 'dk',
-    logo: '/press/bygtek.png',
+    logo: '/press/bygtek.webp',
   },
 
   {
@@ -129,7 +129,7 @@ export const PRESS_COVERAGE: PressItem[] = [
     url: 'https://hrportugal.sapo.pt/o-registo-do-tempo-de-quem-trabalha-na-rua/',
     locale: 'pt',
     country: 'pt',
-    logo: '/press/hrportugal.png',
+    logo: '/press/hrportugal.webp',
     referrer: {
       hosts: ['hrportugal.sapo.pt'],
       // Stessa frase della voce del 09/09: matchReferrer prende la prima voce con questo host.
@@ -158,7 +158,7 @@ export const PRESS_COVERAGE: PressItem[] = [
     url: 'https://gastgewerbe-magazin.de/zeiterfassung-ohne-ortung-was-gesetz-und-datenschutz-tatsaechlich-verlangen-73774',
     locale: 'de',
     country: 'de',
-    logo: '/press/gastgewerbemagazin.png',
+    logo: '/press/gastgewerbemagazin.webp',
     referrer: {
       hosts: ['gastgewerbe-magazin.de'],
       // Stesso claim approvato delle altre voci, con la formulazione gia' rivista di contestazioni/de.ts.
@@ -182,7 +182,7 @@ export const PRESS_COVERAGE: PressItem[] = [
     url: 'https://www.managementsite.nl/wie-zijn-uren-niet-kan-aantonen-heeft-ze-niet-gewerkt',
     locale: 'nl',
     country: 'nl',
-    logo: '/press/managementsite.png',
+    logo: '/press/managementsite.webp',
   },
   // Vigilanza Privata Online, lettera al direttore a firma Michele Angelo Petraroli, uscita il
   // 19/10/2026 (secondo contributo dopo quello di luglio). Verificato online il 19/10/2026:
@@ -196,7 +196,7 @@ export const PRESS_COVERAGE: PressItem[] = [
     url: 'https://www.vigilanzaprivataonline.com/lettere-al-direttore/vigilanza-privata-il-gps-contiene-dati-personali-9646.html',
     locale: 'it',
     country: 'it',
-    logo: '/press/vigilanzaprivataonline-v2.png',
+    logo: '/press/vigilanzaprivataonline-v2.webp',
     referrer: {
       hosts: ['vigilanzaprivataonline.com'],
       // Niente manuale: e' solo in italiano e non e' quello che vogliamo spingere (decisione di Mike, 27/10/2026).
@@ -215,7 +215,7 @@ export const PRESS_COVERAGE: PressItem[] = [
     url: 'https://www.isper.org/ISPER-HR-Review/Post/ISPER0292-Geolocalizzazione-lavoratori-GPS-controlli-distanza-privacy.htm',
     locale: 'it',
     country: 'it',
-    logo: '/press/isperhrreview.png',
+    logo: '/press/isperhrreview.webp',
     // rel="noopener noreferrer" sulle due ancore (letto sul grezzo il 18/10/2026): niente referrer,
     // i clic arrivano come "direct" in GA4 (nota in backlinks-verified.json). Banner impossibile.
     referrer: { hosts: ['isper.org'], noReferrer: true },
@@ -231,7 +231,7 @@ export const PRESS_COVERAGE: PressItem[] = [
     url: 'https://hrportugal.sapo.pt/gps-e-as-equipas-no-terreno-porque-quem-e-localizado-o-vive-como-uma-perseguicao/',
     locale: 'pt',
     country: 'pt',
-    logo: '/press/hrportugal.png',
+    logo: '/press/hrportugal.webp',
     referrer: {
       hosts: ['hrportugal.sapo.pt'],
       // Niente "minimização de dados": non e' fra i claim approvati (docs/stampa/scheda-claim.md).
@@ -262,7 +262,7 @@ export const PRESS_COVERAGE: PressItem[] = [
     url: 'https://www.clockon.com.au/blog/11-payroll-checks-before-finalising-a-pay-run',
     locale: 'en',
     country: 'au',
-    logo: '/press/clockon.png',
+    logo: '/press/clockon.webp',
     // Citazione (non a firma) di Michele Angelo Petraroli, CEO & Founder GeoTapp, tra 11
     // esperti payroll/finance/HR interpellati da ClockOn (Clockon Pty Ltd, azienda payroll/time
     // & attendance australiana indipendente, nessun rapporto con Featured/Connectively).
@@ -278,7 +278,7 @@ export const PRESS_COVERAGE: PressItem[] = [
     url: 'https://pmemagazine.sapo.pt/geolocalizacao-no-trabalho-onde-acaba-a-prova-e-comeca-o-controlo/',
     locale: 'pt',
     country: 'pt',
-    logo: '/press/pmemagazine.png',
+    logo: '/press/pmemagazine.webp',
     // Opinião a firma di Michele Angelo Petraroli, CEO GeoTapp (nao una citazione dentro
     // un pezzo altrui). NIENTE link a geotapp.com: verificato sull'HTML grezzo (0 occorrenze
     // di "geotapp.com" nel documento), coerente con quanto Daniela Felicio (Redacao) aveva
@@ -293,7 +293,7 @@ export const PRESS_COVERAGE: PressItem[] = [
     url: 'https://www.personneltoday.com/hr/gps-at-work/',
     locale: 'en',
     country: 'gb',
-    logo: '/press/personneltoday.png',
+    logo: '/press/personneltoday.webp',
     referrer: {
       hosts: ['personneltoday.com'],
       // Il pezzo e' sulla posizione registrata a due soli istanti (entrata e uscita) e sul test di
@@ -317,7 +317,7 @@ export const PRESS_COVERAGE: PressItem[] = [
     url: 'https://cooinsider.com/qa/how-operations-leaders-win-adoption-for-process-changes-without-disrupting-the-day#answer1167',
     locale: 'en',
     country: 'us',
-    logo: '/press/cooinsider.png',
+    logo: '/press/cooinsider.webp',
     referrer: {
       hosts: ['cooinsider.com'],
       welcome: 'See what a finished job looks like as a report: times, location and photos, ready to send to your client.',
@@ -340,7 +340,7 @@ export const PRESS_COVERAGE: PressItem[] = [
     url: 'https://www.gpomag.fr/gps-et-salaries-ce-nest-pas-de-la-surveillance-si-cest-une-preuve-du-travail-effectue/',
     locale: 'fr',
     country: 'fr',
-    logo: '/press/gpomag.png',
+    logo: '/press/gpomag.webp',
     // Tribuna firmata, non promozionale: ci citano come "Michele Angelo Petraroli,
     // fondateur de GeoTapp" ma SENZA link (menzione non linkata, per accordo editoriale).
   },
@@ -351,7 +351,7 @@ export const PRESS_COVERAGE: PressItem[] = [
     url: 'https://smallbizleader.com/qa/stop-scope-creep-in-service-work-boundaries-that-protect-margin-and-relationships/',
     locale: 'en',
     country: 'us',
-    logo: '/press/smallbizleader.png',
+    logo: '/press/smallbizleader.webp',
     referrer: {
       hosts: ['smallbizleader.com'],
       welcome: 'See what a finished job looks like as a report: times, location and photos, ready to send to your client.',
@@ -367,7 +367,7 @@ export const PRESS_COVERAGE: PressItem[] = [
     url: 'https://azbigmedia.com/business/workflow-automation-how-leaders-pick-first-win-pilots-without-hurting-quality/#answer7',
     locale: 'en',
     country: 'us',
-    logo: '/press/azbigmedia.png',
+    logo: '/press/azbigmedia.webp',
     referrer: {
       hosts: ['azbigmedia.com'],
       welcome: 'See what a finished job looks like as a report: times, location and photos, ready to send to your client.',
@@ -384,7 +384,7 @@ export const PRESS_COVERAGE: PressItem[] = [
     url: 'https://www.vigilanzaprivataonline.com/vigilanza-tecnologica/gps-e-vigilanza-privata-prova-del-servizio-o-controllo-del-lavoratore-3560.html',
     locale: 'it',
     country: 'it',
-    logo: '/press/vigilanzaprivataonline-v2.png',
+    logo: '/press/vigilanzaprivataonline-v2.webp',
   },
   {
     date: '2026-06-30',
@@ -393,7 +393,7 @@ export const PRESS_COVERAGE: PressItem[] = [
     url: 'https://www.risorseumane-hr.it/presenze-gps-articolo-4/',
     locale: 'it',
     country: 'it',
-    logo: '/press/logoHR.png',
+    logo: '/press/logoHR.webp',
   },
 ];
 
@@ -405,3 +405,28 @@ export function pressVisibili(items: PressItem[], adesso: number | null): PressI
 export function hasPress(items: PressItem[]): boolean {
   return items.length > 0;
 }
+
+/**
+ * Misure vere dei loghi (larghezza, altezza), per width/height sugli <img> della
+ * striscia: senza, Lighthouse segnala le immagini senza dimensioni (audit SEO
+ * 01/12/2026). I loghi sono in WebP dal 01/12 (404 -> ~200 KB in tutto); i PNG
+ * restano in public/press per chi li linka da fuori.
+ */
+export const LOGO_SIZE: Record<string, [number, number]> = {
+  '/press/azbigmedia.webp': [1600, 306],
+  '/press/bygtek.webp': [341, 47],
+  '/press/clockon.webp': [227, 41],
+  '/press/computerworld.webp': [366, 60],
+  '/press/cooinsider.webp': [549, 240],
+  '/press/gastgewerbemagazin.webp': [650, 73],
+  '/press/gpomag.webp': [480, 98],
+  '/press/hrportugal.webp': [680, 270],
+  '/press/isperhrreview.webp': [780, 239],
+  '/press/logoHR.webp': [332, 193],
+  '/press/managementsite.webp': [373, 68],
+  '/press/personneltoday.webp': [538, 73],
+  '/press/pmemagazine.webp': [567, 249],
+  '/press/smallbizleader.webp': [1386, 331],
+  '/press/upphandling24.webp': [716, 128],
+  '/press/vigilanzaprivataonline-v2.webp': [760, 110],
+};

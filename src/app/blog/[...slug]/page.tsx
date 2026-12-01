@@ -24,6 +24,9 @@ import { blogFaqJsonLd, extractBlogFaq } from '@/lib/blog-faq';
 import { aggiornaElencoWebp, wpImmagine } from '@/lib/wp-webp';
 import { inserisciLinkTema, risolviLinkReindirizzati, slugCorrelati } from '@/lib/blog-temi';
 import { eReindirizzato } from '@/lib/blog-redirect';
+import { getDictionary } from '@/lib/i18n/dictionaries';
+import { localizePath } from '@/lib/i18n/locale-routing';
+import type { AppLocale } from '@/lib/i18n/config';
 
 export const dynamic = 'force-dynamic';
 
@@ -201,6 +204,25 @@ function normalizeUrl(link: string, slug: string): string {
   return `/blog/${slug}/`;
 }
 
+const STORIA: Record<string, string> = { it: 'La nostra storia', en: 'Our story', de: 'Unsere Geschichte', fr: 'Notre histoire', es: 'Nuestra historia', pt: 'A nossa história', nl: 'Ons verhaal', da: 'Vores historie', sv: 'Vår historia', nb: 'Vår historie', el: 'Η ιστορία μας' };
+
+/** Ruolo e una frase di esperienza dalla bio vera di /chi-siamo/, nella lingua del post. */
+function autoreBreve(locale: string) {
+  try {
+    const f = (getDictionary(locale as AppLocale) as any)?.chi_siamo?.founder;
+    if (!f?.bio || !f?.role) return undefined;
+    const frasi = String(f.bio).split(/(?<=[.!?])\s+/);
+    return {
+      ruolo: String(f.role),
+      frase: frasi[1] ?? frasi[0],
+      chiSiamoHref: localizePath('/chi-siamo/', locale as AppLocale),
+      chiSiamoLabel: STORIA[locale] ?? STORIA.en,
+    };
+  } catch {
+    return undefined;
+  }
+}
+
 interface RelatedPost {
   id: number;
   slug: string;
@@ -209,11 +231,20 @@ interface RelatedPost {
   date: string;
   url: string;
   image: string | null;
+  imageW?: number;
+  imageH?: number;
 }
 
 function relatedImage(m: any): string | null {
   const s = m?.media_details?.sizes ?? {};
   return s.medium_large?.source_url ?? s.large?.source_url ?? s.medium?.source_url ?? m?.source_url ?? null;
+}
+
+/** Misure della stessa immagine scelta da relatedImage (width/height sulle card, 01/12/2026). */
+function relatedImageSize(m: any): { imageW?: number; imageH?: number } {
+  const s = m?.media_details?.sizes ?? {};
+  const x = s.medium_large ?? s.large ?? s.medium ?? m?.media_details;
+  return x?.width && x?.height ? { imageW: Number(x.width), imageH: Number(x.height) } : {};
 }
 
 function mapRelatedPost(p: any): RelatedPost {
@@ -227,6 +258,7 @@ function mapRelatedPost(p: any): RelatedPost {
     // La scheda del correlato e' piccola: misura 768 come nell'elenco del blog, non
     // l'originale da 2560 px (che restava sopra i 100 KB anche in WebP, crawl 12/11).
     image: wpImmagine(relatedImage(p._embedded?.['wp:featuredmedia']?.[0])),
+    ...relatedImageSize(p._embedded?.['wp:featuredmedia']?.[0]),
   };
 }
 
@@ -492,7 +524,7 @@ export default async function BlogArticlePage({ params }: Props) {
       <article className="art">
         <div className="w">
           <div className="lay">
-            <ArticleSidebar headings={headings} locale={locale} categories={categories} title={title} />
+            <ArticleSidebar headings={headings} locale={locale} categories={categories} title={title} autore={autoreBreve(locale)} />
             <ArticleContent
               html={inserisciLinkTema(risolviLinkReindirizzati(contentWithIds, canonicalPath), canonicalPath)}
               locale={locale}

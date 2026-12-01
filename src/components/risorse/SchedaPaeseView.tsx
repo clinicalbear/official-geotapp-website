@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import type { SchedaPaese, RispostaChecklist, Fonte } from '@/lib/risorse/gps-lavoratori-ue/types';
+import LinkGeneratore from '@/components/risorse/LinkGeneratore';
 import type { AppLocale } from '@/lib/i18n/config';
 import type { SiteDictionary } from '@/lib/i18n/dictionaries';
 import { loc } from '@/lib/risorse/gps-lavoratori-ue/localize';
@@ -381,6 +382,7 @@ export default function SchedaPaeseView({
           </ul>
 
           {/* ── 7. disclaimer ── */}
+          <LinkGeneratore locale={locale} style={{ marginTop: 28 }} />
           <p style={{ marginTop: 34, fontSize: 13.5, color: '#475467', maxWidth: '62ch' }}>{dict.disclaimer}</p>
         </div>
       </section>
