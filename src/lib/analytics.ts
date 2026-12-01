@@ -2,6 +2,7 @@
 // useEffect at component mount (e.g. trial_page_view) are dropped silently
 // because gtag.js loads async and is not yet defined when the effect runs.
 import { parametriEsperimento } from './esperimento';
+import { contaFunnel } from './funnel-conteggio';
 
 type QueuedEvent = [string, Record<string, string | number> | undefined];
 const queue: QueuedEvent[] = [];
@@ -83,6 +84,10 @@ export function trackEvent(
   // A57: ogni evento porta la variante cromatica del visitatore. Senza questo
   // l'esperimento cambierebbe il colore e non produrrebbe nessun numero.
   const conVariante = { ...parametriEsperimento(), ...parametriStampa(eventName), ...(params ?? {}) };
+
+  // Imbuto del trial contato anche senza consenso, sul nostro server: GA4 vede
+  // solo chi accetta i cookie (lib/funnel-conteggio.ts).
+  contaFunnel(eventName, params);
 
   if (typeof window.gtag === 'function') {
     window.gtag('event', eventName, conVariante);
