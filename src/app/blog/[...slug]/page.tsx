@@ -23,6 +23,7 @@ import { tagliaAParola } from '@/lib/taglia-testo';
 import { blogFaqJsonLd, extractBlogFaq } from '@/lib/blog-faq';
 import { aggiornaElencoWebp, wpImmagine } from '@/lib/wp-webp';
 import { inserisciLinkTema, risolviLinkReindirizzati, slugCorrelati } from '@/lib/blog-temi';
+import { eReindirizzato } from '@/lib/blog-redirect';
 
 export const dynamic = 'force-dynamic';
 
@@ -314,6 +315,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     try {
       const u = new URL(link);
       const path = u.hostname === 'blog.geotapp.com' ? `/blog${u.pathname}` : u.pathname;
+      // Traduzione reindirizzata (es. pulizie IT del 09/04, unita il 20/11): non e' un'alternativa.
+      if (eReindirizzato(path)) continue;
       languages[lang] = `https://geotapp.com${path}`;
     } catch { /* permalink malformato: si salta la lingua */ }
   }

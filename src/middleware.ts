@@ -578,7 +578,10 @@ async function buildFullSitemap(): Promise<string> {
       seen.add(url);
       const lastmod = (row.modified as string).split('T')[0];
 
-      const g = reciprocalPolylang(row) ?? (row.gtmsa_tgroup ? groups.get(row.gtmsa_tgroup) : undefined);
+      const g0 = reciprocalPolylang(row) ?? (row.gtmsa_tgroup ? groups.get(row.gtmsa_tgroup) : undefined);
+      // Una traduzione che e' un redirect non e' un'alternativa (01/12/2026): l'inglese
+      // delle pulizie puntava ancora all'italiano del 09/04, unito il 20/11.
+      const g = g0 ? new Map([...g0].filter(([, href]) => !eReindirizzato(href))) : undefined;
       let hreflangBlock = '';
       // Il cluster si dichiara solo sul post che RAPPRESENTA la sua lingua nel gruppo.
       // Un gruppo puo' contenere due post nella stessa lingua (succede: due traduzioni
