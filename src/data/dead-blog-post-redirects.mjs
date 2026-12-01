@@ -2,6 +2,11 @@
 // Sorgente: GSC Coverage 404 drilldown 2026-06-25 (128 post). Ognuno -> hub blog della sua lingua.
 // Generato per spegnere i 404 e recuperare l'equity residua. NON tocca i post vivi (match esatto).
 const voci = [
+  // 01/12/2026 (audit SEO, voce 7): due post col titolo "Bonus digitalizzazione PMI 2026". Resta il
+  // 07/05 (6173, 803 parole, 19 impressioni e 1 clic in 6 mesi); il 30/04 (5909, 457 parole, 1
+  // impressione) ci confluisce. Il post resta pubblicato su WordPress, come per le pulizie del 20/11.
+  { source: "/blog/2026/04/30/bonus-digitalizzazione-pmi-2026-gps-tracking-campo/", destination: "/blog/2026/05/07/bonus-digitalizzazione-pmi-2026-come-usarlo-gps/", permanent: true },
+  { source: "/blog/2026/04/30/bonus-digitalizzazione-pmi-2026-gps-tracking-campo", destination: "/blog/2026/05/07/bonus-digitalizzazione-pmi-2026-come-usarlo-gps/", permanent: true },
   // 20/11/2026: pulizie IT, quattro pagine nostre in concorrenza sulle stesse ricerche (GSC 21/10-17/11,
   // posizioni 37-54). I tre articoli di aprile confluiscono nella pagina di settore, che ha preso la loro
   // parte mancante ("cosa verificare prima di scegliere") nelle FAQ. Resta vivo il 18/03 (761, GDPR e

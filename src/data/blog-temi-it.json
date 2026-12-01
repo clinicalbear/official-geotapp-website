@@ -1,0 +1,1218 @@
+[
+ {
+  "tema": "gpsgdpr",
+  "pilastro": {
+   "url": "/blog/2025/11/20/geolocalizzazione-dipendenti-gdpr-guida-legale/",
+   "titolo": "Geolocalizzazione dipendenti e GDPR: cosa è lecito (e cosa rischi)"
+  },
+  "membri": [
+   {
+    "slug": "geolocalizzazione-dipendenti-gdpr-guida-legale",
+    "url": "/blog/2025/11/20/geolocalizzazione-dipendenti-gdpr-guida-legale/",
+    "titolo": "Geolocalizzazione dipendenti e GDPR: cosa è lecito (e cosa rischi)"
+   },
+   {
+    "slug": "gps-dipendenti-regole-garante-2026",
+    "url": "/blog/2026/04/08/gps-dipendenti-regole-garante-2026/",
+    "titolo": "GPS dei dipendenti: i 5 errori più comuni e quanto costano"
+   },
+   {
+    "slug": "gps-gdpr-2026-tracciare-dipendenti-senza-sanzioni",
+    "url": "/blog/2026/04/14/gps-gdpr-2026-tracciare-dipendenti-senza-sanzioni/",
+    "titolo": "GPS e dipendenti: cosa puoi tracciare e cosa è vietato"
+   },
+   {
+    "slug": "gps-gdpr-2026-cosa-sapere-prima-di-scegliere-software",
+    "url": "/blog/2026/04/14/gps-gdpr-2026-cosa-sapere-prima-di-scegliere-software/",
+    "titolo": "GPS e GDPR 2026: cosa deve sapere un titolare prima di scegliere un software"
+   },
+   {
+    "slug": "garante-privacy-ispezioni-2026-app-gps-nel-mirino",
+    "url": "/blog/2026/04/30/garante-privacy-ispezioni-2026-app-gps-nel-mirino/",
+    "titolo": "Garante Privacy 2026: 40 ispezioni in corso e la tua app GPS e nel mirino"
+   },
+   {
+    "slug": "garante-privacy-gps-sanzioni-2026",
+    "url": "/blog/2026/05/06/garante-privacy-gps-sanzioni-2026/",
+    "titolo": "Garante Privacy e GPS: le sanzioni 2026 da conoscere"
+   },
+   {
+    "slug": "75-percento-lavoratori-accetta-gps-aziendale-trasparenza",
+    "url": "/blog/2026/05/07/75-percento-lavoratori-accetta-gps-aziendale-trasparenza/",
+    "titolo": "Il 75% dei lavoratori accetta il GPS aziendale, ma solo se fai questa cosa"
+   },
+   {
+    "slug": "dipendente-puo-rifiutare-gps-aziendale-legge",
+    "url": "/blog/2026/05/07/dipendente-puo-rifiutare-gps-aziendale-legge/",
+    "titolo": "Il dipendente può rifiutare il GPS aziendale? Cosa dice la legge"
+   },
+   {
+    "slug": "tracciamento-gps-dipendenti-gdpr-2026-evitare-sanzioni-garante",
+    "url": "/blog/2026/05/14/tracciamento-gps-dipendenti-gdpr-2026-evitare-sanzioni-garante/",
+    "titolo": "Tracciamento GPS dipendenti GDPR 2026: come evitare sanzioni del Garante"
+   },
+   {
+    "slug": "geofencing-lavoro-statuto-lavoratori-gdpr-italia-2026",
+    "url": "/blog/2026/05/14/geofencing-lavoro-statuto-lavoratori-gdpr-italia-2026/",
+    "titolo": "Geofencing al lavoro: Statuto dei Lavoratori e GDPR Italia 2026"
+   },
+   {
+    "slug": "rilevazione-presenze-team-mobile-gdpr",
+    "url": "/blog/2026/05/22/rilevazione-presenze-team-mobile-gdpr/",
+    "titolo": "Rilevazione presenze team mobile GDPR: come farla a norma senza prendersi il Garante in casa"
+   },
+   {
+    "slug": "gps-mezzi-aziendali-cassazione-2026",
+    "url": "/blog/2026/06/05/gps-mezzi-aziendali-cassazione-2026/",
+    "titolo": "GPS sui mezzi aziendali: cosa cambia con la Cassazione 3462/2026"
+   },
+   {
+    "slug": "garante-multa-50000-euro-gps-dipendenti",
+    "url": "/blog/2026/06/08/garante-multa-50000-euro-gps-dipendenti/",
+    "titolo": "Garante, 50.000 € per il GPS sui dipendenti: cosa sbagliare"
+   },
+   {
+    "slug": "gps-furgoni-accordo-sindacale-itl",
+    "url": "/blog/2026/06/09/gps-furgoni-accordo-sindacale-itl/",
+    "titolo": "GPS sui furgoni: prima l’accordo sindacale, poi il dispositivo"
+   },
+   {
+    "slug": "software-spia-vende-dati-dipendenti",
+    "url": "/blog/2026/06/10/software-spia-vende-dati-dipendenti/",
+    "titolo": "Il software che ti spia ha appena venduto il tuo nome a Facebook"
+   },
+   {
+    "slug": "multa-amadeus-gdpr-14-milioni-profilazione",
+    "url": "/blog/2026/06/15/multa-amadeus-gdpr-14-milioni-profilazione/",
+    "titolo": "Multa da 14,4 milioni ad Amadeus: la lezione non è per i giganti"
+   },
+   {
+    "slug": "geolocalizzazione-lavoratori-2026-cosa-e-cambiato",
+    "url": "/blog/2026/06/15/geolocalizzazione-lavoratori-2026-cosa-e-cambiato/",
+    "titolo": "Geolocalizzazione dei lavoratori: cosa è cambiato davvero nel 2026"
+   },
+   {
+    "slug": "geolocalizzazione-privacy-datore-lavoro",
+    "url": "/blog/2026/06/16/geolocalizzazione-privacy-datore-lavoro/",
+    "titolo": "Geolocalizzazione e privacy: cosa può davvero vedere il datore"
+   },
+   {
+    "slug": "strumenti-gps-lavoratori-europa-paese-per-paese",
+    "url": "/blog/2026/06/16/strumenti-gps-lavoratori-europa-paese-per-paese/",
+    "titolo": "Stessa Europa, regole diverse: ora sai cosa serve per il GPS dei lavoratori, Paese per Paese"
+   },
+   {
+    "slug": "autorizzazione-gps-dipendenti-non-basta",
+    "url": "/blog/2026/06/17/autorizzazione-gps-dipendenti-non-basta/",
+    "titolo": "Hai l’autorizzazione per il GPS sui dipendenti? Non basta"
+   },
+   {
+    "slug": "bossware-sorveglianza-lavoro-altro-modo",
+    "url": "/blog/2026/06/17/bossware-sorveglianza-lavoro-altro-modo/",
+    "titolo": "Il 42% di chi e’ sorvegliato al lavoro vuole andarsene. C’e’ un altro modo"
+   },
+   {
+    "slug": "sorveglianza-dipendenti-fa-scappare-2026",
+    "url": "/blog/2026/06/22/sorveglianza-dipendenti-fa-scappare-2026/",
+    "titolo": "Sorvegliare i dipendenti li fa scappare: lo dicono i numeri"
+   },
+   {
+    "slug": "checklist-gdpr-gps-aziendale",
+    "url": "/blog/2026/06/22/checklist-gdpr-gps-aziendale/",
+    "titolo": "Checklist GDPR per il GPS aziendale: cosa fare prima di installarlo"
+   },
+   {
+    "slug": "dati-dipendenti-cosa-puoi-usare",
+    "url": "/blog/2026/06/23/dati-dipendenti-cosa-puoi-usare/",
+    "titolo": "Dati dei dipendenti: cosa la legge ti lascia usare e cosa no"
+   },
+   {
+    "slug": "bossware-gps-lavoro-legge-europa",
+    "url": "/blog/2026/06/23/bossware-gps-lavoro-legge-europa/",
+    "titolo": "Bossware e GPS sul lavoro: cosa permette davvero la legge in Europa"
+   },
+   {
+    "slug": "gps-sempre-acceso-dipendenti-illecito-garante-2026",
+    "url": "/blog/2026/06/26/gps-sempre-acceso-dipendenti-illecito-garante-2026/",
+    "titolo": "Il GPS sempre acceso sui dipendenti è illecito: il caso"
+   },
+   {
+    "slug": "localizzazione-sim-dipendenti-cosa-dice-la-legge",
+    "url": "/blog/2026/07/28/localizzazione-sim-dipendenti-cosa-dice-la-legge/",
+    "titolo": "Localizzare i dipendenti dalla SIM: perché quasi sempre è illegale"
+   },
+   {
+    "slug": "bossware-controllare-non-e-provare",
+    "url": "/blog/2026/07/30/bossware-controllare-non-e-provare/",
+    "titolo": "Bossware: controllare i dipendenti non è provare il lavoro"
+   },
+   {
+    "slug": "timbratura-gps-sentenza-cosenza",
+    "url": "/blog/2026/08/03/timbratura-gps-sentenza-cosenza/",
+    "titolo": "Timbrare col GPS non è controllo a distanza: lo dice una sentenza"
+   },
+   {
+    "slug": "piaggio-sanzione-garante-email-dipendenti-460mila",
+    "url": "/blog/2026/08/21/piaggio-sanzione-garante-email-dipendenti-460mila/",
+    "titolo": "Piaggio, 460mila euro dal Garante: la posta non è un registro"
+   },
+   {
+    "slug": "gps-furgoni-aziendali-cosa-e-lecito",
+    "url": "/blog/2026/09/03/gps-furgoni-aziendali-cosa-e-lecito/",
+    "titolo": "GPS sui furgoni aziendali, cosa dice davvero il Garante"
+   },
+   {
+    "slug": "timbratura-impronte-digitali-garante",
+    "url": "/blog/2026/09/04/timbratura-impronte-digitali-garante/",
+    "titolo": "Timbrare con l’impronta, perché il Garante la boccia"
+   },
+   {
+    "slug": "telecamere-dipendenti-garante-privacy",
+    "url": "/blog/2026/09/09/telecamere-dipendenti-garante-privacy/",
+    "titolo": "Telecamere in azienda, cosa vieta davvero il Garante"
+   },
+   {
+    "slug": "geolocalizzazione-veicoli-aziendali-disciplinare",
+    "url": "/blog/2026/09/10/geolocalizzazione-veicoli-aziendali-disciplinare/",
+    "titolo": "Geolocalizzazione dei mezzi: quando la prova non vale niente"
+   },
+   {
+    "slug": "accordo-sindacale-art-4-statuto-lavoratori",
+    "url": "/blog/2026/09/18/accordo-sindacale-art-4-statuto-lavoratori/",
+    "titolo": "Accordo sindacale art. 4: cosa scrivere davvero"
+   },
+   {
+    "slug": "gps-dipendenti-gdpr-guida",
+    "url": "/blog/2026/10/02/gps-dipendenti-gdpr-guida/",
+    "titolo": "GPS dipendenti e GDPR: la guida per chi lavora sul campo"
+   }
+  ]
+ },
+ {
+  "tema": "informativa",
+  "pilastro": {
+   "url": "/blog/2026/04/22/fac-simile-informativa-gps-dipendenti-2026/",
+   "titolo": "Fac-simile informativa GPS dipendenti: modello 2026 pronto e conforme GDPR"
+  },
+  "membri": [
+   {
+    "slug": "fac-simile-informativa-gps-dipendenti-2026",
+    "url": "/blog/2026/04/22/fac-simile-informativa-gps-dipendenti-2026/",
+    "titolo": "Fac-simile informativa GPS dipendenti: modello 2026 pronto e conforme GDPR"
+   },
+   {
+    "slug": "informativa-gps-dipendenti-automatica-geotapp-flow",
+    "url": "/blog/2026/05/05/informativa-gps-dipendenti-automatica-geotapp-flow/",
+    "titolo": "Informativa GPS dipendenti: come generarla in automatico ed evitare le sanzioni del Garante"
+   },
+   {
+    "slug": "informativa-gps-dipendenti-come-farla-bene",
+    "url": "/blog/2026/08/04/informativa-gps-dipendenti-come-farla-bene/",
+    "titolo": "Informativa GPS dipendenti: come metterla a norma (e a prova)"
+   },
+   {
+    "slug": "informativa-dipendenti-gps-veicolo-garante-585-2026",
+    "url": "/blog/2026/10/27/informativa-dipendenti-gps-veicolo-garante-585-2026/",
+    "titolo": "Informativa ai dipendenti e GPS sul veicolo: cosa scrivere"
+   }
+  ]
+ },
+ {
+  "tema": "sicurezza",
+  "pilastro": {
+   "url": "/blog/2026/05/14/software-gestione-guardie-giurate-turni/",
+   "titolo": "Software per gestire turni di guardie giurate: cosa serve davvero a un istituto di vigilanza"
+  },
+  "membri": [
+   {
+    "slug": "sicurezza-privata-contestazioni-post-turno-2025",
+    "url": "/blog/2026/05/06/sicurezza-privata-contestazioni-post-turno-2025/",
+    "titolo": "Sicurezza privata: le contestazioni post-turno sono in aumento"
+   },
+   {
+    "slug": "prova-intervento-guardia-giurata",
+    "url": "/blog/2026/05/12/prova-intervento-guardia-giurata/",
+    "titolo": "Prova intervento guardia giurata: come blindare ogni uscita su allarme (e farsi pagare)"
+   },
+   {
+    "slug": "software-gestione-guardie-giurate-turni",
+    "url": "/blog/2026/05/14/software-gestione-guardie-giurate-turni/",
+    "titolo": "Software per gestire turni di guardie giurate: cosa serve davvero a un istituto di vigilanza"
+   },
+   {
+    "slug": "app-presenze-vigilanza-gps",
+    "url": "/blog/2026/05/15/app-presenze-vigilanza-gps/",
+    "titolo": "App presenze vigilanza GPS: come provare al cliente che la guardia era davvero al posto"
+   },
+   {
+    "slug": "documentare-ronde-sicurezza",
+    "url": "/blog/2026/05/19/documentare-ronde-sicurezza/",
+    "titolo": "Documentare le ronde di sicurezza: come dare al cliente la prova che cerca"
+   },
+   {
+    "slug": "tracciamento-gps-addetti-sicurezza-gdpr",
+    "url": "/blog/2026/05/20/tracciamento-gps-addetti-sicurezza-gdpr/",
+    "titolo": "Tracciamento GPS addetti sicurezza e GDPR: come implementarlo senza rischiare sanzioni del Garante"
+   },
+   {
+    "slug": "garante-la-patria-accesso-dati-gps-guardia-giurata",
+    "url": "/blog/2026/10/21/garante-la-patria-accesso-dati-gps-guardia-giurata/",
+    "titolo": "Garante privacy e La Patria: la multa più cara è per un silenzio"
+   }
+  ]
+ },
+ {
+  "tema": "timbratura",
+  "pilastro": {
+   "url": "/blog/2026/04/21/app-timbrature-geolocalizzate-guida/",
+   "titolo": "App Timbrature Geolocalizzate: Come Funzionano e Cosa Controllare Prima di Scegliere"
+  },
+  "membri": [
+   {
+    "slug": "timbratura-digitale-vs-cartellino-cosa-conviene-alle-piccole-imprese-2025",
+    "url": "/blog/2025/11/16/timbratura-digitale-vs-cartellino-cosa-conviene-alle-piccole-imprese-2025/",
+    "titolo": "Cartellino Digitale vs Tradizionale: quanto risparmi davvero?"
+   },
+   {
+    "slug": "come-scegliere-software-rilevazione-presenze-pmi",
+    "url": "/blog/2025/11/18/come-scegliere-software-rilevazione-presenze-pmi/",
+    "titolo": "Come scegliere il software presenze perfetto per la tua PMI"
+   },
+   {
+    "slug": "come-tracciare-le-ore-di-lavoro-dei-team-sul-campo-senza-complicazioni",
+    "url": "/blog/2025/11/24/come-tracciare-le-ore-di-lavoro-dei-team-sul-campo-senza-complicazioni/",
+    "titolo": "Traccia le Ore del Team sul Campo: Metodo Semplice e Controllato"
+   },
+   {
+    "slug": "gestione-squadre-organizzazione-partenze-assegnazioni",
+    "url": "/blog/2025/11/25/gestione-squadre-organizzazione-partenze-assegnazioni/",
+    "titolo": "Organizza Squadre in 5 Minuti: Niente Più Caos Mattutino"
+   },
+   {
+    "slug": "monitoraggio-presenze-semplice-pmi",
+    "url": "/blog/2025/12/10/monitoraggio-presenze-semplice-pmi/",
+    "titolo": "Monitoraggio Presenze PMI: Stop ai Quaderni"
+   },
+   {
+    "slug": "gestione-delle-squadre-in-mobilita",
+    "url": "/blog/2025/12/11/gestione-delle-squadre-in-mobilita/",
+    "titolo": "Gestione squadre in mobilità: il metodo che funziona"
+   },
+   {
+    "slug": "come-scegliere-il-sistema-di-timbratura-digitale-giusto-per-la-tua-azienda",
+    "url": "/blog/2025/12/16/come-scegliere-il-sistema-di-timbratura-digitale-giusto-per-la-tua-azienda/",
+    "titolo": "Guida: Scegliere il sistema di timbratura digitale giusto"
+   },
+   {
+    "slug": "da-dove-nasce-geotapp-flow-il-pannello-di-controllo-del-titolare",
+    "url": "/blog/2026/01/26/da-dove-nasce-geotapp-flow-il-pannello-di-controllo-del-titolare/",
+    "titolo": "GeoTapp Flow: la console del titolare senza Excel"
+   },
+   {
+    "slug": "geotapp-timetracker-arrivano-le-app-native-android-e-ios-per-timbrature-semplificate",
+    "url": "/blog/2026/03/11/geotapp-timetracker-arrivano-le-app-native-android-e-ios-per-timbrature-semplificate/",
+    "titolo": "GeoTapp TimeTracker: Timbrature Native, Finalmente Semplici"
+   },
+   {
+    "slug": "timbrature-gps-2026-solo-geotapp-combina-crittografia-anti-spoofing-completo",
+    "url": "/blog/2026/03/13/timbrature-gps-2026-solo-geotapp-combina-crittografia-anti-spoofing-completo/",
+    "titolo": "Timbrature GPS Sicure: Come GeoTapp Blocca le Frodi"
+   },
+   {
+    "slug": "gps-time-tracking-contro-buddy-punching",
+    "url": "/blog/2026/03/26/gps-time-tracking-contro-buddy-punching/",
+    "titolo": "Buddy punching: fermalo davvero con il GPS time tracking"
+   },
+   {
+    "slug": "ritorno-ufficio-2026-team-campo-controllo-presenze",
+    "url": "/blog/2026/04/02/ritorno-ufficio-2026-team-campo-controllo-presenze/",
+    "titolo": "Field service 2026: il vero problema dietro il rientro in ufficio"
+   },
+   {
+    "slug": "controllo-commesse-tempo-reale-report-contestati",
+    "url": "/blog/2026/04/02/controllo-commesse-tempo-reale-report-contestati/",
+    "titolo": "Report contestati? Come controllare le commesse davvero"
+   },
+   {
+    "slug": "tracciamento-orario-lavoratori-sul-campo-guida",
+    "url": "/blog/2026/04/07/tracciamento-orario-lavoratori-sul-campo-guida/",
+    "titolo": "Tracciamento orario sul campo: guida per PMI italiane"
+   },
+   {
+    "slug": "excel-non-basta-quando-passare-prove-gps-verificabili",
+    "url": "/blog/2026/04/09/excel-non-basta-quando-passare-prove-gps-verificabili/",
+    "titolo": "Prove GPS verificabili: quando Excel non difende i tuoi margini"
+   },
+   {
+    "slug": "app-timbrature-geolocalizzate-guida",
+    "url": "/blog/2026/04/21/app-timbrature-geolocalizzate-guida/",
+    "titolo": "App Timbrature Geolocalizzate: Come Funzionano e Cosa Controllare Prima di Scegliere"
+   },
+   {
+    "slug": "perche-app-timbratura-gps-non-bastano",
+    "url": "/blog/2026/04/27/perche-app-timbratura-gps-non-bastano/",
+    "titolo": "Perché le app di timbratura GPS non bastano: il problema che nessuno racconta"
+   },
+   {
+    "slug": "geofence-vs-anti-spoofing-differenza",
+    "url": "/blog/2026/04/27/geofence-vs-anti-spoofing-differenza/",
+    "titolo": "Geofence vs anti-spoofing: la differenza che il tuo cliente non conosce"
+   },
+   {
+    "slug": "controllo-presenze-squadre-ibride-2026",
+    "url": "/blog/2026/05/08/controllo-presenze-squadre-ibride-2026/",
+    "titolo": "Presenze squadre ibride 2026: il problema non è chi lavora da casa"
+   },
+   {
+    "slug": "software-gestione-operai-tracking-gps-pmi-guida-2026",
+    "url": "/blog/2026/05/11/software-gestione-operai-tracking-gps-pmi-guida-2026/",
+    "titolo": "Software gestione operai e tracking GPS per PMI: guida 2026"
+   },
+   {
+    "slug": "monitoraggio-presenze-pmi-guida-2026",
+    "url": "/blog/2026/05/15/monitoraggio-presenze-pmi-guida-2026/",
+    "titolo": "Monitoraggio presenze PMI: la guida 2026 per chi gestisce squadre sul campo"
+   },
+   {
+    "slug": "app-gps-rilevazione-presenze-trasferte",
+    "url": "/blog/2026/05/20/app-gps-rilevazione-presenze-trasferte/",
+    "titolo": "App GPS rilevazione presenze trasferte: come chiudere lo scontro mensile sui fogli ore (e restare in regola)"
+   },
+   {
+    "slug": "timbratura-gps-o-badge-pmi",
+    "url": "/blog/2026/06/19/timbratura-gps-o-badge-pmi/",
+    "titolo": "Timbratura GPS o badge: cosa conviene davvero a una PMI"
+   },
+   {
+    "slug": "costo-time-theft-cartellino-fiducia-2026",
+    "url": "/blog/2026/06/24/costo-time-theft-cartellino-fiducia-2026/",
+    "titolo": "Quanto ti costa davvero il cartellino a fiducia"
+   }
+  ]
+ },
+ {
+  "tema": "normativa",
+  "pilastro": {
+   "url": "/blog/2026/10/26/quality-jobs-act-cosa-arriva-e-quando/",
+   "titolo": "Quality Jobs Act: cosa arriva e quando, per chi ha squadre"
+  },
+  "membri": [
+   {
+    "slug": "legge-34-2026-smart-working-sicurezza",
+    "url": "/blog/2026/06/01/legge-34-2026-smart-working-sicurezza/",
+    "titolo": "Legge 34/2026: la sicurezza dello smart working ora è un obbligo"
+   },
+   {
+    "slug": "smart-working-senza-informativa-sicurezza",
+    "url": "/blog/2026/06/04/smart-working-senza-informativa-sicurezza/",
+    "titolo": "Smart working senza informativa: il titolare rischia l’arresto"
+   },
+   {
+    "slug": "regole-ue-controllo-lavoratori-2026",
+    "url": "/blog/2026/06/17/regole-ue-controllo-lavoratori-2026/",
+    "titolo": "Tra un anno i tuoi dipendenti sapranno cosa controlli. E tu?"
+   },
+   {
+    "slug": "informativa-smart-working-guida-pratica",
+    "url": "/blog/2026/06/18/informativa-smart-working-guida-pratica/",
+    "titolo": "Informativa smart working: la guida pratica per non sbagliare"
+   },
+   {
+    "slug": "direttiva-ue-monitoraggio-lavoratori-2026",
+    "url": "/blog/2026/06/23/direttiva-ue-monitoraggio-lavoratori-2026/",
+    "titolo": "Monitoraggio dei lavoratori: cosa cambia a dicembre, e per chi"
+   },
+   {
+    "slug": "modelli-semplificati-inail-pmi",
+    "url": "/blog/2026/06/26/modelli-semplificati-inail-pmi/",
+    "titolo": "Modelli semplificati INAIL: la sicurezza per le PMI senza burocrazia"
+   },
+   {
+    "slug": "provvedimenti-controllo-lavoratori-europa",
+    "url": "/blog/2026/08/05/provvedimenti-controllo-lavoratori-europa/",
+    "titolo": "Controllo dei lavoratori in Europa, i provvedimenti in un registro"
+   },
+   {
+    "slug": "ai-act-lavoratori-confine-alto-rischio",
+    "url": "/blog/2026/08/20/ai-act-lavoratori-confine-alto-rischio/",
+    "titolo": "AI Act e lavoratori: il confine tra registro e alto rischio"
+   },
+   {
+    "slug": "lezioni-sanzioni-controllo-lavoratori-osservatorio",
+    "url": "/blog/2026/09/10/lezioni-sanzioni-controllo-lavoratori-osservatorio/",
+    "titolo": "Il puntino che si muove ogni 12 secondi e il conto che arriva"
+   },
+   {
+    "slug": "quality-jobs-act-cosa-arriva-e-quando",
+    "url": "/blog/2026/10/26/quality-jobs-act-cosa-arriva-e-quando/",
+    "titolo": "Quality Jobs Act: cosa arriva e quando, per chi ha squadre"
+   },
+   {
+    "slug": "quality-jobs-act-consultazione-parti-sociali",
+    "url": "/blog/2026/10/26/quality-jobs-act-consultazione-parti-sociali/",
+    "titolo": "Quality Jobs Act: cosa è stato chiesto alle parti sociali"
+   },
+   {
+    "slug": "direttiva-lavoro-piattaforme-recepimento-2-dicembre-2026",
+    "url": "/blog/2026/10/26/direttiva-lavoro-piattaforme-recepimento-2-dicembre-2026/",
+    "titolo": "Lavoro tramite piattaforme: il 2 dicembre 2026 e la PMI di campo"
+   }
+  ]
+ },
+ {
+  "tema": "pmi",
+  "pilastro": {
+   "url": "/blog/2026/06/08/iperammortamento-2026-cosa-cambia/",
+   "titolo": "Iperammortamento 2026: cosa cambia dopo Transizione 5.0"
+  },
+  "membri": [
+   {
+    "slug": "controllo-spese-aziendali-carburante-pedaggi-tempo-reale",
+    "url": "/blog/2025/11/26/controllo-spese-aziendali-carburante-pedaggi-tempo-reale/",
+    "titolo": "Traccia Carburante e Pedaggi Senza Impazzire"
+   },
+   {
+    "slug": "pmi-perdono-soldi-geotapp-flow-controllo-spese-dipendenti-magazzino",
+    "url": "/blog/2026/01/13/pmi-perdono-soldi-geotapp-flow-controllo-spese-dipendenti-magazzino/",
+    "titolo": "Perdite invisibili: dove vanno davvero i margini della tua PMI"
+   },
+   {
+    "slug": "bonus-digitalizzazione-pmi-2026-come-usarlo-gps",
+    "url": "/blog/2026/05/07/bonus-digitalizzazione-pmi-2026-come-usarlo-gps/",
+    "titolo": "Bonus digitalizzazione PMI 2026: quali spese di GPS e timbratura sono ammesse"
+   },
+   {
+    "slug": "esg-tracciamento-co2-flotte-gps-2026",
+    "url": "/blog/2026/05/09/esg-tracciamento-co2-flotte-gps-2026/",
+    "titolo": "ESG e flotte aziendali: come il GPS ti aiuta nella rendicontazione CO2"
+   },
+   {
+    "slug": "pmi-digitalizzazione-gap-fatturato-2026",
+    "url": "/blog/2026/06/03/pmi-digitalizzazione-gap-fatturato-2026/",
+    "titolo": "PMI e digitalizzazione: il gap che costa il 15% del fatturato"
+   },
+   {
+    "slug": "iperammortamento-2026-cosa-cambia",
+    "url": "/blog/2026/06/08/iperammortamento-2026-cosa-cambia/",
+    "titolo": "Iperammortamento 2026: cosa cambia dopo Transizione 5.0"
+   },
+   {
+    "slug": "software-gestionale-agevolazioni-2026",
+    "url": "/blog/2026/06/11/software-gestionale-agevolazioni-2026/",
+    "titolo": "Software gestionale e agevolazioni 2026: cosa rientra davvero"
+   },
+   {
+    "slug": "digitalizzare-pmi-incentivi-2026",
+    "url": "/blog/2026/06/17/digitalizzare-pmi-incentivi-2026/",
+    "titolo": "Digitalizzare la PMI nel 2026: gli incentivi oltre l’iperammortamento"
+   },
+   {
+    "slug": "trasferte-rimborsi-chilometrici-senza-excel",
+    "url": "/blog/2026/06/23/trasferte-rimborsi-chilometrici-senza-excel/",
+    "titolo": "Trasferte e rimborsi chilometrici: tracciarli senza fogli Excel"
+   },
+   {
+    "slug": "margine-tabelle-costo-lavoro-preventivi",
+    "url": "/blog/2026/06/24/margine-tabelle-costo-lavoro-preventivi/",
+    "titolo": "Margine sotto pressione: le tabelle del costo del lavoro e i preventivi"
+   },
+   {
+    "slug": "carenza-manodopera-squadre-campo-2026",
+    "url": "/blog/2026/06/25/carenza-manodopera-squadre-campo-2026/",
+    "titolo": "Mancano le persone, il lavoro no: come reggere con meno mani"
+   }
+  ]
+ },
+ {
+  "tema": "orario",
+  "pilastro": {
+   "url": "/blog/2026/09/17/provare-straordinari-onere-prova/",
+   "titolo": "Straordinari, chi non li registra li regala"
+  },
+  "membri": [
+   {
+    "slug": "turni-presenze-prevenire-caos-prima-busta-paga",
+    "url": "/blog/2026/04/07/turni-presenze-prevenire-caos-prima-busta-paga/",
+    "titolo": "Come eliminare il caos turni prima della busta paga"
+   },
+   {
+    "slug": "pause-orario-di-lavoro",
+    "url": "/blog/2026/06/29/pause-orario-di-lavoro/",
+    "titolo": "Pause e orario di lavoro: la regola che ci si dimentica"
+   },
+   {
+    "slug": "lavoro-notturno-festivo-ore",
+    "url": "/blog/2026/06/30/lavoro-notturno-festivo-ore/",
+    "titolo": "Lavoro notturno e festivo: documentare le ore che valgono di più"
+   },
+   {
+    "slug": "divieto-lavoro-ore-calde-2026",
+    "url": "/blog/2026/07/09/divieto-lavoro-ore-calde-2026/",
+    "titolo": "Divieto lavoro ore calde 2026: obblighi, sanzioni e prova dei turni"
+   },
+   {
+    "slug": "trasparenza-retributiva-ore-provate",
+    "url": "/blog/2026/07/14/trasparenza-retributiva-ore-provate/",
+    "titolo": "Trasparenza retributiva 2026: comincia dalle ore provate"
+   },
+   {
+    "slug": "ferie-estive-turni-registro-presenze",
+    "url": "/blog/2026/07/16/ferie-estive-turni-registro-presenze/",
+    "titolo": "Ferie estive e turni a scacchi: il registro che ti salva ad agosto"
+   },
+   {
+    "slug": "stagionali-estate-prova-ore-lavorate",
+    "url": "/blog/2026/07/23/stagionali-estate-prova-ore-lavorate/",
+    "titolo": "Stagionali d’estate: le ore che non riesci a provare"
+   },
+   {
+    "slug": "perdita-della-pace-domeniche",
+    "url": "/blog/2026/07/23/perdita-della-pace-domeniche/",
+    "titolo": "Le domeniche di pace, dove sono?"
+   },
+   {
+    "slug": "lavoro-a-chiamata-ore-provate",
+    "url": "/blog/2026/08/13/lavoro-a-chiamata-ore-provate/",
+    "titolo": "Lavoro a chiamata: le ore vanno provate turno per turno"
+   },
+   {
+    "slug": "tempo-di-viaggio-orario-di-lavoro",
+    "url": "/blog/2026/08/18/tempo-di-viaggio-orario-di-lavoro/",
+    "titolo": "Il viaggio verso il primo cliente è già orario di lavoro"
+   },
+   {
+    "slug": "reperibilita-intervento-orario-di-lavoro",
+    "url": "/blog/2026/08/25/reperibilita-intervento-orario-di-lavoro/",
+    "titolo": "Reperibilità e intervento: quando scatta l’orario di lavoro"
+   },
+   {
+    "slug": "tempo-tuta-vestizione-orario-di-lavoro",
+    "url": "/blog/2026/08/27/tempo-tuta-vestizione-orario-di-lavoro/",
+    "titolo": "Tempo tuta: la vestizione conta come orario di lavoro?"
+   },
+   {
+    "slug": "rientro-settembre-presenze",
+    "url": "/blog/2026/09/01/rientro-settembre-presenze/",
+    "titolo": "Rientro di settembre: il momento giusto per sistemare le presenze"
+   },
+   {
+    "slug": "tempo-di-attesa-orario-di-lavoro",
+    "url": "/blog/2026/09/08/tempo-di-attesa-orario-di-lavoro/",
+    "titolo": "Il tempo di attesa in cantiere è orario di lavoro"
+   },
+   {
+    "slug": "pausa-non-goduta-retribuita",
+    "url": "/blog/2026/09/15/pausa-non-goduta-retribuita/",
+    "titolo": "Pausa retribuita o no, e chi prova che non l’hai fatta"
+   },
+   {
+    "slug": "provare-straordinari-onere-prova",
+    "url": "/blog/2026/09/17/provare-straordinari-onere-prova/",
+    "titolo": "Straordinari, chi non li registra li regala"
+   },
+   {
+    "slug": "cambio-ora-turni-notte-chi-paga",
+    "url": "/blog/2026/09/29/cambio-ora-turni-notte-chi-paga/",
+    "titolo": "Cambio dell’ora e turni di notte, chi paga quell’ora?"
+   },
+   {
+    "slug": "gps-flotta-pause-caso-danese-lodo",
+    "url": "/blog/2026/11/24/gps-flotta-pause-caso-danese-lodo/",
+    "titolo": "Il GPS serviva alla flotta. Poi qualcuno ha contato le pause"
+   }
+  ]
+ },
+ {
+  "tema": "pulizie",
+  "pilastro": {
+   "url": "/it/settori/pulizie/",
+   "titolo": "App per imprese di pulizie: presenze GPS e foto per cantiere"
+  },
+  "membri": [
+   {
+    "slug": "i-3-problemi-piu-grandi-delle-aziende-di-sicurezza-e-pulizie-con-personale-in-esterno",
+    "url": "/blog/2026/01/28/i-3-problemi-piu-grandi-delle-aziende-di-sicurezza-e-pulizie-con-personale-in-esterno/",
+    "titolo": "Personale in esterno: i 3 problemi che costano di più"
+   },
+   {
+    "slug": "impresa-di-pulizie-quanto-cambierebbe-la-tua-vita-se-ogni-intervento-fosse-finalmente-sotto-controllo",
+    "url": "/blog/2026/03/11/impresa-di-pulizie-quanto-cambierebbe-la-tua-vita-se-ogni-intervento-fosse-finalmente-sotto-controllo/",
+    "titolo": "Controllo: il primo passo che fa crescere la tua impresa"
+   },
+   {
+    "slug": "app-per-imprese-di-pulizie-timbratura-geolocalizzata-gdpr",
+    "url": "/blog/2026/03/18/app-per-imprese-di-pulizie-timbratura-geolocalizzata-gdpr/",
+    "titolo": "Timbratura GPS per Pulizie: Prove Automatiche e Zero Contestazioni"
+   },
+   {
+    "slug": "ccnl-multiservizi-2026-presenze-gps-obblighi",
+    "url": "/blog/2026/04/02/ccnl-multiservizi-2026-presenze-gps-obblighi/",
+    "titolo": "CCNL Multiservizi 2026: gli obblighi GPS che costano caro"
+   },
+   {
+    "slug": "imprese-pulizie-margini-contestazioni-rimborsi",
+    "url": "/blog/2026/04/15/imprese-pulizie-margini-contestazioni-rimborsi/",
+    "titolo": "Imprese di pulizie: i margini che spariscono tra rimborsi e sconti"
+   },
+   {
+    "slug": "verifica-pulizie-foto-gps-standard-facility-manager",
+    "url": "/blog/2026/04/21/verifica-pulizie-foto-gps-standard-facility-manager/",
+    "titolo": "Verifica pulizie con foto GPS: guida per facility manager"
+   },
+   {
+    "slug": "cliente-dice-non-e-stato-pulito-perdi-800-senza-prove",
+    "url": "/blog/2026/05/06/cliente-dice-non-e-stato-pulito-perdi-800-senza-prove/",
+    "titolo": "Il cliente dice “non è stato pulito”: quando perdi €800 senza prove"
+   },
+   {
+    "slug": "ridurre-contestazioni-imprese-pulizie-2026",
+    "url": "/blog/2026/05/06/ridurre-contestazioni-imprese-pulizie-2026/",
+    "titolo": "Come ridurre le contestazioni nelle imprese di pulizie: guida pratica 2026"
+   },
+   {
+    "slug": "checklist-digitalizzazione-impresa-pulizie-2026",
+    "url": "/blog/2026/05/06/checklist-digitalizzazione-impresa-pulizie-2026/",
+    "titolo": "Checklist digitalizzazione impresa di pulizie 2026"
+   },
+   {
+    "slug": "squadra-8-pulitori-5-sul-sito-assenze-nascoste",
+    "url": "/blog/2026/05/06/squadra-8-pulitori-5-sul-sito-assenze-nascoste/",
+    "titolo": "Squadra di 8 pulitori, 5 sul sito: la beffa delle assenze nascoste"
+   },
+   {
+    "slug": "chat-cliente-spariscono-pulizie-notturne-senza-traccia",
+    "url": "/blog/2026/05/08/chat-cliente-spariscono-pulizie-notturne-senza-traccia/",
+    "titolo": "Le chat col cliente spariscono: il rischio delle pulizie notturne senza traccia"
+   },
+   {
+    "slug": "ore-extra-senza-traccia-turni-pulizia-uffici",
+    "url": "/blog/2026/05/08/ore-extra-senza-traccia-turni-pulizia-uffici/",
+    "titolo": "Ore extra senza traccia: il danno silenzioso nei turni di pulizia uffici"
+   },
+   {
+    "slug": "contestazione-cliente-pulizie-non-eseguite",
+    "url": "/blog/2026/05/11/contestazione-cliente-pulizie-non-eseguite/",
+    "titolo": "Quando il cliente nega: come bloccare le contestazioni sulle pulizie"
+   },
+   {
+    "slug": "come-documentare-interventi-pulizie-clienti",
+    "url": "/blog/2026/05/12/come-documentare-interventi-pulizie-clienti/",
+    "titolo": "Come documentare interventi pulizie clienti: la guida che ti salva i contratti"
+   },
+   {
+    "slug": "app-timbrature-impresa-pulizie",
+    "url": "/blog/2026/05/13/app-timbrature-impresa-pulizie/",
+    "titolo": "App timbrature impresa pulizie: la guida onesta per il titolare"
+   },
+   {
+    "slug": "supervisore-assente-pulizie-cantieri-senza-controllo",
+    "url": "/blog/2026/05/13/supervisore-assente-pulizie-cantieri-senza-controllo/",
+    "titolo": "Il supervisore assente: pulizie cantieri senza controllo reale"
+   },
+   {
+    "slug": "software-gestione-operatori-pulizie",
+    "url": "/blog/2026/05/14/software-gestione-operatori-pulizie/",
+    "titolo": "Software per la gestione degli operatori di pulizie: cosa cercare davvero"
+   },
+   {
+    "slug": "fattura-rifiutata-dopo-ponte-pulizie-festive-non-risultano",
+    "url": "/blog/2026/05/15/fattura-rifiutata-dopo-ponte-pulizie-festive-non-risultano/",
+    "titolo": "Fattura rifiutata dopo il ponte: le pulizie festive che non risultano"
+   },
+   {
+    "slug": "cinque-sedi-cinque-clienti-zero-prove-pulizie-multisito",
+    "url": "/blog/2026/05/15/cinque-sedi-cinque-clienti-zero-prove-pulizie-multisito/",
+    "titolo": "Cinque sedi, cinque clienti, zero prove: il caos delle pulizie multisito"
+   },
+   {
+    "slug": "tracciamento-gps-addetti-pulizie",
+    "url": "/blog/2026/05/18/tracciamento-gps-addetti-pulizie/",
+    "titolo": "Tracciamento GPS addetti pulizie: cosa puoi fare davvero senza prendere multe"
+   },
+   {
+    "slug": "cliente-non-c-era-traccia-passaggio-dramma-condomini",
+    "url": "/blog/2026/05/20/cliente-non-c-era-traccia-passaggio-dramma-condomini/",
+    "titolo": "Cliente dice “non c’era traccia di passaggio”: il dramma dei condomini"
+   },
+   {
+    "slug": "turno-10-pulitori-come-scopri-chi-non-e-arrivato",
+    "url": "/blog/2026/05/20/turno-10-pulitori-come-scopri-chi-non-e-arrivato/",
+    "titolo": "Turno di 10 pulitori: come scopri chi non è arrivato?"
+   },
+   {
+    "slug": "obblighi-prova-servizio-pulizie-software",
+    "url": "/blog/2026/05/21/obblighi-prova-servizio-pulizie-software/",
+    "titolo": "Obblighi di prova del servizio pulizie: il software che ti fa vincere gli appalti (invece di lasciarli alla concorrenza)"
+   },
+   {
+    "slug": "pulitore-timbra-divano-costo-invisibile-false-presenze",
+    "url": "/blog/2026/05/22/pulitore-timbra-divano-costo-invisibile-false-presenze/",
+    "titolo": "Il pulitore che timbra dal divano: il costo invisibile delle false presenze"
+   },
+   {
+    "slug": "non-risulta-intervento-ricavi-spariscono-pulizie-senza-prove",
+    "url": "/blog/2026/05/27/non-risulta-intervento-ricavi-spariscono-pulizie-senza-prove/",
+    "titolo": "Non risulta l’intervento: i ricavi che spariscono nelle pulizie senza prove"
+   },
+   {
+    "slug": "foto-giusta-cliente-sbagliato-caos-pulizie-multisito",
+    "url": "/blog/2026/05/29/foto-giusta-cliente-sbagliato-caos-pulizie-multisito/",
+    "titolo": "La foto giusta al cliente sbagliato: caos nelle pulizie multisito"
+   },
+   {
+    "slug": "app-per-impresa-di-pulizie-proteggerti-contestazioni",
+    "url": "/blog/2026/05/29/app-per-impresa-di-pulizie-proteggerti-contestazioni/",
+    "titolo": "App per impresa di pulizie: cosa deve avere per proteggerti dalle contestazioni"
+   },
+   {
+    "slug": "decreto-25-2026-tabelle-costo-lavoro",
+    "url": "/blog/2026/06/10/decreto-25-2026-tabelle-costo-lavoro/",
+    "titolo": "Decreto 25/2026: le nuove tabelle del costo del lavoro nelle pulizie"
+   },
+   {
+    "slug": "geofencing-imprese-pulizie",
+    "url": "/blog/2026/06/12/geofencing-imprese-pulizie/",
+    "titolo": "Geofencing per imprese di pulizie: la prova del lavoro senza pedinare"
+   },
+   {
+    "slug": "gare-appalto-costo-lavoro-pulizie-2026",
+    "url": "/blog/2026/06/15/gare-appalto-costo-lavoro-pulizie-2026/",
+    "titolo": "Gare d’appalto 2026: come giustificare il costo del lavoro"
+   },
+   {
+    "slug": "rilevazione-ore-imprese-pulizie",
+    "url": "/blog/2026/06/29/rilevazione-ore-imprese-pulizie/",
+    "titolo": "Imprese di pulizie: la rilevazione ore che regge alle contestazioni"
+   },
+   {
+    "slug": "amministratore-condominio-prova-pulizie",
+    "url": "/blog/2026/07/23/amministratore-condominio-prova-pulizie/",
+    "titolo": "Te lo stanno chiedendo… che rispondi?"
+   },
+   {
+    "slug": "cambio-appalto-clausola-sociale-presenze-provate",
+    "url": "/blog/2026/08/11/cambio-appalto-clausola-sociale-presenze-provate/",
+    "titolo": "Cambio appalto: senza presenze provate è solo un elenco di nomi"
+   },
+   {
+    "slug": "timbrare-dal-telefono-squadra-pulizie",
+    "url": "/blog/2026/09/22/timbrare-dal-telefono-squadra-pulizie/",
+    "titolo": "Portare una squadra di pulizie a timbrare dal telefono"
+   }
+  ]
+ },
+ {
+  "tema": "edilizia",
+  "pilastro": {
+   "url": "/it/settori/edilizia/",
+   "titolo": "App cantiere per l'edilizia: presenze GPS e gestione squadre"
+  },
+  "membri": [
+   {
+    "slug": "come-smettere-di-perdere-ore-e-fatture-geotapp-flow-timetracker-per-cantieri-e-pmi",
+    "url": "/blog/2026/01/20/come-smettere-di-perdere-ore-e-fatture-geotapp-flow-timetracker-per-cantieri-e-pmi/",
+    "titolo": "Smettere di perdere ore e fatture con GeoTapp-Flow"
+   },
+   {
+    "slug": "come-verificare-la-presenza-reale-dei-lavoratori-in-cantiere",
+    "url": "/blog/2026/03/18/come-verificare-la-presenza-reale-dei-lavoratori-in-cantiere/",
+    "titolo": "Come provare davvero che i tuoi lavoratori c’erano"
+   },
+   {
+    "slug": "gps-e-verifica-posizione-nei-cantieri-come-geotapp-elimina-contestazioni-e-perdite-economiche",
+    "url": "/blog/2026/03/20/gps-e-verifica-posizione-nei-cantieri-come-geotapp-elimina-contestazioni-e-perdite-economiche/",
+    "titolo": "GPS Cantieri: Addio Contestazioni e Perdite di Fatturato"
+   },
+   {
+    "slug": "software-gestione-presenze-cantiere-edilizia",
+    "url": "/blog/2026/04/21/software-gestione-presenze-cantiere-edilizia/",
+    "titolo": "Software Gestione Presenze Cantiere Edilizia: Guida 2026"
+   },
+   {
+    "slug": "report-cantiere-valore-probatorio-disputa",
+    "url": "/blog/2026/04/29/report-cantiere-valore-probatorio-disputa/",
+    "titolo": "Perché il 30% dei report di cantiere non regge in caso di disputa"
+   },
+   {
+    "slug": "app-presenze-cantiere-gps",
+    "url": "/blog/2026/05/19/app-presenze-cantiere-gps/",
+    "titolo": "App presenze cantiere GPS, chi è in cantiere adesso e quante ore fattureremo al committente"
+   },
+   {
+    "slug": "cantiere-agosto-presenza-sicurezza-squadra-ridotta",
+    "url": "/blog/2026/08/06/cantiere-agosto-presenza-sicurezza-squadra-ridotta/",
+    "titolo": "Cantiere d’agosto: chi c’è davvero sul posto, adesso?"
+   },
+   {
+    "slug": "ispezione-inl-cantiere-presenze",
+    "url": "/blog/2026/09/25/ispezione-inl-cantiere-presenze/",
+    "titolo": "Ispezione INL in cantiere, cosa guarda l’ispettore"
+   }
+  ]
+ },
+ {
+  "tema": "impianti",
+  "pilastro": {
+   "url": "/it/settori/installatori/",
+   "titolo": "App per installatori e termoidraulici"
+  },
+  "membri": [
+   {
+    "slug": "elettricista-da-excel-a-timbrature-gps-margine",
+    "url": "/blog/2026/04/09/elettricista-da-excel-a-timbrature-gps-margine/",
+    "titolo": "Da Excel al GPS: come un elettricista recupera €12.000/anno"
+   },
+   {
+    "slug": "documenta-interventi-installatori-app",
+    "url": "/blog/2026/04/18/documenta-interventi-installatori-app/",
+    "titolo": "Documenta gli interventi degli installatori senza carta né discussioni"
+   },
+   {
+    "slug": "come-documentare-interventi-installatori",
+    "url": "/blog/2026/04/20/come-documentare-interventi-installatori/",
+    "titolo": "Rapportino installatori a prova di contestazione: foto, GPS e firma"
+   },
+   {
+    "slug": "app-installatori-tecnici-2026-guida-completa",
+    "url": "/blog/2026/05/13/app-installatori-tecnici-2026-guida-completa/",
+    "titolo": "App per installatori e tecnici 2026: la guida completa per scegliere"
+   },
+   {
+    "slug": "app-elettricisti-2026-gestire-squadra",
+    "url": "/blog/2026/05/14/app-elettricisti-2026-gestire-squadra/",
+    "titolo": "App per elettricisti 2026: cosa serve davvero per gestire la squadra"
+   },
+   {
+    "slug": "rapportino-digitale-elettricista",
+    "url": "/blog/2026/05/18/rapportino-digitale-elettricista/",
+    "titolo": "Rapportino digitale elettricista: come trasformare la bolla d’intervento cartacea in prova compliance-ready"
+   },
+   {
+    "slug": "app-rapportino-digitale-artigiano",
+    "url": "/blog/2026/05/21/app-rapportino-digitale-artigiano/",
+    "titolo": "App rapportino digitale per artigiani: basta foglietti dispersi nel furgone"
+   },
+   {
+    "slug": "time-tracking-elettricisti-ore-cantiere",
+    "url": "/blog/2026/06/12/time-tracking-elettricisti-ore-cantiere/",
+    "titolo": "Time tracking per elettricisti: le ore che spariscono in cantiere"
+   },
+   {
+    "slug": "idraulico-ore-manodopera-contestate-prova",
+    "url": "/blog/2026/11/12/idraulico-ore-manodopera-contestate-prova/",
+    "titolo": "Ore di manodopera contestate: cosa fa da prova per l’idraulico"
+   }
+  ]
+ },
+ {
+  "tema": "manutenzione",
+  "pilastro": {
+   "url": "/it/settori/manutenzione/",
+   "titolo": "App manutenzione: gestione squadre e interventi con GPS"
+  },
+  "membri": [
+   {
+    "slug": "field-service-2026-5-trend-margini-contestazioni",
+    "url": "/blog/2026/03/31/field-service-2026-5-trend-margini-contestazioni/",
+    "titolo": "5 Trend Field Service 2026: Proteggi Margini e Contratti"
+   },
+   {
+    "slug": "margine-invisibile-costo-micro-ritardi-field-service",
+    "url": "/blog/2026/03/31/margine-invisibile-costo-micro-ritardi-field-service/",
+    "titolo": "Micro-ritardi: il costo nascosto che mangia il margine"
+   },
+   {
+    "slug": "ridurre-dispute-fatturazione-field-service-30-giorni",
+    "url": "/blog/2026/04/07/ridurre-dispute-fatturazione-field-service-30-giorni/",
+    "titolo": "Stop alle Dispute di Fatturazione nel Field Service"
+   },
+   {
+    "slug": "roi-gps-tracking-field-service-formula-esempi",
+    "url": "/blog/2026/04/16/roi-gps-tracking-field-service-formula-esempi/",
+    "titolo": "ROI GPS tracking: formula pratica per il field service"
+   },
+   {
+    "slug": "workflow-no-code-field-service-accelerare-senza-complessita",
+    "url": "/blog/2026/04/21/workflow-no-code-field-service-accelerare-senza-complessita/",
+    "titolo": "Workflow no-code nel field service: accelerare senza aggiungere complessità"
+   },
+   {
+    "slug": "no-code-workflow-field-service-5-automazioni",
+    "url": "/blog/2026/04/23/no-code-workflow-field-service-5-automazioni/",
+    "titolo": "No-code workflow field service: 5 automazioni ad alto impatto"
+   },
+   {
+    "slug": "demo-software-field-service-domande-scelta",
+    "url": "/blog/2026/04/23/demo-software-field-service-domande-scelta/",
+    "titolo": "Demo software field service: le domande che evitano scelte costose"
+   },
+   {
+    "slug": "ai-field-service-cosa-cambia-2026",
+    "url": "/blog/2026/05/05/ai-field-service-cosa-cambia-2026/",
+    "titolo": "AI e squadre sul campo: cosa cambia davvero nel 2026"
+   },
+   {
+    "slug": "sla-manutenzione-log-intervento-responsabilita",
+    "url": "/blog/2026/05/13/sla-manutenzione-log-intervento-responsabilita/",
+    "titolo": "SLA non rispettati: chi paga quando mancano i log di intervento"
+   },
+   {
+    "slug": "app-rapportino-lavoro-tecnici-campo",
+    "url": "/blog/2026/05/13/app-rapportino-lavoro-tecnici-campo/",
+    "titolo": "App rapportino lavoro per tecnici sul campo: cosa serve davvero a una ditta di impiantistica"
+   },
+   {
+    "slug": "software-gestione-interventi-tecnici",
+    "url": "/blog/2026/05/15/software-gestione-interventi-tecnici/",
+    "titolo": "Software gestione interventi tecnici: cosa serve davvero a una PMI di impiantistica"
+   },
+   {
+    "slug": "app-field-service-gdpr-rischi-2026",
+    "url": "/blog/2026/05/20/app-field-service-gdpr-rischi-2026/",
+    "titolo": "App aziendali non conformi al GDPR: i rischi nel field service"
+   },
+   {
+    "slug": "reperibilita-sla-manutenzione-tempi-intervento-prova",
+    "url": "/blog/2026/11/27/reperibilita-sla-manutenzione-tempi-intervento-prova/",
+    "titolo": "Reperibilità e SLA: i minuti che il committente ti contesta"
+   }
+  ]
+ },
+ {
+  "tema": "confronti",
+  "pilastro": {
+   "url": "/it/confronto/",
+   "titolo": "GeoTapp a confronto con le alternative"
+  },
+  "membri": [
+   {
+    "slug": "geotapp-vs-libemax-2026-confronto-app-rilevazione-presenze",
+    "url": "/blog/2026/05/15/geotapp-vs-libemax-2026-confronto-app-rilevazione-presenze/",
+    "titolo": "GeoTapp vs Libemax 2026: confronto onesto tra due app italiane di rilevazione presenze"
+   },
+   {
+    "slug": "geotapp-vs-jibble-2026-confronto-app-presenze",
+    "url": "/blog/2026/05/18/geotapp-vs-jibble-2026-confronto-app-presenze/",
+    "titolo": "GeoTapp vs Jibble 2026: confronto onesto tra due app di rilevazione presenze"
+   },
+   {
+    "slug": "geotapp-vs-connecteam-2026-confronto-app-squadre-campo",
+    "url": "/blog/2026/05/19/geotapp-vs-connecteam-2026-confronto-app-squadre-campo/",
+    "titolo": "GeoTapp vs Connecteam 2026: confronto onesto fra due app per squadre sul campo"
+   },
+   {
+    "slug": "geotapp-vs-clockify-2026-confronto-time-tracker",
+    "url": "/blog/2026/05/20/geotapp-vs-clockify-2026-confronto-time-tracker/",
+    "titolo": "GeoTapp vs Clockify 2026: confronto onesto fra time tracker e certificazione del lavoro"
+   },
+   {
+    "slug": "geotapp-vs-hubstaff-2026-sorveglianza-vs-certificazione",
+    "url": "/blog/2026/05/21/geotapp-vs-hubstaff-2026-sorveglianza-vs-certificazione/",
+    "titolo": "GeoTapp vs Hubstaff 2026: confronto onesto fra sorveglianza e certificazione del lavoro"
+   },
+   {
+    "slug": "migliori-software-squadre-sul-campo",
+    "url": "/blog/2026/05/26/migliori-software-squadre-sul-campo/",
+    "titolo": "Migliori software per squadre sul campo: come scegliere quello giusto"
+   },
+   {
+    "slug": "geotapp-vs-libemax-2026-confronto-italiano",
+    "url": "/blog/2026/06/12/geotapp-vs-libemax-2026-confronto-italiano/",
+    "titolo": "GeoTapp vs Libemax 2026: timbrature o prova del lavoro?"
+   },
+   {
+    "slug": "geotapp-vs-picaponto-2026-confronto-app-presenze",
+    "url": "/blog/2026/07/16/geotapp-vs-picaponto-2026-confronto-app-presenze/",
+    "titolo": "GeoTapp vs PicaPonto 2026: confronto onesto tra due app di rilevazione presenze"
+   },
+   {
+    "slug": "geotapp-vs-sage-2026-confronto-gestionale-prova",
+    "url": "/blog/2026/07/24/geotapp-vs-sage-2026-confronto-gestionale-prova/",
+    "titolo": "GeoTapp vs Sage 2026: gestionale e paghe o prova del lavoro?"
+   },
+   {
+    "slug": "geotapp-vs-personio-2026-personale-vs-prova",
+    "url": "/blog/2026/07/24/geotapp-vs-personio-2026-personale-vs-prova/",
+    "titolo": "GeoTapp vs Personio 2026: gestire il personale o provare il lavoro?"
+   },
+   {
+    "slug": "geotapp-vs-blink-2026-timbratura-vs-prova",
+    "url": "/blog/2026/07/24/geotapp-vs-blink-2026-timbratura-vs-prova/",
+    "titolo": "GeoTapp vs Blink 2026: timbratura o prova del lavoro svolto?"
+   },
+   {
+    "slug": "geotapp-vs-nobadge-2026-timbratura-vs-prova",
+    "url": "/blog/2026/07/24/geotapp-vs-nobadge-2026-timbratura-vs-prova/",
+    "titolo": "GeoTapp vs NoBadge 2026: timbratura con QR o prova del lavoro?"
+   },
+   {
+    "slug": "alternativa-a-fluida-timbratura-squadre-sul-campo",
+    "url": "/blog/2026/07/28/alternativa-a-fluida-timbratura-squadre-sul-campo/",
+    "titolo": "GeoTapp o Fluida? Il confronto per le squadre sul campo"
+   }
+  ]
+ },
+ {
+  "tema": "prova",
+  "pilastro": {
+   "url": "/it/contestazioni/",
+   "titolo": "Contestazioni sul lavoro: cosa cambia con GeoTapp"
+  },
+  "membri": [
+   {
+    "slug": "come-dimostrare-intervento-clienti-scettici",
+    "url": "/blog/2026/03/24/come-dimostrare-intervento-clienti-scettici/",
+    "titolo": "Smetti di perdere fatturato: prova il tuo work in 60 secondi"
+   },
+   {
+    "slug": "servizi-non-pagati-cause-aumento-2025",
+    "url": "/blog/2026/04/01/servizi-non-pagati-cause-aumento-2025/",
+    "titolo": "Servizi non pagati: perché aumentano le cause nel 2025"
+   },
+   {
+    "slug": "contestazioni-cliente-quanto-costano-come-ridurle-subito",
+    "url": "/blog/2026/04/16/contestazioni-cliente-quanto-costano-come-ridurle-subito/",
+    "titolo": "Contestazioni cliente: quanto ti costano davvero e come ridurle subito"
+   },
+   {
+    "slug": "appalti-pubblici-2026-rendicontazione-campo",
+    "url": "/blog/2026/04/22/appalti-pubblici-2026-rendicontazione-campo/",
+    "titolo": "Appalti pubblici 2026: nuovi requisiti di rendicontazione sul campo"
+   },
+   {
+    "slug": "come-provare-lavoro-eseguito-cliente",
+    "url": "/blog/2026/05/11/come-provare-lavoro-eseguito-cliente/",
+    "titolo": "Come provare al cliente che il lavoro è stato eseguito (e bloccare le contestazioni)"
+   },
+   {
+    "slug": "foto-prima-dopo-perse-prove-manuali-spariscono",
+    "url": "/blog/2026/05/13/foto-prima-dopo-perse-prove-manuali-spariscono/",
+    "titolo": "Foto prima/dopo perse: perché le prove manuali spariscono"
+   },
+   {
+    "slug": "foglio-excel-cancellato-prova-servizio-svanisce",
+    "url": "/blog/2026/05/22/foglio-excel-cancellato-prova-servizio-svanisce/",
+    "titolo": "Il foglio Excel cancellato: quando la prova del servizio svanisce"
+   },
+   {
+    "slug": "report-intervento-trasferte-non-falsificabile",
+    "url": "/blog/2026/05/22/report-intervento-trasferte-non-falsificabile/",
+    "titolo": "Report intervento trasferte non falsificabile: come documentare ogni servizio con valore legale"
+   },
+   {
+    "slug": "subappalto-responsabilita-operatore-tracciamento",
+    "url": "/blog/2026/05/27/subappalto-responsabilita-operatore-tracciamento/",
+    "titolo": "Subappalto e responsabilità: chi risponde se l’operatore non traccia"
+   },
+   {
+    "slug": "squadra-incompleta-cliente-perdi-fiducia-a-catena",
+    "url": "/blog/2026/05/27/squadra-incompleta-cliente-perdi-fiducia-a-catena/",
+    "titolo": "Squadra incompleta al cliente: come perdi la fiducia a catena"
+   },
+   {
+    "slug": "da-noi-non-risulta-prova-del-lavoro-sondaggio",
+    "url": "/blog/2026/06/14/da-noi-non-risulta-prova-del-lavoro-sondaggio/",
+    "titolo": "«Da noi non risulta»: il problema invisibile di chi lavora sul campo"
+   },
+   {
+    "slug": "report-fotografico-intervento-prova",
+    "url": "/blog/2026/06/25/report-fotografico-intervento-prova/",
+    "titolo": "Report fotografico dell’intervento: come una foto diventa una prova"
+   },
+   {
+    "slug": "committente-e-io-pago-cosa-paghi",
+    "url": "/blog/2026/07/21/committente-e-io-pago-cosa-paghi/",
+    "titolo": "E io pago… ma cosa stai pagando?"
+   },
+   {
+    "slug": "prova-del-lavoro-sul-campo",
+    "url": "/blog/2026/07/21/prova-del-lavoro-sul-campo/",
+    "titolo": "La prova del lavoro sul campo: cosa la rende davvero solida"
+   },
+   {
+    "slug": "perdite-invisibili-manifesto",
+    "url": "/blog/2026/07/21/perdite-invisibili-manifesto/",
+    "titolo": "Se credi che stai perdendo solo tempo, ti sbagli…"
+   },
+   {
+    "slug": "fattura-non-prova-esecuzione-lavori-contestazioni-2026",
+    "url": "/blog/2026/08/12/fattura-non-prova-esecuzione-lavori-contestazioni-2026/",
+    "titolo": "La fattura non prova che hai lavorato: cosa serve davvero"
+   }
+  ]
+ },
+ {
+  "tema": "prodotto",
+  "pilastro": {
+   "url": "/it/cos-e-geotapp/",
+   "titolo": "Cos'è GeoTapp: il software per dimostrare il lavoro sul campo"
+  },
+  "membri": [
+   {
+    "slug": "gestire-le-ore-del-personale-in-esterno-senza-litigi-perche-e-nato-geotapp",
+    "url": "/blog/2026/01/21/gestire-le-ore-del-personale-in-esterno-senza-litigi-perche-e-nato-geotapp/",
+    "titolo": "Le ore non tornano? Ecco come GeoTapp risolve"
+   },
+   {
+    "slug": "geotapp-flow-timetracker-consolle-titolare-pmi",
+    "url": "/blog/2026/01/22/geotapp-flow-timetracker-consolle-titolare-pmi/",
+    "titolo": "Consolle GeoTapp: addio fogli sparsi e caos quotidiano"
+   },
+   {
+    "slug": "che-cose-geotapp-in-parole-semplici",
+    "url": "/blog/2026/01/23/che-cose-geotapp-in-parole-semplici/",
+    "titolo": "Trasforma il caos del campo con GeoTapp"
+   },
+   {
+    "slug": "perche-geotapp-timetracker-e-diverso-da-un-semplice-timbratore",
+    "url": "/blog/2026/01/27/perche-geotapp-timetracker-e-diverso-da-un-semplice-timbratore/",
+    "titolo": "GeoTapp-TimeTracker: il vero controllo della forza lavoro"
+   },
+   {
+    "slug": "chi-e-il-cliente-ideale-di-geotapp",
+    "url": "/blog/2026/01/29/chi-e-il-cliente-ideale-di-geotapp/",
+    "titolo": "Il cliente ideale di GeoTapp esiste (e probabilmente sei tu)"
+   },
+   {
+    "slug": "la-fine-dellera-analogica-perche-lerp-tradizionale-sta-fallendo-sul-campo-e-come-geotapp-ridefinisce-il-destino-delle-aziende-dinamiche",
+    "url": "/blog/2026/02/03/la-fine-dellera-analogica-perche-lerp-tradizionale-sta-fallendo-sul-campo-e-come-geotapp-ridefinisce-il-destino-delle-aziende-dinamiche/",
+    "titolo": "ERP in campo? Non con l’approccio tradizionale"
+   },
+   {
+    "slug": "tempo-sprecato-in-azienda-come-geotapp-timetracker-rivela-inefficienze-nascoste-da-migliaia-di-euro-al-mese",
+    "url": "/blog/2026/03/11/tempo-sprecato-in-azienda-come-geotapp-timetracker-rivela-inefficienze-nascoste-da-migliaia-di-euro-al-mese/",
+    "titolo": "Come Recuperare Migliaia di Euro dai Tempi Sprecati in Azienda"
+   },
+   {
+    "slug": "geotapp-ecosystem-2026-la-tua-tutela-totale-immaginala-ora-e-rendila-reale",
+    "url": "/blog/2026/03/13/geotapp-ecosystem-2026-la-tua-tutela-totale-immaginala-ora-e-rendila-reale/",
+    "titolo": "Gestisci il Team sul Campo: GPS e Controllo Totale"
+   },
+   {
+    "slug": "geotapp-timetracker-google-play-app-store",
+    "url": "/blog/2026/04/18/geotapp-timetracker-google-play-app-store/",
+    "titolo": "GeoTapp TimeTracker è ora disponibile su Google Play e App Store"
+   },
+   {
+    "slug": "aggiornamento-maggio-2026-flow-commesse-progetti",
+    "url": "/blog/2026/05/11/aggiornamento-maggio-2026-flow-commesse-progetti/",
+    "titolo": "Aggiornamento maggio: il weekend in cui Flow ha cambiato pelle"
+   },
+   {
+    "slug": "fatture-in-cloud-geotapp-flow-integrazione-2026",
+    "url": "/blog/2026/05/25/fatture-in-cloud-geotapp-flow-integrazione-2026/",
+    "titolo": "Fatture in Cloud + GeoTapp Flow: chiudi rapportino, parte fattura"
+   },
+   {
+    "slug": "novita-geotapp-estate-2026",
+    "url": "/blog/2026/08/31/novita-geotapp-estate-2026/",
+    "titolo": "Le novità GeoTapp di questa estate: più prove, più tutele"
+   },
+   {
+    "slug": "strumenti-di-settore-geotapp-novita",
+    "url": "/blog/2026/11/17/strumenti-di-settore-geotapp-novita/",
+    "titolo": "15 strumenti di settore in GeoTapp, uno per ogni mestiere"
+   }
+  ]
+ }
+]

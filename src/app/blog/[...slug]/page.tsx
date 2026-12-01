@@ -22,6 +22,7 @@ import { sanitizeWpHtml } from '@/lib/sanitize-wp';
 import { tagliaAParola } from '@/lib/taglia-testo';
 import { blogFaqJsonLd, extractBlogFaq } from '@/lib/blog-faq';
 import { aggiornaElencoWebp, wpImmagine } from '@/lib/wp-webp';
+import { inserisciLinkTema, risolviLinkReindirizzati, slugCorrelati } from '@/lib/blog-temi';
 
 export const dynamic = 'force-dynamic';
 
@@ -228,8 +229,21 @@ function mapRelatedPost(p: any): RelatedPost {
   };
 }
 
-async function fetchAllRelated(postId: number, locale: string): Promise<{ related: RelatedPost[]; more: RelatedPost[] }> {
+async function fetchAllRelated(postId: number, locale: string, path: string): Promise<{ related: RelatedPost[]; more: RelatedPost[] }> {
   try {
+    // Prima i post dello stesso tema (src/lib/blog-temi.ts, 01/12/2026): fino a oggi i
+    // correlati erano i sei piu' recenti della lingua, qualunque fosse l'argomento.
+    const delTema = slugCorrelati(path);
+    let stessoTema: any[] = [];
+    if (delTema.length > 0) {
+      const r = await wpFetch(
+        `${WP}/wp-json/wp/v2/posts/?slug=${delTema.map(encodeURIComponent).join(',')}&per_page=${delTema.length}&_embed=wp:featuredmedia&_fields=id,slug,title,excerpt,date,link,class_list,_links,_embedded`,
+      );
+      if (r.ok) {
+        const trovati: any[] = await r.json();
+        stessoTema = delTema.map((sl) => trovati.find((p) => p.slug === sl)).filter(Boolean);
+      }
+    }
     // Polylang's lang= REST param does NOT filter (verified), so we fetch a wide
     // window and filter by locale client-side. class_list carries the language-suffixed
     // category used for detection; _fields keeps the payload light despite per_page=100
@@ -240,7 +254,8 @@ async function fetchAllRelated(postId: number, locale: string): Promise<{ relate
     if (!res.ok) return { related: [], more: [] };
     const posts: any[] = await res.json();
     // Only ever show same-language posts. Never fall back to the mixed-language pool.
-    const pool = posts.filter((p: any) => detectPostLocale(p) === locale);
+    const visti = new Set(stessoTema.map((p) => p.id));
+    const pool = [...stessoTema, ...posts.filter((p: any) => detectPostLocale(p) === locale && !visti.has(p.id))];
     const related = pool.slice(0, 3).map(mapRelatedPost);
     const more = pool.slice(3, 6).map(mapRelatedPost);
     return { related, more };
@@ -384,7 +399,7 @@ export default async function BlogArticlePage({ params }: Props) {
   const canonicalUrl = `https://geotapp.com${canonicalPath}`;
 
   const [{ related: relatedPosts, more: morePosts }, comments] = await Promise.all([
-    fetchAllRelated(post.id, locale),
+    fetchAllRelated(post.id, locale, canonicalPath),
     fetchComments(post.id),
   ]);
 
@@ -476,7 +491,7 @@ export default async function BlogArticlePage({ params }: Props) {
           <div className="lay">
             <ArticleSidebar headings={headings} locale={locale} categories={categories} title={title} />
             <ArticleContent
-              html={contentWithIds}
+              html={inserisciLinkTema(risolviLinkReindirizzati(contentWithIds, canonicalPath), canonicalPath)}
               locale={locale}
               leadMagnet={
                 ARTICLE_LEAD_MAGNETS[articleSlug]

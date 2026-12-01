@@ -1,6 +1,7 @@
 
 
 import { NextResponse } from 'next/server';
+import { eReindirizzato } from '@/lib/blog-redirect';
 import type { NextRequest } from 'next/server';
 import { LOCALE_COOKIE_NAME, SUPPORTED_LOCALES, PUBLISHED_LOCALES, isSuspendedLocale, hasBlogArticles } from '@/lib/i18n/config';
 import type { AppLocale } from '@/lib/i18n/config';
@@ -571,6 +572,8 @@ async function buildFullSitemap(): Promise<string> {
       if (isDepublishedBlogTestUrl(url)) continue;
       // Articoli in una lingua sospesa: restano su WordPress, fuori dalla sitemap.
       if ((row.gtmsa_lang && isSuspendedLocale(row.gtmsa_lang)) || isSuspendedBlogPath(url)) continue;
+      // Post gia' reindirizzati (pulizie 20/11, bonus 01/12): restano su WordPress, fuori dalla sitemap.
+      if (eReindirizzato(url)) continue;
       if (seen.has(url)) continue;
       seen.add(url);
       const lastmod = (row.modified as string).split('T')[0];
@@ -1254,7 +1257,7 @@ export async function middleware(req: NextRequest) {
         // Anche gli articoli delle lingue sospese (russo dall'11/11/2026): fanno 302 verso
         // l'inglese, e una sitemap non deve elencare redirect.
         body = body.replace(/<url>\s*<loc>([^<]+)<\/loc>[\s\S]*?<\/url>\s*/g, (blocco, loc: string) =>
-          fuori.has(loc.trim()) || isSuspendedBlogPath(loc.trim()) ? '' : blocco,
+          fuori.has(loc.trim()) || isSuspendedBlogPath(loc.trim()) || eReindirizzato(loc.trim()) ? '' : blocco,
         );
       }
       if (isHtml && THEME_PAGES.some((p) => pathname === `/blog/${p}/` || pathname === `/blog/${p}`)) {
