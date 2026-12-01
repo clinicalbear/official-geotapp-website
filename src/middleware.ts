@@ -930,11 +930,23 @@ export async function middleware(req: NextRequest) {
     pathname === '/llms.txt' ||
     pathname === '/llms.txt/' ||
     pathname === '/llms-full.txt' ||
-    pathname === '/llms-full.txt/' ||
-    // security.txt (RFC 9116, audit SEO 01/12/2026): file statico in public/.well-known/.
-    pathname === '/.well-known/security.txt'
+    pathname === '/llms-full.txt/'
   ) {
     return NextResponse.next();
+  }
+
+  // security.txt (RFC 9116, audit SEO 01/12/2026). Servito da qui e non da public/:
+  // OpenNext non copia negli asset le cartelle che iniziano col punto (.well-known),
+  // e il file statico rispondeva 404. Contatto = quello dell'informativa privacy.
+  if (pathname === '/.well-known/security.txt' || pathname === '/security.txt') {
+    return new NextResponse(
+      'Contact: mailto:security@geotapp.com\n' +
+        'Expires: 2027-12-01T00:00:00.000Z\n' +
+        'Preferred-Languages: it, en\n' +
+        'Canonical: https://geotapp.com/.well-known/security.txt\n' +
+        'Policy: https://geotapp.com/en/privacy/\n',
+      { status: 200, headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=86400' } },
+    );
   }
 
   // 0b2. Download pages are intentionally de-published:
