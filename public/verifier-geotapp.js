@@ -5082,17 +5082,23 @@ var GeoTappVerifier = (() => {
       const rawMeta = rawEvent;
       const meta = Array.isArray(rawMeta.photosMeta) ? rawMeta.photosMeta : Array.isArray(rawMeta.metadata?.["photoFiles"]) ? rawMeta.metadata["photoFiles"] : [];
       if (!meta.length) continue;
+      const proofIdGrezzo = String(
+        rawMeta.metadata?.["proofId"] ?? rawEvent.eventId ?? ""
+      );
       for (let i = 0; i < meta.length; i++) {
         const pm = meta[i];
         photos.push({
-          proofId: String(rawEvent.eventId ?? ""),
+          proofId: proofIdGrezzo,
           proofTimestamp: normalizeTimestamp(String(rawEvent.timestamp ?? "")),
           photoOrder: i + 1,
           photoId: String(pm["photoId"] ?? ""),
           storagePath: String(pm["storagePath"] ?? ""),
           sourceUrl: String(pm["photoUrl"] ?? pm["sourceUrl"] ?? ""),
           fileSha256: String(pm["fileSha256"] ?? "").toLowerCase(),
-          missingFile: pm["missingFile"] === true
+          missingFile: pm["missingFile"] === true,
+          sessionId: typeof pm["sessionId"] === "string" ? pm["sessionId"].trim() : "",
+          sessionGpsDistanceMeters: distanzaInMetri(pm["sessionGpsDistanceMeters"]),
+          eventId: String(rawEvent.eventId ?? "")
         });
       }
     }
@@ -5119,6 +5125,14 @@ var GeoTappVerifier = (() => {
       photosBundleHashExpected,
       summary
     };
+  }
+  function distanzaInMetri(value) {
+    if (typeof value === "number") return Number.isFinite(value) ? Math.round(value) : null;
+    if (typeof value === "string" && value.trim() !== "") {
+      const n = Number(value.trim());
+      return Number.isFinite(n) ? Math.round(n) : null;
+    }
+    return null;
   }
 
   // src/checkers/zip-structure.ts
@@ -5265,6 +5279,24 @@ var GeoTappVerifier = (() => {
   }
 
   // src/checkers/photos-bundle-hash.ts
+  var FORME = [
+    { withSessionBinding: true, proofIdFrom: "proofId" },
+    { withSessionBinding: false, proofIdFrom: "proofId" },
+    { withSessionBinding: false, proofIdFrom: "eventId" },
+    { withSessionBinding: true, proofIdFrom: "eventId" }
+  ];
+  function resolvePhotosBundleHash(ctx) {
+    const expected = ctx.photosBundleHashExpected;
+    const corrente = computePhotosBundleHash(ctx.photos, FORME[0]);
+    if (!expected || corrente === expected) {
+      return { hash: corrente, matched: !!expected, form: FORME[0] };
+    }
+    for (const form of FORME.slice(1)) {
+      const hash = computePhotosBundleHash(ctx.photos, form);
+      if (hash === expected) return { hash, matched: true, form };
+    }
+    return { hash: corrente, matched: false, form: FORME[0] };
+  }
   function checkPhotosBundleHash(ctx) {
     if (!ctx.photosBundleHashExpected) {
       return {
@@ -5274,21 +5306,29 @@ var GeoTappVerifier = (() => {
         errors: []
       };
     }
-    const computed = computePhotosBundleHash(ctx.photos);
-    if (computed !== ctx.photosBundleHashExpected) {
+    const resolved = resolvePhotosBundleHash(ctx);
+    if (!resolved.matched) {
       return {
         ok: false,
         errors: [
-          `photosBundleHash mismatch: computed="${computed.slice(0, 16)}\u2026" expected="${ctx.photosBundleHashExpected.slice(0, 16)}\u2026"`
+          `photosBundleHash mismatch: computed="${resolved.hash.slice(0, 16)}\u2026" expected="${ctx.photosBundleHashExpected.slice(0, 16)}\u2026"`
         ],
         warnings: [],
-        details: { computed, expected: ctx.photosBundleHashExpected }
+        details: { computed: resolved.hash, expected: ctx.photosBundleHashExpected }
       };
     }
-    return { ok: true, errors: [], warnings: [], details: { computed } };
+    return {
+      ok: true,
+      errors: [],
+      warnings: [],
+      details: { computed: resolved.hash, form: resolved.form }
+    };
   }
-  function computePhotosBundleHash(photos) {
+  function computePhotosBundleHash(photos, opts = {}) {
+    const withSessionBinding = opts.withSessionBinding !== false;
+    const usaEventId = opts.proofIdFrom === "eventId";
     const digestInput = photos.map((p) => {
+      const proofId = usaEventId ? p.eventId : p.proofId;
       let fingerprint;
       let fingerprintType;
       if (p.fileSha256 && p.fileSha256.length > 0) {
@@ -5298,7 +5338,7 @@ var GeoTappVerifier = (() => {
         fingerprint = sha256Hex(
           canonicalJson({
             legacy: true,
-            proofId: p.proofId,
+            proofId,
             proofTimestamp: p.proofTimestamp,
             photoOrder: p.photoOrder,
             photoId: p.photoId,
@@ -5309,13 +5349,17 @@ var GeoTappVerifier = (() => {
         fingerprintType = "legacy";
       }
       return {
-        proofId: p.proofId,
+        proofId,
         proofTimestamp: p.proofTimestamp,
         photoOrder: p.photoOrder,
         photoId: p.photoId,
         fingerprint,
         fingerprintType,
-        missingFile: p.missingFile
+        missingFile: p.missingFile,
+        ...withSessionBinding ? {
+          sessionId: p.sessionId ?? "",
+          sessionGpsDistanceMeters: p.sessionGpsDistanceMeters ?? null
+        } : {}
       };
     });
     digestInput.sort((a, b) => {
@@ -5339,7 +5383,7 @@ var GeoTappVerifier = (() => {
       return { ok: true, skipped: true, warnings: ["reportRootHash absent in metadata (legacy report)"], errors: [] };
     }
     const timelineHash = computeTimelineHash(ctx.timelineEvents);
-    const photosBundleHash = computePhotosBundleHash(ctx.photos);
+    const photosBundleHash = resolvePhotosBundleHash(ctx).hash;
     const archiveProjectRootHash = reportMeta.archiveProjectRootHash ?? null;
     const payload = {
       historyHash: ctx.historyHash,
@@ -5549,6 +5593,74 @@ var GeoTappVerifier = (() => {
     }
   }
 
+  // src/checkers/handover-files.ts
+  var MARCATORE = /\[consegna-sha256:([0-9a-f]{64})\]/;
+  var PREFISSO = "consegne/";
+  function computeHandoverBundleHash(files) {
+    const ordinati = [...files].sort((a, b) => a.path < b.path ? -1 : a.path > b.path ? 1 : 0).map((f) => ({ path: f.path, sha256: f.sha256.toLowerCase() }));
+    return sha256Hex(canonicalJson(ordinati));
+  }
+  function checkHandoverFiles(ctx) {
+    const eventi = ctx.artifact.historyJson.events.filter((e) => e.type === "handover");
+    const presenti = ctx.artifact.handoverFiles ?? /* @__PURE__ */ new Map();
+    if (eventi.length === 0 && presenti.size === 0) {
+      return { ok: true, skipped: true, warnings: [], errors: [] };
+    }
+    const errors = [];
+    const warnings = [];
+    const dichiarati = /* @__PURE__ */ new Set();
+    let verificati = 0;
+    for (const e of eventi) {
+      const id = String(e.metadata?.["handoverId"] ?? e.eventId);
+      const grezzo = e.metadata?.["handoverFiles"];
+      const file = Array.isArray(grezzo) ? grezzo.map((f) => ({
+        path: String(f["path"] ?? ""),
+        sha256: String(f["sha256"] ?? "").toLowerCase()
+      })) : [];
+      if (file.length === 0) {
+        errors.push(`Consegna ${id}: elenco dei file assente nella voce della catena`);
+        continue;
+      }
+      const marcatore = MARCATORE.exec(String(e.description ?? ""));
+      if (!marcatore) {
+        errors.push(`Consegna ${id}: impronta dei file assente nella descrizione firmata`);
+      } else if (marcatore[1] !== computeHandoverBundleHash(file)) {
+        errors.push(`Consegna ${id}: l'elenco dei file non coincide con l'impronta firmata nella catena`);
+      }
+      for (const f of file) {
+        dichiarati.add(f.path);
+        if (!f.path.startsWith(PREFISSO) || f.path.includes("..")) {
+          errors.push(`Consegna ${id}: percorso non ammesso ${f.path}`);
+          continue;
+        }
+        const byte = presenti.get(f.path);
+        if (!byte) {
+          errors.push(`Consegna ${id}: file mancante nel pacchetto (${f.path})`);
+          continue;
+        }
+        const calcolato = sha256HexBytes(byte);
+        if (calcolato !== f.sha256) {
+          errors.push(
+            `Consegna ${id}: impronta diversa per ${f.path} (calcolata ${calcolato.slice(0, 8)}\u2026, dichiarata ${f.sha256.slice(0, 8)}\u2026)`
+          );
+        } else {
+          verificati++;
+        }
+      }
+    }
+    for (const nome of presenti.keys()) {
+      if (!dichiarati.has(nome)) {
+        warnings.push(`File ${nome} nel pacchetto ma non dichiarato da nessuna consegna`);
+      }
+    }
+    return {
+      ok: errors.length === 0,
+      errors,
+      warnings,
+      details: { handovers: eventi.length, filesVerified: verificati }
+    };
+  }
+
   // src/checkers/server-timestamp.ts
   function checkServerTimestamp(ctx) {
     const events = ctx.artifact.historyJson.events;
@@ -5612,7 +5724,8 @@ LNmrFIBX8cXgPYWilkbIuy0+s+8Kts7r20MPs8ZhOnJjE2AKpVTgykv45Q==
 
   // src/classifier.ts
   function classifyStatus(checks) {
-    const criticalFailed = !checks.eventHashChain.ok || !checks.timelineHash.ok || !checks.reportRootHash.ok || !checks.signatureVerification.ok && !checks.signatureVerification.skipped;
+    const criticalFailed = !checks.eventHashChain.ok || !checks.timelineHash.ok || !checks.reportRootHash.ok || !checks.signatureVerification.ok && !checks.signatureVerification.skipped || // Un file di consegna alterato o mancante e' una prova toccata, non un dettaglio.
+    checks.handoverFiles !== void 0 && !checks.handoverFiles.ok;
     if (criticalFailed) return "invalid";
     const hasNonCriticalFailures = !checks.photoFiles.ok || !checks.archiveSeal.ok && !checks.archiveSeal.skipped || checks.eventHashChain.warnings.length > 0 || checks.timelineHash.warnings.length > 0;
     return hasNonCriticalFailures ? "degraded" : "valid";
@@ -5620,6 +5733,7 @@ LNmrFIBX8cXgPYWilkbIuy0+s+8Kts7r20MPs8ZhOnJjE2AKpVTgykv45Q==
   function classifyIntegrityLevel(checks, storedLevel) {
     if (storedLevel === "legacy") return "legacy";
     if (!checks.eventHashChain.ok || !checks.reportRootHash.ok) return "invalid";
+    if (checks.handoverFiles !== void 0 && !checks.handoverFiles.ok) return "invalid";
     const sealOk = checks.archiveSeal.ok && !checks.archiveSeal.skipped;
     const photosOk = checks.photoFiles.ok;
     const signatureOk = checks.signatureVerification.ok && !checks.signatureVerification.skipped;
@@ -5641,6 +5755,7 @@ LNmrFIBX8cXgPYWilkbIuy0+s+8Kts7r20MPs8ZhOnJjE2AKpVTgykv45Q==
     const photosBundleHash = checkPhotosBundleHash(ctx);
     const reportRootHash = checkReportRootHash(ctx);
     const photoFiles = checkPhotoFiles(ctx);
+    const handoverFiles = checkHandoverFiles(ctx);
     const archiveSeal = checkArchiveSeal(ctx);
     const sealJson = artifact.sealJson ?? null;
     const pubKeyPem = getPublicKeyForSeal(sealJson?.keyId) ?? "";
@@ -5662,7 +5777,8 @@ LNmrFIBX8cXgPYWilkbIuy0+s+8Kts7r20MPs8ZhOnJjE2AKpVTgykv45Q==
       reportRootHash,
       archiveSeal,
       signatureVerification,
-      serverTimestamp: checkServerTimestamp(ctx)
+      serverTimestamp: checkServerTimestamp(ctx),
+      handoverFiles
     };
     const status = classifyStatus(checks);
     const storedLevel = artifact.reportMeta?.integrityLevel;
@@ -5670,7 +5786,7 @@ LNmrFIBX8cXgPYWilkbIuy0+s+8Kts7r20MPs8ZhOnJjE2AKpVTgykv45Q==
     const allWarnings = Object.values(checks).flatMap((c) => c.warnings ?? []);
     const allErrors = Object.values(checks).flatMap((c) => c.errors ?? []);
     const missingPhotos = photoFiles.details?.["missing"] ?? 0;
-    const hashMismatches = (eventHashChain.details?.["failedCount"] ?? 0) + (photoFiles.errors?.length ?? 0);
+    const hashMismatches = (eventHashChain.details?.["failedCount"] ?? 0) + (photoFiles.errors?.length ?? 0) + (handoverFiles.errors?.length ?? 0);
     const sigStatusRaw = signatureVerification.details?.["signatureStatus"];
     const signatureStatus = sigStatusRaw === "verified" ? "verified" : sigStatusRaw === "invalid" ? "invalid" : "absent";
     const sealStatus = sealJson !== null ? sealJson.signature ? "sealed" : "hash-only" : "absent";
@@ -5740,6 +5856,12 @@ LNmrFIBX8cXgPYWilkbIuy0+s+8Kts7r20MPs8ZhOnJjE2AKpVTgykv45Q==
         }
       })
     );
+    const handoverFiles = /* @__PURE__ */ new Map();
+    await Promise.all(
+      Object.entries(zip.files).filter(([p, f]) => p.startsWith("consegne/") && !f.dir).map(async ([p, file]) => {
+        handoverFiles.set(p, new Uint8Array(await file.async("arraybuffer")));
+      })
+    );
     let sealJson = null;
     const sealFile = zip.file("metadata/seal.json");
     if (sealFile) {
@@ -5749,7 +5871,7 @@ LNmrFIBX8cXgPYWilkbIuy0+s+8Kts7r20MPs8ZhOnJjE2AKpVTgykv45Q==
       } catch {
       }
     }
-    return { historyJson, reportMeta, sealJson, historyJsonBytes, photoFiles };
+    return { historyJson, reportMeta, sealJson, historyJsonBytes, photoFiles, handoverFiles };
   }
 
   // src/browser/entry.ts

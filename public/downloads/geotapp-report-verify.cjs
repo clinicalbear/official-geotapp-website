@@ -12973,7 +12973,10 @@ function buildContext(artifact) {
         storagePath: String(pm["storagePath"] ?? ""),
         sourceUrl: String(pm["photoUrl"] ?? pm["sourceUrl"] ?? ""),
         fileSha256: String(pm["fileSha256"] ?? "").toLowerCase(),
-        missingFile: pm["missingFile"] === true
+        missingFile: pm["missingFile"] === true,
+        sessionId: typeof pm["sessionId"] === "string" ? pm["sessionId"].trim() : "",
+        sessionGpsDistanceMeters: distanzaInMetri(pm["sessionGpsDistanceMeters"]),
+        eventId: String(rawEvent.eventId ?? "")
       });
     }
   }
@@ -13000,6 +13003,14 @@ function buildContext(artifact) {
     photosBundleHashExpected,
     summary
   };
+}
+function distanzaInMetri(value) {
+  if (typeof value === "number") return Number.isFinite(value) ? Math.round(value) : null;
+  if (typeof value === "string" && value.trim() !== "") {
+    const n = Number(value.trim());
+    return Number.isFinite(n) ? Math.round(n) : null;
+  }
+  return null;
 }
 
 // src/checkers/zip-structure.ts
@@ -13146,6 +13157,24 @@ function computeTimelineHash(events) {
 }
 
 // src/checkers/photos-bundle-hash.ts
+var FORME = [
+  { withSessionBinding: true, proofIdFrom: "proofId" },
+  { withSessionBinding: false, proofIdFrom: "proofId" },
+  { withSessionBinding: false, proofIdFrom: "eventId" },
+  { withSessionBinding: true, proofIdFrom: "eventId" }
+];
+function resolvePhotosBundleHash(ctx) {
+  const expected = ctx.photosBundleHashExpected;
+  const corrente = computePhotosBundleHash(ctx.photos, FORME[0]);
+  if (!expected || corrente === expected) {
+    return { hash: corrente, matched: !!expected, form: FORME[0] };
+  }
+  for (const form of FORME.slice(1)) {
+    const hash = computePhotosBundleHash(ctx.photos, form);
+    if (hash === expected) return { hash, matched: true, form };
+  }
+  return { hash: corrente, matched: false, form: FORME[0] };
+}
 function checkPhotosBundleHash(ctx) {
   if (!ctx.photosBundleHashExpected) {
     return {
@@ -13155,21 +13184,29 @@ function checkPhotosBundleHash(ctx) {
       errors: []
     };
   }
-  const computed = computePhotosBundleHash(ctx.photos);
-  if (computed !== ctx.photosBundleHashExpected) {
+  const resolved = resolvePhotosBundleHash(ctx);
+  if (!resolved.matched) {
     return {
       ok: false,
       errors: [
-        `photosBundleHash mismatch: computed="${computed.slice(0, 16)}\u2026" expected="${ctx.photosBundleHashExpected.slice(0, 16)}\u2026"`
+        `photosBundleHash mismatch: computed="${resolved.hash.slice(0, 16)}\u2026" expected="${ctx.photosBundleHashExpected.slice(0, 16)}\u2026"`
       ],
       warnings: [],
-      details: { computed, expected: ctx.photosBundleHashExpected }
+      details: { computed: resolved.hash, expected: ctx.photosBundleHashExpected }
     };
   }
-  return { ok: true, errors: [], warnings: [], details: { computed } };
+  return {
+    ok: true,
+    errors: [],
+    warnings: [],
+    details: { computed: resolved.hash, form: resolved.form }
+  };
 }
-function computePhotosBundleHash(photos) {
+function computePhotosBundleHash(photos, opts = {}) {
+  const withSessionBinding = opts.withSessionBinding !== false;
+  const usaEventId = opts.proofIdFrom === "eventId";
   const digestInput = photos.map((p) => {
+    const proofId = usaEventId ? p.eventId : p.proofId;
     let fingerprint;
     let fingerprintType;
     if (p.fileSha256 && p.fileSha256.length > 0) {
@@ -13179,7 +13216,7 @@ function computePhotosBundleHash(photos) {
       fingerprint = sha256Hex(
         canonicalJson({
           legacy: true,
-          proofId: p.proofId,
+          proofId,
           proofTimestamp: p.proofTimestamp,
           photoOrder: p.photoOrder,
           photoId: p.photoId,
@@ -13190,13 +13227,17 @@ function computePhotosBundleHash(photos) {
       fingerprintType = "legacy";
     }
     return {
-      proofId: p.proofId,
+      proofId,
       proofTimestamp: p.proofTimestamp,
       photoOrder: p.photoOrder,
       photoId: p.photoId,
       fingerprint,
       fingerprintType,
-      missingFile: p.missingFile
+      missingFile: p.missingFile,
+      ...withSessionBinding ? {
+        sessionId: p.sessionId ?? "",
+        sessionGpsDistanceMeters: p.sessionGpsDistanceMeters ?? null
+      } : {}
     };
   });
   digestInput.sort((a, b) => {
@@ -13220,7 +13261,7 @@ function checkReportRootHash(ctx) {
     return { ok: true, skipped: true, warnings: ["reportRootHash absent in metadata (legacy report)"], errors: [] };
   }
   const timelineHash = computeTimelineHash(ctx.timelineEvents);
-  const photosBundleHash = computePhotosBundleHash(ctx.photos);
+  const photosBundleHash = resolvePhotosBundleHash(ctx).hash;
   const archiveProjectRootHash = reportMeta.archiveProjectRootHash ?? null;
   const payload = {
     historyHash: ctx.historyHash,

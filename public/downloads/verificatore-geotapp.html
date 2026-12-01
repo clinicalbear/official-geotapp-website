@@ -5202,7 +5202,10 @@ var GeoTappVerifier = (() => {
           storagePath: String(pm["storagePath"] ?? ""),
           sourceUrl: String(pm["photoUrl"] ?? pm["sourceUrl"] ?? ""),
           fileSha256: String(pm["fileSha256"] ?? "").toLowerCase(),
-          missingFile: pm["missingFile"] === true
+          missingFile: pm["missingFile"] === true,
+          sessionId: typeof pm["sessionId"] === "string" ? pm["sessionId"].trim() : "",
+          sessionGpsDistanceMeters: distanzaInMetri(pm["sessionGpsDistanceMeters"]),
+          eventId: String(rawEvent.eventId ?? "")
         });
       }
     }
@@ -5229,6 +5232,14 @@ var GeoTappVerifier = (() => {
       photosBundleHashExpected,
       summary
     };
+  }
+  function distanzaInMetri(value) {
+    if (typeof value === "number") return Number.isFinite(value) ? Math.round(value) : null;
+    if (typeof value === "string" && value.trim() !== "") {
+      const n = Number(value.trim());
+      return Number.isFinite(n) ? Math.round(n) : null;
+    }
+    return null;
   }
 
   // src/checkers/zip-structure.ts
@@ -5375,6 +5386,24 @@ var GeoTappVerifier = (() => {
   }
 
   // src/checkers/photos-bundle-hash.ts
+  var FORME = [
+    { withSessionBinding: true, proofIdFrom: "proofId" },
+    { withSessionBinding: false, proofIdFrom: "proofId" },
+    { withSessionBinding: false, proofIdFrom: "eventId" },
+    { withSessionBinding: true, proofIdFrom: "eventId" }
+  ];
+  function resolvePhotosBundleHash(ctx) {
+    const expected = ctx.photosBundleHashExpected;
+    const corrente = computePhotosBundleHash(ctx.photos, FORME[0]);
+    if (!expected || corrente === expected) {
+      return { hash: corrente, matched: !!expected, form: FORME[0] };
+    }
+    for (const form of FORME.slice(1)) {
+      const hash = computePhotosBundleHash(ctx.photos, form);
+      if (hash === expected) return { hash, matched: true, form };
+    }
+    return { hash: corrente, matched: false, form: FORME[0] };
+  }
   function checkPhotosBundleHash(ctx) {
     if (!ctx.photosBundleHashExpected) {
       return {
@@ -5384,21 +5413,29 @@ var GeoTappVerifier = (() => {
         errors: []
       };
     }
-    const computed = computePhotosBundleHash(ctx.photos);
-    if (computed !== ctx.photosBundleHashExpected) {
+    const resolved = resolvePhotosBundleHash(ctx);
+    if (!resolved.matched) {
       return {
         ok: false,
         errors: [
-          `photosBundleHash mismatch: computed="${computed.slice(0, 16)}\u2026" expected="${ctx.photosBundleHashExpected.slice(0, 16)}\u2026"`
+          `photosBundleHash mismatch: computed="${resolved.hash.slice(0, 16)}\u2026" expected="${ctx.photosBundleHashExpected.slice(0, 16)}\u2026"`
         ],
         warnings: [],
-        details: { computed, expected: ctx.photosBundleHashExpected }
+        details: { computed: resolved.hash, expected: ctx.photosBundleHashExpected }
       };
     }
-    return { ok: true, errors: [], warnings: [], details: { computed } };
+    return {
+      ok: true,
+      errors: [],
+      warnings: [],
+      details: { computed: resolved.hash, form: resolved.form }
+    };
   }
-  function computePhotosBundleHash(photos) {
+  function computePhotosBundleHash(photos, opts = {}) {
+    const withSessionBinding = opts.withSessionBinding !== false;
+    const usaEventId = opts.proofIdFrom === "eventId";
     const digestInput = photos.map((p) => {
+      const proofId = usaEventId ? p.eventId : p.proofId;
       let fingerprint;
       let fingerprintType;
       if (p.fileSha256 && p.fileSha256.length > 0) {
@@ -5408,7 +5445,7 @@ var GeoTappVerifier = (() => {
         fingerprint = sha256Hex(
           canonicalJson({
             legacy: true,
-            proofId: p.proofId,
+            proofId,
             proofTimestamp: p.proofTimestamp,
             photoOrder: p.photoOrder,
             photoId: p.photoId,
@@ -5419,13 +5456,17 @@ var GeoTappVerifier = (() => {
         fingerprintType = "legacy";
       }
       return {
-        proofId: p.proofId,
+        proofId,
         proofTimestamp: p.proofTimestamp,
         photoOrder: p.photoOrder,
         photoId: p.photoId,
         fingerprint,
         fingerprintType,
-        missingFile: p.missingFile
+        missingFile: p.missingFile,
+        ...withSessionBinding ? {
+          sessionId: p.sessionId ?? "",
+          sessionGpsDistanceMeters: p.sessionGpsDistanceMeters ?? null
+        } : {}
       };
     });
     digestInput.sort((a, b) => {
@@ -5449,7 +5490,7 @@ var GeoTappVerifier = (() => {
       return { ok: true, skipped: true, warnings: ["reportRootHash absent in metadata (legacy report)"], errors: [] };
     }
     const timelineHash = computeTimelineHash(ctx.timelineEvents);
-    const photosBundleHash = computePhotosBundleHash(ctx.photos);
+    const photosBundleHash = resolvePhotosBundleHash(ctx).hash;
     const archiveProjectRootHash = reportMeta.archiveProjectRootHash ?? null;
     const payload = {
       historyHash: ctx.historyHash,
@@ -5950,7 +5991,7 @@ LNmrFIBX8cXgPYWilkbIuy0+s+8Kts7r20MPs8ZhOnJjE2AKpVTgykv45Q==
 </script>
 <script>
 // ---------------------------------------------------------------------------
-// Testi. Le stesse undici lingue dei rapporti: chi riceve un documento deve
+// Testi. Le stesse dodici lingue dei rapporti (undici piu' il greco): chi riceve un documento deve
 // poterlo controllare nella propria, altrimenti la verifica resta un gesto di
 // fiducia verso chi gliel'ha mandato.
 // ---------------------------------------------------------------------------
@@ -6271,6 +6312,34 @@ const T = {
     nonZip: 'Файл должен быть полученным пакетом .zip.',
     rotto: 'Не удалось прочитать пакет',
     nota: '<b>Что проверяется.</b> Отпечаток каждого события и его связь с предыдущим, отпечаток всей хронологии, отпечаток набора фото, общий отпечаток отчёта, реальные байты каждого изображения и наконец завершающая печать с подписью ECDSA P-256. Открытый ключ находится внутри этого файла: проверка останется возможной и через много лет, даже если GeoTapp больше не будет.'
+  },
+  el: {
+    nome: 'Ελληνικά',
+    // A47: i tre stati della prova, le stesse parole del
+    // rapportino PDF e di Flow.
+    stRegistrato: 'Καταγεγραμμένο', stSigillato: 'Σφραγισμένο', stFallita: 'Η επαλήθευση απέτυχε',
+    titolo: 'Επαλήθευση αναφοράς GeoTapp',
+    intro: 'Άνοιξε το πακέτο που έλαβες και αυτό το πρόγραμμα υπολογίζει ξανά το αποτύπωμα κάθε συμβάντος και κάθε φωτογραφίας και ελέγχει την ηλεκτρονική υπογραφή. Δεν χρειάζεται να εγκαταστήσεις τίποτα ούτε να έχεις ίντερνετ: το αρχείο δεν φεύγει από αυτόν τον υπολογιστή.',
+    trascina: 'Σύρε εδώ το πακέτο .zip',
+    oppure: 'ή πάτησε για να το διαλέξεις',
+    vai: 'Επαλήθευση εγγράφου',
+    corso: 'Επαλήθευση σε εξέλιξη…',
+    valid: 'Το έγγραφο είναι ακέραιο',
+    validSpiega: 'Όλα τα αποτυπώματα ταιριάζουν και η ηλεκτρονική υπογραφή είναι έγκυρη. Το πακέτο είναι το αρχικό: δεν έχει αλλάξει τίποτα.',
+    partial: 'Το έγγραφο είναι ακέραιο, χωρίς σφράγιση',
+    partialSpiega: 'Τα αποτυπώματα ταιριάζουν, αλλά το πακέτο δεν φέρει σφράγιση κλεισίματος. Τα δεδομένα δεν φαίνεται να έχουν αλλοιωθεί· λείπει η υπογραφή που πιστοποιεί το οριστικό κλείσιμο.',
+    legacy: 'Έγγραφο πριν από τα αποτυπώματα',
+    legacySpiega: 'Αυτή η αναφορά δημιουργήθηκε πριν από την εισαγωγή των αποτυπωμάτων. Διαβάζεται, αλλά δεν μπορεί να υπολογιστεί ξανά πλήρως.',
+    invalid: 'Το έγγραφο δεν είναι ακέραιο',
+    invalidSpiega: 'Κάτι δεν βγαίνει: μια διακοπή στην αλυσίδα ή ένα αποτύπωμα που δεν ταιριάζει. Το πακέτο δεν είναι πανομοιότυπο με αυτό που εκδόθηκε. Παρακάτω βλέπεις το ακριβές σημείο.',
+    firma: 'Ηλεκτρονική υπογραφή', sigillo: 'Σφράγιση', emesso: 'Εκδόθηκε από',
+    azienda: 'Εταιρεία', identificativo: 'Αναγνωριστικό', eventi: 'Συμβάντα και φωτογραφίες',
+    fVerified: 'επαληθεύτηκε', fInvalid: 'μη έγκυρη', fAbsent: 'λείπει',
+    sSealed: 'υπάρχει', sHash: 'μόνο αποτυπώματα', sAbsent: 'λείπει',
+    problemi: 'Τι δεν βγαίνει', avvisi: 'Καλό είναι να ξέρεις',
+    nonZip: 'Το αρχείο πρέπει να είναι το πακέτο .zip που έλαβες.',
+    rotto: 'Δεν μπόρεσα να διαβάσω το πακέτο',
+    nota: '<b>Τι ελέγχεται.</b> Το αποτύπωμα κάθε συμβάντος και ο σύνδεσμός του με το προηγούμενο, το αποτύπωμα ολόκληρης της χρονολογικής σειράς, το αποτύπωμα του συνόλου των φωτογραφιών, το συνολικό αποτύπωμα της αναφοράς, τα πραγματικά byte κάθε εικόνας του πακέτου και τέλος η σφράγιση κλεισίματος, με υπογραφή ECDSA P-256. Το δημόσιο κλειδί βρίσκεται μέσα σε αυτό το αρχείο: η επαλήθευση παραμένει εφικτή και σε πολλά χρόνια, ακόμη κι αν η GeoTapp δεν υπάρχει πια.'
   }
 };
 
@@ -6279,7 +6348,8 @@ const LINGUE = Object.keys(T);
 function linguaIniziale() {
   for (const l of (navigator.languages || [navigator.language || 'it'])) {
     const corta = String(l).slice(0, 2).toLowerCase();
-    const chiave = corta === 'no' ? 'nb' : corta;
+    // 'no' e 'nn' (norvegese) usano il testo bokmål; 'el' (greco) ha il suo.
+    const chiave = (corta === 'no' || corta === 'nn') ? 'nb' : corta;
     if (T[chiave]) return chiave;
   }
   return 'it';
