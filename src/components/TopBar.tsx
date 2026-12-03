@@ -22,11 +22,11 @@ export default function TopBar() {
             <span>info@geotapp.com</span>
           </a>
           <a
-            href="tel:+390212345678"
+            href="tel:+393520140978"
             className="flex items-center gap-2 hover:text-white transition"
           >
             <MdPhone className="text-geotapp-primary" />
-            <span>+39 02 123 456 78</span>
+            <span>+39 352 014 0978</span>
           </a>
         </div>
 
