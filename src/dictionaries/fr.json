@@ -608,6 +608,8 @@
     "channels_title": "Canaux directs",
     "email_label": "E-mail",
     "email_desc": "Pour vos questions, devis et demandes de support.",
+    "phone_label": "Téléphone",
+    "phone_desc": "Un assistant virtuel répond à toute heure, dans votre langue. Il note votre demande et nous vous rappelons.",
     "hq_label": "Où nous opérons",
     "hq_city": "100 % en ligne, clients en Italie et dans l'UE",
     "hq_note": "Pas de bureau ouvert au public : support et onboarding à distance.",

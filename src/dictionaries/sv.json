@@ -608,6 +608,8 @@
     "channels_title": "Direkta kanaler",
     "email_label": "E-post",
     "email_desc": "För information, offerter och support.",
+    "phone_label": "Telefon",
+    "phone_desc": "En virtuell assistent svarar dygnet runt och på ditt språk. Den antecknar ditt ärende och vi ringer upp dig.",
     "hq_label": "Var vi arbetar",
     "hq_city": "Helt online, kunder i Italien och EU",
     "hq_note": "Inget publikt kontor: support och onboarding på distans.",

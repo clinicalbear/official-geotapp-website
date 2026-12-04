@@ -245,6 +245,11 @@ export default function ContactPage() {
                   <p>{dict.email_desc}</p>
                 </li>
                 <li className="it">
+                  <p className="lb k">{dict.phone_label}</p>
+                  <b><a href="tel:+390305370348">+39 030 537 0348</a></b>
+                  <p>{dict.phone_desc}</p>
+                </li>
+                <li className="it">
                   <b>{dict.hours}</b>
                   <p>{dict.location_city}</p>
                 </li>

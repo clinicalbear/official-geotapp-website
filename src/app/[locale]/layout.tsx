@@ -397,6 +397,7 @@ export default async function LocaleLayout({ children, params }: Props) {
               contactPoint: {
                 '@type': 'ContactPoint',
                 email: 'info@geotapp.com',
+                telephone: '+39-030-537-0348',
                 contactType: 'customer support',
                 availableLanguage: [
                   'Italian', 'English', 'German', 'French', 'Spanish',

@@ -608,6 +608,8 @@
     "channels_title": "Direct channels",
     "email_label": "Email",
     "email_desc": "For information, quotes and support.",
+    "phone_label": "Phone",
+    "phone_desc": "A virtual assistant answers at any hour, in your language. It takes down your request and we call you back.",
     "hq_label": "Where we work",
     "hq_city": "100% online, customers across Italy and the EU",
     "hq_note": "No public office: remote support and onboarding.",
