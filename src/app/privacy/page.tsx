@@ -10,6 +10,6 @@ export default function PrivacyPage() {
     slug: 'privacy',
     locale: 'it',
     title: 'Informativa privacy',
-    subtitle: 'Versione 1.4 - 19 ottobre 2026',
+    subtitle: 'Versione 1.7 - 4 dicembre 2026',
   });
 }
