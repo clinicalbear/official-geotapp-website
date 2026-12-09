@@ -12,7 +12,7 @@ import IndiceSorveglianzaClient, {
 } from '@/components/risorse/IndiceSorveglianzaClient';
 import RisorsaAttribuzione from '@/components/risorse/RisorsaAttribuzione';
 import RisorsaFaq from '@/components/risorse/RisorsaFaq';
-import './l-page.css';
+import { ResPage, ResTop, ResSec } from '@/components/risorse/v8/ResKit';
 import RegionalNote from '@/components/RegionalNote';
 import { isRegionLocale, regionalToolBlock, regionalCountryBlock } from '@/content/regional-pages';
 import { applyRegionalMeta } from '@/content/regional-pages';
@@ -98,57 +98,31 @@ export default async function IndiceSorveglianzaPage({
     scheda: dict.scheda,
   };
 
-  const homeHref = `/${resolvedLocale}/`;
-
   return (
-    <div className="lp-l lp-risorsa-strumento">
-      {/* ── testata scura ── */}
-      <section className="ph">
-        <div className="crumb">
-          <div className="w">
-            <Link href={homeHref}>GeoTapp</Link> / {d.navbar.resources} / {dict.h1}
-          </div>
+    <ResPage locale={resolvedLocale}>
+      <ResTop locale={resolvedLocale} n={10} title={dict.h1} sum={dict.intro} />
+      {/* classifica: logica di ordinamento intatta, solo rivestita */}
+      <ResSec id="classifica">
+        <IndiceSorveglianzaClient rows={rows} labels={labels} />
+        <div className="ix-met">
+          <h3>{dict.metodologiaTitolo}</h3>
+          <p>{dict.metodologia}</p>
         </div>
-        <div className="w">
-          <p className="kk k"><s></s>{d.navbar.resources}</p>
-          <h1>{dict.h1}</h1>
-          <p className="lede">{dict.intro}</p>
-        </div>
-      </section>
-
-      {/* ── classifica: logica di ordinamento intatta, solo incorniciata ── */}
-      <section className="sec" id="classifica">
-        <div className="wn">
-          <IndiceSorveglianzaClient rows={rows} labels={labels} />
-
-          <div className="metodo r">
-            <p className="metodo-t">{dict.metodologiaTitolo}</p>
-            <p className="metodo-p">{dict.metodologia}</p>
-          </div>
-        </div>
-      </section>
-
-      <section className="fq fq-wrap">
-        <div className="w">
-          <LinkGeneratore locale={locale} />
-          <RisorsaFaq title={dict.faq.title} items={dict.faq.items} />
-        </div>
-      </section>
-
-      {/* ── attribuzione: già restylata altrove, resta in fondo pagina ── */}
-      <section className="sec warm">
-        <div className="wn">
-          <RisorsaAttribuzione
-            pageUrl={`https://geotapp.com${localizePath('/risorse/indice-sorveglianza/', resolvedLocale)}`}
-            pageTitle={d.risorseHub.cards.indice.title}
-            contactHref={localizePath('/contact', resolvedLocale)}
-            labels={d.attribuzione}
-            anno={2026}
-          />
-        </div>
-      </section>
-      <RegionalNote block={isRegionLocale(resolvedLocale) ? regionalToolBlock('surveillance-index', resolvedLocale) : null} />
-    </div>
+        <LinkGeneratore locale={locale} className="rs-note" />
+      </ResSec>
+      <RisorsaFaq title={dict.faq.title} items={dict.faq.items} />
+      <ResSec>
+        <RisorsaAttribuzione
+          variant="v8"
+          pageUrl={`https://geotapp.com${localizePath('/risorse/indice-sorveglianza/', resolvedLocale)}`}
+          pageTitle={d.risorseHub.cards.indice.title}
+          contactHref={localizePath('/contact', resolvedLocale)}
+          labels={d.attribuzione}
+          anno={2026}
+        />
+      </ResSec>
+      <RegionalNote variant="v8" block={isRegionLocale(resolvedLocale) ? regionalToolBlock('surveillance-index', resolvedLocale) : null} />
+    </ResPage>
   );
 }
 

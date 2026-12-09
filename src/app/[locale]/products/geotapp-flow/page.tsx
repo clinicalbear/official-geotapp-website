@@ -2,11 +2,12 @@
 
 import type { Metadata } from 'next';
 import { buildLocaleAlternates } from '@/lib/i18n/locale-metadata';
-import FlowPage from '../../../products/geotapp-flow/page';
-import BlogHighlights from '@/components/BlogHighlights';
+import V8Page from '@/components/v8/V8Page';
+import V8ProductTail from '@/components/v8/prodotti/V8ProductTail';
+import flowModel from '@/content/v8/flow.json';
+import type { V8Model } from '@/lib/v8/render';
 import FaqFromSchema from '@/components/FaqFromSchema';
-import SettoriLinks from '@/components/SettoriLinks';
-import UpdatedOnLine, { updatedIsoFor } from '@/components/seo/UpdatedOnLine';
+import { updatedIsoFor } from '@/components/seo/UpdatedOnLine';
 import { type AppLocale } from '@/lib/i18n/config';
 import {
   EUR_PRICES,
@@ -443,18 +444,24 @@ export default async function LocaleFlowPage({ params }: Props) {
   };
   return (
     <>
-      <link rel="preload" as="image" href="/logoFlow.webp" fetchPriority="high" />
-      <link rel="preload" as="image" href="/screen_dashboard.webp" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(software) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webPage) }} />
-      <FlowPage />
-      {/* FAQ visibile (H3) + schema FAQPage da RisorsaFaq (niente <script> faq manuale). */}
-      <RegionalNote block={isRegionLocale(locale) ? regionalProductBlock('flow', locale) : null} />
-      <FaqFromSchema faq={faq} locale={locale} />
-      <BlogHighlights locale={locale as AppLocale} categoryId={65} />
-      <SettoriLinks locale={locale as AppLocale} settori={['installatori']} />
-      <UpdatedOnLine pageKey={pageKey} locale={locale} />
+      {/* Il rendering e' del modello v8 (prodotto-flow.html). FAQ visibile (H3) + schema FAQPage da
+          RisorsaFaq (niente <script> faq manuale); la coda (blog, "Ideale per", data) e' V8ProductTail. */}
+      <V8Page
+        model={flowModel as V8Model}
+        locale={locale as AppLocale}
+        slots={{
+          faq: (
+            <>
+              <RegionalNote variant="v8" block={isRegionLocale(locale) ? regionalProductBlock('flow', locale) : null} />
+              <FaqFromSchema faq={faq} locale={locale} />
+            </>
+          ),
+          tail: <V8ProductTail model={flowModel as V8Model} locale={locale as AppLocale} pageKey={pageKey} categoryId={65} />,
+        }}
+      />
     </>
   );
 }

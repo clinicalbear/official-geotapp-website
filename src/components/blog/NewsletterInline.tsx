@@ -21,9 +21,11 @@ const LABELS: Record<string, { title: string; desc: string; placeholder: string;
 
 interface NewsletterInlineProps {
   locale: string;
+  /** 'band': fascia a due colonne in fondo all'indice del blog; default: riquadro nel corpo dell'articolo. */
+  variant?: 'inline' | 'band';
 }
 
-export default function NewsletterInline({ locale }: NewsletterInlineProps) {
+export default function NewsletterInline({ locale, variant = 'inline' }: NewsletterInlineProps) {
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState<Status>('idle');
   const labels = LABELS[locale] || LABELS.en;
@@ -49,36 +51,45 @@ export default function NewsletterInline({ locale }: NewsletterInlineProps) {
     }
   }
 
+  const band = variant === 'band';
+  const form = status === 'success' ? (
+    <p className="rd-box__ok" role="status">{labels.success}</p>
+  ) : (
+    <form onSubmit={handleSubmit} className={band ? 'bl-news__f' : 'rd-box__f'}>
+      <div className="bl-news__row">
+        <input
+          type="email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          placeholder={labels.placeholder}
+          aria-label={labels.placeholder}
+          autoComplete="email"
+          required
+        />
+        <button type="submit" disabled={status === 'loading'} className="btn btn--terra">
+          {status === 'loading' ? '...' : labels.btn}
+        </button>
+      </div>
+      {status === 'error' && <small className="rd-box__err" role="alert">{labels.error}</small>}
+    </form>
+  );
+
+  if (band) {
+    return (
+      <div className="bl-news">
+        <div className="bl-news__t">
+          <h2 className="bl-h2s">{labels.title}</h2>
+          <p>{labels.desc}</p>
+        </div>
+        {form}
+      </div>
+    );
+  }
   return (
-    <div className="my-12 rounded-2xl border border-[#22B573]/20 bg-[#22B573]/5 p-8 text-center">
-      <p className="text-lg font-bold text-slate-900">{labels.title}</p>
-      <p className="text-sm text-slate-500 mt-2 max-w-md mx-auto">{labels.desc}</p>
-      {status === 'success' ? (
-        <p className="mt-4 text-sm font-semibold text-[#126E36]">{labels.success}</p>
-      ) : (
-        <form onSubmit={handleSubmit} className="mt-5 flex flex-col items-center gap-2 max-w-sm mx-auto">
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full">
-            <input
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder={labels.placeholder}
-              required
-              className="flex-1 min-w-0 px-4 py-2.5 text-sm rounded-xl border border-slate-200 bg-white text-slate-700 placeholder:text-slate-500 outline-none focus:border-[#22B573] transition-colors"
-            />
-            <button
-              type="submit"
-              disabled={status === 'loading'}
-              className="btn-modern-sm shrink-0 disabled:opacity-70 disabled:cursor-not-allowed"
-            >
-              {status === 'loading' ? '...' : labels.btn}
-            </button>
-          </div>
-          {status === 'error' && (
-            <p className="text-xs text-red-500 mt-1">{labels.error}</p>
-          )}
-        </form>
-      )}
+    <div className="rd-box rd-box--news">
+      <p className="rd-box__t">{labels.title}</p>
+      <p className="rd-box__d">{labels.desc}</p>
+      {form}
     </div>
   );
 }

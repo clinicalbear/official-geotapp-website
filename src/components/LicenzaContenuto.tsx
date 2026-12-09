@@ -24,8 +24,15 @@ const LICENSE: Record<string, string> = {
   ru: '© 2026 GeoTapp — оригинальный материал. Вы можете цитировать его и использовать фрагменты со ссылкой на эту страницу. Полная перепубликация или коммерческое использование — только с нашего разрешения.',
 };
 
-export default function LicenzaContenuto({ locale }: { locale: string }) {
+export default function LicenzaContenuto({ locale, variant }: { locale: string; variant?: 'v8' }) {
   const text = LICENSE[locale] || LICENSE[locale.split('-')[0]] || LICENSE.en;
+  if (variant === 'v8') {
+    return (
+      <div className="wrap">
+        <p className="rs-lic">{text}</p>
+      </div>
+    );
+  }
   return (
     <div className="bg-white border-t border-slate-100">
       <p className="max-w-3xl mx-auto px-6 py-6 text-center text-xs leading-relaxed text-slate-600">

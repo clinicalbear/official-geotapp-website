@@ -10,10 +10,9 @@
  * La versione con il locale (`/it/verify-report/`) continua a usare il guscio del
  * sito, con navigazione e piede.
  *
- * `l-mockup.css`/`redesign-l.css` sono importati anche qui (oltre che da
- * `[locale]/layout.tsx`) perche' la pagina vestita nella direzione L (classi
- * `.lp-l`, `.ph`, `.form`, ecc.) deve rendere identica anche su questo guscio
- * senza locale: e' l'indirizzo che il cliente finale apre davvero dal QR.
+ * Dalla v8 la pagina e' vestita con `/v8/style.css` e `/v8/pagine-azienda.css`
+ * (classi `.az-*`): il guscio senza locale li carica da solo, cosi' rende uguale
+ * anche qui, che e' l'indirizzo che il cliente finale apre davvero dal QR.
  * `<main>` avvolge i children per la stessa convenzione delle pagine con
  * locale (`main:has(> .lp-l){padding-top:0}` in l-mockup.css).
  */
@@ -22,9 +21,6 @@ import type { ReactNode } from 'react';
 import DictionaryBridge from '@/lib/i18n/DictionaryBridge';
 import { getDictionary } from '@/lib/i18n/dictionaries';
 import '../globals.css';
-import '../redesign-l.css';
-import '../l-mockup.css';
-import '../l-palette.css';
 import AssetRecoveryScript from '@/components/AssetRecoveryScript';
 
 export default function LayoutVerifica({
@@ -34,7 +30,12 @@ export default function LayoutVerifica({
 }) {
   return (
     <html lang="en">
-      <head><AssetRecoveryScript /></head>
+      <head>
+        <AssetRecoveryScript />
+        {/* La pagina e' vestita nella v8: questo guscio senza lingua carica da solo font e fogli (niente testata ne' script v8). */}
+        <link rel="stylesheet" href="/v8/fonts/7705bc64db.css" />
+        <link rel="stylesheet" href="/v8/style.css" />
+      </head>
       <body className="antialiased">
         <DictionaryBridge locale="en" dict={getDictionary('en')}>
         <main>{children}</main>

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { V8Css } from '@/components/v8/V8Js';
 import SurveyForm from '@/components/SurveyForm';
 import { SURVEY, type SurveyLocale } from '@/lib/survey/content';
 
@@ -47,8 +48,9 @@ export { generateLocaleStaticParams as generateStaticParams } from '@/lib/i18n/s
 export default async function SurveyPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   return (
-    <main className="px-4 pb-20 pt-5">
+    <>
+      <V8Css href="pagine-azienda.css" />
       <SurveyForm locale={locale} />
-    </main>
+    </>
   );
 }

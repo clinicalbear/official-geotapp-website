@@ -1,0 +1,32 @@
+/* Gruppo prodotti, prezzi, prova (sito Next): aggiunte al prototipo, caricate dalle pagine con V8Css. */
+
+/* prova: scelte a pulsante (settore e fascia), con role=radio */
+.pp-fascia--sector button[aria-checked=true]{background:var(--forest);color:var(--paper);border-color:var(--forest)}
+.pp-fascia button:focus-visible{outline:2px solid var(--terra);outline-offset:2px}
+.pp-form{position:relative}
+.sector-why{margin-top:10px;font-size:13.5px;line-height:1.55;color:var(--ink2)}
+.sector-why summary{cursor:pointer;color:var(--terra-d);font-weight:500;text-underline-offset:3px}
+.sector-why p{margin-top:8px}
+.pp-done h2{margin-bottom:14px}
+.pp-done .pp-txt+.pp-txt{margin-top:8px}
+.pp-warn{margin-top:22px;border:1.5px solid var(--terra);border-radius:14px;padding:16px 18px;background:var(--paper)}
+.pp-warn p+p{margin-top:8px;font-size:14px}
+.pp-warn code{display:inline-block;margin-top:4px;padding:2px 8px;border:1px solid var(--ink);border-radius:6px;background:var(--paper3);font-weight:700}
+.pp-vid > div{margin:0}
+.qa__d summary{list-style:none;cursor:pointer}
+.qa__d summary::-webkit-details-marker{display:none}
+.qa__d summary h3{display:block}
+.qa__d[open] summary h3{color:var(--terra-d)}
+.pp-form .pp-err{margin-top:16px}
+
+/* verifier: esito della verifica online */
+.pp-drop.is-over{background:var(--paper2);border-color:var(--terra-d)}
+.pp-vstate{margin-top:16px;font-weight:500}
+.pp-vstate--ko{color:var(--terra-d)}
+.pp-vres{margin-top:18px;border:1px solid var(--ink);border-radius:16px;padding:18px 20px;background:var(--paper3)}
+.pp-vres__t{display:block;font-family:var(--serif);font-weight:380;font-size:1.35rem;margin-bottom:12px}
+.pp-vres--ok{border-color:var(--forest)}.pp-vres--ok .pp-vres__t{color:var(--forest)}
+.pp-vres--warn .pp-vres__t{color:var(--terra-d)}
+.pp-vres--ko{border-color:var(--terra-d)}.pp-vres--ko .pp-vres__t{color:var(--terra-d)}
+.pp-vres dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;font-size:14px}
+.pp-vres dt{color:var(--ink2)}.pp-vres dd{margin:0;font-family:ui-monospace,monospace;overflow-wrap:anywhere}

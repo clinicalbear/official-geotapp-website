@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { V8Css } from '@/components/v8/V8Js';
 import NewsletterSignup from '@/components/NewsletterSignup';
 import { NEWSLETTER, linguaNewsletter } from '@/lib/newsletter/content';
 import { applyRegionalMeta } from '@/content/regional-pages';
@@ -35,9 +36,10 @@ export { generateLocaleStaticParams as generateStaticParams } from '@/lib/i18n/s
 export default async function NewsletterPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   return (
-    <main className="px-4 pb-20 pt-10">
+    <>
+      <V8Css href="pagine-azienda.css" />
       <NewsletterSignup locale={locale} />
-    </main>
+    </>
   );
 }
 

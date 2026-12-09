@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import NewsletterForm from './NewsletterForm';
+import s from './modali/modali.module.css';
 import { ePaginaDiCompito } from '@/lib/pagine-di-compito';
 
 const STORAGE_KEY = 'gtapp_nl_modal_seen';
@@ -88,88 +89,29 @@ export default function NewsletterModal({ locale }: { locale: string }) {
   return (
     <>
       {/* Backdrop */}
-      <div
-        onClick={dismiss}
-        style={{
-          position: 'fixed',
-          inset: 0,
-          background: 'rgba(11,23,54,0.55)',
-          zIndex: 9998,
-        }}
-      />
+      <div onClick={dismiss} className={s.nlBack} />
 
       {/* Card */}
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="nl-modal-title"
-        style={{
-          position: 'fixed',
-          top: '50%',
-          left: '50%',
-          transform: 'translate(-50%, -50%)',
-          width: 'min(460px, calc(100vw - 32px))',
-          background: '#f7f9fc',
-          borderRadius: 16,
-          overflow: 'hidden',
-          zIndex: 9999,
-          boxShadow: '0 20px 60px rgba(11,23,54,0.25)',
-        }}
+        className={`${s.panel} ${s.nlCard}`}
       >
-        {/* Header */}
-        <div
-          style={{
-            background:
-              'linear-gradient(135deg, #66d97a 0%, #46bdc0 50%, #19b5d8 100%)',
-            padding: '20px 24px',
-            display: 'flex',
-            flexDirection: 'row',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-          }}
-        >
-          <Image
-            src="/LogoGeoTapp.webp"
-            alt="GeoTapp"
-            width={140}
-            height={48}
-            style={{ filter: 'brightness(0) invert(1)', height: '40px', width: 'auto' }}
-          />
+        <div className={s.nlTop}>
+          <span className={s.logoPill}>
+            <Image src="/LogoGeoTapp.webp" alt="GeoTapp" width={140} height={48} />
+          </span>
           <button
             onClick={dismiss}
             aria-label={locale === 'nl' ? 'Sluiten' : locale === 'fr' ? 'Fermer' : locale === 'es' ? 'Cerrar' : locale === 'pt' ? 'Fechar' : locale === 'da' ? 'Luk' : locale === 'sv' ? 'Stäng' : locale === 'nb' ? 'Lukk' : locale === 'el' ? 'Κλείσιμο' : locale === 'ru' ? 'Закрыть' : 'Close'}
-            style={{
-              background: 'rgba(247,249,252,0.25)',
-              border: 'none',
-              borderRadius: '50%',
-              width: 32,
-              height: 32,
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              color: '#f7f9fc',
-              fontSize: 18,
-              cursor: 'pointer',
-              lineHeight: 1,
-              flexShrink: 0,
-            }}
+            className={s.close}
           >
             ×
           </button>
         </div>
-
-        {/* Body */}
-        <div style={{ padding: 24 }}>
-          <h2
-            id="nl-modal-title"
-            style={{
-              margin: '0 0 16px',
-              fontFamily: 'var(--font-display)',
-              fontSize: '1.2rem',
-              fontWeight: 700,
-              color: '#0b1736',
-            }}
-          >
+        <div className={s.nlBody}>
+          <h2 id="nl-modal-title" className={s.title}>
             {headline}
           </h2>
           <NewsletterForm locale={locale} variant="compact" onSuccess={handleSuccess} />

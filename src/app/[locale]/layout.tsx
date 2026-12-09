@@ -627,11 +627,13 @@ export default async function LocaleLayout({ children, params }: Props) {
           position="bottom-right"
           toastOptions={{
             style: {
-              background: '#fff',
-              color: '#0b1736',
-              border: '1px solid #f7f9fc',
-              boxShadow: '0 4px 12px rgba(11,23,54,0.05)',
+              background: '#F6F2E9', color: '#191714',
+              border: '1px solid #191714', borderRadius: '14px',
+              boxShadow: '4px 4px 0 #1E3A2F',
+              fontFamily: 'var(--sans)', fontSize: '14.5px',
             },
+            success: { iconTheme: { primary: '#1E3A2F', secondary: '#F6F2E9' } },
+            error: { iconTheme: { primary: '#A9442A', secondary: '#F6F2E9' } },
           }}
         />
         <SiteAnalytics />

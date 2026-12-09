@@ -1,7 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import { FileText, Upload } from 'lucide-react';
 import { trackEvent } from '@/lib/analytics';
 import { buildRighe, type CdContenuto } from '@/lib/risorse/conservazione-dati-rh';
 
@@ -96,24 +95,24 @@ export default function ConservazioneClient({ locale, contenuto, paesi }: Props)
   }
 
   return (
-    <div className="form r">
-      <div className="two">
-        <div className="fld">
+    <div>
+      <div className="rs-two">
+        <div className="rs-fld">
           <label htmlFor="cons-azienda">{c.azienda}</label>
           <input
             id="cons-azienda"
-            className="in"
+            className="rs-in"
             value={azienda}
             onChange={(e) => setAzienda(e.target.value)}
             placeholder={c.aziendaPlaceholder}
           />
         </div>
-        <div className="fld">
+        <div className="rs-fld">
           {/* label associata al campo con htmlFor/id: una <label> che sta solo VICINO
               al campo non lo etichetta, e chi usa uno screen reader sente un menu
               senza nome. Associata, diventa anche cliccabile. (Audit EAA 23/09/2026.) */}
           <label htmlFor="cons-paese">{c.paese}</label>
-          <select id="cons-paese" className="in" value={paeseId} onChange={(e) => setPaeseId(e.target.value)}>
+          <select id="cons-paese" className="rs-in" value={paeseId} onChange={(e) => setPaeseId(e.target.value)}>
             {paesi.map((p) => (
               <option key={p.id} value={p.id}>{p.nome}</option>
             ))}
@@ -121,11 +120,11 @@ export default function ConservazioneClient({ locale, contenuto, paesi }: Props)
         </div>
       </div>
 
-      <div className="fld">
+      <div className="rs-fld">
         {/* Bottoni-interruttore, non un campo: una <label> non li etichetta. Il nome
             del gruppo si da' con role="group" + aria-labelledby, cosi' chi naviga a
             voce sente a cosa appartengono. (Audit EAA del 23/09/2026.) */}
-        <label id="cons-tipi-label">{c.selezionaTipi}</label>
+        <span className="rs-lab" id="cons-tipi-label">{c.selezionaTipi}</span>
         <div className="cd-tipi" role="group" aria-labelledby="cons-tipi-label">
           {c.tipi.map((t) => {
             const on = !!selezione[t.id];
@@ -136,7 +135,7 @@ export default function ConservazioneClient({ locale, contenuto, paesi }: Props)
                 role="checkbox"
                 aria-checked={on}
                 onClick={() => toggle(t.id)}
-                className={`cd-tog${on ? ' on' : ''}`}
+                className="cd-tog"
               >
                 {t.nome}
               </button>
@@ -145,25 +144,23 @@ export default function ConservazioneClient({ locale, contenuto, paesi }: Props)
         </div>
       </div>
 
-      <div className="fld">
-        <label>{c.logo}</label>
-        <div className="cd-upload">
-          <label className="cd-upload-btn">
-            <Upload size={16} /> {c.logo}
-            <input type="file" accept="image/*" onChange={onLogo} className="cd-upload-input" />
-          </label>
-          {logo && <img src={logo} alt="logo" className="cd-upload-preview" />}
-        </div>
-        <p className="cd-hint">{c.logoHint}</p>
+      <div className="rs-fld">
+        <span className="rs-lab">{c.logo}</span>
+        <label className="rs-file">
+          <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M3.5 1.5h6l3 3v10h-9zM9.5 1.5v3h3" /></svg> {c.logo}
+          <input type="file" accept="image/*" onChange={onLogo} />
+        </label>
+        {logo && <img src={logo} alt="logo" className="rs-logoprev" />}
+        <p className="rs-hint">{c.logoHint}</p>
       </div>
 
-      {err && <p className="cd-err">{c.required}</p>}
+      {err && <p className="rs-err" role="alert">{c.required}</p>}
 
-      <button type="button" onClick={genera} className="b1">
-        <FileText size={18} /> {c.genera}
+      <button type="button" onClick={genera} className="btn btn--terra">
+        {c.genera}
       </button>
 
-      <p className="cd-privacy"><span aria-hidden="true">🔒</span><span>{c.privacyNote}</span></p>
+      <p className="rs-priv"><span aria-hidden="true">&#128274;</span><span>{c.privacyNote}</span></p>
     </div>
   );
 }

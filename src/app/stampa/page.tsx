@@ -1,4 +1,13 @@
-// Root-level path forwards through middleware to /{locale}/stampa/.
-// Thin re-export so a bare /stampa/ hit doesn't 404 (same pattern as confronto/dinamico).
-export { default } from '@/app/[locale]/stampa/page';
-export { generateMetadata } from '@/app/[locale]/stampa/page';
+// Root-level path: middleware redirects to /{locale}/stampa/. This wrapper only keeps the
+// build from prerendering the locale page without a locale (the v8 components need one).
+import LocalePage, { generateMetadata as localeMetadata } from '@/app/[locale]/stampa/page';
+
+const params = Promise.resolve({ locale: 'it' });
+
+export default function Page() {
+  return <LocalePage params={params} />;
+}
+
+export function generateMetadata() {
+  return localeMetadata({ params } as Parameters<typeof localeMetadata>[0]);
+}

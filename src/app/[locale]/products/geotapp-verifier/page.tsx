@@ -1,10 +1,13 @@
 
 import type { Metadata } from 'next';
 import { buildLocaleAlternates } from '@/lib/i18n/locale-metadata';
-import VerifierPage from '../../../products/geotapp-verifier/page';
-import BlogHighlights from '@/components/BlogHighlights';
-import SettoriLinks from '@/components/SettoriLinks';
-import UpdatedOnLine, { updatedIsoFor } from '@/components/seo/UpdatedOnLine';
+import V8Page from '@/components/v8/V8Page';
+import V8Closing from '@/components/v8/V8Closing';
+import V8ProductTail from '@/components/v8/prodotti/V8ProductTail';
+import V8VerifySection from '@/components/v8/prodotti/V8VerifySection';
+import verifierModel from '@/content/v8/verifier.json';
+import { renderV8Html, type V8Model } from '@/lib/v8/render';
+import { updatedIsoFor } from '@/components/seo/UpdatedOnLine';
 import { type AppLocale } from '@/lib/i18n/config';
 import { getCurrencyForLocale } from '@/lib/pricing';
 
@@ -374,11 +377,23 @@ export default async function LocaleVerifierPage({ params }: Props) {
       )}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(software) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webPage) }} />
-      <VerifierPage params={params} />
-      <BlogHighlights locale={locale as AppLocale} categoryId={9} />
-      <SettoriLinks locale={locale as AppLocale} settori={['pulizie', 'installatori', 'sicurezza']} />
-      <RegionalNote block={isRegionLocale(locale) ? regionalProductBlock('verifier', locale) : null} />
-      <UpdatedOnLine pageKey={pageKey} locale={locale} />
+      {/* Rendering del modello v8 (prodotto-verifier.html); la verifica online e' il widget vero
+          (V8VerifySection). La chiusura verde punta a #download: la rendo qui, il renderer manderebbe alla prova. */}
+      <V8Page
+        model={{ ...(verifierModel as V8Model), closing: null }}
+        locale={locale as AppLocale}
+        slots={{
+          verify: <V8VerifySection model={verifierModel as V8Model} locale={locale as AppLocale} />,
+          faq: <RegionalNote variant="v8" block={isRegionLocale(locale) ? regionalProductBlock('verifier', locale) : null} />,
+          tail: <V8ProductTail model={verifierModel as V8Model} locale={locale as AppLocale} pageKey={pageKey} categoryId={9} />,
+        }}
+      />
+      <V8Closing
+        title={<span dangerouslySetInnerHTML={{ __html: renderV8Html('{{t:ver140}}', verifierModel as V8Model, locale as AppLocale) }} />}
+        text={<span dangerouslySetInnerHTML={{ __html: renderV8Html('{{t:ver141}}', verifierModel as V8Model, locale as AppLocale) }} />}
+        cta={renderV8Html('{{t:ver142}}', verifierModel as V8Model, locale as AppLocale)}
+        href="#download"
+      />
     </>
   );
 }

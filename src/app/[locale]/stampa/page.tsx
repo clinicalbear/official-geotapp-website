@@ -6,6 +6,7 @@ import type { AppLocale } from '@/lib/i18n/config';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { buildPressOrganizationJsonLd } from '@/lib/press/jsonLd';
 import StampaView from '@/components/stampa/StampaView';
+import { V8Css } from '@/components/v8/V8Js';
 import { applyRegionalMeta } from '@/content/regional-pages';
 
 /**
@@ -49,6 +50,7 @@ export default async function StampaPage({
   const dict = full.stampa;
   return (
     <>
+      <V8Css href="pagine-azienda.css" />
       <JsonLd data={buildPressOrganizationJsonLd(resolved)} />
       <StampaView d={dict} locale={resolved} allResourcesLabel={full.risorseHub.h1} />
     </>

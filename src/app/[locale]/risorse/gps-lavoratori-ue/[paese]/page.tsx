@@ -166,8 +166,11 @@ export default async function SchedaPaesePage({
         hubHref={localizePath('/risorse/gps-lavoratori-ue/', resolvedLocale)}
         homeHref={`/${resolvedLocale}/`}
         resourcesLabel={fullDict.navbar.resources}
+        regional={<RegionalNote variant="v8" block={isRegionLocale(resolvedLocale) ? regionalCountryBlock(nomePaese, resolvedLocale) : null} />}
+        numero={Math.max(1, getAllStati(resolvedLocale).findIndex((x) => x.slugCanonico === scheda.slugCanonico) + 1)}
         attribuzione={
           <RisorsaAttribuzione
+            variant="v8"
             pageUrl={`https://geotapp.com${currentHref}`}
             pageTitle={dict.metaTitleScheda.replace('{paese}', nomePaese)}
             contactHref={localizePath('/contact', resolvedLocale)}
@@ -184,7 +187,6 @@ export default async function SchedaPaesePage({
           />
         }
       />
-      <RegionalNote block={isRegionLocale(resolvedLocale) ? regionalCountryBlock(nomePaese, resolvedLocale) : null} />
     </>
   );
 }

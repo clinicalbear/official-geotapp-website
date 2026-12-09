@@ -21,6 +21,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { trackEvent } from '@/lib/analytics';
+import s from '../modali/modali.module.css';
 import { ePaginaDiCompito } from '@/lib/pagine-di-compito';
 import {
   CARD_KEY, CONSENT_KEY, CTA_CLICKED_KEY, DISMISS_KEY, OUTLET_KEY, VISIT_KEY,
@@ -95,21 +96,17 @@ export default function ReferrerCard({ copy, href }: { copy: Record<string, Card
       role="dialog"
       aria-modal="false"
       aria-labelledby="press-offer-title"
-      className="fixed inset-x-4 bottom-4 mx-auto w-[calc(100vw-32px)] sm:inset-x-auto sm:right-4 sm:left-auto sm:mx-0 sm:w-[380px]"
-      style={{ background: '#f7f9fc', borderRadius: 16, overflow: 'hidden', zIndex: 9997, boxShadow: '0 12px 36px rgba(11,23,54,0.28)' }}
+      className={`${s.panel} ${s.corner}`}
     >
       <button
         type="button"
         onClick={() => setCard(null)}
         aria-label={card.close}
-        style={{
-          position: 'absolute', top: 8, right: 8, background: 'rgba(11,23,54,0.55)', border: 'none', borderRadius: '50%',
-          width: 30, height: 30, color: '#fff', fontSize: 18, cursor: 'pointer', lineHeight: 1,
-        }}
+        className={`${s.close} ${s.cornerX2}`}
       >×</button>
-      <div style={{ padding: '20px 22px 22px' }}>
-        <p id="press-offer-title" style={{ fontSize: 18, fontWeight: 800, color: '#0b1736', margin: '0 28px 6px 0', lineHeight: 1.25 }}>{card.title}</p>
-        <p style={{ fontSize: 14, color: '#475569', margin: '0 0 16px', lineHeight: 1.45 }}>{card.text}</p>
+      <div className={s.cornerBody2}>
+        <p id="press-offer-title" className={s.title}>{card.title}</p>
+        <p className={s.text} style={{ marginBottom: 18 }}>{card.text}</p>
         <Link
           href={href}
           onClick={() => {
@@ -118,10 +115,7 @@ export default function ReferrerCard({ copy, href }: { copy: Record<string, Card
             trackEvent('press_offer_click', press ? { outlet: press } : { locale: card.lang });
             setCard(null);
           }}
-          style={{
-            display: 'block', textAlign: 'center', background: '#22B573', color: '#0B1736', fontWeight: 800, fontSize: 16,
-            padding: '13px 20px', borderRadius: 999, textDecoration: 'none',
-          }}
+          className={`${s.btn} ${s.btnTerra} ${s.btnBlock}`}
         >{card.cta}</Link>
       </div>
     </div>

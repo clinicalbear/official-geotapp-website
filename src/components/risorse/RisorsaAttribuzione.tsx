@@ -35,9 +35,11 @@ interface Props {
   contactHref: string;
   labels: AttribuzioneLabels;
   anno: number;
+  /** "v8": box nella veste della rivista (pagine-risorse.css). */
+  variant?: 'v8';
 }
 
-export default function RisorsaAttribuzione({ pageUrl, pageTitle, contactHref, labels, anno }: Props) {
+export default function RisorsaAttribuzione({ pageUrl, pageTitle, contactHref, labels, anno, variant }: Props) {
   const urlUtm = `${pageUrl}${UTM}`;
   const snippetTesto = `${pageTitle} - GeoTapp. ${pageUrl}`;
   const snippetHtml = `${labels.fonte} <a href="${urlUtm}">${pageTitle} - GeoTapp</a>`;
@@ -49,6 +51,30 @@ export default function RisorsaAttribuzione({ pageUrl, pageTitle, contactHref, l
       setTimeout(() => setCopied((c) => (c === which ? null : c)), 1800);
     });
   };
+
+  if (variant === 'v8') {
+    return (
+      <section className="rs-cite" aria-labelledby="rs-cite-h">
+        <h2 id="rs-cite-h">{labels.titoloCita}</h2>
+        <p>{labels.liberoCitare}</p>
+        {([['testo', labels.formatoTesto, snippetTesto], ['html', labels.formatoHtml, snippetHtml]] as const).map(([which, formato, value]) => (
+          <div className="sn" key={which}>
+            <div>
+              <span>{formato}</span>
+              <button type="button" className="rs-cp" onClick={() => copy(value, which)}>
+                {copied === which ? labels.copiato : labels.copia}
+              </button>
+            </div>
+            <code>{value}</code>
+          </div>
+        ))}
+        <p className="cp">
+          <strong>© {anno} GeoTapp.</strong> {labels.datiVerificati} {labels.ripubblicazione}{' '}
+          <a href={contactHref}>{labels.contattaci}</a>.
+        </p>
+      </section>
+    );
+  }
 
   const Snippet = ({ value, which, formato }: { value: string; which: string; formato: string }) => (
     <div>

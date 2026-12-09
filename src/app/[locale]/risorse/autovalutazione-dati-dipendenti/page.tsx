@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { buildLocaleAlternates, buildCanonicalUrl } from '@/lib/i18n/locale-metadata';
 import { localizePath } from '@/lib/i18n/locale-routing';
 import { getDictionary } from '@/lib/i18n/dictionaries';
@@ -11,8 +10,7 @@ import AutovalutazioneClient from '@/components/risorse/AutovalutazioneClient';
 import PannelloStrumento from '@/components/risorse/PannelloStrumento';
 import RisorsaFaq from '@/components/risorse/RisorsaFaq';
 import LicenzaContenuto from '@/components/LicenzaContenuto';
-import '../tside.css';
-import './l-page.css';
+import { ResPage, ResTop, ResSec, ResBtn } from '@/components/risorse/v8/ResKit';
 import RegionalNote from '@/components/RegionalNote';
 import { isRegionLocale, regionalToolBlock, regionalCountryBlock } from '@/content/regional-pages';
 import { applyRegionalMeta } from '@/content/regional-pages';
@@ -89,43 +87,27 @@ export default async function AutovalutazionePage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
-      <div className="lp-l lp-risorsa-strumento">
-        {/* ── testata scura ── */}
-        <section className="ph">
-          <div className="crumb">
-            <div className="w">
-              <Link href={homeHref}>GeoTapp</Link> / {resourcesLabel} / {c.heading}
-            </div>
-          </div>
-          <div className="w">
-            <p className="kk k"><s></s>{resourcesLabel}</p>
-            <h1>{c.heading}</h1>
-            <p className="lede">{c.intro}</p>
-            <div className="acts">
-              <a className="b1" href="#quiz">{c.vediRisultato}</a>
-            </div>
-          </div>
-        </section>
-
-        {/* ── il questionario: intatto, solo incorniciato ── */}
-        <section className="sec">
-          <div className="w" id="quiz">
-            <div className="tool">
+      <ResPage locale={rl}>
+        <ResTop
+          locale={rl}
+          n={5}
+          title={c.heading}
+          sum={c.intro}
+          acts={<ResBtn href="#quiz">{c.vediRisultato}</ResBtn>}
+        />
+        {/* il questionario: intatto, solo rivestito */}
+        <ResSec>
+          <PannelloStrumento tool="autovalutazione" locale={rl} variant="v8" />
+          <div className="rs-tool">
+            <div className="rs-card" id="quiz">
               <AutovalutazioneClient locale={rl} contenuto={c} hrefs={hrefs} />
-              <PannelloStrumento tool="autovalutazione" locale={rl} />
             </div>
           </div>
-        </section>
-
-        <section className="fq fq-wrap">
-          <div className="w">
-            <RisorsaFaq title={c.faq.title} items={c.faq.items} />
-          </div>
-        </section>
-
-        <LicenzaContenuto locale={rl} />
-      </div>
-      <RegionalNote block={isRegionLocale(rl) ? regionalToolBlock('data-check', rl) : null} />
+        </ResSec>
+        <RisorsaFaq title={c.faq.title} items={c.faq.items} />
+        <LicenzaContenuto locale={rl} variant="v8" />
+        <RegionalNote variant="v8" block={isRegionLocale(rl) ? regionalToolBlock('data-check', rl) : null} />
+      </ResPage>
     </>
   );
 }

@@ -1,17 +1,17 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import dynamic from 'next/dynamic';
 import { TrialCTALink } from '@/components/analytics/TrialCTALink';
 import { buildLocaleAlternates, buildCanonicalUrl } from '@/lib/i18n/locale-metadata';
 import { translatePath } from '@/lib/i18n/slug-map';
 import type { AppLocale } from '@/lib/i18n/config';
 import { HOME_LABEL } from '@/lib/seo/comparisonSchema';
-import LNastro from '@/components/LNastro';
-import './l-page.css';
+import { V8Css, V8Js } from '@/components/v8/V8Js';
+import { PcFolio, PcFolioTop } from '@/components/v8/PcFolio';
+import PcNastro from '@/components/v8/PcNastro';
+import V8PressBar from '@/components/v8/V8PressBar';
+import PcClosing, { ArrowIcon } from '@/components/v8/PcClosing';
+import { pcUi } from '@/lib/v8/pc-ui';
 export { generateLocaleStaticParams as generateStaticParams } from '@/lib/i18n/static-params';
-
-const FeaturedIn = dynamic(() => import('@/components/FeaturedIn'), { ssr: true });
-import { featuredLabel } from '@/lib/press/labels';
 
 import RegionalNote from '@/components/RegionalNote';
 import { isRegionLocale, regionalPageBlock } from '@/content/regional-pages';
@@ -324,74 +324,82 @@ export default async function ConfrontoIndexPage({ params }: { params: Promise<{
     ru: 'Выберите конкурента и посмотрите таблицу из 12 функций. Все альтернативы сравнены в одном месте.',
   }[locale.startsWith('en-') ? 'en' : locale] ?? 'Pick a competitor and see a table of 12 features.';
 
+  const u = pcUi(locale);
+  const dynTitle = dynamicTitle.replace(/^🆕\s*/, '');
+  const trialHref = `/${locale}/trial/`;
+  const arrow = <ArrowIcon />;
+
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
 
-      <div className="lp-l lp-confronto">
-        <section className="ph">
-          <div className="crumb"><div className="w">
-            <Link href={`/${locale}/`}>{homeLabel}</Link> / {c.breadcrumb}
-          </div></div>
-          <div className="w">
-            <p className="kk k"><s />{c.badge}</p>
-            <h1>GeoTapp vs<br /><em>{c.title_suffix}</em></h1>
-            <h2 className="sr-only">GeoTapp vs {c.title_suffix}</h2>
-            <p className="lede">{c.intro}</p>
-            <div className="acts">
-              <TrialCTALink href={`/${locale}/trial/`} source="confronto_index" className="b1">{c.cta_btn}</TrialCTALink>
+      <div className="pc pc-index">
+        <V8Css href="pagine-confronti.css" />
+      <V8Css href="next-confronti.css" />
+        <V8Js src="pagine-confronti.js" />
+
+        <section className="pc-top" data-hero>
+          <div className="wrap">
+            <nav className="pc-crumb" aria-label={u.crumbAria}>
+              <Link href={`/${locale}/`}>{homeLabel}</Link><i>/</i>
+              <span aria-current="page">{c.breadcrumb}</span>
+            </nav>
+            <PcFolioTop locale={locale} section={c.breadcrumb} page={1} />
+            <div className="pc-mast">
+              <p className="kicker pc-badge hero__fade">{c.badge}</p>
+              <h1 className="pc-h1" aria-label={`GeoTapp vs ${c.title_suffix}`}>
+                <span className="mask"><span className="ln">GeoTapp</span></span>{' '}
+                <span className="mask"><span className="ln">vs&nbsp;<em>{c.title_suffix}</em></span></span>
+              </h1>
+              <div className="pc-lede hero__fade">
+                <p>{c.intro}</p>
+                <div className="hero__fade">
+                  <TrialCTALink href={trialHref} source="confronto_index" className="btn btn--terra">{c.cta_btn} {arrow}</TrialCTALink>
+                </div>
+              </div>
             </div>
           </div>
         </section>
 
-        <section className="sec"><div className="w">
-          <div className="vs">
-            <Link href={`/${locale}/confronto/dinamico/`} className="r d1 hi">
-              <h3><span className="live" /> {dynamicTitle}</h3>
-              <p>{dynamicSubtitle}</p>
-              <span className="go">&rarr;</span>
-            </Link>
-            {COMPARISONS.map((item: any, i: number) => {
-              const loc = item[locale] ?? item.en;
-              return (
-                <Link
-                  key={item.slug}
-                  href={`/${locale}${translatePath(`/confronto/${item.slug}/`, locale as AppLocale)}`}
-                  className={`r d${Math.min(i + 2, 4)}`}
-                >
-                  <h3>GeoTapp vs {item.competitor}</h3>
-                  <p className="tag">{loc.tagline}</p>
-                  <p>{loc.highlight}</p>
-                  <span className="go">&rarr;</span>
-                </Link>
-              );
-            })}
-          </div>
-        </div></section>
-
-        <LNastro />
-
-        {/* ── citati su: solo stampa vera. "Presente su" (directory) resta nel footer, non si ripete qui ── */}
-        <section className="dirs">
-          <div className="w"><p className="kk k r dirs-kk">{featuredLabel(locale)}</p></div>
-          <div className="host">
-            <FeaturedIn locale={locale} />
-          </div>
-        </section>
-
-        <section className="end">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="bg" src="/bg2.webp" alt="" aria-hidden="true" loading="lazy" />
-          <div className="ov" />
-          <div className="w">
-            <h2 className="r">{c.cta_title}</h2>
-            <p className="r d1">{c.cta_desc}</p>
-            <div className="acts r d2">
-              <TrialCTALink href={`/${locale}/trial/`} source="confronto_index" className="b1">{c.cta_btn}</TrialCTALink>
+        <section className="sec pc-idx">
+          <div className="wrap">
+            <PcFolio locale={locale} section={u.secIndex} page={2} />
+            <h2 className="sr">GeoTapp vs {c.title_suffix}</h2>
+            <div className="pc-cards">
+              <Link href={`/${locale}/confronto/dinamico/`} className="pc-card pc-card--hi" data-rv>
+                <span className="pc-card__n">{u.newTag}</span>
+                <h3>{dynTitle}</h3>
+                <p>{dynamicSubtitle}</p>
+                <span className="pc-card__go">{u.openTool} {arrow}</span>
+              </Link>
+              {COMPARISONS.map((item: any, i: number) => {
+                const loc = item[locale] ?? item.en;
+                return (
+                  <Link
+                    key={item.slug}
+                    href={`/${locale}${translatePath(`/confronto/${item.slug}/`, locale as AppLocale)}`}
+                    className="pc-card"
+                    data-rv
+                  >
+                    <span className="pc-card__n">{String(i + 1).padStart(2, '0')}</span>
+                    <h3>GeoTapp vs <em>{item.competitor}</em></h3>
+                    <p className="pc-card__t">{loc.tagline}</p>
+                    <p>{loc.highlight}</p>
+                    <span className="pc-card__go">{u.readCompare} {arrow}</span>
+                  </Link>
+                );
+              })}
             </div>
           </div>
         </section>
-        <RegionalNote block={isRegionLocale(locale) ? regionalPageBlock('compare-index', locale) : null} />
+
+        <PcNastro locale={locale} />
+        <V8PressBar locale={locale} />
+        <RegionalNote variant="v8" block={isRegionLocale(locale) ? regionalPageBlock('compare-index', locale) : null} />
+
+        <PcClosing title={c.cta_title} text={c.cta_desc}>
+          <TrialCTALink href={trialHref} source="confronto_index" className="btn btn--terra">{c.cta_btn} {arrow}</TrialCTALink>
+        </PcClosing>
       </div>
     </>
   );

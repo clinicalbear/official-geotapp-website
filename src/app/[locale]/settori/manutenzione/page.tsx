@@ -5,8 +5,10 @@ import type { Metadata } from 'next';
 import { DEFAULT_LOCALE, type AppLocale } from '@/lib/i18n/config';
 import { buildLocaleAlternates, buildCanonicalUrl } from '@/lib/i18n/locale-metadata';
 import { getManutenzioneContent } from '@/content/settori/manutenzione';
-import SettorePageLayout from '@/components/SettorePageLayout';
-import NovitaStrumenti, { NovitaHero } from '@/components/NovitaStrumenti';
+import SettoreV8Page from '@/components/v8/settori/SettoreV8Page';
+import type { V8Model } from '@/lib/v8/render';
+import settoreModel from '@/content/v8/settori-manutenzione.json';
+import NovitaStrumenti from '@/components/NovitaStrumenti';
 import BlogHighlights from '@/components/BlogHighlights';
 
 const pathname = '/settori/manutenzione';
@@ -58,7 +60,7 @@ export default async function ManutenzioneLocalePage({
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
-      <SettorePageLayout content={content} locale={resolvedLocale} settore="manutenzione" novita={<NovitaStrumenti settore="manutenzione" locale={resolvedLocale} />} heroVisual={<NovitaHero settore="manutenzione" locale={resolvedLocale} />} />
+      <SettoreV8Page model={settoreModel as V8Model} content={content} locale={resolvedLocale} settore="manutenzione" novita={<NovitaStrumenti settore="manutenzione" locale={resolvedLocale} />} />
       <BlogHighlights locale={resolvedLocale} categoryId={65} />
     </>
   );

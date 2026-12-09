@@ -1,11 +1,12 @@
 'use client';
 
 import { FormEvent, useState } from 'react';
-import { Trash2, ShieldCheck, Clock, FileText, AlertTriangle } from 'lucide-react';
-import { motion } from 'framer-motion';
 import { usePathname } from 'next/navigation';
 import { DEFAULT_LOCALE, getLocaleFromPathname } from '@/lib/i18n/locale-routing';
 import { localizeEnglishDeep } from '@/lib/i18n/en-spelling';
+import { V8Css } from '@/components/v8/V8Js';
+import { pcPage, pcUi } from '@/lib/v8/pc-ui';
+import { v8Issue } from '@/lib/v8/issue';
 
 const FIRESTORE_URL =
   'https://firestore.googleapis.com/v1/projects/geotap-v2/databases/(default)/documents/accountDeletionRequests';
@@ -328,172 +329,92 @@ export default function DeleteAccountPage() {
     }
   };
 
+  const u = pcUi(locale);
+  const issue = `GeoTapp · ${v8Issue(locale)}`;
+  const info = [
+    { k: 'b2b', h: t.b2bT, body: <>{t.b2b}</> },
+    { k: 'keep', h: t.keepT, body: <>{t.keep}</> },
+    { k: 'rights', h: t.rightsT, body: <>{t.rights1}{' '}<a href="mailto:info@geotapp.com">info@geotapp.com</a>{t.rights2}</> },
+  ];
+
   return (
-    <div className="pt-5 pb-24 px-6 min-h-screen bg-white text-slate-900">
-      <div className="container mx-auto max-w-3xl">
+    <div className="page-az">
+      <V8Css href="pagine-azienda.css" />
+      <section className="az-top"><div className="wrap">
+        <div className="folio az-folio"><span>{issue}</span><span>{u.legal}</span><span>{pcPage(locale, 13)}</span></div>
+        <div className="az-head az-head--split">
+          <div><h1 className="az-h1" data-rv>{t.h1}</h1></div>
+          <div className="az-head__r"><p className="az-sum" data-rv>{t.intro}</p></div>
+        </div>
+      </div></section>
 
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="text-center mb-16"
-        >
-          <div className="inline-flex items-center justify-center w-16 h-16 bg-red-50 rounded-2xl mb-6">
-            <Trash2 className="text-red-600" size={28} />
-          </div>
-          <h1 className="text-4xl md:text-5xl font-display font-bold text-slate-900 mb-4">
-            {t.h1}
-          </h1>
-          <p className="text-slate-500 text-lg leading-relaxed max-w-xl mx-auto">
-            {t.intro}
-          </p>
-        </motion.div>
-
-        {/* Info sections */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.1 }}
-          className="space-y-4 mb-12"
-        >
-          <div className="bg-slate-50 border border-slate-200 rounded-2xl p-6 flex gap-4">
-            <div className="mt-1 shrink-0 p-2 bg-white rounded-lg border border-slate-200">
-              <ShieldCheck size={20} className="text-slate-700" />
-            </div>
-            <div>
-              <h3 className="font-bold text-slate-900 mb-1">{t.b2bT}</h3>
-              <p className="text-slate-500 text-sm leading-relaxed">
-                {t.b2b}
-              </p>
-            </div>
+      <section className="az-sec" style={{ paddingTop: 'clamp(20px,4vh,40px)' }}><div className="wrap">
+        <div className="folio az-folio" data-rv><span>{u.request}</span><span></span><span>{pcPage(locale, 2)}</span></div>
+        <div className="az-two az-two--e">
+          <div className="az-info" data-rv>
+            {info.map((x) => (
+              <article key={x.k}><h3>{x.h}</h3><p>{x.body}</p></article>
+            ))}
           </div>
 
-          <div className="bg-slate-50 border border-slate-200 rounded-2xl p-6 flex gap-4">
-            <div className="mt-1 shrink-0 p-2 bg-white rounded-lg border border-slate-200">
-              <Clock size={20} className="text-slate-700" />
-            </div>
-            <div>
-              <h3 className="font-bold text-slate-900 mb-1">{t.keepT}</h3>
-              <p className="text-slate-500 text-sm leading-relaxed">
-                {t.keep}
-              </p>
-            </div>
-          </div>
-
-          <div className="bg-slate-50 border border-slate-200 rounded-2xl p-6 flex gap-4">
-            <div className="mt-1 shrink-0 p-2 bg-white rounded-lg border border-slate-200">
-              <FileText size={20} className="text-slate-700" />
-            </div>
-            <div>
-              <h3 className="font-bold text-slate-900 mb-1">{t.rightsT}</h3>
-              <p className="text-slate-500 text-sm leading-relaxed">
-                {t.rights1}{' '}
-                <a href="mailto:info@geotapp.com" className="text-slate-700 underline hover:text-slate-900">
-                  info@geotapp.com
-                </a>
-                {t.rights2}
-              </p>
-            </div>
-          </div>
-        </motion.div>
-
-        {/* Form / Success */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 }}
-          className="bg-white border border-slate-200 rounded-3xl p-8 shadow-xl shadow-slate-100/60"
-        >
-          {submitted ? (
-            <div className="text-center py-8">
-              <div className="inline-flex items-center justify-center w-14 h-14 bg-emerald-50 rounded-2xl mb-4">
-                <ShieldCheck size={26} className="text-emerald-600" />
+          <div className="az-card" data-rv>
+            {submitted ? (
+              <div role="status">
+                <h2 className="az-h2" style={{ fontSize: '1.9rem', marginBottom: 12 }}>{t.doneT}</h2>
+                <p className="az-small" style={{ fontSize: '1.05rem' }}>
+                  {t.done1}{' '}<strong>{t.done30}</strong> {t.done2}
+                </p>
               </div>
-              <h2 className="text-2xl font-bold text-slate-900 mb-3">{t.doneT}</h2>
-              <p className="text-slate-500 leading-relaxed max-w-md mx-auto">
-                {t.done1}{' '}
-                <strong className="text-slate-700">{t.done30}</strong> {t.done2}
-              </p>
-            </div>
-          ) : (
-            <form onSubmit={handleSubmit} className="space-y-6">
-              <div>
-                <label className="block text-sm font-bold text-slate-700 mb-2">
-                  {t.name} <span className="text-red-500">*</span>
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={formData.fullName}
-                  onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-slate-900 focus:border-red-400 focus:ring-2 focus:ring-red-100 outline-none transition-all"
-                  placeholder={t.namePh}
-                />
-              </div>
-
-              <div>
-                <label className="block text-sm font-bold text-slate-700 mb-2">
-                  {t.email} <span className="text-red-500">*</span>
-                </label>
-                <input
-                  type="email"
-                  required
-                  value={formData.email}
-                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-slate-900 focus:border-red-400 focus:ring-2 focus:ring-red-100 outline-none transition-all"
-                  placeholder={t.emailPh}
-                />
-              </div>
-
-              <div>
-                <label className="block text-sm font-bold text-slate-700 mb-2">
-                  {t.company} <span className="text-slate-400 font-normal">{t.optional}</span>
-                </label>
-                <input
-                  type="text"
-                  value={formData.companyName}
-                  onChange={(e) => setFormData({ ...formData, companyName: e.target.value })}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-slate-900 focus:border-red-400 focus:ring-2 focus:ring-red-100 outline-none transition-all"
-                  placeholder={t.companyPh}
-                />
-              </div>
-
-              <div>
-                <label className="block text-sm font-bold text-slate-700 mb-2">
-                  {t.notes} <span className="text-slate-400 font-normal">{t.optional}</span>
-                </label>
-                <textarea
-                  rows={4}
-                  value={formData.notes}
-                  onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-slate-900 focus:border-red-400 focus:ring-2 focus:ring-red-100 outline-none transition-all resize-none"
-                  placeholder={t.notesPh}
-                />
-              </div>
-
-              {error && (
-                <div className="flex items-start gap-3 border border-red-200 bg-red-50 rounded-xl px-4 py-3">
-                  <AlertTriangle size={18} className="text-red-500 mt-0.5 shrink-0" />
-                  <p className="text-sm text-red-700">{error}</p>
+            ) : (
+              <form onSubmit={handleSubmit}>
+                <div className="az-fld">
+                  <label htmlFor="da-name">{t.name} *</label>
+                  <input
+                    className="az-in" id="da-name" type="text" required
+                    value={formData.fullName}
+                    onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
+                    placeholder={t.namePh}
+                  />
                 </div>
-              )}
+                <div className="az-fld">
+                  <label htmlFor="da-email">{t.email} *</label>
+                  <input
+                    className="az-in" id="da-email" type="email" required
+                    value={formData.email}
+                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                    placeholder={t.emailPh}
+                  />
+                </div>
+                <div className="az-fld">
+                  <label htmlFor="da-co">{t.company} <span className="az-opt">{t.optional}</span></label>
+                  <input
+                    className="az-in" id="da-co" type="text"
+                    value={formData.companyName}
+                    onChange={(e) => setFormData({ ...formData, companyName: e.target.value })}
+                    placeholder={t.companyPh}
+                  />
+                </div>
+                <div className="az-fld">
+                  <label htmlFor="da-notes">{t.notes} <span className="az-opt">{t.optional}</span></label>
+                  <textarea
+                    className="az-in" id="da-notes" rows={4}
+                    value={formData.notes}
+                    onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
+                    placeholder={t.notesPh}
+                  />
+                </div>
 
-              <button
-                type="submit"
-                disabled={loading}
-                className="w-full py-4 bg-red-600 text-white font-bold text-base rounded-xl hover:bg-red-700 transition-all shadow-lg shadow-red-100 flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
-              >
-                <Trash2 size={18} />
-                {loading ? t.sending : t.submit}
-              </button>
+                {error && <p className="az-proto is-on" role="alert">{error}</p>}
 
-              <p className="text-center text-xs text-slate-400">
-                {t.confirm}
-              </p>
-            </form>
-          )}
-        </motion.div>
-      </div>
+                <button className="btn btn--terra az-send" type="submit" disabled={loading}>
+                  {loading ? t.sending : t.submit}
+                </button>
+                <p className="az-small" style={{ marginTop: 16, textAlign: 'center' }}>{t.confirm}</p>
+              </form>
+            )}
+          </div>
+        </div>
+      </div></section>
     </div>
   );
 }

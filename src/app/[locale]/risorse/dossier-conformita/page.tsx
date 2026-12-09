@@ -9,6 +9,7 @@ import { localizePath } from '@/lib/i18n/locale-routing';
 import { getDossierCopy } from '@/content/dossier-conformita';
 import RisorsaAttribuzione from '@/components/risorse/RisorsaAttribuzione';
 import RisorsaFaq from '@/components/risorse/RisorsaFaq';
+import { ResPage, ResTop, ResLong } from '@/components/risorse/v8/ResKit';
 import RegionalNote from '@/components/RegionalNote';
 import { isRegionLocale, regionalToolBlock, regionalCountryBlock } from '@/content/regional-pages';
 import { applyRegionalMeta } from '@/content/regional-pages';
@@ -62,72 +63,45 @@ export default async function DossierConformitaPage({
   const copy = await getDossierCopy(resolvedLocale);
   const d = getDictionary(resolvedLocale);
 
-  const homeHref = `/${resolvedLocale}/`;
-  const risorseHref = localizePath('/risorse/', resolvedLocale);
+  const toc = [
+    ...copy.sections.map((sec, i) => ({ id: `s${i + 1}`, label: sec.heading })),
+    { id: 'fonti', label: copy.sourcesTitle },
+  ];
 
   return (
-    <div className="lp-l lp-risorsa-strumento">
-      {/* ── testata scura ── */}
-      <section className="ph">
-        <div className="crumb">
-          <div className="w">
-            <Link href={homeHref}>GeoTapp</Link> / <Link href={risorseHref}>{d.navbar.resources}</Link> / {copy.h1}
-          </div>
-        </div>
-        <div className="w">
-          <p className="kk k"><s></s>{copy.badge}</p>
-          <h1>{copy.h1}</h1>
-          <p className="lede">{copy.subtitle}</p>
-        </div>
-      </section>
-
-      {/* ── corpo del dossier: tipografia da articolo lungo già pronta (.art) ── */}
-      <section className="sec">
-        <div className="wt art">
-          <div className="body">
-            {copy.sections.map((section, i) => (
-              <Fragment key={i}>
-                <h2>{section.heading}</h2>
-                {section.paragraphs.map((p, j) => (
-                  <p key={j}>{p}</p>
-                ))}
-              </Fragment>
+    <ResPage locale={resolvedLocale}>
+      <ResTop locale={resolvedLocale} n={4} occ={copy.badge} title={copy.h1} sum={copy.subtitle} />
+      {/* corpo del dossier: testo lungo con indice laterale */}
+      <ResLong locale={resolvedLocale} toc={toc} current="/risorse/dossier-conformita/">
+        {copy.sections.map((section, i) => (
+          <Fragment key={i}>
+            <h2 id={`s${i + 1}`}><span className="n">{String(i + 1).padStart(2, '0')}</span>{section.heading}</h2>
+            {section.paragraphs.map((p, j) => (
+              <p key={j} className={i === 0 && j === 0 ? 'dc' : undefined}>{p}</p>
             ))}
+          </Fragment>
+        ))}
 
-            <h2>{copy.sourcesTitle}</h2>
-            <ul className="rows">
-              {copy.sources.map((src, i) => (
-                <li key={i}>{src}</li>
-              ))}
-            </ul>
-            <p style={{ marginTop: 26, fontSize: 13.5, color: '#475467' }}>{copy.lastUpdated}</p>
-          </div>
-        </div>
-      </section>
+        <h2 id="fonti">{copy.sourcesTitle}</h2>
+        <ul className="pl">
+          {copy.sources.map((src, i) => (
+            <li key={i}>{src}</li>
+          ))}
+        </ul>
+        <p className="rs-note">{copy.lastUpdated}</p>
 
-      {/* ── domande, che si aprono con calma ── */}
-      {copy.faq && (
-        <section className="fq fq-wrap">
-          <div className="w">
-            <RisorsaFaq title={copy.faq.title} items={copy.faq.items} />
-          </div>
-        </section>
-      )}
-
-      {/* ── attribuzione / citazione della pagina ── */}
-      <section className="sec warm">
-        <div className="wt">
-          <RisorsaAttribuzione
-            pageUrl={`https://geotapp.com${localizePath('/risorse/dossier-conformita/', resolvedLocale)}`}
-            pageTitle={copy.h1}
-            contactHref={localizePath('/contact', resolvedLocale)}
-            labels={d.attribuzione}
-            anno={2026}
-          />
-        </div>
-      </section>
-      <RegionalNote block={isRegionLocale(resolvedLocale) ? regionalToolBlock('dossier', resolvedLocale) : null} />
-    </div>
+        <RisorsaAttribuzione
+          variant="v8"
+          pageUrl={`https://geotapp.com${localizePath('/risorse/dossier-conformita/', resolvedLocale)}`}
+          pageTitle={copy.h1}
+          contactHref={localizePath('/contact', resolvedLocale)}
+          labels={d.attribuzione}
+          anno={2026}
+        />
+      </ResLong>
+      {copy.faq && <RisorsaFaq title={copy.faq.title} items={copy.faq.items} />}
+      <RegionalNote variant="v8" block={isRegionLocale(resolvedLocale) ? regionalToolBlock('dossier', resolvedLocale) : null} />
+    </ResPage>
   );
 }
 

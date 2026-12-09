@@ -8,8 +8,7 @@ import { SLUG_MAP } from '@/lib/i18n/slug-map';
 import { statoStrings } from '@/lib/risorse/stato-sorveglianza/i18n';
 import { osservatorioStrings } from '@/lib/risorse/osservatorio/i18n';
 import registro from '@/lib/risorse/osservatorio/data.json';
-import '../osservatorio/l-page.css';
-import './l-page.css';
+import { ResPage, ResTop, ResSec } from '@/components/risorse/v8/ResKit';
 import { applyRegionalMeta } from '@/content/regional-pages';
 
 /**
@@ -139,121 +138,104 @@ export default async function StatoSorveglianzaPage({
       : `${nf.format(v)} €`;
 
   return (
-    <div className="lp-l lp-risorsa-strumento lp-osservatorio lp-stato">
-      <section className="ph">
-        <div className="crumb">
-          <div className="w">
-            <Link href={homeHref}>GeoTapp</Link> / {d.navbar.resources} / {s.nomeBreve}
+    <ResPage locale={loc}>
+      <ResTop locale={loc} n={14} title={s.h1} sum={s.lede} />
+      <ResSec>
+        <p className="st-avv">{s.avvertenza}</p>
+
+        {/* numeri chiave */}
+        <div className="st-tiles">
+          <div className="st-tile">
+            <span className="st-num">{nf.format(dati.totale)}</span>
+            <span className="st-lab">{s.tProvvedimenti}</span>
+          </div>
+          <div className="st-tile">
+            <span className="st-num">{dati.paesi}</span>
+            <span className="st-lab">{s.tPaesi}</span>
+          </div>
+          <div className="st-tile">
+            <span className="st-num">{compatto(dati.somma)}</span>
+            <span className="st-lab">{s.tSanzioni}</span>
+            <span className="st-sub">{s.tSanzioniNota(dati.conImporto)}</span>
+          </div>
+          <div className="st-tile">
+            <span className="st-num">{dati.dal}&ndash;{dati.al}</span>
+            <span className="st-lab">{s.tArco}</span>
           </div>
         </div>
-        <div className="w">
-          <p className="kk k"><s></s>{d.navbar.resources}</p>
-          <h1>{s.h1}</h1>
-          <p className="lede">{s.lede}</p>
-        </div>
-      </section>
 
-      <section className="sec">
-        <div className="w">
-          <p className="oss-avviso">{s.avvertenza}</p>
-
-          {/* numeri chiave */}
-          <div className="st-tiles">
-            <div className="st-tile">
-              <span className="st-num">{nf.format(dati.totale)}</span>
-              <span className="st-lab">{s.tProvvedimenti}</span>
-            </div>
-            <div className="st-tile">
-              <span className="st-num">{dati.paesi}</span>
-              <span className="st-lab">{s.tPaesi}</span>
-            </div>
-            <div className="st-tile">
-              <span className="st-num">{compatto(dati.somma)}</span>
-              <span className="st-lab">{s.tSanzioni}</span>
-              <span className="st-sub">{s.tSanzioniNota(dati.conImporto)}</span>
-            </div>
-            <div className="st-tile">
-              <span className="st-num">{dati.dal}&ndash;{dati.al}</span>
-              <span className="st-lab">{s.tArco}</span>
-            </div>
+        {/* grafico anni: barre verticali */}
+        <figure className="st-fig">
+          <figcaption>
+            <h2>{s.gAnniTitolo}</h2>
+            <p>{s.gAnniNota}</p>
+          </figcaption>
+          <div className="st-anni" role="img"
+            aria-label={dati.anni.map((a) => `${a.anno}: ${a.n}`).join(', ')}>
+            {dati.anni.map((a) => (
+              <div className="st-col" key={a.anno}>
+                <b>{a.n}</b>
+                <div
+                  className={`st-bar${a.anno === ANNO_CORRENTE ? ' is-p' : ''}`}
+                  style={{ height: `${Math.max(4, (a.n / maxAnno) * 150)}px` }}
+                  title={`${a.anno}: ${a.n}`}
+                />
+              </div>
+            ))}
           </div>
+          <div className="st-labs" aria-hidden="true">
+            {dati.anni.map((a) => (
+              <span key={a.anno}>{a.anno === ANNO_CORRENTE ? `${a.anno}*` : `’${String(a.anno).slice(2)}`}</span>
+            ))}
+          </div>
+          <p className="st-note">* {s.inCorso}</p>
+        </figure>
 
-          {/* grafico anni: barre verticali */}
-          <figure className="st-fig">
-            <figcaption>
-              <h2>{s.gAnniTitolo}</h2>
-              <p>{s.gAnniNota}</p>
-            </figcaption>
-            <div className="st-anni" role="img"
-              aria-label={dati.anni.map((a) => `${a.anno}: ${a.n}`).join(', ')}>
-              {dati.anni.map((a) => (
-                <div className="st-col" key={a.anno}>
-                  <span className="st-colval">{a.n}</span>
-                  <div
-                    className={`st-bar-v${a.anno === ANNO_CORRENTE ? ' st-parziale' : ''}`}
-                    style={{ height: `${Math.max(4, (a.n / maxAnno) * 150)}px` }}
-                    title={`${a.anno}: ${a.n}`}
-                  />
-                  <span className="st-collab">
-                    {a.anno === ANNO_CORRENTE ? `${a.anno}*` : `’${String(a.anno).slice(2)}`}
-                  </span>
-                </div>
-              ))}
-            </div>
-            <p className="st-note">* {s.inCorso}</p>
-          </figure>
+        {/* grafico temi: barre orizzontali */}
+        <figure className="st-fig">
+          <figcaption>
+            <h2>{s.gTemiTitolo}</h2>
+            <p>{s.gTemiNota}</p>
+          </figcaption>
+          <div className="st-rows">
+            {dati.temi.map((t) => (
+              <div className="st-row" key={t.key}>
+                <span className="st-rl">{oss.temi[t.key] ?? t.key}</span>
+                <div className="st-tr"><i style={{ width: `${(t.n / maxTema) * 100}%` }} /></div>
+                <span className="st-rv">{t.n}</span>
+              </div>
+            ))}
+          </div>
+        </figure>
 
-          {/* grafico temi: barre orizzontali */}
-          <figure className="st-fig">
-            <figcaption>
-              <h2>{s.gTemiTitolo}</h2>
-              <p>{s.gTemiNota}</p>
-            </figcaption>
-            <div className="st-rows">
-              {dati.temi.map((t) => (
-                <div className="st-row" key={t.key}>
-                  <span className="st-rlab">{oss.temi[t.key] ?? t.key}</span>
-                  <div className="st-track">
-                    <div className="st-bar-h" style={{ width: `${(t.n / maxTema) * 100}%` }} />
-                  </div>
-                  <span className="st-rval">{t.n}</span>
-                </div>
-              ))}
-            </div>
-          </figure>
+        {/* grafico multe: barre orizzontali con importo */}
+        <figure className="st-fig">
+          <figcaption>
+            <h2>{s.gMulteTitolo}</h2>
+            <p>{s.gMulteNota}</p>
+          </figcaption>
+          <div className="st-rows">
+            {dati.multe.map((m) => (
+              <div className="st-row" key={m.url}>
+                <span className="st-rl">
+                  <small>{nomePaese(m.country, intl)}</small>
+                  <a href={m.url} rel="nofollow noopener" target="_blank">{m.title.slice(0, 60)}</a>
+                </span>
+                <div className="st-tr"><i style={{ width: `${Math.max(3, (m.amount / maxMulta) * 100)}%` }} /></div>
+                <span className="st-rv">{compatto(m.amount)}</span>
+              </div>
+            ))}
+          </div>
+        </figure>
 
-          {/* grafico multe: barre orizzontali con importo */}
-          <figure className="st-fig">
-            <figcaption>
-              <h2>{s.gMulteTitolo}</h2>
-              <p>{s.gMulteNota}</p>
-            </figcaption>
-            <div className="st-rows">
-              {dati.multe.map((m) => (
-                <div className="st-row st-row-multa" key={m.url}>
-                  <span className="st-rlab">
-                    <span className="st-paese">{nomePaese(m.country, intl)}</span>
-                    <a href={m.url} rel="nofollow noopener" target="_blank">{m.title.slice(0, 60)}</a>
-                  </span>
-                  <div className="st-track">
-                    <div className="st-bar-h" style={{ width: `${Math.max(3, (m.amount / maxMulta) * 100)}%` }} />
-                  </div>
-                  <span className="st-rval st-rval-eur">{compatto(m.amount)}</span>
-                </div>
-              ))}
-            </div>
-          </figure>
-
-          <p className="oss-nota">{s.chiusura}</p>
-          <p className="st-cta">
-            <Link href={ossHref}>{s.vaiOsservatorio} &rarr;</Link>
-          </p>
-        </div>
-      </section>
-    </div>
+        <p className="rs-note" style={{ marginTop: 28 }}>{s.chiusura}</p>
+        <p className="rs-note" style={{ marginTop: 10 }}>
+          <Link style={{ textUnderlineOffset: 3 }} href={ossHref}>{s.vaiOsservatorio} &rarr;</Link>
+        </p>
+      </ResSec>
+    </ResPage>
   );
 }
-
 
 // Title e description per mercato nelle varianti inglesi (audit SEO 01/12/2026).
 export async function generateMetadata(

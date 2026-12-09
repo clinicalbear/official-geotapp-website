@@ -1,0 +1,116 @@
+{
+ "source": "risorse.html",
+ "strings": {
+  "it": {
+   "page": "Pag.",
+   "faq": "Domande frequenti",
+   "stepsOf": "Passo",
+   "toc": "In questa pagina",
+   "other": "Altre risorse",
+   "sheet": "Scheda",
+   "copyAlt": "Copia"
+  },
+  "en": {
+   "page": "p.",
+   "toc": "On this page",
+   "other": "More resources",
+   "sheet": "Sheet",
+   "faq": "Frequently asked questions",
+   "stepsOf": "Step",
+   "copyAlt": "Copy"
+  },
+  "de": {
+   "page": "S.",
+   "faq": "Häufige Fragen",
+   "stepsOf": "Schritt",
+   "toc": "Auf dieser Seite",
+   "other": "Weitere Ressourcen",
+   "sheet": "Datenblatt",
+   "copyAlt": "Kopieren"
+  },
+  "fr": {
+   "page": "P.",
+   "faq": "Questions fréquentes",
+   "stepsOf": "Étape",
+   "toc": "Sur cette page",
+   "other": "Autres ressources",
+   "sheet": "Fiche",
+   "copyAlt": "Copier"
+  },
+  "es": {
+   "page": "Pág.",
+   "faq": "Preguntas frecuentes",
+   "stepsOf": "Paso",
+   "toc": "En esta página",
+   "other": "Más recursos",
+   "sheet": "Ficha",
+   "copyAlt": "Copiar"
+  },
+  "pt": {
+   "page": "Pág.",
+   "faq": "Perguntas frequentes",
+   "stepsOf": "Passo",
+   "toc": "Nesta página",
+   "other": "Mais recursos",
+   "sheet": "Ficha",
+   "copyAlt": "Copiar"
+  },
+  "nl": {
+   "page": "Pag.",
+   "faq": "Veelgestelde vragen",
+   "stepsOf": "Stap",
+   "toc": "Op deze pagina",
+   "other": "Meer bronnen",
+   "sheet": "Kaart",
+   "copyAlt": "Kopiëren"
+  },
+  "da": {
+   "page": "Side",
+   "faq": "Ofte stillede spørgsmål",
+   "stepsOf": "Trin",
+   "toc": "På denne side",
+   "other": "Flere ressourcer",
+   "sheet": "Faktaark",
+   "copyAlt": "Kopiér"
+  },
+  "sv": {
+   "page": "S.",
+   "faq": "Vanliga frågor",
+   "stepsOf": "Steg",
+   "toc": "På den här sidan",
+   "other": "Fler resurser",
+   "sheet": "Blad",
+   "copyAlt": "Kopiera"
+  },
+  "nb": {
+   "page": "Side",
+   "faq": "Ofte stilte spørsmål",
+   "stepsOf": "Trinn",
+   "toc": "På denne siden",
+   "other": "Flere ressurser",
+   "sheet": "Kort",
+   "copyAlt": "Kopier"
+  },
+  "el": {
+   "page": "Σελ.",
+   "faq": "Συχνές ερωτήσεις",
+   "stepsOf": "Βήμα",
+   "toc": "Σε αυτή τη σελίδα",
+   "other": "Περισσότεροι πόροι",
+   "sheet": "Καρτέλα",
+   "copyAlt": "Αντιγραφή"
+  }
+ },
+ "missing": {
+  "de": [],
+  "fr": [],
+  "es": [],
+  "pt": [],
+  "nl": [],
+  "da": [],
+  "sv": [],
+  "nb": [],
+  "el": [],
+  "en": []
+ }
+}

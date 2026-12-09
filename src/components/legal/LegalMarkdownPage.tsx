@@ -1,9 +1,12 @@
 
 import { localizePath } from '@/lib/i18n/locale-routing';
 import type { AppLocale } from '@/lib/i18n/config';
-import './l-page.css';
+import { V8Css, V8Js } from '@/components/v8/V8Js';
+import { pcPage, pcUi } from '@/lib/v8/pc-ui';
+import { v8Issue } from '@/lib/v8/issue';
+import { getDictionary } from '@/lib/i18n/dictionaries';
 
-type LegalSlug = 'privacy' | 'terms' | 'cookies';
+export type LegalSlug = 'privacy' | 'terms' | 'cookies';
 
 type LegalMarkdownPageProps = {
   markdownContent: string;
@@ -24,32 +27,35 @@ type LegalMarkdownPageProps = {
  * testo nuovo, solo la stessa stringa gia' esistente resa raggiungibile
  * da chi la deve linkare.
  */
-const LEGAL_NAV_LABELS: Record<LegalSlug, Record<string, string>> = {
+export const LEGAL_NAV_LABELS: Record<LegalSlug, Record<string, string>> = {
   privacy: {
     it: 'Informativa Privacy', en: 'Privacy Policy', de: 'Datenschutzerklärung',
     fr: 'Politique de confidentialité', es: 'Política de privacidad', pt: 'Política de privacidade',
     nl: 'Privacyverklaring', da: 'Privatlivspolitik', nb: 'Personvernerklæring',
-    sv: 'Integritetspolicy', ru: 'Политика конфиденциальности',
+    sv: 'Integritetspolicy', ru: 'Политика конфиденциальности', el: 'Ενημέρωση απορρήτου',
   },
   terms: {
     it: 'Termini di Servizio', en: 'Terms of Use', de: 'Nutzungsbedingungen',
     fr: "Conditions d'utilisation", es: 'Condiciones de uso', pt: 'Termos de serviço',
     nl: 'Gebruiksvoorwaarden', da: 'Servicevilkår', nb: 'Bruksvilkår',
-    sv: 'Användarvillkor', ru: 'Условия использования',
+    sv: 'Användarvillkor', ru: 'Условия использования', el: 'Όροι χρήσης',
   },
   cookies: {
     it: 'Informativa Cookie', en: 'Cookie Policy', de: 'Cookie-Richtlinie',
     fr: 'Politique de cookies', es: 'Política de cookies', pt: 'Política de cookies',
     nl: 'Cookieverklaring', da: 'Cookiepolitik', nb: 'Retningslinjer for informasjonskapsler',
-    sv: 'Cookiepolicy', ru: 'Информация об использовании cookie',
+    sv: 'Cookiepolicy', ru: 'Информация об использовании cookie', el: 'Ενημέρωση για τη χρήση των cookies',
   },
 };
 
-const LEGAL_ROUTES: Record<LegalSlug, string> = {
+export const LEGAL_ROUTES: Record<LegalSlug, string> = {
   privacy: '/privacy',
   terms: '/terms',
   cookies: '/cookies',
 };
+
+/** Numero di pagina della "rivista" (folio) di ogni documento, come nel prototipo. */
+const LEGAL_PAGE: Record<string, number> = { accessibilita: 9, privacy: 10, cookies: 11, terms: 12, 'delete-account': 13 };
 
 function slugifyHeading(text: string): string {
   return text
@@ -196,6 +202,76 @@ function inlineFormat(text: string): string {
     .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" class="text-primary hover:underline">$1</a>');
 }
 
+/** "Informativa privacy" -> "Informativa <em>privacy</em>": l'ultima parola in corsivo, come nel prototipo. */
+export function LegalH1({ title }: { title: string }) {
+  const k = title.lastIndexOf(' ');
+  if (k < 1) return <h1 className="az-h1" data-rv>{title}</h1>;
+  return <h1 className="az-h1" data-rv>{title.slice(0, k)} <em>{title.slice(k + 1)}</em></h1>;
+}
+
+type TocItem = { id: string; text: string };
+
+/**
+ * Guscio comune dei documenti legali nella veste v8: testata con folio, indice a
+ * sinistra, testo al centro, scheda del documento a destra. Il testo del documento
+ * arriva gia' reso (html) o come figli: qui non si tocca una parola.
+ */
+export function LegalShell({
+  locale, current, title, lede, versionLine, toc, html, children,
+}: {
+  locale: AppLocale;
+  current: LegalSlug | 'accessibilita';
+  title: string;
+  lede?: string;
+  versionLine?: string;
+  toc: TocItem[];
+  html?: string;
+  children?: React.ReactNode;
+}) {
+  const u = pcUi(locale);
+  const acc = getDictionary(locale).accessibilita;
+  const docs: Array<{ key: LegalSlug | 'accessibilita'; href: string; label: string }> = [
+    ...(['privacy', 'cookies', 'terms'] as LegalSlug[]).map((s) => ({
+      key: s, href: localizePath(LEGAL_ROUTES[s], locale), label: LEGAL_NAV_LABELS[s][locale] ?? LEGAL_NAV_LABELS[s][locale.split('-')[0]] ?? LEGAL_NAV_LABELS[s].en,
+    })),
+    { key: 'accessibilita', href: localizePath('/accessibilita', locale), label: acc.title },
+  ];
+  return (
+    <div className="page-az">
+      <V8Css href="pagine-azienda.css" />
+      <V8Js src="pagine-azienda.js" />
+      <section className="az-top"><div className="wrap">
+        <div className="folio az-folio rd-side"><span>GeoTapp · {v8Issue(locale)}</span><span>{u.legal}</span><span>{pcPage(locale, LEGAL_PAGE[current])}</span></div>
+        <div className="az-head az-head--split">
+          <div><LegalH1 title={title} /></div>
+          {lede ? <div className="az-head__r"><p className="az-sum" data-rv>{lede}</p></div> : null}
+        </div>
+      </div></section>
+      <div className="wrap az-doc">
+        <aside className="az-toc rd-toc" aria-label={u.tocAria}><div className="az-toc__in">
+          <p className="az-toc__h">{u.onPage}</p>
+          <ol>{toc.map((h) => <li key={h.id}><a href={`#${h.id}`} data-t={h.id}>{h.text}</a></li>)}</ol>
+        </div></aside>
+        <article className="az-txt">
+          <details className="az-tocm"><summary>{u.pageIndex}</summary>
+            <ol>{toc.map((h) => <li key={h.id}><a href={`#${h.id}`}>{h.text}</a></li>)}</ol>
+          </details>
+          {html !== undefined ? <div style={{ display: 'contents' }} dangerouslySetInnerHTML={{ __html: html }} /> : children}
+        </article>
+        <aside className="az-side rd-side" aria-label={u.cardAria}><div className="az-side__in">
+          <div className="az-side__c">
+            {versionLine ? <><small>{u.versionDate}</small><b>{versionLine}</b></> : null}
+            <p>{u.questions} <a href="mailto:info@geotapp.com">info@geotapp.com</a></p>
+          </div>
+          <div className="az-side__l" aria-label={u.docsAria}>
+            {docs.map((d) => <a key={d.key} href={d.href} className={d.key === current ? 'on' : undefined} aria-current={d.key === current ? 'page' : undefined}>{d.label}</a>)}
+          </div>
+        </div></aside>
+      </div>
+    </div>
+  );
+}
+
 export function LegalMarkdownPage({
   markdownContent,
   title,
@@ -205,46 +281,15 @@ export function LegalMarkdownPage({
   locale,
 }: LegalMarkdownPageProps) {
   const { html, headings } = markdownToHtml(markdownContent);
-  const docOrder: LegalSlug[] = ['privacy', 'terms', 'cookies'];
-
   return (
-    <div className="lp-l lp-legale">
-      <section className="ph">
-        <div className="w">
-          <h1>{title}</h1>
-          {description ? <p className="lede">{description}</p> : null}
-        </div>
-      </section>
-
-      <section className="sec">
-        <div className="w">
-          <div className="gl">
-            <aside className="side r">
-              <p className="k" style={{ color: '#475467', marginBottom: 14 }}>{title}</p>
-              {docOrder.map((s) => (
-                <a
-                  key={s}
-                  href={localizePath(LEGAL_ROUTES[s], locale)}
-                  className={s === slug ? 'on' : undefined}
-                >
-                  {LEGAL_NAV_LABELS[s][locale] ?? LEGAL_NAV_LABELS[s].en}
-                </a>
-              ))}
-              {headings.length > 0 && (
-                <div style={{ marginTop: 26, paddingTop: 18, borderTop: '1px solid rgba(11,23,54,.14)' }}>
-                  {headings.map((h) => (
-                    <a key={h.id} href={`#${h.id}`} style={{ fontSize: 13 }}>{h.text}</a>
-                  ))}
-                </div>
-              )}
-            </aside>
-            <div className="body r d1">
-              <span className="upd">{subtitle}</span>
-              <div dangerouslySetInnerHTML={{ __html: html }} />
-            </div>
-          </div>
-        </div>
-      </section>
-    </div>
+    <LegalShell
+      locale={locale}
+      current={slug}
+      title={title}
+      lede={description}
+      versionLine={subtitle}
+      toc={headings}
+      html={html}
+    />
   );
 }

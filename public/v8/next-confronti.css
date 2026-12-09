@@ -1,0 +1,7 @@
+/* Correzioni del sito Next per confronti e pagine legali. pagine-confronti.css arriva nel <head>
+   prima di style.css, che vince a parita' di specificita': qui si alza con il prefisso .pc. */
+.pc .pc-folio{justify-content:flex-start}
+.pc .pc-folio span:nth-child(2){margin-left:0;text-align:left}
+.pc .pc-folio span:last-child{margin-left:auto!important}
+.pc .pc-h2{font-size:clamp(2.1rem,3.6vw,3.4rem)}
+.pc .sec .h2.pc-h2{font-size:clamp(2.1rem,3.6vw,3.4rem)}

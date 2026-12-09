@@ -5,6 +5,7 @@ import { SUPPORTED_LOCALES } from '@/lib/i18n/config';
 import type { AppLocale } from '@/lib/i18n/config';
 import { localizePath } from '@/lib/i18n/locale-routing';
 import { JsonLd } from '@/components/seo/JsonLd';
+import { ResPage, ResTop, ResSec } from '@/components/risorse/v8/ResKit';
 import LeadAssetGate from '@/components/risorse/LeadAssetGate';
 import { ASSETS, COPY, UI, baseLocale } from '@/content/lead-assets';
 import type { AssetKey } from '@/content/lead-assets';
@@ -75,80 +76,62 @@ export async function LeadAssetPage({
   const meta = `PDF, ${a.pages} ${isIt ? 'pagine' : 'p.'}, ${a.sizeLabel}.`;
 
   return (
-    <div className="lp-l lp-risorsa-strumento">
-      <section className="ph">
-        <div className="crumb">
-          <div className="w">
-            <Link href={`/${l}/`}>GeoTapp</Link> / <Link href={localizePath('/risorse/', l)}>{ui.resources}</Link> / {c.h1}
-          </div>
-        </div>
-        <div className="w">
-          <p className="kk k"><s></s>{ui.kicker[asset]}</p>
-          <h1>{c.h1}</h1>
-          <p className="lede">{c.subtitle}</p>
-        </div>
-      </section>
-
-      <section className="sec">
-        <div className="wt art">
-          <div className="body">
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 28, alignItems: 'flex-start' }}>
-              {a.cover && (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={a.cover}
-                  alt={c.h1}
-                  width={720}
-                  height={1103}
-                  style={{ width: '100%', height: 'auto', borderRadius: 4, boxShadow: '0 6px 24px rgba(11,23,54,.18)' }}
-                />
-              )}
-              <div style={{ flex: '1 1 320px' }}>
-                {!isIt && (
-                  <div style={{ border: '1px solid #0B1736', background: '#f4f5f8', padding: '12px 16px', borderRadius: 6, marginBottom: 18 }}>
-                    <p style={{ margin: '0 0 4px', fontWeight: 700 }}>{ui.comingTitle}</p>
-                    <p style={{ margin: 0 }}>{ui.comingText[asset]}</p>
-                  </div>
-                )}
-                <p>{c.p1}</p>
-                <p>{c.p2}</p>
-                <div style={{ marginTop: 18 }}>
-                  <LeadAssetGate
-                    locale={l}
-                    leadMagnet={a.leadMagnet}
-                    privacyHref={localizePath('/privacy', l)}
-                    labels={{
-                      emailLabel: ui.emailLabel,
-                      emailPlaceholder: ui.emailPlaceholder,
-                      consent: ui.consent,
-                      consentLink: ui.consentLink,
-                      button: ui.button,
-                      sending: ui.sending,
-                      errorEmail: ui.errorEmail,
-                      errorConsent: ui.errorConsent,
-                      errorGeneric: ui.errorGeneric,
-                      successTitle: ui.successTitle,
-                      successText: ui.successText,
-                      download: ui.downloadLabel[asset],
-                      italianNote: isIt ? '' : ui.italianNote,
-                      meta,
-                    }}
-                  />
-                </div>
+    <ResPage locale={l}>
+      <ResTop locale={l} n={asset === 'manuale' ? 12 : 13} occ={ui.kicker[asset]} title={c.h1} sum={c.subtitle} />
+      <ResSec>
+        <div className={`la-grid${a.cover ? '' : ' la-grid--one'}`}>
+          {a.cover && (
+            <figure className="la-cover" data-rv>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={a.cover} alt={c.h1} width={720} height={1103} />
+            </figure>
+          )}
+          <div>
+            {!isIt && (
+              <div className="rs-box" style={{ marginTop: 0, marginBottom: 18 }}>
+                <p className="t">{ui.comingTitle}</p>
+                <p className="desc">{ui.comingText[asset]}</p>
               </div>
-            </div>
-
-            <h2>{ui.whatTitle}</h2>
-            <p>{ui.authorLine}</p>
-            <p><b>{ui.disclaimerTitle}.</b> {ui.disclaimer}</p>
-            <p>
+            )}
+            <p className="rs-lead">{c.p1}</p>
+            <p className="rs-lead" style={{ marginTop: '1em' }}>{c.p2}</p>
+            <LeadAssetGate
+              locale={l}
+              leadMagnet={a.leadMagnet}
+              privacyHref={localizePath('/privacy', l)}
+              labels={{
+                emailLabel: ui.emailLabel,
+                emailPlaceholder: ui.emailPlaceholder,
+                consent: ui.consent,
+                consentLink: ui.consentLink,
+                button: ui.button,
+                sending: ui.sending,
+                errorEmail: ui.errorEmail,
+                errorConsent: ui.errorConsent,
+                errorGeneric: ui.errorGeneric,
+                successTitle: ui.successTitle,
+                successText: ui.successText,
+                download: ui.downloadLabel[asset],
+                italianNote: isIt ? '' : ui.italianNote,
+                meta,
+              }}
+            />
+          </div>
+          <div className="la-what">
+            <h2 className="rs-h2" style={{ fontSize: '1.6rem' }}>{ui.whatTitle}</h2>
+            <p style={{ marginTop: 10 }}>{ui.authorLine}</p>
+          </div>
+          <div className="la-disc">
+            <h2 className="rs-h2" style={{ fontSize: '1.6rem' }}>{ui.disclaimerTitle}</h2>
+            <p style={{ marginTop: 10 }}>{ui.disclaimer}</p>
+            <p className="rs-note" style={{ marginTop: 10 }}>
               {ui.contactPrompt}{' '}
-              <Link href={localizePath('/contact', l)}>{ui.contactLink}</Link>.
+              <Link href={localizePath('/contact', l)} style={{ textUnderlineOffset: 3 }}>{ui.contactLink}</Link>.
             </p>
           </div>
         </div>
-      </section>
+      </ResSec>
       <JsonLd data={schema} />
-    </div>
+    </ResPage>
   );
 }

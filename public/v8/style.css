@@ -1044,3 +1044,5 @@ em{font-style:italic}
 .ft-dirs a{gap:8px}
 .ft-dirs a img{width:20px;height:20px;border-radius:5px;flex:none;background:#fff;object-fit:contain;opacity:.92;transition:opacity .2s}
 .ft-dirs a:hover img{opacity:1}
+/* telefono: i pulsanti con testi lunghi (de, nl, nordiche) vanno a capo invece di uscire dallo schermo */
+@media (max-width:560px){.btn{white-space:normal;max-width:100%;text-align:center;line-height:1.25;padding-top:12px;padding-bottom:12px}}

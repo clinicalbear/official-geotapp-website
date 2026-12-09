@@ -164,11 +164,11 @@ def main():
     # valori che cambiano per lingua o nel tempo: li mette il renderer
     for k, v in strings['it'].items():
         v = v.replace('Dicembre 2026', '{{v:issue}}')
-        v = re.sub(r'(?<![\d,])199 €', '{{v:priceBusiness}}', v)
-        v = re.sub(r'(?<![\d,])99 €', '{{v:priceTeam}}', v)
-        v = re.sub(r'(?<![\d,])39 €', '{{v:priceSolo}}', v)
-        v = re.sub(r'(?<![\d,])2,50 €', '{{v:priceTT2}}', v)
-        v = re.sub(r'(?<![\d,])3 €', '{{v:priceTT1}}', v)
+        v = re.sub(r'(?<![\d,])199[ \u00a0\u202f]€', '{{v:priceBusiness}}', v)
+        v = re.sub(r'(?<![\d,])99[ \u00a0\u202f]€', '{{v:priceTeam}}', v)
+        v = re.sub(r'(?<![\d,])39[ \u00a0\u202f]€', '{{v:priceSolo}}', v)
+        v = re.sub(r'(?<![\d,])2,50[ \u00a0\u202f]€', '{{v:priceTT2}}', v)
+        v = re.sub(r'(?<![\d,])3[ \u00a0\u202f]€', '{{v:priceTT1}}', v)
         strings['it'][k] = v
     dst = ROOT / f'src/content/v8/{pid}.json'
     old = json.loads(dst.read_text()) if dst.exists() else None

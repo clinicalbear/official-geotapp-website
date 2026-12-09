@@ -82,13 +82,13 @@ export default function LeadAssetGate({ locale, leadMagnet, privacyHref, labels 
 
   if (status === 'done') {
     return (
-      <div role="status" style={{ border: '1px solid #0B1736', background: '#f4f5f8', padding: '18px 20px', borderRadius: 6 }}>
-        <p style={{ margin: '0 0 6px', fontWeight: 700 }}>{labels.successTitle}</p>
+      <div className="la-form" role="status">
+        <p className="rs-lab" style={{ fontSize: '1.05rem' }}>{labels.successTitle}</p>
         <p style={{ margin: '0 0 12px' }}>{labels.successText}</p>
         <p style={{ margin: 0 }}>
-          <a className="b1" href={file} download>{labels.download}</a>
+          <a className="btn btn--terra" href={file} download>{labels.download}</a>
         </p>
-        <p style={{ margin: '10px 0 0', fontSize: 13, color: '#475467' }}>
+        <p className="la-meta">
           {labels.meta}
           {labels.italianNote ? ` ${labels.italianNote}` : ''}
         </p>
@@ -97,12 +97,13 @@ export default function LeadAssetGate({ locale, leadMagnet, privacyHref, labels 
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate style={{ border: '1px solid #cfd4de', background: '#fff', padding: '18px 20px', borderRadius: 6 }}>
-      <label htmlFor={`lead-email-${leadMagnet}`} style={{ display: 'block', fontWeight: 700, marginBottom: 6 }}>
+    <form className="la-form" onSubmit={onSubmit} noValidate>
+      <label className="rs-lab" htmlFor={`lead-email-${leadMagnet}`}>
         {labels.emailLabel} *
       </label>
       <input
         id={`lead-email-${leadMagnet}`}
+        className="rs-in"
         type="email"
         required
         autoComplete="email"
@@ -111,28 +112,28 @@ export default function LeadAssetGate({ locale, leadMagnet, privacyHref, labels 
         onChange={(ev) => setEmail(ev.target.value)}
         placeholder={labels.emailPlaceholder}
         aria-invalid={error ? true : undefined}
-        style={{ width: '100%', padding: '11px 12px', border: '1px solid #98a2b3', borderRadius: 4, fontSize: 16, marginBottom: 12 }}
+        style={{ marginBottom: 12 }}
       />
-      <label style={{ display: 'flex', alignItems: 'flex-start', gap: 10, fontSize: 13.5, lineHeight: 1.45, color: '#344054', marginBottom: 12 }}>
+      <label className="cons">
         <input
           type="checkbox"
           required
           checked={agree}
           onChange={(ev) => setAgree(ev.target.checked)}
-          style={{ marginTop: 3, width: 16, height: 16, flex: 'none' }}
         />
         <span>
           {before}
-          <a href={privacyHref} target="_blank" rel="noreferrer" style={{ textDecoration: 'underline' }}>{labels.consentLink}</a>
+          <a href={privacyHref} target="_blank" rel="noreferrer">{labels.consentLink}</a>
           {after} *
         </span>
       </label>
       {error && (
-        <p role="alert" style={{ color: '#b42318', fontSize: 14, margin: '0 0 10px' }}>{error}</p>
+        <p role="alert" className="rs-err">{error}</p>
       )}
-      <button type="submit" className="b1" disabled={status === 'sending'} style={{ cursor: 'pointer' }}>
+      <button type="submit" className="btn btn--terra" disabled={status === 'sending'}>
         {status === 'sending' ? labels.sending : labels.button}
       </button>
+      <p className="la-meta">{labels.meta}</p>
     </form>
   );
 }

@@ -1,19 +1,18 @@
 import type { Metadata } from 'next';
-import './l-page.css';
 import { notFound, permanentRedirect } from 'next/navigation';
 import ArticleHero from '@/components/blog/ArticleHero';
 import ArticleContent from '@/components/blog/ArticleContent';
 import ArticleDisclaimer from '@/components/blog/ArticleDisclaimer';
 import FeaturedIn from '@/components/FeaturedIn';
 import { featuredLabel } from '@/lib/press/labels';
-import ArticleSidebar from '@/components/blog/ArticleSidebar';
+import ArticleSidebar, { ArticleAside, ArticleAuthor } from '@/components/blog/ArticleSidebar';
+import BlogTrialTrack from '@/components/blog/BlogTrialTrack';
+import { V8Js } from '@/components/v8/V8Js';
 import ArticleFooter from '@/components/blog/ArticleFooter';
-import ReadingProgress from '@/components/blog/ReadingProgress';
 import BackToTop from '@/components/blog/BackToTop';
 import NewsletterInline from '@/components/blog/NewsletterInline';
 import SurveyInline from '@/components/blog/SurveyInline';
 import LeadMagnetInline from '@/components/blog/LeadMagnetInline';
-import MapBackground from '@/components/blog/MapBackground';
 import Comments, { type CommentItem } from '@/components/blog/Comments';
 import { detectPostLocale } from '@/lib/blog-locale';
 import { isSuspendedLocale } from '@/lib/i18n/config';
@@ -486,19 +485,14 @@ export default async function BlogArticlePage({ params }: Props) {
   // dallo stesso HTML che il lettore vede.
   const faqSchema = blogFaqJsonLd(extractBlogFaq(contentWithIds));
 
-  // Detect products from categories for map background color
-  const mapProducts: Array<'timetracker' | 'flow' | 'verifier'> = [];
-  const catSlugs = categories.map(c => c.slug.toLowerCase()).join(' ');
-  if (/gps|track|timbr|presenz|geoloc|clock|attendance|zeit/.test(catSlugs)) mapProducts.push('timetracker');
-  if (/gestione|operazioni|business|software|flow|workflow/.test(catSlugs)) mapProducts.push('flow');
-  if (/sicur|secur|verif|prov|proof|report|document/.test(catSlugs)) mapProducts.push('verifier');
-
   const blogHref = `/${locale}/blog/`;
 
   return (
-    <div className="lp-l lp-articolo">
-      <MapBackground products={mapProducts.length > 0 ? mapProducts : undefined} />
-      <ReadingProgress />
+    <div className="page-art lp-articolo" data-read={readingTime}>
+      <V8Js src="blog.js" />
+      <BlogTrialTrack source="blog_article_footer" locale={locale} />
+      {/* Barra di lettura (la riempie blog.js scorrendo) */}
+      <div className="rd-bar" aria-hidden="true"><i data-bar /></div>
       <BackToTop />
 
       {/* Structured data */}
@@ -508,9 +502,10 @@ export default async function BlogArticlePage({ params }: Props) {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       ) : null}
 
-      {/* Hero */}
+      {/* Testata + copertina */}
       <ArticleHero
         title={title}
+        excerpt={excerpt}
         image={featuredImage}
         imageSrcSet={featuredSrcSet}
         categories={categories}
@@ -520,30 +515,28 @@ export default async function BlogArticlePage({ params }: Props) {
         blogHref={blogHref}
       />
 
-      {/* Corpo + colonna laterale, layout .art .lay del mockup articolo */}
-      <article className="art">
-        <div className="w">
-          <div className="lay">
-            <ArticleSidebar headings={headings} locale={locale} categories={categories} title={title} autore={autoreBreve(locale)} />
-            <ArticleContent
-              html={inserisciLinkTema(risolviLinkReindirizzati(contentWithIds, canonicalPath), canonicalPath)}
-              locale={locale}
-              leadMagnet={
-                ARTICLE_LEAD_MAGNETS[articleSlug]
-                  ? <LeadMagnetInline key="lead-magnet" magnet={ARTICLE_LEAD_MAGNETS[articleSlug]} locale={locale} />
-                  : undefined
-              }
-              newsletter={<NewsletterInline key="newsletter" locale={locale} />}
-              survey={<SurveyInline key="survey" locale={locale} />}
-            />
-          </div>
-        </div>
-      </article>
+      {/* Indice a sinistra, corpo al centro, prodotto a destra: .rd-wrap del prototipo */}
+      <div className="wrap rd-wrap">
+        <ArticleSidebar headings={headings} locale={locale} title={title} readingTime={readingTime} />
+        <ArticleContent
+          html={inserisciLinkTema(risolviLinkReindirizzati(contentWithIds, canonicalPath), canonicalPath)}
+          locale={locale}
+          leadMagnet={
+            ARTICLE_LEAD_MAGNETS[articleSlug]
+              ? <LeadMagnetInline key="lead-magnet" magnet={ARTICLE_LEAD_MAGNETS[articleSlug]} locale={locale} />
+              : undefined
+          }
+          newsletter={<NewsletterInline key="newsletter" locale={locale} />}
+          survey={<SurveyInline key="survey" locale={locale} />}
+        />
+        <ArticleAside locale={locale} categories={categories} />
+        <ArticleAuthor locale={locale} autore={autoreBreve(locale)} />
+      </div>
 
       {/* Citazioni editoriali (testate, non directory): prova terza su ogni articolo */}
-      <section className="dirs">
-        <div className="w"><p className="kk k r dirs-kk">{featuredLabel(locale)}</p></div>
-        <div className="host">
+      <section className="bl-feat">
+        <div className="wrap">
+          <p className="bl-feat__k">{featuredLabel(locale)}</p>
           <FeaturedIn locale={locale} />
         </div>
       </section>

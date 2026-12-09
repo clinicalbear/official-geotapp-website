@@ -4,26 +4,21 @@ import WebVitals from '@/components/analytics/WebVitals';
 import { detectLocale } from '@/lib/i18n/detect-locale';
 import { fontiPerLingua } from '@/lib/fonts';
 import '../globals.css';
-// Sistema grafico "direzione L": qui SOLO per le route del blog headless
-// (/blog/*, senza prefisso locale), che non passano da [locale]/layout.tsx
-// e quindi non lo caricherebbero altrimenti.
-import '../l-mockup.css';
-// La coda: stesso foglio del resto del sito, cosi' il footer del blog e quello
-// del sito non possono divergere (le regole stavano in redesign-l.css, che qui
-// non si carica, e il blog usciva coi link piu' spenti e i loghi a colori).
-import '../l-footer.css';
-import '../l-palette.css';
-import '../ibrida.css'; // stile ibrido 30/10/2026: barra a pillola, pulsanti, ombre, testi a riempimento (public/ibrida/ibrida.js)
+// Veste v8 "Rivista + Quadrante" (09/12/2026): stesso guscio del layout [locale]
+// (fogli in public/v8/, script caricati da V8Scripts). Gli stili della direzione L
+// (l-mockup, l-footer, l-palette, ibrida) non si caricano piu' sul blog.
 import { clsx } from 'clsx';
-import Navbar from '@/components/Navbar';
-import Footer from '@/components/Footer';
+import V8Header from '@/components/v8/V8Header';
+import V8Footer from '@/components/v8/V8Footer';
+import V8Scripts from '@/components/v8/V8Scripts';
+import { V8_JS_LABELS } from '@/lib/v8/ui';
+import CartDrawer from '@/components/CartDrawer';
 import SurveyInvite from '@/components/SurveyInvite';
 import NewsletterModal from '@/components/NewsletterModal';
 import Script from 'next/script';
 import SiteAnalytics from '@/components/SiteAnalytics';
 import InternalTrafficBadge from '@/components/InternalTrafficBadge';
 import CookieConsentBanner from '@/components/CookieConsentBanner';
-import LEffetti from '@/components/LEffetti';
 import { buildConsentDefaultScript } from '@/lib/consent-mode';
 import DictionaryBridge from '@/lib/i18n/DictionaryBridge';
 import { getDictionary } from '@/lib/i18n/dictionaries';
@@ -43,9 +38,19 @@ export default async function BlogLayout({ children }: { children: ReactNode }) 
     detectLocale(headerStore, (await cookies()).get('geotapp_locale')?.value)) as AppLocale;
 
   return (
-    <html lang={locale}>
+    <html lang={locale} suppressHydrationWarning>
       <head>
         <AssetRecoveryScript />
+        {/* v8: il primo schermo aspetta main.js (vedi public/v8/v8-next.css) */}
+        <script dangerouslySetInnerHTML={{ __html: "(function(){var d=document.documentElement;if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('v8-pre');setTimeout(function(){d.classList.remove('v8-pre')},4000)}})()" }} />
+        <script dangerouslySetInnerHTML={{ __html: `window.V8L=${JSON.stringify(V8_JS_LABELS[locale] ?? V8_JS_LABELS[locale.split('-')[0]] ?? V8_JS_LABELS.en)}` }} />
+        <link rel="stylesheet" href="/v8/fonts/7705bc64db.css" />
+        <link rel="stylesheet" href="/v8/style.css" />
+        <link rel="stylesheet" href="/v8/v8-next.css" />
+        <link rel="stylesheet" href="/v8/blog.css" />
+        <link rel="stylesheet" href="/v8/next-blog.css" />
+        <link rel="preload" as="script" href="/v8/vendor/gsap.min.js" />
+        <link rel="preload" as="script" href="/v8/main.js" />
         {/* Internal traffic toggle, same as [locale]/layout.tsx. Visit
             ?gt_internal=on/off to opt-out/in for this browser. */}
         <Script id="internal-traffic-toggle" strategy="beforeInteractive">
@@ -67,26 +72,25 @@ export default async function BlogLayout({ children }: { children: ReactNode }) 
         {/* Adsense fully removed, owner decided not to configure ad inventory.
             Saves ~75-90ms TBT on every blog page on top of the main site. */}
       </head>
-      <body className={clsx(...fontiPerLingua(locale), 'font-sans bg-background text-text-primary antialiased')}>
+      <body className={clsx(...fontiPerLingua(locale), 'v8')}>
         <WebVitals />
         <DictionaryBridge locale={locale} dict={getDictionary(locale as AppLocale)}>
         <SiteAnalytics />
-        {/* Navbar FUORI dal wrapper overflow: un antenato con overflow!=visible rompe position:sticky */}
-        <Navbar localeFissa={locale} />
-        {/* Osservatore globale dei reveal .r/.r-l/.r-r/.r-s (direzione L) */}
-        <LEffetti />
-        <div className="relative min-h-screen overflow-x-clip">
-          <div className="relative z-10">
-            <main>{children}</main>
-            <Footer localeFissa={locale} />
+        {/* Testata v8 FUORI dal wrapper: un antenato con overflow!=visible rompe position:sticky */}
+        <V8Header localeFissa={locale} />
+        <div className="v8-page">
+          <CartDrawer />
+          <div>
+            <main id="contenuto" tabIndex={-1}>{children}</main>
+            <V8Footer localeFissa={locale} />
           </div>
         </div>
         <SurveyInvite />
         <NewsletterModal locale={locale} />
         <InternalTrafficBadge />
         <CookieConsentBanner locale={locale} />
-              </DictionaryBridge>
-        <Script id="ibrida" src="/ibrida/ibrida.js" strategy="afterInteractive" />
+        </DictionaryBridge>
+        <V8Scripts />
       </body>
     </html>
   );

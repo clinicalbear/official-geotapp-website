@@ -91,61 +91,58 @@ export default function PricingCalculator({
   const pct = ((employees - 1) / (151 - 1)) * 100;
 
   return (
-    <div className={`calc${quote?.isCustom ? ' custom' : ''}`} id="calculator">
-      <div className="r">
-        <p className="kk k">{dict.pricing.categories.app.title}</p>
+    <div className={`pp-calc${quote?.isCustom ? ' custom' : ''}`} id="calculator">
+      <div className="pp-calc__l">
+        <p className="pp-ey">{dict.pricing.categories.app.title}</p>
         <h2>{pc.title}</h2>
-        <p className="calc-sub">
+        <p>
           {pc.subtitle}
         </p>
-        <div className="sl">
-          <div className="seats">
-            <span>{employees > tier2MaxSeats ? `${tier2MaxSeats}+` : employees}</span>
-            <small>{pc.active_users}</small>
-          </div>
-          <div style={{ marginTop: '34px' }}>
-            <input
-              type="range"
-              min="1"
-              max="151"
-              value={employees}
-              onChange={(e) => setEmployees(parseInt(e.target.value, 10))}
-              onTouchStart={(e) => {
-                const t = e.touches[0];
-                tocco.current = { x: t.clientX, y: t.clientY, valore: employees };
-              }}
-              onTouchMove={(e) => {
-                const inizio = tocco.current;
-                if (!inizio) return;
-                const t = e.touches[0];
-                if (Math.abs(t.clientY - inizio.y) > Math.abs(t.clientX - inizio.x) + 4) {
-                  setEmployees(inizio.valore);
-                }
-              }}
-              onTouchEnd={() => {
-                tocco.current = null;
-              }}
-              aria-label={pc.active_users}
-              aria-valuetext={
-                employees > tier2MaxSeats
-                  ? pc.seats_valuetext_over.replace('{n}', String(tier2MaxSeats))
-                  : employees === 1
-                    ? pc.seats_valuetext_one
-                    : pc.seats_valuetext.replace('{n}', String(employees))
-              }
-              style={{
-                background: `linear-gradient(90deg,var(--seal) 0%,var(--seal) ${pct}%,rgba(247,249,252,.22) ${pct}%)`,
-              }}
-            />
-          </div>
-          {/* Tacche al loro posto sulla scala 1-151: prima erano distribuite a occhio. */}
-          <div className="ends" aria-hidden="true">
-            <span style={{ left: 0 }}>1</span>
-            <span style={{ left: `${((tier1MaxSeats - 1) / 150) * 100}%` }}>{tier1MaxSeats} ({pc.discount_threshold})</span>
-            <span style={{ right: 0 }}>{tier2MaxSeats}+</span>
-          </div>
+        <div className="pp-seats">
+          <span>{employees > tier2MaxSeats ? `${tier2MaxSeats}+` : employees}</span>
+          <small>{pc.active_users}</small>
         </div>
-        <div className="tiers">
+        <input
+          type="range"
+          className="pp-range"
+          min="1"
+          max="151"
+          value={employees}
+          onChange={(e) => setEmployees(parseInt(e.target.value, 10))}
+          onTouchStart={(e) => {
+            const t = e.touches[0];
+            tocco.current = { x: t.clientX, y: t.clientY, valore: employees };
+          }}
+          onTouchMove={(e) => {
+            const inizio = tocco.current;
+            if (!inizio) return;
+            const t = e.touches[0];
+            if (Math.abs(t.clientY - inizio.y) > Math.abs(t.clientX - inizio.x) + 4) {
+              setEmployees(inizio.valore);
+            }
+          }}
+          onTouchEnd={() => {
+            tocco.current = null;
+          }}
+          aria-label={pc.active_users}
+          aria-valuetext={
+            employees > tier2MaxSeats
+              ? pc.seats_valuetext_over.replace('{n}', String(tier2MaxSeats))
+              : employees === 1
+                ? pc.seats_valuetext_one
+                : pc.seats_valuetext.replace('{n}', String(employees))
+          }
+          style={{
+            background: `linear-gradient(90deg,var(--terra) 0%,var(--terra) ${pct}%,rgba(238,232,220,.28) ${pct}%)`,
+          }}
+        />
+        {/* Tacche al loro posto sulla scala 1-151: prima erano distribuite a occhio. */}
+        <div className="pp-ends" aria-hidden="true">
+          <span style={{ left: 0 }}>1</span>
+          <span style={{ left: `${((tier1MaxSeats - 1) / 150) * 100}%` }}>{tier1MaxSeats} ({pc.discount_threshold})</span>
+          <span style={{ right: 0 }}>{tier2MaxSeats}+</span>
+        </div>
+        <div className="pp-tiers">
           <div className={employees <= tier1MaxSeats ? 'on' : ''}>
             <b>1 &ndash; {tier1MaxSeats}</b>
             <span>{tier1Rate.formatted}{pc.per_month}</span>
@@ -161,59 +158,59 @@ export default function PricingCalculator({
         </div>
       </div>
 
-      <div className="box">
-        <p className="k" style={{ color: 'var(--seal-testo)', marginBottom: '8px' }}>
+      <div className="pp-box">
+        <p className="pp-ey">
           {dict.pricing.simulator.section_title}
         </p>
         {quote && !quote.isCustom ? (
-          <div className="money">
-            <p className="fit" aria-live="polite">
+          <div className="pp-money">
+            <p className="pp-fit" aria-live="polite">
               {(employees === 1 ? pc.fit_title_one : pc.fit_title)
                 .replace('{n}', String(employees))
                 .replace('{plan}', planName)}
             </p>
-            <div className="row">
+            <div className="pp-row">
               <span>{planName}</span>
               <b>{planPrice.annual.formatted}</b>
             </div>
-            <div className="row">
+            <div className="pp-row">
               <span>
                 {employees} &times; {(dict.pricing as any).compare.seats}
-                <small className="rate">{employees <= tier1MaxSeats ? standardRateLabel : pc.mixed_rate}</small>
+                <small>{employees <= tier1MaxSeats ? standardRateLabel : pc.mixed_rate}</small>
               </span>
               <b>{quote.display.totalAnnual.formatted}</b>
             </div>
             {includedEur > 0 && (
-              <div className="row">
+              <div className="pp-row">
                 <span>{pc.fit_promo}</span>
                 <b>&minus;{convertEurToLocale(includedEur, locale).formatted}</b>
               </div>
             )}
-            <div className="row tot">
+            <div className="pp-row pp-row--tot">
               <span>{promo ? pc.fit_total_promo : pc.annual_total}</span>
               <b aria-live="polite">{totalAnnual.formatted}</b>
             </div>
-            <p className="note">
+            <p className="pp-note">
               {pc.annual_billing_note}. {pc.secure_payment}
             </p>
             {/* Come sulle card: prima la prova, il carrello resta l'azione secondaria. */}
-            <Link className="b1" href={localizePath('/trial', locale ?? DEFAULT_LOCALE)}>
+            <Link className="btn btn--terra" href={localizePath('/trial', locale ?? DEFAULT_LOCALE)}>
               {dict.navbar.cta_start ?? dict.navbar.cta}
             </Link>
-            <button className="b2 calc-add" onClick={handleAddToCart}>
+            <button type="button" className="btn btn--ghost-ink calc-add" onClick={handleAddToCart}>
               {dict.pricing.add_to_cart_btn}
             </button>
           </div>
         ) : (
-          <div className="ent">
-            <div className="row tot" style={{ paddingTop: '8px' }}>
+          <div className="pp-ent">
+            <div className="pp-row pp-row--tot">
               <span>{pc.enterprise_plan}</span>
               <b>{tier2MaxSeats}+</b>
             </div>
-            <p className="note" style={{ marginTop: '18px' }}>
+            <p className="pp-note">
               {pc.enterprise_desc}
             </p>
-            <Link className="b1" href={localizePath('/contact', locale ?? DEFAULT_LOCALE)}>
+            <Link className="btn btn--terra" href={localizePath('/contact', locale ?? DEFAULT_LOCALE)}>
               {pc.request_quote}
             </Link>
           </div>

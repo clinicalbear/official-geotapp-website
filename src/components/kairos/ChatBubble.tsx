@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { getLocaleFromPathname } from '@/lib/i18n/locale-routing';
+import s from '../modali/modali.module.css';
 
 const ARIA_OPEN: Record<string, string> = { de: 'Chat mit Kairos', it: 'Chat con Kairos', nl: 'Chat met Kairos', fr: 'Discuter avec Kairos', es: 'Chatear con Kairos', pt: 'Conversar com o Kairos', da: 'Chat med Kairos', sv: 'Chatta med Kairos', nb: 'Chat med Kairos', el: 'Συνομιλία με τον Kairos', ru: 'Открыть чат с Кайросом' };
 
@@ -30,7 +31,7 @@ export default function ChatBubble({ onClick }: ChatBubbleProps) {
     <button
       onClick={onClick}
       aria-label={ARIA_OPEN[locale] ?? 'Chat with Kairos'}
-      className={`fixed bottom-28 right-4 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-primary shadow-lg transition-all hover:scale-110 md:bottom-6 md:right-6 md:opacity-100 md:pointer-events-auto ${revealedOnMobile ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}`}
+      className={`${s.chatBubble} ${revealedOnMobile ? '' : s.chatHidden}`}
     >
       {/* Hourglass icon - Kairos = god of time */}
       <svg
@@ -41,7 +42,7 @@ export default function ChatBubble({ onClick }: ChatBubbleProps) {
         strokeWidth={2}
         strokeLinecap="round"
         strokeLinejoin="round"
-        className="h-6 w-6 text-black"
+        aria-hidden="true"
       >
         <path d="M5 3h14" />
         <path d="M5 21h14" />

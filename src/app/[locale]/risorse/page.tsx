@@ -5,10 +5,9 @@ import { getDictionary } from '@/lib/i18n/dictionaries';
 import { SUPPORTED_LOCALES } from '@/lib/i18n/config';
 import type { AppLocale } from '@/lib/i18n/config';
 import { localizePath } from '@/lib/i18n/locale-routing';
-import { JsonLd } from '@/components/seo/JsonLd';
-import LNastro from '@/components/LNastro';
+import RisorsaFaq from '@/components/risorse/RisorsaFaq';
+import { ResPage, ResTop, ResPhoto, ResSec, ResBtn } from '@/components/risorse/v8/ResKit';
 import { ASSETS as LEAD_ASSETS, COPY as LEAD_COPY, baseLocale } from '@/content/lead-assets';
-import './l-page.css';
 
 import RegionalNote from '@/components/RegionalNote';
 import { isRegionLocale, regionalToolBlock } from '@/content/regional-pages';
@@ -83,97 +82,45 @@ export default async function RisorseHubPage({
   const dict = getDictionary(resolvedLocale);
   const hub = dict.risorseHub;
   const getLink = (path: string) => localizePath(path, resolvedLocale);
+  const lead = LEAD_COPY[baseLocale(resolvedLocale)];
+  const isIt = resolvedLocale.split('-')[0] === 'it';
 
-  const faqItems = hub.faq?.items ?? [];
-  const faqSchema = faqItems.length
-    ? {
-        '@context': 'https://schema.org',
-        '@type': 'FAQPage',
-        mainEntity: faqItems.map((it) => ({
-          '@type': 'Question',
-          name: it.q,
-          acceptedAnswer: { '@type': 'Answer', text: it.a },
-        })),
-      }
-    : null;
+  const items = [
+    ...CARDS.map(({ key, path }) => ({ href: getLink(path), title: hub.cards[key].title, desc: hub.cards[key].desc })),
+    ...(['manuale', 'checklist'] as const).map((k) => ({ href: getLink(LEAD_ASSETS[k].path), title: lead[k].h1, desc: lead[k].subtitle })),
+  ];
 
   return (
-    <div className="lp-l lp-risorse">
-      <section className="ph">
-        <div className="w">
-          <p className="kk k"><s />{dict.navbar.resources}</p>
-          <h1>{hub.h1}</h1>
-          <h2 className="sr-only">{hub.h1}</h2>
-          <p className="lede">{hub.intro}</p>
-          <div className="acts">
-            <Link className="b1" href={getLink('/trial')}>{dict.landing.hero_cta_primary}</Link>
-            <Link className="b2" href={getLink('/pricing')}>{dict.navbar.pricing}</Link>
-          </div>
+    <ResPage locale={resolvedLocale}>
+      <ResTop
+        locale={resolvedLocale}
+        n={1}
+        title={hub.h1}
+        sum={<span style={{ whiteSpace: 'pre-line' }}>{hub.intro}</span>}
+        acts={<>
+          <ResBtn href={getLink('/trial')}>{dict.landing.hero_cta_primary}</ResBtn>
+          <ResBtn href={getLink('/pricing')} line>{dict.navbar.pricing}</ResBtn>
+        </>}
+      />
+      <ResPhoto
+        src="/v8/risorse-img/hero-risorse.webp"
+        alt={isIt ? 'Sulla scrivania la mappa europea delle regole sul GPS, la guida, la checklist e i dati, accanto a casco e guanti' : hub.h1}
+      />
+      <ResSec>
+        <div className="rs-idx">
+          {items.map((it, i) => (
+            <Link key={it.href} className="rs-ix" href={it.href} data-rv>
+              <span className="rs-ix__n">{String(i + 1).padStart(2, '0')}</span>
+              <h3>{it.title}</h3>
+              <span className="rs-ix__go" aria-hidden="true">&rarr;</span>
+              <p>{it.desc}</p>
+            </Link>
+          ))}
         </div>
-      </section>
-
-      <section className="sec">
-        <div className="w">
-          <div className="res">
-            {CARDS.map(({ key, path }, i) => {
-              const card = hub.cards[key];
-              return (
-                <Link key={key} href={getLink(path)} className={`r d${(i % 4) + 1}`}>
-                  <span className="nn">{String(i + 1).padStart(2, '0')}</span>
-                  <h3>{card.title}</h3>
-                  <p>{card.desc}</p>
-                  <span className="go" aria-hidden="true">&rarr;</span>
-                </Link>
-              );
-            })}
-            {(['manuale', 'checklist'] as const).map((k, j) => (
-              <Link key={k} href={getLink(LEAD_ASSETS[k].path)} className={`r d${((CARDS.length + j) % 4) + 1}`}>
-                <span className="nn">{String(CARDS.length + j + 1).padStart(2, '0')}</span>
-                <h3>{LEAD_COPY[baseLocale(resolvedLocale)][k].h1}</h3>
-                <p>{LEAD_COPY[baseLocale(resolvedLocale)][k].subtitle}</p>
-                <span className="go" aria-hidden="true">&rarr;</span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <LNastro />
-
-      {faqItems.length > 0 && (
-        <section className="fq">
-          <div className="w">
-            <div className="g">
-              <h2>{hub.faq.title}</h2>
-              <div>
-                {faqItems.map((item, i) => (
-                  <details key={i}>
-                    <summary><h3>{item.q}</h3></summary>
-                    <div className="ct"><p>{item.a}</p></div>
-                  </details>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-      )}
-      {faqSchema && <JsonLd data={faqSchema} />}
-
-      <section className="end">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="bg" src="/bg2.webp" alt="" aria-hidden="true" loading="lazy" />
-        <div className="ov" />
-        <div className="w">
-          <h2 className="r" dangerouslySetInnerHTML={{ __html: dict.home_sections.footer_cta.title }} />
-          <p className="r d1">{dict.home_sections.footer_cta.subtitle}</p>
-          <div className="acts r d2">
-            <Link className="b1" href={getLink('/trial')}>{dict.landing.hero_cta_primary}</Link>
-            <Link className="b2" href={getLink('/contact')}>{dict.navbar.contact}</Link>
-          </div>
-        </div>
-      </section>
-      <RegionalNote block={isRegionLocale(resolvedLocale) ? regionalToolBlock('resources-index', resolvedLocale) : null} />
-    </div>
+      </ResSec>
+      <RisorsaFaq title={hub.faq?.title ?? ''} items={hub.faq?.items ?? []} />
+      <RegionalNote variant="v8" block={isRegionLocale(resolvedLocale) ? regionalToolBlock('resources-index', resolvedLocale) : null} />
+    </ResPage>
   );
 }
 

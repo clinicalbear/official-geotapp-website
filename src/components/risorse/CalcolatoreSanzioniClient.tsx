@@ -30,6 +30,10 @@ export interface SanzioniLabels {
   inRegola: string;
   vediScheda: string; // "{paese}"
   disclaimer: string;
+  /** Che cosa e' l'importo mostrato (caso GPS, caso affine, massimale di legge). */
+  tipoCasoGps?: string;
+  tipoCasoAffine?: string;
+  tipoMassimale?: string;
 }
 
 interface Props {
@@ -58,18 +62,22 @@ export default function CalcolatoreSanzioniClient({ paesi, labels, hrefPerIso }:
     setHai({}); // reset: tutto "ce l'hai" di default
   };
 
+  const tipoTesto = sel
+    ? sel.sanzioneTipo === 'caso-gps' ? labels.tipoCasoGps
+      : sel.sanzioneTipo === 'caso-affine' ? labels.tipoCasoAffine
+        : labels.tipoMassimale
+    : undefined;
+
   return (
-    <div className="calc-sanzioni">
+    <div>
       {/* Selettore paese */}
-      <div className="calc-sanzioni-select">
-        <label htmlFor="sanzioni-paese" className="k">
-          {labels.scegliPaese}
-        </label>
+      <div className="rs-fld">
+        <label htmlFor="sanzioni-paese">{labels.scegliPaese}</label>
         <select
           id="sanzioni-paese"
           value={iso}
           onChange={onSelect}
-          className="calc-sanzioni-in"
+          className="rs-in"
         >
           <option value="" disabled>{labels.scegliPaese}</option>
           {ordinati.map((p) => (
@@ -81,72 +89,64 @@ export default function CalcolatoreSanzioniClient({ paesi, labels, hrefPerIso }:
       </div>
 
       {sel && (
-        <div className="calc-sanzioni-result">
+        <div>
           {/* Sanzione massima */}
-          <div className="ctain calc-sanzioni-ctain">
-            <p className="k" style={{ color: 'var(--lime)', marginBottom: 10 }}>
-              {labels.sanzioneMax}
-            </p>
+          <div className="sz-dark">
+            <p className="k">{labels.sanzioneMax}</p>
             <b>{sel.sanzioneImporto}</b>
             <p>
               <strong>{labels.casoCitato}:</strong> {sel.sanzioneCaso}
             </p>
+            {tipoTesto ? <p className="sz-sub">{tipoTesto}</p> : null}
             <a
               href={sel.sanzioneUrlFonte}
               target="_blank"
               rel="noopener noreferrer nofollow"
-              className="b2"
             >
               {labels.fonte}
             </a>
           </div>
 
           {/* Adempimenti: ce l'hai? */}
-          <div>
-            <h2>{labels.adempimentiTitolo}</h2>
-            <ul className="rows">
-              {sel.obbligatori.map((voce, i) => {
-                const key = `o${i}`;
-                const ok = hai[key] !== false;
-                return (
-                  <li key={key}>
-                    <input
-                      type="checkbox"
-                      id={key}
-                      checked={ok}
-                      onChange={(e) => setHai((h) => ({ ...h, [key]: e.target.checked }))}
-                    />
-                    <label htmlFor={key}>
-                      <span>{voce}</span>
-                      <span className="calc-sanzioni-badge is-obbligatorio">
-                        {labels.obbligatorio}
-                      </span>
-                    </label>
-                  </li>
-                );
-              })}
-              {sel.condizionali.map((voce, i) => (
-                <li key={`c${i}`} className="calc-sanzioni-condiz">
-                  <span>{voce}</span>
-                  <span className="calc-sanzioni-badge is-condizionale">
-                    {labels.condizionale}
-                  </span>
+          <h2 className="rs-h2" style={{ margin: '26px 0 8px', fontSize: '1.5rem' }}>{labels.adempimentiTitolo}</h2>
+          <ul className="sz-list">
+            {sel.obbligatori.map((voce, i) => {
+              const key = `o${i}`;
+              const ok = hai[key] !== false;
+              return (
+                <li key={key}>
+                  <input
+                    type="checkbox"
+                    id={key}
+                    checked={ok}
+                    onChange={(e) => setHai((h) => ({ ...h, [key]: e.target.checked }))}
+                  />
+                  <label htmlFor={key}>
+                    <span>{voce}</span>
+                    <span className="rs-badge rs-badge--obb">{labels.obbligatorio}</span>
+                  </label>
                 </li>
-              ))}
-            </ul>
-          </div>
+              );
+            })}
+            {sel.condizionali.map((voce, i) => (
+              <li key={`c${i}`} className="sz-cond">
+                <label style={{ cursor: 'default' }}>
+                  <span>{voce}</span>
+                  <span className="rs-badge rs-badge--dip">{labels.condizionale}</span>
+                </label>
+              </li>
+            ))}
+          </ul>
 
           {/* Esposizione */}
-          <div
-            className={`calc-sanzioni-esposizione ${mancanti > 0 ? 'is-rischio' : 'is-ok'}`}
-          >
+          <div className={`sz-esp ${mancanti > 0 ? 'is-rischio' : 'is-ok'}`} aria-live="polite">
             {mancanti > 0 ? (
-              <p>
+              <>
                 {(mancanti === 1 ? labels.espostoUno : labels.espostoMulti)
                   .replace('{n}', String(mancanti))
-                  .replace('{tot}', String(sel.obbligatori.length))}
+                  .replace('{tot}', String(sel.obbligatori.length))}{' '}
                 <b>{sel.sanzioneImporto}</b>
-              </p>
+              </>
             ) : (
               <p>{labels.inRegola}</p>
             )}
@@ -154,14 +154,14 @@ export default function CalcolatoreSanzioniClient({ paesi, labels, hrefPerIso }:
 
           {/* Link alla scheda completa */}
           {hrefPerIso[sel.codiceISO] && (
-            <p style={{ textAlign: 'center' }}>
-              <Link href={hrefPerIso[sel.codiceISO]} className="b1">
+            <p style={{ marginTop: 18 }}>
+              <Link href={hrefPerIso[sel.codiceISO]} className="btn btn--terra">
                 {labels.vediScheda.replace('{paese}', sel.nome)}
               </Link>
             </p>
           )}
 
-          <p className="calc-sanzioni-disclaimer">{labels.disclaimer}</p>
+          <p className="rs-note" style={{ marginTop: 14 }}>{labels.disclaimer}</p>
         </div>
       )}
     </div>

@@ -1,0 +1,26 @@
+/* Correzioni solo del sito Next per le pagine "azienda" della v8 (stampa, chi siamo, contatti, video, guida,
+   contestazioni, links, newsletter, sondaggio, verifica). Non tocca i fogli del prototipo. */
+
+/* Video: i sette atti sono pulsanti che spostano il lettore (nel prototipo erano un elenco). */
+.pp-chap--btn li{display:block;padding:0}
+.pp-chap--btn button{display:grid;grid-template-columns:4em minmax(0,1fr);gap:14px;width:100%;padding:14px 0;border:0;background:none;color:inherit;font:inherit;text-align:left;align-items:baseline;cursor:pointer}
+.pp-chap--btn button:hover span{color:var(--terra-d)}
+.pp-chap--btn button:focus-visible{outline:2px solid var(--terra-d);outline-offset:2px}
+/* Il lettore del video e' quello vero del sito (Tailwind): lo si tiene dentro la colonna */
+.pp-two > div > .relative{max-width:100%}
+
+/* Guida: i riquadri Nota / Attenzione / Suggerimento, resi dal markdown della guida */
+.pp-doc .pp-call{margin:1.6em 0}
+.pp-doc .pp-vid-wrap{margin:0 0 1.6em}
+.pp-doc table{width:100%;border-collapse:collapse;margin:1.4em 0;font-size:.95em}
+.pp-doc th,.pp-doc td{border:1px solid rgba(25,23,20,.28);padding:8px 12px;text-align:left}
+.pp-doc code{font-size:.92em;background:var(--paper3);padding:1px 6px;border-radius:5px}
+
+/* Verifica: lo stato "sul guscio senza lingua" non ha testata, quindi il blocco alto non deve lasciare il vuoto della testata */
+.page-az .az-top:first-child{padding-top:clamp(28px,5vh,48px)}
+
+/* Il contenuto dei moduli reali: i messaggi di stato usano la scatola .az-proto */
+.az-proto[role="alert"],.az-proto[role="status"]{display:block}
+
+/* Links: il testo dei riquadri non deve mai sbordare a 390 px */
+.az-lcard b,.az-art b{overflow-wrap:anywhere}

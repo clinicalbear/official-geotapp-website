@@ -13,8 +13,7 @@ import GeneratoreInformativaClient from '@/components/risorse/GeneratoreInformat
 import PannelloStrumento from '@/components/risorse/PannelloStrumento';
 import RisorsaFaq from '@/components/risorse/RisorsaFaq';
 import LicenzaContenuto from '@/components/LicenzaContenuto';
-import '../tside.css';
-import './l-page.css';
+import { ResPage, ResTop, ResSec, ResBtn } from '@/components/risorse/v8/ResKit';
 import RegionalNote from '@/components/RegionalNote';
 import { isRegionLocale, regionalToolBlock, regionalCountryBlock } from '@/content/regional-pages';
 import { applyRegionalMeta } from '@/content/regional-pages';
@@ -112,51 +111,32 @@ export default async function GeneratoreInformativaPage({
   }));
 
   const breadcrumbJsonLd = buildBreadcrumbJsonLd(buildBreadcrumbItems(rl, l.heading));
-  const homeHref = `/${rl}/`;
-
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
-      <div className="lp-l lp-risorsa-strumento">
-        <section className="ph">
-          <div className="crumb">
-            <div className="w">
-              <Link href={homeHref}>GeoTapp</Link> / {fullDict.navbar.resources} / {l.heading}
-            </div>
-          </div>
-          <div className="w">
-            <p className="kk k"><s></s>{fullDict.navbar.resources}</p>
-            <h1>{l.heading}</h1>
-            <p className="lede">{l.intro}</p>
-            <div className="acts">
-              <a className="b1" href="#tool">{l.form.genera}</a>
-            </div>
-          </div>
-        </section>
-
-        <section className="sec">
-          <div className="w">
-            <div className="tool" id="tool">
+      <ResPage locale={rl}>
+        <ResTop
+          locale={rl}
+          n={6}
+          title={l.heading}
+          sum={l.intro}
+          acts={<ResBtn href="#tool">{l.form.genera}</ResBtn>}
+        />
+        <ResSec>
+          <PannelloStrumento tool="generatore-informativa" locale={rl} variant="v8" />
+          <div className="rs-tool">
+            <div className="rs-card" id="tool">
               <GeneratoreInformativaClient locale={rl} paesi={paesi} labels={l.form} />
-              <PannelloStrumento tool="generatore-informativa" locale={rl} />
             </div>
           </div>
-        </section>
-
-        {l.faq && (
-          <section className="fq fq-wrap">
-            <div className="w">
-              <RisorsaFaq title={l.faq.title} items={l.faq.items} />
-            </div>
-          </section>
-        )}
-
-        <LicenzaContenuto locale={rl} />
-      </div>
-      <RegionalNote block={isRegionLocale(rl) ? regionalToolBlock('notice-generator', rl) : null} />
+        </ResSec>
+        {l.faq && <RisorsaFaq title={l.faq.title} items={l.faq.items} />}
+        <LicenzaContenuto locale={rl} variant="v8" />
+        <RegionalNote variant="v8" block={isRegionLocale(rl) ? regionalToolBlock('notice-generator', rl) : null} />
+      </ResPage>
     </>
   );
 }

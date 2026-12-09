@@ -2,11 +2,12 @@
 
 import type { Metadata } from 'next';
 import { buildLocaleAlternates } from '@/lib/i18n/locale-metadata';
-import AppPage from '../../../products/geotapp-timetracker/page';
-import BlogHighlights from '@/components/BlogHighlights';
-import SettoriLinks from '@/components/SettoriLinks';
+import V8Page from '@/components/v8/V8Page';
+import V8ProductTail from '@/components/v8/prodotti/V8ProductTail';
+import ttModel from '@/content/v8/timetracker.json';
+import type { V8Model } from '@/lib/v8/render';
 import FaqFromSchema from '@/components/FaqFromSchema';
-import UpdatedOnLine, { updatedIsoFor } from '@/components/seo/UpdatedOnLine';
+import { updatedIsoFor } from '@/components/seo/UpdatedOnLine';
 import { type AppLocale } from '@/lib/i18n/config';
 import RegionalNote from '@/components/RegionalNote';
 import { isRegionLocale, regionalProductBlock } from '@/content/regional-pages';
@@ -407,15 +408,21 @@ export default async function LocaleAppPage({ params }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(software) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webPage) }} />
-      <AppPage />
-      {/* FAQ VISIBILE (H3) + schema FAQPage: FaqFromSchema rende entrambi, cosi' il
-          testo e' citabile dagli AI (prima le FAQ vivevano solo nel <script> JSON-LD,
-          invisibili: 0 heading a domanda, l'AI non le pescava). Allineato a Flow. */}
-      <RegionalNote block={isRegionLocale(locale) ? regionalProductBlock('timetracker', locale) : null} />
-      {faq && <FaqFromSchema faq={faq} locale={locale} />}
-      <BlogHighlights locale={locale as AppLocale} categoryId={108} />
-      <SettoriLinks locale={locale as AppLocale} settori={['pulizie', 'sicurezza']} />
-      <UpdatedOnLine pageKey={pageKey} locale={locale} />
+      {/* Il rendering e' del modello v8 (prodotto-timetracker.html). FAQ visibile (H3) + schema FAQPage
+          da FaqFromSchema; la coda (blog, "Ideale per", data) e' V8ProductTail. */}
+      <V8Page
+        model={ttModel as V8Model}
+        locale={locale as AppLocale}
+        slots={{
+          faq: (
+            <>
+              <RegionalNote variant="v8" block={isRegionLocale(locale) ? regionalProductBlock('timetracker', locale) : null} />
+              {faq && <FaqFromSchema faq={faq} locale={locale} />}
+            </>
+          ),
+          tail: <V8ProductTail model={ttModel as V8Model} locale={locale as AppLocale} pageKey={pageKey} categoryId={108} />,
+        }}
+      />
     </>
   );
 }

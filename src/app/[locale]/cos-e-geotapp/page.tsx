@@ -4,11 +4,11 @@ import { buildLocaleAlternates } from '@/lib/i18n/locale-metadata';
 import { getDictionary } from '@/lib/i18n/dictionaries';
 import { translatePath } from '@/lib/i18n/slug-map';
 import type { AppLocale } from '@/lib/i18n/config';
-import LNastro from '@/components/LNastro';
-import VideoGiro from '@/components/VideoGiro';
-import FeaturedIn from '@/components/FeaturedIn';
-import { featuredLabel } from '@/lib/press/labels';
-import UpdatedOnLine, { updatedIsoFor } from '@/components/seo/UpdatedOnLine';
+import V8Page from '@/components/v8/V8Page';
+import V8ProductTail from '@/components/v8/prodotti/V8ProductTail';
+import cosModel from '@/content/v8/cos-e.json';
+import type { V8Model } from '@/lib/v8/render';
+import { updatedIsoFor } from '@/components/seo/UpdatedOnLine';
 import { localizeEnglishDeep } from '@/lib/i18n/en-spelling';
 import { localizeEurPricesDeep } from '@/lib/pricing';
 
@@ -553,131 +553,20 @@ export default async function CosEGeoTappPage({ params }: { params: Promise<{ lo
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }} />
 
-      <div className="lp-l lp-cos-e">
-        {/* ── testata: stesso h1 e stesso testo, solo vestito nuovo ── */}
-        <section className="ph">
-          <div className="crumb"><div className="w"><Link href={`/${locale}/`}>Home</Link> / {copy.h1}</div></div>
-          <div className="w">
-            <h1>{copy.h1}</h1>
-            <p className="lede">{copy.intro}</p>
-            <div className="acts">
-              <Link
-                className="b1"
-                href={trialHref}
-              >
-                {copy.trialCta}
-              </Link>
-              <Link className="b2" href={pricingHref}>{seePricing}</Link>
-            </div>
-          </div>
-        </section>
-
-        {/* ── il giro completo: la pagina spiega cos'e' GeoTapp a parole, e
-             questi ottanta secondi lo fanno vedere prima di spiegarlo ── */}
-        <section className="sec"><div className="wn">
-          <p className="kk k">{vg.kicker}</p>
-          <h2 className="r" style={{ fontSize: 'clamp(24px,2.6vw,38px)', margin: '10px 0 24px' }}>{vg.title}</h2>
-          <VideoGiro locale={locale as AppLocale} />
-          <p style={{ marginTop: 16 }}>
-            <Link className="b2" href={`/${locale}${translatePath('/video/', locale as AppLocale)}`}>{vg.pageLink}</Link>
-          </p>
-        </div></section>
-
-        {/* ── i tre moduli (h2 + h3 invariati) ── */}
-        <section className="sec warm"><div className="w">
-          <div className="hd"><h2 className="r">{copy.modulesHeading}</h2></div>
-          <div className="three r-s">
-            {copy.modules.map((m) => (
-              <div key={m.name}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img className="ic" src={MODULE_ICON[m.name] ?? '/iconaFlow.webp'} alt="" loading="lazy" />
-                <h3>{m.name}</h3>
-                <p>{m.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div></section>
-
-        {/* ── GDPR e diritto del lavoro ── */}
-        <section className="sec"><div className="wt">
-          <h2 className="r">{copy.gdprHeading}</h2>
-          <p className="r d1" style={{ color: '#475467', marginTop: 22, fontSize: 17.5, lineHeight: 1.7 }}>{copy.gdprText}</p>
-        </div></section>
-
-        {/* ── trial gratuito ── */}
-        <section className="sec ink"><div className="wt">
-          <h2 className="r">{copy.trialHeading}</h2>
-          <p className="r d1" style={{ color: 'rgba(247,249,252,.75)', marginTop: 22, fontSize: 17.5, lineHeight: 1.7 }}>{copy.trialText}</p>
-          <div className="acts r d2" style={{ marginTop: 30 }}>
-            <Link className="b1" href={trialHref}>{copy.trialCta}</Link>
-          </div>
-        </div></section>
-
-        {/* ── quanto costa ── */}
-        <section className="sec"><div className="wt">
-          <h2 className="r">{copy.pricingHeading}</h2>
-          <p className="r d1" style={{ color: '#475467', marginTop: 22, fontSize: 17.5, lineHeight: 1.7 }}>
-            {copy.pricingText}{' '}
-            <Link href={pricingHref} className="b2">{seePricing}</Link>
-          </p>
-        </div></section>
-
-        {/* ── settori ── */}
-        <section className="sec warm"><div className="wt">
-          <h2 className="r">{copy.sectorsHeading}</h2>
-          <p className="r d1" style={{ color: '#475467', marginTop: 22, fontSize: 17.5, lineHeight: 1.7 }}>{copy.sectorsText}</p>
-        </div></section>
-
-        {/* ── chi ha fondato GeoTapp ── */}
-        <section className="sec"><div className="wt">
-          <h2 className="r">{copy.founderHeading}</h2>
-          <p className="r d1" style={{ color: '#475467', marginTop: 22, fontSize: 17.5, lineHeight: 1.7 }}>{copy.founderText}</p>
-        </div></section>
-
-        <LNastro />
-
-        {/* ── presenti su ── */}
-        {/* ── citati su: solo stampa vera. "Presente su" (directory) resta nel footer, non si ripete qui ── */}
-        <section className="dirs">
-          <div className="w"><p className="kk k r dirs-kk">{featuredLabel(locale)}</p></div>
-          <div className="host">
-            <FeaturedIn locale={locale} />
-          </div>
-        </section>
-
-        {/* ── domande frequenti: stesse 5 domande del faqSchema, invariate ── */}
-        <section className="fq"><div className="w"><div className="g">
-          <h2 className="r">{copy.faqHeading}</h2>
-          <div className="r d1">
-            {copy.faq.map((f, i) => (
-              <details key={i} open={i === 0}>
-                <summary><h3>{f.q}</h3></summary>
-                <div className="ct"><p>{f.a}</p></div>
-              </details>
-            ))}
-          </div>
-        </div></div></section>
-
-        {/* ── chiusura ── */}
-        <section className="end">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="bg" src="/bg2.webp" alt="" aria-hidden="true" loading="lazy" />
-          <div className="ov" />
-          <div className="w">
-            <p className="big r" style={{ fontSize: 'clamp(30px,5.2vw,72px)', maxWidth: '17ch', marginBottom: 24, color: 'var(--lime)' }}>
-              {copy.trialHeading}
-            </p>
-            <p className="r d1" style={{ color: 'rgba(247,249,252,.8)', maxWidth: '58ch', marginBottom: 32 }}>{copy.trialText}</p>
-            <div className="acts r d2">
-              <Link className="b1" href={trialHref}>{copy.trialCta}</Link>
-              <Link className="b2" href={pricingHref}>{seePricing}</Link>
-            </div>
-          </div>
-        </section>
-
-        <RegionalNote block={isRegionLocale(locale) ? regionalPageBlock('what-is', locale) : null} />
-        <UpdatedOnLine pageKey={pageKey} locale={locale} />
-      </div>
+      {/* Rendering del modello v8 (cos-e-geotapp.html). Le domande sono quelle dello schema FAQPage
+          (copy.faq): V8ProductTail le mette nella veste v8 senza duplicare lo schema. */}
+      <V8Page
+        model={cosModel as V8Model}
+        locale={locale as AppLocale}
+        slots={{
+          tail: (
+            <>
+              <RegionalNote variant="v8" block={isRegionLocale(locale) ? regionalPageBlock('what-is', locale) : null} />
+              <V8ProductTail model={cosModel as V8Model} locale={locale as AppLocale} pageKey={pageKey} faq={copy.faq} />
+            </>
+          ),
+        }}
+      />
     </>
   );
 }

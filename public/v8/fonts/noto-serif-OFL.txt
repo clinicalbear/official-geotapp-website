@@ -1,0 +1,3 @@
+Noto Serif (sottoinsieme greco: noto-serif-greek*.woff2)
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic)
+Licenza: SIL Open Font License, Version 1.1 - https://openfontlicense.org

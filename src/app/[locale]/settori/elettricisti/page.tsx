@@ -5,8 +5,10 @@ import type { Metadata } from 'next';
 import { DEFAULT_LOCALE, type AppLocale } from '@/lib/i18n/config';
 import { buildLocaleAlternates, buildCanonicalUrl } from '@/lib/i18n/locale-metadata';
 import { getElettricistiContent } from '@/content/settori/elettricisti';
-import SettorePageLayout from '@/components/SettorePageLayout';
-import NovitaStrumenti, { NovitaHero } from '@/components/NovitaStrumenti';
+import SettoreV8Page from '@/components/v8/settori/SettoreV8Page';
+import type { V8Model } from '@/lib/v8/render';
+import settoreModel from '@/content/v8/settori-elettricisti.json';
+import NovitaStrumenti from '@/components/NovitaStrumenti';
 import BlogHighlights from '@/components/BlogHighlights';
 
 const pathname = '/settori/elettricisti';
@@ -58,9 +60,9 @@ export default async function ElettricistiLocalePage({
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
-      <SettorePageLayout content={content} locale={resolvedLocale} settore="elettricisti" novita={<NovitaStrumenti settore="elettricisti" locale={resolvedLocale} />} heroVisual={<NovitaHero settore="elettricisti" locale={resolvedLocale} />}>
+      <SettoreV8Page model={settoreModel as V8Model} content={content} locale={resolvedLocale} settore="elettricisti" novita={<NovitaStrumenti settore="elettricisti" locale={resolvedLocale} />}>
         <BlogHighlights locale={resolvedLocale} categoryId={65} />
-      </SettorePageLayout>
+      </SettoreV8Page>
     </>
   );
 }

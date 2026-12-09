@@ -11,6 +11,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import s from './modali/modali.module.css';
 
 const SESSION_KEY = 'gtapp_locale_banner_dismissed';
 
@@ -41,12 +42,12 @@ export default function LocaleSuggestionBanner() {
   if (!visible) return null;
 
   return (
-    <div className="w-full bg-brand-blue/[0.06] border-b border-brand-blue/20 px-4 py-2 flex items-center justify-center gap-3 text-sm text-slate-700">
+    <div className={s.strip}>
       <span>Stai cercando GeoTapp in italiano?</span>
       <Link
         href="/it/"
         onClick={dismiss}
-        className="font-semibold text-brand-blue-ink hover:underline whitespace-nowrap"
+        className={s.stripLink}
       >
         Vai alla versione italiana →
       </Link>
@@ -54,7 +55,7 @@ export default function LocaleSuggestionBanner() {
         type="button"
         onClick={dismiss}
         aria-label="Chiudi"
-        className="ml-2 text-slate-600 hover:text-slate-800 text-lg leading-none"
+        className={s.stripX}
       >
         ×
       </button>

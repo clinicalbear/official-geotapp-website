@@ -2,11 +2,14 @@
 
 import { useState, useMemo, useRef } from 'react';
 import Link from 'next/link';
-import MapBackground from '@/components/blog/MapBackground';
-import LNastro from '@/components/LNastro';
+import NewsletterInline from '@/components/blog/NewsletterInline';
+import V8Closing from '@/components/v8/V8Closing';
+import { V8Css, V8Js } from '@/components/v8/V8Js';
+import { MDial, ARROW_EXT, bu } from '@/components/blog/v8';
+import BlogTrialTrack from '@/components/blog/BlogTrialTrack';
+import { v8DefaultVars } from '@/lib/v8/render';
 import { getDictionary } from '@/lib/i18n/dictionaries';
 import type { AppLocale } from '@/lib/i18n/config';
-import { trackEvent } from '@/lib/analytics';
 import { britishToVariant } from '@/lib/i18n/en-spelling';
 
 const POSTS_PER_PAGE = 13; // 1 in evidenza + 12 in griglia
@@ -436,6 +439,7 @@ export default function BlogClient({ locale, posts }: { locale: AppLocale; posts
   const [tuttiFiltri, setTuttiFiltri] = useState(false);
   const elenco = useRef<HTMLDivElement>(null);
   const paroleElenco = PAROLE_ELENCO[locale.split('-')[0]] ?? PAROLE_ELENCO.en;
+  const minSuffix = (b as any).reading_time_suffix ?? 'min';
 
   // Le categorie arrivano da WordPress, con doppioni («GeoTapp» due volte, «guide» e
   // «Guide Pratiche») e nomi che promettono troppo («certificata»). Qui si mostrano con
@@ -471,9 +475,12 @@ export default function BlogClient({ locale, posts }: { locale: AppLocale; posts
   const totalPages = Math.ceil(filtered.length / POSTS_PER_PAGE);
   const visible = filtered.slice(page * POSTS_PER_PAGE, (page + 1) * POSTS_PER_PAGE);
 
-  // Il primo post e' in evidenza (grande), il resto va nella griglia a filo.
-  const featured = visible[0] ?? null;
-  const rest = visible.slice(1);
+  // Pagina impaginata come una rivista: un pezzo in apertura, due "spalle",
+  // un blocco a tutta pagina con la foto, poi la griglia a filo con il resto.
+  const lead = visible[0] ?? null;
+  const side = visible.slice(1, 3);
+  const band = visible[3] && visible[3].image ? visible[3] : null;
+  const rest = visible.slice(band ? 4 : 3);
 
   // Si torna in cima all'elenco: i numeri stanno in fondo e la pagina nuova comincia sopra.
   function vaiAPagina(i: number) {
@@ -491,146 +498,200 @@ export default function BlogClient({ locale, posts }: { locale: AppLocale; posts
   }
 
   const trialHref = `/${locale}/trial/`;
+  const vars = v8DefaultVars(locale);
+  const meta = (p: Post) => (
+    <p className="bl-meta">
+      <span>{formatDate(p.date, locale)}</span>
+      {p.readingTime > 0 && <span>{p.readingTime} {minSuffix}</span>}
+    </p>
+  );
+  const cover = (p: Post, cls: string, wrapCls = 'mg-fig mg-fig--e') =>
+    p.image ? (
+      <figure className={wrapCls}>
+        <Link className={cls} href={p.url} tabIndex={-1} aria-hidden="true">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={p.image} alt="" width={768} height={430} loading="lazy" decoding="async" />
+        </Link>
+      </figure>
+    ) : null;
 
   return (
-    <div className="lp-l lp-blog">
-      <MapBackground />
-
-      <section className="ph">
-        <div className="w">
-          {/* "Pensieri e Scintille" resta come firma nell'occhiello: l'H1 del
-              blog dice di cosa parliamo, non come ci sentiamo quando scriviamo. */}
-          <p className="kk k"><s></s>{dict.navbar.blog}{(b as any).hero_tagline ? ` · ${(b as any).hero_tagline}` : ''}</p>
-          <h1>{b.hero_title}</h1>
-          <p className="lede">{b.hero_desc}</p>
-          <div className="acts">
-            <Link
-              className="b1"
-              href={trialHref}
-              onClick={() => trackEvent('trial_click', { cta_source: 'blog_hero' })}
-            >
-              {b.cta_btn}
-            </Link>
+    <div className="page-blog lp-blog">
+      <V8Css href="blog.css" />
+      <V8Css href="next-blog.css" />
+      <V8Js src="blog.js" />
+      <BlogTrialTrack source="blog_bottom" locale={locale} />
+      <section className="bl-top">
+        <div className="wrap">
+          <div className="folio bl-folio">
+            <MDial />
+            <span>GeoTapp · {dict.navbar.blog}</span>
+            <span>{vars.issue}</span>
+            <span>{bu(locale, 'page')} 01</span>
           </div>
-        </div>
-      </section>
+          <div className="bl-mast">
+            {/* "Pensieri e Scintille" resta come firma nell'occhiello: l'H1 del
+                blog dice di cosa parliamo, non come ci sentiamo quando scriviamo. */}
+            <h1 className="bl-title bl-title--long">{b.hero_title}</h1>
+            <p className="bl-sub">{b.hero_desc}</p>
+            {categories.length > 0 && (
+              <ul className="bl-sum" aria-label={bu(locale, 'browse')}>
+                {categories.slice(0, 4).map((c) => (
+                  <li key={c.slug}><span>{c.name}</span><b>{c.count}</b></li>
+                ))}
+              </ul>
+            )}
+          </div>
 
-      <section className="sec">
-        <div className="w elenco-blog" ref={elenco}>
-          {posts.length === 0 ? (
-            <p>{b.no_posts}</p>
-          ) : (
-            <>
-              {featured && (
-                <Link href={featured.url} className="feat r-s">
-                  {featured.image && (
-                    <div className="ph">
-                      <img src={featured.image} alt="" loading="lazy" />
-                    </div>
-                  )}
-                  <div className="tx">
-                    <p className="m">
-                      {featured.categories[0] && <span>{nomeCategoria(featured.categories[0].name, locale)}</span>}
-                      <span>{formatDate(featured.date, locale)}</span>
-                      {featured.readingTime > 0 && <span>{featured.readingTime} min</span>}
-                    </p>
-                    <h2>{featured.title}</h2>
-                    {featured.excerpt && <p>{featured.excerpt}</p>}
-                    <span className="go">{b.read_article}</span>
-                  </div>
-                </Link>
-              )}
-
-              {categories.length > 0 && (
-                <div className="cats r d1">
-                  <button className={activeCat === 'all' ? 'on' : ''} onClick={() => handleCatClick('all')}>
-                    {b.cat_all}
+          {categories.length > 0 && (
+            <div className="bl-bar bl-bar--top">
+              <p className="bl-bar__l">{bu(locale, 'browse')}</p>
+              <div className="bl-pills" role="group" aria-label={bu(locale, 'browse')}>
+                <button type="button" className={`bl-pill${activeCat === 'all' ? ' is-on' : ''}`} onClick={() => handleCatClick('all')}>
+                  {b.cat_all}
+                </button>
+                {filtriVisibili.map((cat) => (
+                  <button
+                    key={cat.slug}
+                    type="button"
+                    className={`bl-pill${activeCat === cat.slug ? ' is-on' : ''}`}
+                    onClick={() => handleCatClick(cat.slug)}
+                  >
+                    {cat.name}
                   </button>
-                  {filtriVisibili.map((cat) => (
-                    <button
-                      key={cat.slug}
-                      className={activeCat === cat.slug ? 'on' : ''}
-                      onClick={() => handleCatClick(cat.slug)}
-                    >
-                      {cat.name}
-                    </button>
-                  ))}
-                  {altriFiltri > 0 && !tuttiFiltri && (
-                    <button onClick={() => setTuttiFiltri(true)}>
-                      {paroleElenco.altri} ({altriFiltri})
-                    </button>
-                  )}
-                </div>
-              )}
-
-              {rest.length > 0 && (
-                <div className="posts">
-                  {rest.map((post, i) => (
-                    <Link key={post.id} href={post.url} className={`r d${(i % 4) + 1}`}>
-                      {post.image && (
-                        <div className="ph">
-                          <img src={post.image} alt="" loading="lazy" />
-                        </div>
-                      )}
-                      <p className="m">
-                        {post.categories[0] && <span>{nomeCategoria(post.categories[0].name, locale)}</span>}
-                        <span>{formatDate(post.date, locale)}</span>
-                        {post.readingTime > 0 && <span>{post.readingTime} min</span>}
-                      </p>
-                      <h3>{post.title}</h3>
-                    </Link>
-                  ))}
-                </div>
-              )}
-
-              {totalPages > 1 && (
-                <nav className="pag">
-                  {page > 0 && (
-                    <button aria-label={paroleElenco.prima} onClick={() => vaiAPagina(page - 1)}>&larr;</button>
-                  )}
-                  {numeriPagina(page, totalPages).map((n, i) =>
-                    n === null ? (
-                      <span key={`gap-${i}`} aria-hidden="true">&hellip;</span>
-                    ) : (
-                      <button
-                        key={n}
-                        className={n === page ? 'on' : ''}
-                        aria-current={n === page ? 'page' : undefined}
-                        onClick={() => vaiAPagina(n)}
-                      >
-                        {n + 1}
-                      </button>
-                    ),
-                  )}
-                  {page < totalPages - 1 && (
-                    <button aria-label={paroleElenco.dopo} onClick={() => vaiAPagina(page + 1)}>&rarr;</button>
-                  )}
-                </nav>
-              )}
-            </>
+                ))}
+                {altriFiltri > 0 && !tuttiFiltri && (
+                  <button type="button" className="bl-pill" onClick={() => setTuttiFiltri(true)}>
+                    {paroleElenco.altri} ({altriFiltri})
+                  </button>
+                )}
+              </div>
+              <p className="bl-bar__r">{bu(locale, 'count', { n: filtered.length })}</p>
+            </div>
           )}
-        </div>
-      </section>
 
-      <LNastro />
+          <div className="bl-mag elenco-blog" ref={elenco}>
+            {posts.length === 0 ? (
+              <p>{b.no_posts}</p>
+            ) : (
+              <>
+                {lead && (
+                  <section className="mg-open">
+                    <article className="mg-lead">
+                      <p className="mg-occ">
+                        {lead.categories[0] && <span>{nomeCategoria(lead.categories[0].name, locale)}</span>}
+                        <em>{bu(locale, 'inFront')}</em>
+                      </p>
+                      <h2 className="mg-h1"><Link href={lead.url}>{lead.title}</Link></h2>
+                      {lead.excerpt && <p className="mg-cat mg-cat--lead">{lead.excerpt}</p>}
+                      {cover(lead, 'mg-ph')}
+                      <div className="mg-lead__f">
+                        {meta(lead)}
+                        <Link className="bl-ext" href={lead.url}>{b.read_post} {ARROW_EXT}</Link>
+                      </div>
+                    </article>
+                    {side.length > 0 && (
+                      <div className="mg-side">
+                        <p className="mg-sh">{bu(locale, 'also')}</p>
+                        {side.map((p) => (
+                          <article key={p.id} className="mg-pc mg-pc--s mg-pc--e">
+                            {p.categories[0] && <p className="mg-occ"><span>{nomeCategoria(p.categories[0].name, locale)}</span></p>}
+                            <h3 className="mg-t mg-t--l"><Link href={p.url}>{p.title}</Link></h3>
+                            {p.excerpt && <p className="mg-cat">{p.excerpt}</p>}
+                            {cover(p, 'mg-ph', 'mg-fig mg-fig--e mg-fig--s')}
+                            {meta(p)}
+                            <Link className="bl-ext" href={p.url}>{b.read_post} {ARROW_EXT}</Link>
+                          </article>
+                        ))}
+                      </div>
+                    )}
+                  </section>
+                )}
 
-      <section className="end">
-        <img className="bg" src="/bg2.webp" alt="" aria-hidden="true" loading="lazy" />
-        <div className="ov" />
-        <div className="w">
-          <h2 className="r">{b.cta_title}</h2>
-          <p className="r d1">{b.cta_desc}</p>
-          <div className="acts r d2">
-            <Link
-              className="b1"
-              href={trialHref}
-              onClick={() => trackEvent('trial_click', { cta_source: 'blog_bottom' })}
-            >
-              {b.cta_btn}
-            </Link>
+                {band && (
+                  <section className="ov ov--r" aria-label={band.title} data-ov style={{ ['--pd' as string]: '78% 45%', ['--pm' as string]: '24% 50%' }}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img className="ov__img" src={band.image!} alt="" width={768} height={430} loading="lazy" decoding="async" />
+                    <div className="ov__sh" aria-hidden="true" />
+                    <div className="ov__tx" data-ovt>
+                      <p className="mg-occ mg-occ--l">
+                        {band.categories[0] && <span>{nomeCategoria(band.categories[0].name, locale)}</span>}
+                        <em>{formatDate(band.date, locale)}</em>
+                      </p>
+                      <h2 className="ov__h"><Link href={band.url}>{band.title}</Link></h2>
+                      {band.excerpt && <p className="ov__c">{band.excerpt}</p>}
+                      <p className="ov__m">
+                        <span>{formatDate(band.date, locale)}</span>
+                        {band.readingTime > 0 && <span>{band.readingTime} {minSuffix}</span>}
+                      </p>
+                      <Link className="btn btn--terra" href={band.url}>{b.read_post} {ARROW_EXT}</Link>
+                    </div>
+                  </section>
+                )}
+
+                {rest.length > 0 && (
+                  <div className="bl-grid bl-grid--3 bl-grid--res">
+                    {rest.map((post) => (
+                      <article key={post.id} className="bl-it bl-card">
+                        {post.image && (
+                          <Link className="bl-ph" href={post.url} tabIndex={-1} aria-hidden="true">
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img src={post.image} alt="" width={768} height={430} loading="lazy" decoding="async" />
+                          </Link>
+                        )}
+                        <div className="bl-bd">
+                          {post.categories[0] && <span className="bl-occ">{nomeCategoria(post.categories[0].name, locale)}</span>}
+                          <h3 className="bl-h3"><Link href={post.url}>{post.title}</Link></h3>
+                          {meta(post)}
+                        </div>
+                      </article>
+                    ))}
+                  </div>
+                )}
+
+                {totalPages > 1 && (
+                  <nav className="bl-pag" aria-label={b.meta_title}>
+                    {page > 0 && (
+                      <button type="button" aria-label={paroleElenco.prima} onClick={() => vaiAPagina(page - 1)}>&larr;</button>
+                    )}
+                    {numeriPagina(page, totalPages).map((n, i) =>
+                      n === null ? (
+                        <span key={`gap-${i}`} aria-hidden="true">&hellip;</span>
+                      ) : (
+                        <button
+                          key={n}
+                          type="button"
+                          className={n === page ? 'on' : ''}
+                          aria-current={n === page ? 'page' : undefined}
+                          onClick={() => vaiAPagina(n)}
+                        >
+                          {n + 1}
+                        </button>
+                      ),
+                    )}
+                    {page < totalPages - 1 && (
+                      <button type="button" aria-label={paroleElenco.dopo} onClick={() => vaiAPagina(page + 1)}>&rarr;</button>
+                    )}
+                  </nav>
+                )}
+              </>
+            )}
           </div>
         </div>
       </section>
+
+      <section className="sec bl-news-s">
+        <div className="wrap">
+          <NewsletterInline locale={locale} variant="band" />
+        </div>
+      </section>
+
+      <V8Closing
+        title={b.cta_title}
+        text={b.cta_desc}
+        cta={b.cta_btn}
+        href={trialHref}
+      />
     </div>
   );
 }

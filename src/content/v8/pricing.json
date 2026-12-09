@@ -1,0 +1,59 @@
+{
+ "strings": {
+  "it": {
+   "annual_saving": "2 mesi gratis, {saving} in meno del mensile",
+   "monthly_total": "12 rate mensili, {total} in totale"
+  },
+  "en": {
+   "annual_saving": "2 months free, {saving} less than monthly",
+   "monthly_total": "12 monthly payments, {total} in total"
+  },
+  "de": {
+   "annual_saving": "2 Monate gratis, {saving} weniger als monatlich",
+   "monthly_total": "12 Monatsraten, {total} insgesamt"
+  },
+  "fr": {
+   "annual_saving": "2 mois offerts, {saving} de moins que le mensuel",
+   "monthly_total": "12 mensualités, {total} au total"
+  },
+  "es": {
+   "annual_saving": "2 meses gratis, {saving} menos que el pago mensual",
+   "monthly_total": "12 cuotas mensuales, {total} en total"
+  },
+  "pt": {
+   "annual_saving": "2 meses grátis, menos {saving} do que ao mês",
+   "monthly_total": "12 prestações mensais, {total} no total"
+  },
+  "nl": {
+   "annual_saving": "2 maanden gratis, {saving} minder dan maandelijks",
+   "monthly_total": "12 maandelijkse termijnen, {total} in totaal"
+  },
+  "da": {
+   "annual_saving": "2 måneder gratis, {saving} mindre end månedsprisen",
+   "monthly_total": "12 månedlige rater, {total} i alt"
+  },
+  "sv": {
+   "annual_saving": "2 månader gratis, {saving} billigare än att betala månadsvis",
+   "monthly_total": "12 månadsbetalningar, {total} totalt"
+  },
+  "nb": {
+   "annual_saving": "2 måneder gratis, {saving} mindre enn månedsbetaling",
+   "monthly_total": "12 månedlige betalinger, {total} totalt"
+  },
+  "el": {
+   "annual_saving": "2 μήνες δωρεάν, {saving} λιγότερα από τη μηνιαία χρέωση",
+   "monthly_total": "12 μηνιαίες δόσεις, {total} συνολικά"
+  }
+ },
+ "missing": {
+  "de": [],
+  "fr": [],
+  "es": [],
+  "pt": [],
+  "nl": [],
+  "da": [],
+  "sv": [],
+  "nb": [],
+  "el": []
+ }
+}

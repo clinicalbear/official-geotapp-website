@@ -28,7 +28,10 @@ import { Suspense, useState } from 'react';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { DEFAULT_LOCALE, getLocaleFromPathname, localizePath } from '@/lib/i18n/locale-routing';
 import type { AppLocale } from '@/lib/i18n/config';
-import './l-page.css';
+import { Arrow, Folio, PageAz } from '@/components/v8/azienda/parts';
+import { V8Css } from '@/components/v8/V8Js';
+import { az, splitLast } from '@/lib/v8/azienda';
+import { AzClosing } from '@/components/v8/azienda/parts';
 
 /**
  * Testi della pagina, una voce per lingua. Fino al 30/09/2026 la pagina era scritta
@@ -520,7 +523,7 @@ const COLORI = {
  */
 export default function PaginaVerifica() {
   return (
-    <Suspense fallback={<div className="lp-l lp-verifica" />}>
+    <Suspense fallback={<div className="page-az" />}>
       <VerificaReport />
     </Suspense>
   );
@@ -598,122 +601,99 @@ function VerificaReport() {
   const stato = esito?.status;
   const colore = stato ? COLORI[stato] : null;
 
+  const loc = locale ?? DEFAULT_LOCALE;
+  const h = splitLast(t.h1);
+  // Senza lingua (l'indirizzo stampato sui report) il guscio non ha ne' testata ne' script v8:
+  // la pagina deve restare leggibile da sola, quindi niente chiusura verde che promette la prova.
   return (
-    <div className="lp-l lp-verifica">
-      <section className="ph">
-        <div className="w">
-          <h1>{t.h1}</h1>
-          <p className="lede">{t.lede}</p>
-        </div>
-      </section>
+    <PageAz>
+      <V8Css href="pagine-azienda.css" />
+      <section className="az-top"><div className="wrap">
+        <Folio locale={loc} name={az(loc, 'verifyLabel')} n={7} first />
+        <div className="az-head az-head--split"><div>
+          <span className="az-occ">{az(loc, 'verifier')}</span>
+          <h1 className="az-h1">{h.head}<em>{h.last}</em></h1></div>
+        <div className="az-head__r"><p className="az-sum">{t.lede}</p></div></div>
+      </div></section>
 
-      <section className="sec ink"><div className="w"><div className="vzone">
-        {/* Chi arriva dal vecchio indirizzo stampato in calce ai report:
-            `?id=...` da solo non basta, e va detto invece di lasciarlo davanti a
-            una pagina che sembra sbagliata. */}
-        {idStampato ? (
-          <div className="vnotice">
-            {t.codePre} <span className="mono">{idStampato}</span> {t.codeMid}
-            <span className="mono">{t.codePost}</span>{t.codeAfter}
+      <section className="az-sec az-dark" style={{ paddingTop: 'clamp(40px,7vh,72px)' }}><div className="wrap">
+        <Folio locale={loc} name={az(loc, 'theCheck')} n={2} />
+        <div className="az-two az-two--e" id="vf">
+          <div>
+            {/* Chi arriva dal vecchio indirizzo stampato in calce ai report:
+                `?id=...` da solo non basta, e va detto invece di lasciarlo davanti a
+                una pagina che sembra sbagliata. */}
+            {idStampato ? (
+              <div className="az-vn">
+                {t.codePre} <span className="az-nm">{idStampato}</span> {t.codeMid}
+                <span className="az-nm">{t.codePost}</span>{t.codeAfter}
+              </div>
+            ) : null}
+
+            <div className="az-card az-card--dk">
+              <div className="az-fld">
+                <label htmlFor="vf-file">{t.fileLabel}</label>
+                <input
+                  id="vf-file"
+                  className="az-in"
+                  type="file"
+                  accept=".zip,application/zip"
+                  onChange={(e) => {
+                    setFile(e.target.files?.[0] ?? null);
+                    setEsito(null);
+                  }}
+                />
+              </div>
+              <button type="button" className="btn btn--terra az-send" onClick={verifica} disabled={!file || inCorso}>
+                {inCorso ? t.verifying : t.verify}
+              </button>
+              <p className="az-small" style={{ marginTop: 14 }}>{t.hint}</p>
+              {esito?.error ? <div className="az-err is-on" role="alert">{esito.error}</div> : null}
+            </div>
+
+            {/* Chi deve fidarsi di una prova non puo' dipendere da chi l'ha
+                prodotta. Per questo il controllo gira nel browser di chi legge. */}
+            <div className="az-vn" style={{ marginTop: 24 }}>
+              <b>{t.notSentB}</b>{t.notSent}
+            </div>
           </div>
-        ) : null}
 
-        <div className="form">
-          <div className="fld">
-            <label>{t.fileLabel}</label>
-            <input
-              type="file"
-              accept=".zip,application/zip"
-              onChange={(e) => {
-                setFile(e.target.files?.[0] ?? null);
-                setEsito(null);
-              }}
-              className="in"
-            />
+          <div className="az-vo">
+            <h2>{t.keepH}</h2>
+            <p>
+              {t.keep1}
+              <b style={{ color: 'var(--terra-l)', fontWeight: 600 }}>verificatore-geotapp.html</b>
+              {t.keepArchive}
+            </p>
+            <p className="az-warn">
+              <b>{t.keepWarnB}</b>
+              {t.keepWarn}
+            </p>
+            <a className="btn btn--terra" href="/geotapp-report-verifier-offline.zip" download>
+              {t.download} <Arrow />
+            </a>
           </div>
-          <button
-            type="button"
-            onClick={verifica}
-            disabled={!file || inCorso}
-            className="b1"
-            style={{ border: 0, cursor: !file || inCorso ? 'default' : 'pointer' }}
-          >
-            {inCorso ? t.verifying : t.verify}
-          </button>
-          <p className="hint">{t.hint}</p>
         </div>
-
-        {/* Chi deve fidarsi di una prova non puo' dipendere da chi l'ha
-            prodotta. Per questo il controllo gira nel browser di chi legge. */}
-        <div className="vnotice" style={{ marginTop: 22 }}>
-          <b>{t.notSentB}</b>{t.notSent}
-        </div>
-
-        {/* Bottone vero, non un link infilato in un paragrafo: nel vecchio
-            riquadro grigio prendeva lo stesso colore del testo e nessuno lo
-            cliccava. Chi scarica un .zip deve capire cos'è prima di
-            scaricarlo, non dopo: spiegazione, poi l'avviso che è un file
-            locale, poi il bottone. */}
-        <div className="voffline">
-          <h2>{t.keepH}</h2>
-          <p>
-            {t.keep1}
-            <span className="mono">verificatore-geotapp.html</span>
-            {t.keepArchive}
-          </p>
-          <p className="voffline-warn">
-            <b>{t.keepWarnB}</b>
-            {t.keepWarn}
-          </p>
-          <a
-            href="/geotapp-report-verifier-offline.zip"
-            download
-            className="b1 voffline-btn"
-          >
-            {t.download}
-          </a>
-        </div>
-
-        {esito?.error ? (
-          <div className="errbox">{esito.error}</div>
-        ) : null}
-      </div></div></section>
+      </div></section>
 
       {stato && colore ? (
-        <section className="sec"><div className="w">
+        <section className="az-sec az-res is-on" id="vres"><div className="wrap">
+          <Folio locale={loc} name={az(loc, 'theOutcome')} n={3} rv={false} />
           <div
-            className="valid"
-            style={{ background: colore.fondo, color: colore.testo, borderLeft: `6px solid ${colore.bordo}` }}
+            className="az-val"
+            role="status"
+            style={{ ['--c' as string]: colore.bordo, ['--ct' as string]: colore.testo } as React.CSSProperties}
           >
-            <b>
-              {stato === 'valid' ? t.valid : stato === 'degraded' ? t.degraded : t.invalid}
-            </b>
+            {stato === 'valid' ? t.valid : stato === 'degraded' ? t.degraded : t.invalid}
           </div>
 
-          <div className="vres">
+          <div className="az-vres">
+            <div><p className="lb">{t.signature}</p><b>{esito?.signatureStatus ?? '—'}</b></div>
+            <div><p className="lb">{t.seal}</p><b>{esito?.sealStatus ?? '—'}</b></div>
+            <div><p className="lb">{t.issuedBy}</p><b>{esito?.issuerDisplayName ?? esito?.companyIdentity?.companyName ?? '—'}</b></div>
             <div>
-              <p className="lb k">{t.signature}</p>
-              <b>{esito?.signatureStatus ?? '—'}</b>
-            </div>
-            <div>
-              <p className="lb k">{t.seal}</p>
-              <b>{esito?.sealStatus ?? '—'}</b>
-            </div>
-            <div>
-              <p className="lb k">{t.issuedBy}</p>
-              <b>
-                {esito?.issuerDisplayName ??
-                  esito?.companyIdentity?.companyName ??
-                  '—'}
-              </b>
-            </div>
-            <div>
-              <p className="lb k">{t.eventsPhotos}</p>
-              <b>
-                {esito?.summary
-                  ? `${esito.summary.eventsCount} · ${esito.summary.photosCount}`
-                  : '—'}
-              </b>
+              <p className="lb">{t.eventsPhotos}</p>
+              <b>{esito?.summary ? `${esito.summary.eventsCount} · ${esito.summary.photosCount}` : '—'}</b>
             </div>
           </div>
 
@@ -724,19 +704,11 @@ function VerificaReport() {
           ) : null}
 
           {esito?.warnings?.length ? (
-            <ul className="warn-list">
-              {esito.warnings.map((w) => (
-                <li key={w}>{w}</li>
-              ))}
-            </ul>
+            <ul className="az-rl">{esito.warnings.map((w) => <li key={w}>{w}</li>)}</ul>
           ) : null}
 
           {esito?.errors?.length ? (
-            <ul className="err-list" style={{ color: COLORI.invalid.testo }}>
-              {esito.errors.map((e) => (
-                <li key={e}>{e}</li>
-              ))}
-            </ul>
+            <ul className="az-rl err">{esito.errors.map((e) => <li key={e}>{e}</li>)}</ul>
           ) : null}
         </div></section>
       ) : null}
@@ -745,14 +717,15 @@ function VerificaReport() {
           documento, e non le si mette davanti nient'altro. Chi arriva fin qui e'
           quasi sempre il committente, cioe' il lato del sondaggio che ci manca. */}
       {esito ? (
-        <section className="vsurvey">
-          <div className="w">
+        <section className="az-sec"><div className="wrap">
+          <div className="az-vsv">
             <h2>{t.surveyH}</h2>
             <p>{t.surveyP}</p>
-            <a href={localizePath('/survey/', locale ?? DEFAULT_LOCALE)}>{t.surveyA}</a>
+            <a className="btn btn--terra" href={localizePath('/survey/', loc)}>{t.surveyA} <Arrow /></a>
           </div>
-        </section>
+        </div></section>
       ) : null}
-    </div>
+      {locale ? <AzClosing locale={locale} /> : null}
+    </PageAz>
   );
 }

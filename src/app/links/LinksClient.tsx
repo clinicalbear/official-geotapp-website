@@ -6,6 +6,9 @@ import { ArrowRight, MapPin, Camera, FileCheck, Zap, Sparkles, Wrench, Shield, B
 import { trackEvent } from '@/lib/analytics';
 import { translatePath } from '@/lib/i18n/slug-map';
 import type { AppLocale } from '@/lib/i18n/config';
+import { V8Css } from '@/components/v8/V8Js';
+import { AzClosing, Folio } from '@/components/v8/azienda/parts';
+import { az } from '@/lib/v8/azienda';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -534,6 +537,141 @@ const FEATURED: Record<string, { label: string; sub: string }> = {
   ru: { label: 'О нас пишет AZ Big Media', sub: 'Микеле Анджело Петрароли об автоматизации процессов: подтверждение вместо слежки' },
 };
 
+// ─── Veste v8 (solo /[locale]/links): prototipo links.html, classi az-* di pagine-azienda.css ─────────────
+function LinksV8({ articles, locale }: { articles: Article[]; locale: string }) {
+  const textLocale = locale.startsWith('en-') ? 'en' : locale;
+  const t = UI[textLocale] ?? UI['it'];
+  const survey = SURVEY[textLocale] ?? SURVEY['it'];
+  const langPath = locale === 'it' ? 'it' : locale;
+  const L = locale as AppLocale;
+  const trialHref = `https://geotapp.com/${langPath}${translatePath('/trial/', L)}`;
+  const demoHref = `https://geotapp.com/${langPath}${translatePath('/contact/', L)}`;
+  const sectorBadgeMap: Record<Sector, string> = { pulizie: t.sectorBadgePulizie, installatori: t.sectorBadgeInstallatori, sicurezza: t.sectorBadgeSicurezza };
+  const site = (p: string) => `https://geotapp.com/${langPath}${translatePath(p, L)}`;
+
+  const stampa: { url: string; logo: string; title: string; note: string; src: string }[] = [
+    ...(textLocale === 'de' ? [{ url: GASTGEWERBE_URL, logo: '/press/gastgewerbemagazin.webp', title: 'Zeiterfassung ohne Ortung: Was Gesetz und Datenschutz tatsächlich verlangen', note: 'Unser Beitrag im Gastgewerbe-Magazin', src: 'links_featured_gastgewerbe' }] : []),
+    { url: COMPUTERWORLD_URL, logo: '/press/computerworld.webp', title: 'Jeres it-systemer ved mere om medarbejderne, end I måske tror', note: COMPUTERWORLD_NOTE[textLocale] ?? COMPUTERWORLD_NOTE.en, src: 'links_featured_computerworld' },
+    { url: BYGTEK_URL, logo: '/press/bygtek.webp', title: 'Debat: Hvad tæller som dokumentation, når det er en anden, der har udført arbejdet?', note: BYGTEK_NOTE[textLocale] ?? BYGTEK_NOTE.en, src: 'links_featured_bygtek' },
+    { url: HR_PORTUGAL_URL, logo: '/press/hrportugal.webp', title: 'O registo do tempo de quem trabalha na rua', note: HR_PORTUGAL_NOTE[textLocale] ?? HR_PORTUGAL_NOTE.en, src: 'links_featured_hrportugal' },
+  ];
+  const azb = FEATURED[textLocale] || FEATURED.en;
+  const arrow = <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" /></svg>;
+  const sectors: [string, string, string, string][] = [
+    ['pulizie', t.sectorPulizie, t.sectorPulizieDesc, 'P'],
+    ['installatori', t.sectorInstallatori, t.sectorInstallatoriDesc, 'I'],
+    ['sicurezza', t.sectorSicurezza, t.sectorSicurezzaDesc, 'S'],
+  ];
+
+  return (
+    <div className="page-az" style={{ display: 'contents' }}>
+      <V8Css href="pagine-azienda.css" />
+      <V8Css href="next-azienda.css" />
+      <section className="az-top"><div className="wrap">
+        <Folio locale={locale} name={az(locale, 'officialLinks')} n={6} first />
+        <div className="az-head" style={{ gridTemplateColumns: 'minmax(0,1fr)', paddingBottom: 'clamp(20px,3vh,36px)' }}><div>
+          <span className="az-occ" data-rv="">{t.badge}</span>
+          <h1 className="az-h1 az-h1--m" data-rv="">{t.h1a} <em>{t.h1b}</em></h1>
+        </div></div>
+      </div></section>
+      <section className="az-sec" style={{ paddingTop: 'clamp(12px,2vh,24px)' }}><div className="wrap">
+        <Folio locale={locale} name={az(locale, 'officialLinks')} n={2} />
+        <div className="az-doc az-doc--lk">
+          <aside className="az-toc rd-toc az-lk-aside"><div className="az-toc__in" style={{ maxHeight: 'none', overflow: 'visible' }}>
+            <div className="az-lk-side" data-rv="">
+              <p className="az-kick" style={{ marginBottom: 0 }}>{t.badge}</p>
+              <p className="az-lede" style={{ fontSize: 'clamp(1.3rem,2vw,1.7rem)', color: 'var(--ink)' }}>{t.sub}</p>
+              <div>
+                <Link className="btn btn--terra" href={withUtm(trialHref, 'ig_links_trial', 'hero_primary')} style={{ width: '100%' }}
+                  onClick={() => trackEvent('trial_click', { cta_source: 'links_hero', cta_locale: locale })}>{t.ctaPrimary} {arrow}</Link>
+                <p className="az-small" style={{ marginTop: 10 }}>{t.ctaPrimaryNote}</p>
+              </div>
+              <Link className="btn btn--line" href={withUtm(demoHref, 'ig_links_demo', 'hero_secondary')} style={{ color: 'var(--ink)', width: '100%' }}>{t.ctaSecondary}</Link>
+              <div className="az-trust"><span>{t.trust1}</span><span>{t.trust2}</span><span>{t.trust3}</span></div>
+            </div>
+          </div></aside>
+          <div className="az-lkm">
+            <div className="az-lk-grp" data-rv="">
+              <p className="az-kick">{az(locale, 'fromPress')}</p>
+              {stampa.map((p) => (
+                <a key={p.src} className="az-lcard az-lcard--p" href={p.url} target="_blank" rel="noopener noreferrer nofollow"
+                  onClick={() => trackEvent('press_click', { cta_source: p.src, cta_locale: locale })}>
+                  <span className="az-lcard__i"><img src={p.logo} alt="" style={{ objectFit: 'contain', padding: 6 }} /></span>
+                  <div><b>{p.title}</b><small>{p.note}</small></div>{arrow}
+                </a>
+              ))}
+              {/* SURVEY: primo link cliccabile (campagna sondaggio, localizzato) */}
+              <Link className="az-lcard" href={withUtm(site('/survey/'), 'ig_links_survey', 'survey_top')} target="_blank" rel="noopener noreferrer"
+                onClick={() => trackEvent('survey_click', { cta_source: 'links_top', cta_locale: locale })}>
+                <span className="az-lcard__i">?</span><div><b>{survey.label}</b><small>{survey.note}</small></div>{arrow}
+              </Link>
+              <a className="az-lcard az-lcard--p" href={AZB_URL} target="_blank" rel="noopener noreferrer nofollow"
+                onClick={() => trackEvent('press_click', { cta_source: 'links_featured_azbigmedia', cta_locale: locale })}>
+                <span className="az-lcard__i"><img src="/press/azbigmedia.webp" alt="" style={{ objectFit: 'contain', padding: 6 }} /></span>
+                <div><b>{azb.label}</b><small>{azb.sub}</small></div>{arrow}
+              </a>
+            </div>
+
+            <div className="az-lk-grp" data-rv="">
+              <p className="az-kick">{t.blogLabel}</p><h2>{t.blogTitle}</h2>
+              {articles.length === 0 ? <p className="az-small">{t.blogEmpty}</p> : articles.map((a) => (
+                <a key={a.id} className="az-art" href={withUtm(a.url, 'ig_links_blog', `article_${a.slug}`)} target="_blank" rel="noopener noreferrer">
+                  <div className="ph">{a.image ? <img src={a.image} alt="" loading="lazy" decoding="async" /> : null}</div>
+                  <div>
+                    <b>{a.title}</b>
+                    <small>{a.sector ? `${sectorBadgeMap[a.sector]} · ` : ''}{a.excerpt}</small>
+                  </div>
+                </a>
+              ))}
+              <p style={{ marginTop: 14 }}><a className="az-lk" href={withUtm('https://geotapp.com/blog', 'ig_links_blog', 'blog_all')} target="_blank" rel="noopener noreferrer">{t.blogAll}</a></p>
+            </div>
+
+            <div className="az-lk-grp" data-rv="">
+              <p className="az-kick">{t.sectorEyebrow}</p><h2>{t.sectorTitle}</h2>
+              {sectors.map(([k, label, desc, ini]) => (
+                <a key={k} className="az-lcard" href={withUtm(site(`/settori/${k}/`), 'ig_links_sector', k)}>
+                  <span className="az-lcard__i">{ini}</span><div><b>{label}</b><small>{desc}</small></div>{arrow}
+                </a>
+              ))}
+              <p style={{ marginTop: 14 }}>
+                <Link className="az-lk" href={withUtm(trialHref, 'ig_links_trial', 'sector_fallback')}
+                  onClick={() => trackEvent('trial_click', { cta_source: 'links_sector_fallback', cta_locale: locale })}>{t.sectorFallback}</Link>
+              </p>
+            </div>
+
+            <div className="az-lk-grp" data-rv="">
+              <p className="az-kick">{t.bottomEyebrow}</p><h2>{t.bottomTitle}</h2>
+              <p className="az-small" style={{ marginBottom: 14 }}>{t.bottomSub}</p>
+              <Link className="btn btn--terra" href={withUtm(trialHref, 'ig_links_trial', 'bottom_banner')}
+                onClick={() => trackEvent('trial_click', { cta_source: 'links_bottom_banner', cta_locale: locale })}>{t.bottomCta} {arrow}</Link>
+            </div>
+
+            <div className="az-lk-grp" data-rv="">
+              <p className="az-kick">{t.quickLabel}</p>
+              <div className="az-rows" style={{ marginTop: 0 }}>
+                <Link href={withUtm(site('/pricing/'), 'ig_links_nav', 'quick_pricing')}>{t.pricing}{arrow}</Link>
+                <Link href={withUtm(site('/contact/'), 'ig_links_nav', 'quick_contact')}>{t.contact}{arrow}</Link>
+                <Link href={withUtm('https://geotapp.com', 'ig_links_nav', 'quick_main')}>{t.mainSite}{arrow}</Link>
+              </div>
+            </div>
+
+            <div className="az-lk-grp" data-rv="">
+              <p className="az-kick">{t.followUs}</p>
+              <div className="az-soc">
+                <a href="https://t.me/geotapp" target="_blank" rel="noopener noreferrer nofollow">Telegram</a>
+                <a href={withUtm('https://www.instagram.com/geotapp_official/', 'ig_links_social', 'instagram')} target="_blank" rel="noopener noreferrer nofollow">Instagram</a>
+                <a href={withUtm('https://www.linkedin.com/company/110850300/', 'ig_links_social', 'linkedin')} target="_blank" rel="noopener noreferrer nofollow">LinkedIn</a>
+              </div>
+              <p className="az-small" style={{ marginTop: 22 }}>© {new Date().getFullYear()} GeoTapp · <Link className="az-lk" href={`https://geotapp.com/${langPath}${translatePath('/privacy/', L)}`}>{t.privacy}</Link> · <Link className="az-lk" href={`https://geotapp.com/${langPath}${translatePath('/terms/', L)}`}>{t.terms}</Link></p>
+            </div>
+          </div>
+        </div>
+      </div></section>
+      <AzClosing locale={locale} />
+    </div>
+  );
+}
+
 export default function LinksClient({ articles, locale = 'it', variant = 'legacy' }: Props) {
   // Le varianti regionali dell'inglese (en-us, en-gb...) usano i testi "en".
   const textLocale = locale.startsWith('en-') ? 'en' : locale;
@@ -541,6 +679,7 @@ export default function LinksClient({ articles, locale = 'it', variant = 'legacy
   const survey = SURVEY[textLocale] ?? SURVEY['it'];
   const langPath = locale === 'it' ? 'it' : locale;
   const isL = variant === 'l';
+  if (isL) return <LinksV8 articles={articles} locale={locale} />;
 
   const trialHref = `https://geotapp.com/${langPath}${translatePath('/trial/', locale as AppLocale)}`;
   const demoHref = `https://geotapp.com/${langPath}${translatePath('/contact/', locale as AppLocale)}`;

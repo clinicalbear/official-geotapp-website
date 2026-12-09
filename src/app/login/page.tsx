@@ -1,6 +1,6 @@
 'use client';
 
-import './l-page.css';
+import { V8Css } from '@/components/v8/V8Js';
 import { usePathname } from 'next/navigation';
 import { motion } from 'framer-motion';
 import { Database, Smartphone, ArrowRight } from 'lucide-react';
@@ -18,30 +18,30 @@ export default function LoginPage() {
   const dict = commonDict.login_hub;
 
   return (
-    <div className="lp-l lp-login">
-      <section className="ph" style={{ padding: '150px 0 70px' }}>
-        <div className="w" style={{ textAlign: 'center' }}>
+    <div className="cv-page lp-login">
+      <V8Css href="pagine-prodotti.css" />
+      <V8Css href="next-conversione.css" />
+      <section>
+        <div className="cv-wrap cv-head">
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            style={{ margin: '0 auto', maxWidth: '20ch' }}
             dangerouslySetInnerHTML={{ __html: dict.title }}
           />
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="lede"
-            style={{ margin: '26px auto 0' }}
+            className="cv-lede"
           >
             {dict.subtitle}
           </motion.p>
         </div>
       </section>
 
-      <section className="sec">
-        <div className="wn">
-          <div className="grid2">
+      <section>
+        <div className="cv-wrap">
+          <div className="cv-grid">
             {/* Flow e' la web app: si entra da flow.geotapp.com. Senza la variabile d'ambiente
                 il link finiva su «#» in produzione. */}
             <motion.a
@@ -49,14 +49,14 @@ export default function LoginPage() {
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.2 }}
-              className="crd r-l"
+              className="cv-card"
             >
-              <div className="crd-i" style={{ background: 'rgba(25,181,216,.12)', color: '#0B6F88' }}>
+              <div className="cv-ico">
                 <Database size={40} />
               </div>
               <h2>GeoTapp FLOW</h2>
               <p>{dict.flow.desc}</p>
-              <div className="crd-cta" style={{ color: '#0B6F88' }}>
+              <div className="cv-cta">
                 {dict.flow.btn}
                 <ArrowRight size={18} />
               </div>
@@ -70,14 +70,14 @@ export default function LoginPage() {
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.3 }}
-              className="crd r-r"
+              className="cv-card"
             >
-              <div className="crd-i" style={{ background: 'rgba(34,181,115,.14)', color: '#15803d' }}>
+              <div className="cv-ico">
                 <Smartphone size={40} />
               </div>
               <h2>GeoTapp TimeTracker</h2>
               <p>{dict.timetracker.desc}</p>
-              <div className="crd-cta" style={{ color: '#0B1736' }}>
+              <div className="cv-cta">
                 {dict.timetracker.btn}
                 <ArrowRight size={18} />
               </div>

@@ -61,11 +61,15 @@ export default function TabellaOsservatorio({
   voci,
   locale,
   aggiornato,
+  variant,
 }: {
   voci: Voce[];
   locale: AppLocale;
   aggiornato: string;
+  /** "v8": classi della rivista (pagine-risorse.css). Senza, quelle dell'incorporamento. */
+  variant?: 'v8';
 }) {
+  const v8 = variant === 'v8';
   const s = osservatorioStrings(locale);
   const intl = LOCALE_DATA[locale] ?? 'it-IT';
   const [paese, setPaese] = useState<string>('');
@@ -104,6 +108,81 @@ export default function TabellaOsservatorio({
     [voci, paese],
   );
   const fuoriGdpr = visibili.some((v) => v.framework !== 'gdpr');
+
+  if (v8) {
+    return (
+      <>
+        <p className="rs-note" aria-live="polite">
+          <strong>
+            {paese
+              ? s.conteggioFiltrato(visibili.length, nomePaese(paese, intl), aggiornato)
+              : s.conteggio(voci.length, paesi.length, aggiornato)}
+          </strong>
+          {fuoriGdpr ? ` ${s.quadroNota}` : ''}
+        </p>
+
+        <div className="os-filtro" role="group" aria-label={s.filtroTitolo}>
+          <span>{s.filtroTitolo}</span>
+          <button type="button" className="os-chip" aria-pressed={paese === ''} onClick={() => setPaese('')}>
+            {s.tutti} <em>{voci.length}</em>
+          </button>
+          {paesi.map((p) => (
+            <button
+              key={p.codice}
+              type="button"
+              className="os-chip"
+              aria-pressed={paese === p.codice}
+              onClick={() => setPaese(paese === p.codice ? '' : p.codice)}
+            >
+              {p.nome} <em>{p.n}</em>
+            </button>
+          ))}
+        </div>
+
+        <div className="os-scroll">
+          <table className="os-tab">
+            <thead>
+              <tr>
+                <th scope="col">{s.thData}</th>
+                <th scope="col">{s.thPaese}</th>
+                <th scope="col">{s.thAutorita}</th>
+                <th scope="col">{s.thProvvedimento}</th>
+                <th scope="col">{s.thTemi}</th>
+                <th scope="col">{s.thSanzione}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {visibili.map((v) => (
+                <tr key={v.source_url + v.title}>
+                  <td className="d">{dataBreve.format(new Date(v.published_at))}</td>
+                  <td>
+                    {nomePaese(v.country, intl)}
+                    {v.framework !== 'gdpr' ? (
+                      <span className="os-q">{QUADRO[v.framework] ?? v.framework}</span>
+                    ) : null}
+                  </td>
+                  <td className="a">{v.authority}</td>
+                  <td className="t">
+                    <a href={v.source_url} rel="nofollow noopener" target="_blank">
+                      {v.title.slice(0, 150)}
+                    </a>
+                  </td>
+                  <td>
+                    {v.topics.map((t) => (
+                      <span className="os-tema" key={t}>{s.temi[t] ?? t}</span>
+                    ))}
+                  </td>
+                  <td className="i">
+                    {v.amount_eur ? (valutaDavanti ? importo.format(v.amount_eur) : `${importo.format(v.amount_eur)} €`) : ''}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </>
+    );
+  }
 
   return (
     <>

@@ -8,11 +8,10 @@ import type { AppLocale } from '@/lib/i18n/config';
 import { osservatorioStrings } from '@/lib/risorse/osservatorio/i18n';
 import { statoStrings } from '@/lib/risorse/stato-sorveglianza/i18n';
 import registro from '@/lib/risorse/osservatorio/data.json';
+import { ResPage, ResTop, ResSec } from '@/components/risorse/v8/ResKit';
 import TabellaOsservatorio, { LOCALE_DATA } from './tabella';
 import Incorpora from './incorpora';
 import type { Voce } from './tabella';
-import '../sanzioni-gps/l-page.css';
-import './l-page.css';
 import { applyRegionalMeta } from '@/content/regional-pages';
 
 /**
@@ -75,46 +74,28 @@ export default async function OsservatorioPage({
 
   const voci = registro.voci as Voce[];
   const aggiornato = new Date(registro.aggiornato).toLocaleDateString(intl);
-  const homeHref = `/${resolvedLocale}/`;
-
   return (
-    <div className="lp-l lp-risorsa-strumento lp-osservatorio">
-      <section className="ph">
-        <div className="crumb">
-          <div className="w">
-            <Link href={homeHref}>GeoTapp</Link> / {d.navbar.resources} / {s.nomeBreve}
-          </div>
-        </div>
-        <div className="w">
-          <p className="kk k"><s></s>{d.navbar.resources}</p>
-          <h1>{s.h1}</h1>
-          <p className="lede">{s.lede}</p>
-        </div>
-      </section>
+    <ResPage locale={resolvedLocale}>
+      <ResTop locale={resolvedLocale} n={9} title={s.h1} sum={s.lede} />
+      <ResSec>
+        <TabellaOsservatorio voci={voci} locale={resolvedLocale} aggiornato={aggiornato} variant="v8" />
 
-      <section className="sec">
-        <div className="w">
-          <TabellaOsservatorio voci={voci} locale={resolvedLocale} aggiornato={aggiornato} />
+        <p className="rs-note" style={{ marginTop: 18 }}>{s.chiusura}</p>
 
-          <p className="oss-nota">{s.chiusura}</p>
+        <p className="rs-note" style={{ marginTop: 10 }}>
+          <Link style={{ textUnderlineOffset: 3 }} href={`/${resolvedLocale}/${SLUG_MAP.risorse?.[resolvedLocale] ?? 'risorse'}/${SLUG_MAP['stato-sorveglianza']?.[resolvedLocale] ?? 'stato-sorveglianza'}/`}>
+            {statoStrings(resolvedLocale).nomeBreve} &rarr;
+          </Link>
+        </p>
 
-          <p className="oss-nota">
-            <Link href={`/${resolvedLocale}/${SLUG_MAP.risorse?.[resolvedLocale] ?? 'risorse'}/${SLUG_MAP['stato-sorveglianza']?.[resolvedLocale] ?? 'stato-sorveglianza'}/`}>
-              {statoStrings(resolvedLocale).nomeBreve} &rarr;
-            </Link>
-          </p>
-
-          <Incorpora
-            locale={resolvedLocale}
-            src={`https://geotapp.com/embed/${SLUG_MAP.osservatorio?.[resolvedLocale] ?? 'osservatorio'}/`}
-          />
-        </div>
-      </section>
-
-    </div>
+        <Incorpora
+          locale={resolvedLocale}
+          src={`https://geotapp.com/embed/${SLUG_MAP.osservatorio?.[resolvedLocale] ?? 'osservatorio'}/`}
+        />
+      </ResSec>
+    </ResPage>
   );
 }
-
 
 // Title e description per mercato nelle varianti inglesi (audit SEO 01/12/2026).
 export async function generateMetadata(

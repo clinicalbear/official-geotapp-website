@@ -283,9 +283,9 @@ export default function Comments({ postId, locale, comments }: CommentsProps) {
     'w-full px-4 py-2.5 text-sm rounded-xl border border-slate-200 bg-white text-slate-700 placeholder:text-slate-500 outline-none focus:border-[#22B573] transition-colors';
 
   return (
-    <section className="bg-white">
-      <div className="max-w-3xl mx-auto px-6 py-12 border-t border-slate-100">
-        <h2 className="text-2xl font-bold text-slate-900">
+    <section className="bl-cm" id="commenti">
+      <div className="bl-cm__in">
+        <h2 className="bl-cm__h">
           {t.heading}
           {comments.length > 0 && (
             <span className="text-slate-500 font-semibold"> ({comments.length})</span>
@@ -328,8 +328,8 @@ export default function Comments({ postId, locale, comments }: CommentsProps) {
           </ul>
         )}
 
-        <div className="mt-10 rounded-2xl border border-[#22B573]/20 bg-[#22B573]/5 p-6 sm:p-8">
-          <p className="text-lg font-bold text-slate-900">{t.formTitle}</p>
+        <div className="rd-box rd-box--form">
+          <p className="rd-box__t">{t.formTitle}</p>
 
           {status === 'success' ? (
             <p className="mt-4 text-sm font-semibold text-[#126E36]">{t.success}</p>
@@ -400,7 +400,7 @@ export default function Comments({ postId, locale, comments }: CommentsProps) {
               <button
                 type="submit"
                 disabled={status === 'loading'}
-                className="b1 disabled:opacity-70 disabled:cursor-not-allowed"
+                className="btn btn--terra"
               >
                 {status === 'loading' ? t.sending : t.btn}
               </button>

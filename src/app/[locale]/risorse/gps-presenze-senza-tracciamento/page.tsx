@@ -11,6 +11,7 @@ import { getPresenzeCopy } from '@/content/gps-presenze-senza-tracciamento';
 import RisorsaAttribuzione from '@/components/risorse/RisorsaAttribuzione';
 import RisorsaFaq from '@/components/risorse/RisorsaFaq';
 import { JsonLd } from '@/components/seo/JsonLd';
+import { ResPage, ResTop, ResLong } from '@/components/risorse/v8/ResKit';
 import RegionalNote from '@/components/RegionalNote';
 import { isRegionLocale, regionalToolBlock, regionalCountryBlock } from '@/content/regional-pages';
 import { applyRegionalMeta } from '@/content/regional-pages';
@@ -112,104 +113,88 @@ export default async function GpsPresenzeSenzaTracciamentoPage({
     { key: 'dossier', path: '/risorse/dossier-conformita/' },
   ];
 
+  const toc = [
+    ...copy.sections.map((sec, i) => ({ id: `s${i + 1}`, label: sec.heading })),
+    { id: 'tabella', label: copy.table.title },
+    { id: 'fonti', label: copy.sourcesTitle },
+    { id: 'collegate', label: copy.relatedTitle },
+  ];
+
   return (
-    <div className="lp-l lp-risorsa-strumento">
+    <ResPage locale={resolvedLocale}>
       <JsonLd data={breadcrumbJsonLd} />
       <JsonLd data={articleJsonLd} />
 
-      {/* ── testata scura ── */}
-      <section className="ph">
-        <div className="crumb">
-          <div className="w">
-            <Link href={homeHref}>GeoTapp</Link> / <Link href={risorseHref}>{d.navbar.resources}</Link> / {copy.h1}
-          </div>
-        </div>
-        <div className="w">
-          <p className="kk k"><s></s>{d.navbar.resources}</p>
-          <h1>{copy.h1}</h1>
-          <p className="lede">{copy.lede}</p>
-          <p style={{ marginTop: 18, fontSize: 13.5, opacity: 0.75 }}>{copy.updatedLabel}</p>
-        </div>
-      </section>
-
-      {/* ── corpo dell'articolo: tipografia da articolo lungo già pronta (.art) ── */}
-      <section className="sec">
-        <div className="wt art">
-          <div className="body">
-            {copy.sections.map((section, i) => (
-              <Fragment key={i}>
-                <h2>{section.heading}</h2>
-                {section.paragraphs.map((p, j) => (
-                  <p key={j}>{p}</p>
-                ))}
-              </Fragment>
+      <ResTop
+        locale={resolvedLocale}
+        n={3}
+        title={copy.h1}
+        sum={copy.lede}
+        note={copy.updatedLabel}
+      />
+      <ResLong locale={resolvedLocale} toc={toc} current="/risorse/gps-presenze-senza-tracciamento/">
+        {copy.sections.map((section, i) => (
+          <Fragment key={i}>
+            <h2 id={`s${i + 1}`}><span className="n">{String(i + 1).padStart(2, '0')}</span>{section.heading}</h2>
+            {section.paragraphs.map((p, j) => (
+              <p key={j}>{p}</p>
             ))}
+          </Fragment>
+        ))}
 
-            <h2>{copy.table.title}</h2>
+        <h2 id="tabella">{copy.table.title}</h2>
+        <div className="rs-two-col">
+          <div>
             <h3>{copy.table.colLeft}</h3>
-            <ul>
+            <ul className="pl">
               {copy.table.left.map((item, i) => (
                 <li key={i}>{item}</li>
               ))}
             </ul>
+          </div>
+          <div>
             <h3>{copy.table.colRight}</h3>
-            <ul>
+            <ul className="pl">
               {copy.table.right.map((item, i) => (
                 <li key={i}>{item}</li>
               ))}
             </ul>
-
-            <h2>{copy.sourcesTitle}</h2>
-            <ul className="rows">
-              {copy.sources.map((src, i) => (
-                <li key={i}>{src}</li>
-              ))}
-            </ul>
-            <p style={{ marginTop: 26, fontSize: 13.5, color: '#475467' }}>{copy.disclaimer}</p>
           </div>
         </div>
-      </section>
 
-      {/* ── risorse collegate: mappa, generatore, calcolatore sanzioni, dossier ── */}
-      <section className="sec">
-        <div className="wt art">
-          <div className="body">
-            <h2>{copy.relatedTitle}</h2>
-            <ul>
-              {RELATED.map(({ key, path }) => {
-                const card = d.risorseHub.cards[key];
-                return (
-                  <li key={key}>
-                    <Link href={localizePath(path, resolvedLocale)}>{card.title}</Link> — {card.desc}
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        </div>
-      </section>
+        <h2 id="fonti">{copy.sourcesTitle}</h2>
+        <ul className="pl">
+          {copy.sources.map((src, i) => (
+            <li key={i}>{src}</li>
+          ))}
+        </ul>
+        <p className="rs-note">{copy.disclaimer}</p>
 
-      {/* ── domande, che si aprono con calma ── */}
-      <section className="fq fq-wrap">
-        <div className="w">
-          <RisorsaFaq title={copy.faq.title} items={copy.faq.items} />
-        </div>
-      </section>
+        {/* risorse collegate: mappa, generatore, calcolatore sanzioni, dossier */}
+        <h2 id="collegate">{copy.relatedTitle}</h2>
+        <ul className="pl">
+          {RELATED.map(({ key, path }) => {
+            const card = d.risorseHub.cards[key];
+            return (
+              <li key={key}>
+                <Link href={localizePath(path, resolvedLocale)}>{card.title}</Link> — {card.desc}
+              </li>
+            );
+          })}
+        </ul>
 
-      {/* ── attribuzione / citazione della pagina ── */}
-      <section className="sec warm">
-        <div className="wt">
-          <RisorsaAttribuzione
-            pageUrl={pageUrl}
-            pageTitle={copy.h1}
-            contactHref={localizePath('/contact', resolvedLocale)}
-            labels={d.attribuzione}
-            anno={2026}
-          />
-        </div>
-      </section>
-      <RegionalNote block={isRegionLocale(resolvedLocale) ? regionalToolBlock('attendance-without-tracking', resolvedLocale) : null} />
-    </div>
+        <RisorsaAttribuzione
+          variant="v8"
+          pageUrl={pageUrl}
+          pageTitle={copy.h1}
+          contactHref={localizePath('/contact', resolvedLocale)}
+          labels={d.attribuzione}
+          anno={2026}
+        />
+      </ResLong>
+      <RisorsaFaq title={copy.faq.title} items={copy.faq.items} />
+      <RegionalNote variant="v8" block={isRegionLocale(resolvedLocale) ? regionalToolBlock('attendance-without-tracking', resolvedLocale) : null} />
+    </ResPage>
   );
 }
 

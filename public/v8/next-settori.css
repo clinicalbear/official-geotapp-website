@@ -1,0 +1,88 @@
+/* Pagine di settore nel sito Next: strumenti con le schermate vere (NovitaStrumenti), blocco
+   "Approfondisci" e domande. Solo correzioni che servono nel sito vero; il disegno e' settori.css. */
+
+/* ── Strumenti del mestiere: le schermate vere nella veste v8 ── */
+.nv-novita { background: var(--paper); color: var(--ink); }
+.nv-novita .w { width: min(100% - 2 * var(--gut), 1280px); margin-inline: auto; }
+.nv-novita .st-head { display: grid; gap: clamp(14px, 2vw, 26px); margin-bottom: clamp(28px, 4vw, 56px); }
+.nv-novita .nv-head .kk { display: flex; align-items: center; gap: 12px; font-size: 12.5px; letter-spacing: .16em; text-transform: uppercase; font-weight: 500; color: var(--terra-d); margin: 0 0 18px; }
+.nv-novita .nv-head .kk::before { content: ""; width: 34px; height: 1px; background: currentColor; }
+.nv-novita .nv-head .kk s { display: none; }
+.nv-novita .nv-head h2 { font-family: var(--serif); font-weight: 380; font-size: clamp(2rem, 4.2vw, 3.6rem); line-height: 1.04; letter-spacing: -.02em; max-width: 22ch; font-variation-settings: "opsz" 96; }
+.nv-novita .nv-intro { color: var(--ink2); max-width: 62ch; font-size: clamp(1rem, 1.2vw, 1.12rem); line-height: 1.6; }
+.nv-novita .nv-tool { border-top: 1px solid rgba(25, 23, 20, .18); }
+.nv-novita .nv-text h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.5rem, 2.3vw, 2.1rem); line-height: 1.1; letter-spacing: -.015em; color: var(--ink); }
+.nv-novita .nv-text p { color: var(--ink2); }
+.nv-novita .nv-tag { font-family: var(--sans); color: var(--terra-d); }
+.nv-novita .nv-note { border-left-color: var(--terra-d); color: var(--ink2); }
+.nv-novita .nv-flowonly, .nv-fig figcaption, .nv-more-t { color: #6b6457; font-family: var(--sans); }
+.nv-novita .nv-links a { color: var(--ink); }
+.nv-novita .nv-tag { --seal-testo: var(--terra-d); }
+.nv-win { box-shadow: 0 0 0 1px rgba(25, 23, 20, .12), 0 2px 4px rgba(25, 23, 20, .06), 0 18px 34px -16px rgba(25, 23, 20, .32); }
+.nv-lb { color: #fff; }
+.nv-lb::backdrop { background: rgba(25, 23, 20, .88); }
+
+/* ── Domande: la sezione porta il suo schema, qui solo l'aria attorno ── */
+.sec.faq .qa__a p { white-space: normal; }
+
+/* ── Approfondisci, contesto regionale, guide, norme: gli stessi testi di prima, in fogli apribili ── */
+.stx { background: var(--paper2); color: var(--ink); }
+.stx .h2 { margin-bottom: clamp(24px, 4vw, 48px); font-size: clamp(2rem, 4.2vw, 3.6rem); }
+.stx-list { display: grid; border-top: 1px solid rgba(25, 23, 20, .22); }
+.stx-d { border-bottom: 1px solid rgba(25, 23, 20, .22); }
+.stx-d > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 22px 0; }
+.stx-d > summary::-webkit-details-marker { display: none; }
+.stx-d > summary h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.2rem, 1.9vw, 1.6rem); line-height: 1.2; letter-spacing: -.01em; margin: 0; }
+.stx-d > summary::after { content: "+"; flex: none; font-family: var(--sans); font-size: 26px; line-height: 1; color: var(--terra-d); transition: transform .25s ease; }
+.stx-d[open] > summary::after { transform: rotate(45deg); }
+.stx-d > summary:focus-visible { outline: 2px solid var(--terra-d); outline-offset: 4px; }
+.stx-d__b { padding: 0 0 28px; max-width: 78ch; color: var(--ink2); line-height: 1.65; }
+.stx-d__b p + p { margin-top: 12px; }
+.stx-d__b a { color: var(--terra-d); text-decoration: underline; text-underline-offset: 3px; }
+.stx-dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 40px; margin: 0; }
+.stx-dl dt { font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+.stx-dl dd { margin: 0; }
+.stx-ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.stx-others { margin-top: clamp(36px, 5vw, 64px); }
+.stx-others__k { font-size: 12.5px; letter-spacing: .16em; text-transform: uppercase; font-weight: 500; color: var(--terra-d); margin-bottom: 14px; }
+.stx-others ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.stx-others a { display: inline-block; padding: 9px 16px; border: 1px solid rgba(25, 23, 20, .28); border-radius: 999px; color: var(--ink); font-size: 14.5px; transition: background .2s, color .2s; }
+.stx-others a:hover { background: var(--ink); color: var(--paper3); }
+@media (max-width: 760px) {
+  .stx-dl { grid-template-columns: 1fr; }
+}
+
+/* ── Corpo tradotto della pagina vecchia: problema, come funziona, prova, prima/dopo, tabella ── */
+.stx-b { background: var(--paper); color: var(--ink); }
+.stx-b--alt { background: var(--paper2); }
+.stx-b .h2 { margin-bottom: clamp(18px, 3vw, 34px); font-size: clamp(2rem, 4.2vw, 3.6rem); max-width: 24ch; }
+.stx-sub { color: var(--ink2); max-width: 66ch; line-height: 1.6; margin-bottom: clamp(24px, 3vw, 40px); }
+.stx-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: clamp(20px, 3vw, 44px); border-top: 1px solid rgba(25,23,20,.22); padding-top: 28px; }
+.stx-col h3, .stx-steps h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.2rem, 1.8vw, 1.5rem); line-height: 1.2; margin: 0 0 8px; }
+.stx-col p, .stx-steps p { color: var(--ink2); line-height: 1.6; margin: 0; }
+.stx-steps { list-style: none; margin: 0; padding: 0; display: grid; border-top: 1px solid rgba(25,23,20,.22); }
+.stx-steps li { display: grid; grid-template-columns: 56px 1fr; gap: 18px; padding: 22px 0; border-bottom: 1px solid rgba(25,23,20,.22); }
+.stx-steps li > b { font-family: var(--serif); font-weight: 340; font-size: 1.6rem; color: var(--terra-d); }
+.stx-q { margin: 0 0 28px; padding: 6px 0 6px 22px; border-left: 2px solid var(--terra-d); max-width: 70ch; }
+.stx-q p { margin: 0 0 10px; font-family: var(--serif); font-size: clamp(1.15rem, 1.8vw, 1.45rem); line-height: 1.4; }
+.stx-q .stx-q__k { font-family: var(--sans); font-size: 12.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--terra-d); }
+.stx-q .stx-q__r { font-family: var(--sans); font-size: 1rem; color: var(--ink2); }
+.stx-ba { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 3vw, 44px); margin-bottom: 40px; }
+.stx-ba > div { border-top: 1px solid rgba(25,23,20,.22); padding-top: 16px; }
+.stx-ba__on { border-top-color: var(--forest) !important; }
+.stx-ba__k { font-size: 12.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--terra-d); margin: 0 0 10px; }
+.stx-ba ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; color: var(--ink2); line-height: 1.55; }
+.stx-tab h3 { font-family: var(--serif); font-weight: 400; font-size: 1.5rem; margin-bottom: 6px; line-height: 1.25; }
+.stx-tab__g { display: grid; border-top: 1px solid rgba(25,23,20,.22); }
+.stx-tab__r { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; padding: 14px 0; border-bottom: 1px solid rgba(25,23,20,.14); color: var(--ink2); line-height: 1.5; }
+.stx-tab__r b { color: var(--ink); font-weight: 600; }
+.stx-tab__r .on { color: var(--forest); font-weight: 500; }
+.stx-tab__h { color: var(--ink); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; padding-top: 0; }
+.stx-tab__h .on { font-weight: 600; }
+@media (max-width: 760px) {
+  .stx-ba { grid-template-columns: 1fr; }
+  .stx-tab__r { grid-template-columns: 1fr; gap: 4px; }
+  .stx-tab__h { display: none; }
+  .stx-tab__r span[data-k]::before { content: attr(data-k); display: block; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink3, #6b645a); margin-top: 6px; }
+  .stx-steps li { grid-template-columns: 40px 1fr; }
+}

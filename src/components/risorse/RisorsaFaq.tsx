@@ -10,6 +10,8 @@ export interface RisorsaFaqProps {
   items: RisorsaFaqItem[];
   /** Riga di testata della v8 ("GeoTapp · Dicembre 2026 | Domande | Pag. 10"), facoltativa. */
   folio?: [string, string, string];
+  /** false = niente schema FAQPage (la pagina lo emette gia' per conto suo). Default true. */
+  schema?: boolean;
 }
 
 /**
@@ -18,7 +20,7 @@ export interface RisorsaFaqProps {
  * Server component, nessun JS. Le domande restano H3 (citabilita' nei motori AI).
  * Il blocco arriva dal dizionario o dallo schema della pagina; vuoto = niente.
  */
-export default function RisorsaFaq({ title, items, folio }: RisorsaFaqProps) {
+export default function RisorsaFaq({ title, items, folio, schema = true }: RisorsaFaqProps) {
   if (!items || items.length === 0) return null;
 
   const faqSchema = {
@@ -49,7 +51,7 @@ export default function RisorsaFaq({ title, items, folio }: RisorsaFaqProps) {
           </div>
         </div>
       </div>
-      <JsonLd data={faqSchema} />
+      {schema ? <JsonLd data={faqSchema} /> : null}
     </section>
   );
 }

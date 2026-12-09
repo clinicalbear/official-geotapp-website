@@ -27,6 +27,8 @@ interface EuropaMappaProps {
   onSelezione: (codiceISO: string) => void;
   /** Etichetta accessibile complessiva della mappa. */
   ariaLabel: string;
+  /** "v8": colori e hover dal foglio della rivista (.eu-map), niente classi Tailwind. */
+  v8?: boolean;
 }
 
 const FILL_INATTIVO = '#f7f9fc'; // slate-200, contesto non interattivo
@@ -38,6 +40,7 @@ export default function EuropaMappa({
   inArrivoLabel,
   onSelezione,
   ariaLabel,
+  v8,
 }: EuropaMappaProps) {
   const codici = Object.keys(EUROPA_PATHS).sort();
 
@@ -46,7 +49,7 @@ export default function EuropaMappa({
       viewBox={EUROPA_VIEWBOX}
       role="img"
       aria-label={ariaLabel}
-      className="w-full h-auto select-none block mx-auto"
+      className={v8 ? 'eu-map' : 'w-full h-auto select-none block mx-auto'}
     >
       {codici.map((iso) => {
         const stato = statoPerIso[iso];
@@ -54,7 +57,7 @@ export default function EuropaMappa({
         const inArrivo = stato === 'in-arrivo';
         const nome = nomePerIso[iso];
 
-        const fill = attivo ? '#22B573' : inArrivo ? '#fbbf24' : FILL_INATTIVO;
+        const fill = v8 ? undefined : attivo ? '#22B573' : inArrivo ? '#fbbf24' : FILL_INATTIVO;
         const interattivo = attivo;
 
         return (
@@ -76,9 +79,11 @@ export default function EuropaMappa({
                 : undefined
             }
             className={
-              interattivo
-                ? 'cursor-pointer outline-none transition-opacity hover:opacity-80 focus-visible:opacity-80'
-                : undefined
+              v8
+                ? `eu-c ${attivo ? 'is-on' : inArrivo ? 'is-soon' : 'is-bg'}`
+                : interattivo
+                  ? 'cursor-pointer outline-none transition-opacity hover:opacity-80 focus-visible:opacity-80'
+                  : undefined
             }
             style={interattivo ? undefined : { pointerEvents: 'none' }}
           >
@@ -88,7 +93,7 @@ export default function EuropaMappa({
                 key={i}
                 d={d}
                 fill={fill}
-                stroke={STROKE}
+                stroke={v8 ? undefined : STROKE}
                 strokeWidth={0.4}
                 strokeLinejoin="round"
               />

@@ -1,7 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import { FileText } from 'lucide-react';
 import { trackEvent } from '@/lib/analytics';
 import {
   buildFacsimilePrintHtml,
@@ -239,49 +238,42 @@ export default function InformativaFacsimile({ locale, countryName, authority, c
   }
 
   return (
-    <div className="my-4 border border-[rgba(14,14,12,.18)] bg-white p-8 text-center">
-      <p className="text-lg font-bold text-[#0E0E0C]">{t.title.replace('{paese}', countryName)}</p>
-      <p className="text-sm text-[#4F5A49] mt-2 max-w-md mx-auto">{t.desc}</p>
+    <div className="rs-box">
+      <p className="t">{t.title.replace('{paese}', countryName)}</p>
+      <p className="desc">{t.desc}</p>
 
       {/* Download GRATUITO, nessun cancello email. */}
-      <button
-        onClick={download}
-        className="b1"
-        style={{ marginTop: 22, display: 'inline-flex', alignItems: 'center', gap: 8, border: 0, cursor: 'pointer', background: 'var(--sky)', color: '#fff' }}
-      >
-        <FileText size={18} /> {t.download}
-      </button>
+      <div className="rs-acts">
+        <button type="button" onClick={download} className="btn btn--terra">
+          {t.download}
+        </button>
+      </div>
 
       {/* Iscrizione FACOLTATIVA sotto, dopo il download. */}
-      <div className="mt-6 pt-5 border-t border-[rgba(14,14,12,.14)] max-w-sm mx-auto">
-        {status === 'success' ? (
-          <p className="text-sm font-semibold text-[#4A6317]">{t.success}</p>
-        ) : (
-          <>
-            <p className="text-xs text-[#4F5A49] mb-3">{t.prompt}</p>
-            <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-              {/* Il segnaposto non conta come nome accessibile. (Audit EAA 23/09/2026.) */}
-              <input
-                type="email"
-                aria-label={t.placeholder}
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder={t.placeholder}
-                className="flex-1 min-w-0 px-4 py-2.5 text-sm border border-[rgba(14,14,12,.2)] bg-white text-[#3B4237] placeholder:text-[#9AA294] outline-none focus:border-[var(--sky)] transition-colors"
-              />
-              <button
-                type="submit"
-                disabled={status === 'loading'}
-                className="shrink-0 px-5 py-2.5 text-sm font-semibold text-[#3B4237] bg-white border border-[rgba(14,14,12,.2)] hover:border-[var(--sky)] transition-colors disabled:opacity-70 disabled:cursor-not-allowed"
-              >
-                {status === 'loading' ? '...' : t.btn}
-              </button>
-            </form>
-            <p className="text-xs text-[#9AA294] mt-2">{t.consent}</p>
-            {status === 'error' && <p className="text-xs text-red-500 mt-1">{t.error}</p>}
-          </>
-        )}
-      </div>
+      <hr />
+      {status === 'success' ? (
+        <p className="desc" role="status" style={{ color: 'var(--ok)', fontWeight: 600 }}>{t.success}</p>
+      ) : (
+        <form onSubmit={handleSubmit}>
+          <p className="desc">{t.prompt}</p>
+          {/* Il segnaposto non conta come nome accessibile. (Audit EAA 23/09/2026.) */}
+          <div className="rs-sub" style={{ marginTop: 10 }}>
+            <input
+              type="email"
+              className="rs-in"
+              aria-label={t.placeholder}
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder={t.placeholder}
+            />
+            <button type="submit" className="btn btn--line" disabled={status === 'loading'}>
+              {status === 'loading' ? '...' : t.btn}
+            </button>
+          </div>
+          <p className="rs-hint">{t.consent}</p>
+          {status === 'error' && <p className="rs-err" role="alert">{t.error}</p>}
+        </form>
+      )}
     </div>
   );
 }

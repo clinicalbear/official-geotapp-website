@@ -23,7 +23,7 @@
  * il CRM non risponde.
  */
 
-import './l-page.css';
+import { V8Css } from '@/components/v8/V8Js';
 import { Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { getLocaleFromPathname, localizePath } from '@/lib/i18n/locale-routing';
@@ -343,7 +343,9 @@ function CompletaInner() {
     .filter(Boolean);
 
   return (
-    <div className="lp-l lp-abbonati">
+    <div className="cv-page lp-abbonati">
+      <V8Css href="pagine-prodotti.css" />
+      <V8Css href="next-conversione.css" />
       <div className="wrap">
         <div className="box">
           <h1>{t.title}</h1>

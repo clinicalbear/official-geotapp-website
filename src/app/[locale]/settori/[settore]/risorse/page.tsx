@@ -6,8 +6,12 @@ import { DEFAULT_LOCALE, SUPPORTED_LOCALES, type AppLocale } from '@/lib/i18n/co
 import { localizePath } from '@/lib/i18n/locale-routing';
 import { SETTORI_CON_RISORSE } from '@/content/settori/risorse-disponibili';
 import { blogPostPath, getPostsInCategory } from '@/lib/wp-post-index';
-import FeaturedIn from '@/components/FeaturedIn';
-import { featuredLabel } from '@/lib/press/labels';
+import { PcFolioTop, PcFolio } from '@/components/v8/PcFolio';
+import V8PressBar from '@/components/v8/V8PressBar';
+import { V8Css, V8Js } from '@/components/v8/V8Js';
+import { pcUi } from '@/lib/v8/pc-ui';
+import { ARROW } from '@/components/risorse/v8/ResKit';
+import { RISORSE_LABELS } from '@/components/v8/settori/settore-dati';
 
 import RegionalNote from '@/components/RegionalNote';
 import { isRegionLocale, regionalSectorGuidesBlock } from '@/content/regional-pages';
@@ -1071,19 +1075,12 @@ const GPS_CALLOUT: Record<string, { text: string; cta: string }> = {
   el: { text: 'Στέλνεις ομάδες στο εξωτερικό; Το δωρεάν εργαλείο «GPS εργαζομένων στην ΕΕ» σου δείχνει τι χρειάζεται για να είσαι εντάξει, χώρα προς χώρα.', cta: 'Άνοιξε τον οδηγό →' },
 };
 
-// Chiusura fotografica finale: un'immagine per settore, stessa convenzione
-// gia' usata per queste tre categorie nel resto del sito (bg1=installatori,
-// bg2=pulizie, bg3=sicurezza — vedi settore-pulizie.html nel mockup).
-const END_BG: Record<string, string> = {
-  installatori: '/bg1.webp',
-  pulizie: '/bg2.webp',
-  sicurezza: '/bg3.webp',
+// Foto di testata come nel prototipo v8 (public/v8/shared/img).
+const FOTO: Record<string, { img: string; pos: string }> = {
+  pulizie: { img: '/v8/shared/img/03-pulizie-scale.webp', pos: '70% 50%' },
+  installatori: { img: '/v8/shared/img/11-furgone-mattino.webp', pos: '80% 50%' },
+  sicurezza: { img: '/v8/shared/img/05-vigilanza-evento.webp', pos: '42% 50%' },
 };
-
-// Ritmo chiaro/caldo delle sezioni, come nel mockup generale.
-function secTone(i: number): string {
-  return i % 2 === 0 ? 'sec' : 'sec warm';
-}
 
 export default async function RisorseSettorePage({ params }: { params: Promise<Params> }) {
   const { locale, settore } = await params;
@@ -1106,7 +1103,8 @@ export default async function RisorseSettorePage({ params }: { params: Promise<P
   const gpsCallout = GPS_CALLOUT[resolvedLocale] ?? GPS_CALLOUT['en'];
   const homeHref = `/${resolvedLocale}/`;
   const settoreHref = `/${resolvedLocale}/settori/${settore}/`;
-  const endBg = END_BG[settore] ?? '/bg2.webp';
+  const guideLabel = (RISORSE_LABELS[resolvedLocale] ?? RISORSE_LABELS[resolvedLocale.split('-')[0]] ?? RISORSE_LABELS.en).replace(/\s*→$/, '');
+  const foto = FOTO[settore] ?? FOTO.pulizie;
 
   const breadcrumbJsonLd = {
     '@context': 'https://schema.org',
@@ -1146,89 +1144,98 @@ export default async function RisorseSettorePage({ params }: { params: Promise<P
         />
       )}
 
-      <div className="lp-l lp-risorsa-settore">
-        <section className="ph">
-          <div className="crumb">
-            <div className="w">
-              <Link href={homeHref}>GeoTapp</Link> / <Link href={settoreHref}>{backLabel}</Link> / {label.heading}
+      <V8Css href="pagine-confronti.css" />
+      <section className="pc-top pc-top--ris" data-hero="">
+        <div className="wrap">
+          <nav className="pc-crumb" aria-label={pcUi(resolvedLocale).crumbAria}>
+            <Link href={homeHref}>GeoTapp</Link><i>/</i><Link href={settoreHref}>{backLabel.replace(/^[←\s]+/, '')}</Link><i>/</i><span aria-current="page">{label.heading}</span>
+          </nav>
+          <PcFolioTop locale={resolvedLocale} section={guideLabel} page={1} />
+          <div className="pc-ris">
+            <div className="pc-ris__t">
+              <h1 className="pc-h1 pc-h1--s" aria-label={label.heading}><span className="mask"><span className="ln">{label.heading}</span></span></h1>
+              <p className="pc-ris__l hero__fade">{intro}</p>
+              <p className="pc-ris__b hero__fade"><Link className="btn btn--line" href={settoreHref}>{backLabel}</Link></p>
             </div>
-          </div>
-          <div className="w">
-            <h1>{label.heading}</h1>
-            <p className="lede">{intro}</p>
-          </div>
-        </section>
-
-        <section className={secTone(0)}>
-          <div className="w">
-            <div className="ctain">
-              <p>{gpsCallout.text}</p>
-              <Link className="b1" href={gpsHref}>{gpsCallout.cta}</Link>
-            </div>
-          </div>
-        </section>
-
-        {sections.map((section, i) => (
-          <section key={i} className={secTone(i + 1)}>
-            <div className="w">
-              <h2>{section.h2}</h2>
-              <p>
-                {section.body}{section.productLink && (
-                  // Prima era «, Nome prodotto» attaccato al punto finale del paragrafo.
-                  <>{' '}<Link href={productHref}>{config.product.name}&nbsp;&rarr;</Link></>
-                )}
-              </p>
-              {section.listItems && (
-                <ul className="rows">
-                  {section.listItems.map((item, j) => (
-                    <li key={j}>{item}</li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          </section>
-        ))}
-
-        <section className={secTone(sections.length + 1)}>
-          <div className="w">
-            {posts.length === 0 ? (
-              <p>{emptyLabel}</p>
-            ) : (
-              <div className="res">
-                {posts.map((post, i) => (
-                  <Link key={post.id} href={post.url} className={`r d${(i % 4) + 1}`}>
-                    <span className="nn">{String(i + 1).padStart(2, '0')}</span>
-                    <h3>{post.title}</h3>
-                    <p>{post.excerpt}</p>
-                    <span className="go" aria-hidden="true">{readLabel}</span>
-                  </Link>
-                ))}
+            <figure className="pc-fig" data-reveal-photo="">
+              <div className="ph">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={foto.img} alt={label.heading} width={1920} height={1080} style={{ objectPosition: foto.pos }} />
               </div>
-            )}
+            </figure>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <section className="end">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="bg" src={endBg} alt="" aria-hidden="true" loading="lazy" />
-          <div className="ov" />
-          <div className="w">
-            <p className="kk k">{productPageLabel}</p>
-            <h2 className="r">{ctaLabel.discover} {config.product.name}</h2>
-            <div className="acts r d1">
-              <Link className="b1" href={productHref}>{ctaLabel.cta}</Link>
+      <section className="sec pc-gps">
+        <div className="wrap">
+          <div className="pc-callout" data-rv="">
+            <p>{gpsCallout.text}</p>
+            <Link className="btn btn--ink" href={gpsHref}>{gpsCallout.cta} {ARROW}</Link>
+          </div>
+        </div>
+      </section>
+
+      {sections.length > 0 && (
+        <section className="sec pc-rss">
+          <div className="wrap">
+            <PcFolio locale={resolvedLocale} section={guideLabel} page={2} />
+            <div className="pc-rss__l">
+              {sections.map((section, i) => (
+                <article className="pc-rs" data-rv="" key={i}>
+                  <span className="pc-rs__n">{String(i + 1).padStart(2, '0')}</span>
+                  <div>
+                    <h2 className="pc-rs__h">{section.h2}</h2>
+                    <p>
+                      {section.body}{section.productLink && (
+                        <>{' '}<Link className="pc-prod" href={productHref}>{config.product.name}&nbsp;&rarr;</Link></>
+                      )}
+                    </p>
+                    {section.listItems && (
+                      <ol className="pc-list pc-list--c" data-rv="">
+                        {section.listItems.map((item, j) => (
+                          <li key={j}><b>{String(j + 1).padStart(2, '0')}</b><span>{item}</span></li>
+                        ))}
+                      </ol>
+                    )}
+                  </div>
+                </article>
+              ))}
             </div>
           </div>
         </section>
+      )}
 
-        {/* ── citati su: solo stampa vera. "Presente su" (directory) resta nel footer, non si ripete qui ── */}
-        <section className="dirs">
-          <div className="w"><p className="kk k r dirs-kk">{featuredLabel(resolvedLocale)}</p></div>
-          <div className="host">
-            <FeaturedIn locale={resolvedLocale} />
-          </div>
-        </section>
-      </div>
+      <section className="sec pc-posts">
+        <div className="wrap">
+          <PcFolio locale={resolvedLocale} section={guideLabel} page={3} />
+          {posts.length === 0 ? (
+            <p>{emptyLabel}</p>
+          ) : (
+            <div className="pc-posts__g">
+              {posts.map((post, i) => (
+                <Link key={post.id} href={post.url} className="pc-post" data-rv="">
+                  <span className="pc-card__n">{String(i + 1).padStart(2, '0')}</span>
+                  <h3>{post.title}</h3>
+                  <p>{post.excerpt}</p>
+                  <span className="pc-card__go">{readLabel.replace(/\s*→$/, '')} {ARROW}</span>
+                </Link>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+
+      <section className="sec pc-end">
+        <div className="wrap pc-end__g">
+          <p className="kicker" data-rv="">{productPageLabel}</p>
+          <h2 className="h2" data-rv="">{ctaLabel.discover} {config.product.name}</h2>
+          <p data-rv=""><Link className="btn btn--terra" href={productHref}>{ctaLabel.cta.replace(/\s*→$/, '')} {ARROW}</Link></p>
+        </div>
+      </section>
+
+      <V8PressBar locale={resolvedLocale} />
+      <V8Js src="pagine-confronti.js" />
       <RegionalNote block={isRegionLocale(resolvedLocale) ? regionalSectorGuidesBlock(settore, resolvedLocale) : null} />
     </>
   );

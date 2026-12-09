@@ -62,79 +62,55 @@ export default function IndiceSorveglianzaClient({
     return r;
   }, [rows, sort]);
 
-  const Th = ({
-    k,
-    children,
-    className = '',
-  }: {
-    k?: SortKey;
-    children?: React.ReactNode;
-    className?: string;
-  }) => (
-    <div
-      role="columnheader"
-      className={`${k ? 'sortable' : ''} ${className}`}
-      onClick={k ? () => setSort(k) : undefined}
-      onKeyDown={
-        k
-          ? (e) => {
-              if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                setSort(k);
-              }
-            }
-          : undefined
-      }
-      tabIndex={k ? 0 : undefined}
-      aria-sort={k && sort === k ? 'descending' : undefined}
-    >
-      {children}
-      {k && sort === k ? ' ▾' : ''}
-    </div>
+  const Th = ({ k, children }: { k?: SortKey; children?: React.ReactNode }) => (
+    <th scope="col" aria-sort={k ? (sort === k ? 'descending' : 'none') : undefined}>
+      {k ? (
+        <button type="button" onClick={() => setSort(k)}>
+          {children}
+          <span className="ar" aria-hidden="true">{sort === k ? ' ▾' : ''}</span>
+        </button>
+      ) : (
+        children
+      )}
+    </th>
   );
 
   return (
-    <div className="tbl-wrap">
-      <div className="tbl idx-tbl" role="table" aria-label={labels.colPaese}>
-        <div className="rw hd2" role="row">
-          <Th className="c-num">#</Th>
-          <Th k="nome" className="c-paese">{labels.colPaese}</Th>
-          <Th k="severita" className="c-idx">{labels.colIndice}</Th>
-          <Th k="numObblighi" className="c-obb">{labels.colObblighi}</Th>
-          <Th k="sanzione" className="c-san">{labels.colSanzione}</Th>
-          <Th className="c-link" />
-        </div>
-        {sorted.map((r, i) => (
-          <div key={r.codiceISO} className="rw" role="row">
-            <div role="cell" className="c-num">{i + 1}</div>
-            <div role="cell" className="lab c-paese">
-              <span aria-hidden="true">{r.bandiera}</span> {r.nome}
-            </div>
-            <div role="cell" className="c-idx">
-              <div className="idx-bar">
-                <span className="idx-track">
-                  <span className="idx-fill" style={{ width: `${r.severita}%` }} />
-                </span>
-                <b>{r.severita}</b>
-              </div>
-            </div>
-            <div role="cell" className="c-obb">
-              {r.numObblighi}/{r.totaleAdempimenti}
-            </div>
-            <div role="cell" className="c-san">
-              {r.sanzioneImporto}
-              {/* La cifra da sola mentiva: 29 righe su 39 mostrano un importo che
-                  non viene da un caso GPS (05/08/2026). */}
-              <span className="c-san-q">{r.sanzioneQualifica}</span>
-            </div>
-            <div role="cell" className="c-link">
-              <Link href={r.href} className="go">
-                {labels.scheda} →
-              </Link>
-            </div>
-          </div>
-        ))}
-      </div>
+    <div className="ix-wrap">
+      <table className="ix-tab" aria-label={labels.colPaese}>
+        <thead>
+          <tr>
+            <Th>#</Th>
+            <Th k="nome">{labels.colPaese}</Th>
+            <Th k="severita">{labels.colIndice}</Th>
+            <Th k="numObblighi">{labels.colObblighi}</Th>
+            <Th k="sanzione">{labels.colSanzione}</Th>
+            <th scope="col"><span className="sr-only">{labels.scheda}</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          {sorted.map((r, i) => (
+            <tr key={r.codiceISO}>
+              <td className="n">{i + 1}</td>
+              <td className="p"><span className="ix-iso">{r.codiceISO}</span>{r.nome}</td>
+              <td>
+                <div className="ix-bar">
+                  <i><b style={{ width: `${r.severita}%` }} /></i>
+                  <b>{r.severita}</b>
+                </div>
+              </td>
+              <td>{r.numObblighi}/{r.totaleAdempimenti}</td>
+              <td>
+                {r.sanzioneImporto}
+                {/* La cifra da sola mentiva: 29 righe su 39 mostrano un importo che
+                    non viene da un caso GPS (05/08/2026). */}
+                <span className="ix-q">{r.sanzioneQualifica}</span>
+              </td>
+              <td><Link href={r.href} style={{ textUnderlineOffset: 3 }}>{labels.scheda} &rarr;</Link></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
   );
 }

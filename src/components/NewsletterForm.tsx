@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import s from './modali/modali.module.css';
 
 type Status = 'idle' | 'loading' | 'success' | 'error';
 
@@ -330,6 +331,17 @@ export default function NewsletterForm({
     }
   }
 
+  if (status === 'success' && variant === 'compact') {
+    return (
+      <div className={s.nlOk} role="status">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" strokeWidth="2.5">
+          <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7"/>
+        </svg>
+        <p style={{ margin: 0 }}>{t.success}</p>
+      </div>
+    );
+  }
+
   if (status === 'success') {
     return (
       <div style={{
@@ -348,6 +360,41 @@ export default function NewsletterForm({
   }
 
   const isCompact = variant === 'compact';
+
+  if (isCompact) {
+    return (
+      <form onSubmit={handleSubmit} className={s.nlForm}>
+        <select
+          value={sector}
+          aria-label={t.sector_placeholder}
+          onChange={e => setSector(e.target.value)}
+          className={s.field}
+          style={{ color: sector ? undefined : 'var(--ink2, #4B453B)' }}
+        >
+          <option value="" disabled hidden>{t.sector_placeholder}</option>
+          {t.sectors.map(o => (
+            <option key={o.value} value={o.value}>{o.label}</option>
+          ))}
+        </select>
+        <div className={s.nlRow}>
+          <input
+            type="email"
+            required
+            aria-label={t.email_placeholder}
+            value={email}
+            onChange={e => setEmail(e.target.value)}
+            placeholder={t.email_placeholder}
+            className={s.field}
+          />
+          <button type="submit" disabled={status === 'loading'} className={`${s.btn} ${s.btnTerra}`}>
+            {status === 'loading' ? '...' : t.submit}
+          </button>
+        </div>
+        {status === 'error' && <p className={s.nlErr} role="alert">{t.error}</p>}
+        <p className={s.nlPriv}>{t.privacy}</p>
+      </form>
+    );
+  }
 
   return (
     <div>

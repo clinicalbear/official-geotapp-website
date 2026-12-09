@@ -52,6 +52,7 @@ export default function VideoGiro({
   subito = false,
   className = '',
   id,
+  v8 = false,
 }: {
   locale: AppLocale | null;
   /** Secondo da cui far partire il video: le pagine di prodotto entrano dal loro atto. */
@@ -62,6 +63,8 @@ export default function VideoGiro({
   subito?: boolean;
   className?: string;
   id?: string;
+  /** Veste v8: video a sinistra, i sette atti come elenco a destra (classi pp-* di pagine-prodotti.css). Il lettore e i suoi comportamenti sono gli stessi. */
+  v8?: boolean;
 }) {
   const video = useRef<HTMLVideoElement>(null);
   const gia = useRef(false);
@@ -195,6 +198,94 @@ export default function VideoGiro({
     el.play().catch(() => undefined);
   };
 
+  const elencoV8 = capitoli ? (
+    <div>
+      <p className="pp-ey">{t.chapters}</p>
+      <ol className="pp-chap pp-chap--btn">
+        {GIRO_CAPITOLI.map((c, i) => (
+          <li key={c.da}>
+            <button type="button" onClick={() => saltaA(c.da)}>
+              <time>{orologio(c.da)}</time>
+              <span>{contenuto.atti[i]}</span>
+            </button>
+          </li>
+        ))}
+      </ol>
+    </div>
+  ) : null;
+
+  if (v8) {
+    return (
+      <div className={`pp-two${className ? ` ${className}` : ''}`} id={id}>
+        <div style={{ position: 'relative' }}>
+      {/* La forma la decide il CSS, non lo stato: cosi' il server la manda gia'
+          giusta e la pagina non salta quando arriva il JavaScript. In
+          verticale non supera l'82% dell'altezza dello schermo. */}
+      <div className="relative mx-auto aspect-video w-full overflow-hidden rounded-2xl bg-slate-900 shadow-lg max-md:aspect-[9/16] max-md:max-w-[calc(82svh*9/16)]">
+        <video
+          ref={video}
+          className="absolute inset-0 h-full w-full"
+          src={giroVideoSrc(locale, verticale)}
+          poster={vicino && formato ? giroLocandina(locale, verticale) : undefined}
+          preload="none"
+          muted
+          playsInline
+          controls
+          controlsList="nodownload"
+          aria-label={t.posterAlt}
+        >
+          {vicino && (
+            <track
+              kind="captions"
+              src={giroSottotitoli(locale)}
+              srcLang={lingua}
+              label={t.captions}
+              default
+            />
+          )}
+        </video>
+
+        {fermo && (
+          <button
+            type="button"
+            onClick={() => saltaA(inizio)}
+            className="flex h-full w-full items-center justify-center bg-slate-900/35 text-sm font-semibold text-white"
+            style={{ position: 'absolute', inset: 0 }}
+          >
+            <span className="bg-white/95 px-5 py-3 text-[#123047] shadow-xl" style={{ borderRadius: 999 }}>{t.play}</span>
+          </button>
+        )}
+      </div>
+
+      {/* 🔴 Le classi di posizione e forma stanno nello style, non fra le
+          classi: redesign-l.css:185 spegne con `display:none !important`
+          qualunque cosa abbia insieme `absolute` e `rounded-full`, perche'
+          cosi' cancella i cerchi sfocati del vecchio eroe. Scritto con le
+          classi, questo pulsante spariva, e il video restava muto senza via
+          d'uscita.
+          Sta FUORI dal riquadro: sul desktop e' sopra al video come prima
+          (l'involucro e' `relative` e il riquadro e' il suo primo figlio),
+          sul telefono `max-md:!static` lo mette sotto, perche' sopra al
+          video verticale copriva il titolo dell'atto. */}
+      <button
+        type="button"
+        onClick={accendi}
+        aria-pressed={acceso}
+        className="flex w-fit items-center gap-2 bg-white/95 px-4 py-2 text-sm font-semibold text-[#123047] shadow-lg transition hover:bg-white max-md:!static max-md:mx-auto max-md:mt-3 max-md:border max-md:border-slate-300"
+        style={{ position: 'absolute', left: 12, top: 12, borderRadius: 999 }}
+      >
+        {acceso ? <VolumeX size={18} /> : <Volume2 size={18} />}
+        {acceso ? t.audioOff : t.audioOn}
+      </button>
+
+      <p className={v8 ? 'pp-note' : 'mt-3 text-sm leading-relaxed text-slate-600'}>{t.note}</p>
+
+        </div>
+        {elencoV8}
+      </div>
+    );
+  }
+
   return (
     <div className={className} id={id} style={{ position: 'relative' }}>
       {/* La forma la decide il CSS, non lo stato: cosi' il server la manda gia'
@@ -257,7 +348,7 @@ export default function VideoGiro({
         {acceso ? t.audioOff : t.audioOn}
       </button>
 
-      <p className="mt-3 text-sm leading-relaxed text-slate-600">{t.note}</p>
+      <p className={v8 ? 'pp-note' : 'mt-3 text-sm leading-relaxed text-slate-600'}>{t.note}</p>
 
       {capitoli && (
         <div className="mt-4">

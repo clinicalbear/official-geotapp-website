@@ -3,6 +3,8 @@
 import Link from 'next/link';
 import { trackEvent } from '@/lib/analytics';
 import LicenzaContenuto from '@/components/LicenzaContenuto';
+import V8Closing from '@/components/v8/V8Closing';
+import { bu, ARROW_EXT } from './v8';
 
 interface RelatedPost {
   id: number;
@@ -45,21 +47,23 @@ function formatDate(iso: string, locale: string): string {
   }
 }
 
-function PostGrid({ posts, locale }: { posts: RelatedPost[]; locale: string }) {
+function PostGrid({ posts, locale, read }: { posts: RelatedPost[]; locale: string; read: string }) {
   return (
-    <div className="grid3">
-      {posts.map((post, i) => (
-        <Link key={post.id} href={post.url} className={`cardn r d${(i % 4) + 1}`}>
+    <div className="bl-grid bl-grid--3">
+      {posts.map((post) => (
+        <article key={post.id} className="bl-it bl-card">
           {post.image && (
-            <figure className="ib-cover">
+            <Link className="bl-ph" href={post.url} tabIndex={-1} aria-hidden="true">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={post.image} alt="" width={post.imageW} height={post.imageH} loading="lazy" decoding="async" />
-            </figure>
+            </Link>
           )}
-          <span className="nn">{formatDate(post.date, locale)}</span>
-          <b>{post.title}</b>
-          {post.excerpt && <p>{post.excerpt}</p>}
-        </Link>
+          <div className="bl-bd">
+            <h3 className="bl-h3"><Link href={post.url}>{post.title}</Link></h3>
+            <p className="bl-meta"><span>{formatDate(post.date, locale)}</span></p>
+            <Link className="bl-ext" href={post.url}>{read} {ARROW_EXT}</Link>
+          </div>
+        </article>
       ))}
     </div>
   );
@@ -73,37 +77,26 @@ export default function ArticleFooter({ relatedPosts, morePosts, locale }: Artic
     <>
       {/* Continua a leggere: correlati + altri articoli, in un blocco solo */}
       {altri.length > 0 && (
-        <section className="sec warm">
-          <div className="w">
-            <div className="hd">
-              <h2 className="r">{labels.related}</h2>
+        <section className="sec bl-rel">
+          <div className="wrap">
+            <div className="folio">
+              <span>{labels.related}</span><span></span><span>{bu(locale, 'page')} 02</span>
             </div>
-            <PostGrid posts={altri} locale={locale} />
+            <PostGrid posts={altri} locale={locale} read={labels.read} />
           </div>
         </section>
       )}
 
-      {/* CTA di chiusura */}
-      <section className="end">
-        <img className="bg" src="/bg2.webp" alt="" aria-hidden="true" loading="lazy" />
-        <div className="ov" />
-        <div className="w">
-          <h2 className="r">{labels.cta_title}</h2>
-          <p className="r d1">{labels.cta_desc}</p>
-          <div className="acts r d2">
-            <Link
-              className="b1"
-              href={`/${locale}/trial/`}
-              onClick={() => trackEvent('trial_click', { cta_source: 'blog_article_footer', cta_locale: locale })}
-            >
-              {labels.cta_btn}
-            </Link>
-          </div>
-        </div>
-      </section>
+      {/* Chiusura verde con l'invito alla prova */}
+      <V8Closing
+        title={labels.cta_title}
+        text={labels.cta_desc}
+        cta={labels.cta_btn}
+        href={`/${locale}/trial/`}
+      />
 
       {/* Copyright + licenza d'uso del contenuto */}
-      <LicenzaContenuto locale={locale} />
+      <div className="bl-lic"><LicenzaContenuto locale={locale} /></div>
     </>
   );
 }

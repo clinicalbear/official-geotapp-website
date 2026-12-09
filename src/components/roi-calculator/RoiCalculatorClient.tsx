@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useId } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import type { AppLocale } from '@/lib/i18n/config';
 import type { RoiResult } from '@/lib/roi';
@@ -114,8 +114,29 @@ function SliderField({
   step?: number; unit?: string; symbol?: string; onChange: (v: number) => void; dark?: boolean;
 }) {
   const isMoney = unit === 'money';
+  const uid = useId();
+  if (dark) {
+    const id = `roi-${uid}`;
+    return (
+      <div className="pp-fld">
+        <label htmlFor={id}>
+          <span className="pp-v">{isMoney ? `${symbol}${value}` : `${value}${unit ? ` ${unit}` : ''}`}</span>
+          {label}
+        </label>
+        <input
+          id={id} className="pp-range" type="range" min={min} max={max} step={step} value={value}
+          onChange={e => onChange(Number(e.target.value))}
+          style={{ background: `linear-gradient(90deg,var(--terra-d) 0%,var(--terra-d) ${((value - min) / (max - min)) * 100}%,rgba(25,23,20,.2) ${((value - min) / (max - min)) * 100}%)` }}
+        />
+        <div className="pp-mm">
+          <span>{isMoney ? `${symbol}${min}` : String(min)}</span>
+          <span>{isMoney ? `${symbol}${max}` : String(max)}</span>
+        </div>
+      </div>
+    );
+  }
   return (
-    <div className={dark ? 'fld' : 'space-y-2'}>
+    <div className="space-y-2">
       <div className="flex justify-between items-center">
         <label className={dark ? '' : 'text-sm font-medium text-gray-700'} style={dark ? { color: '#f7f9fc' } : undefined}>{label}</label>
         <span
@@ -272,7 +293,7 @@ export default function RoiCalculatorClient({ dict, locale, trialUrl, embed = fa
 
   return (
     <div ref={containerRef} id={dark ? 'calcolatore' : undefined} className={wrapperClass}>
-      <div className="max-w-2xl mx-auto">
+      <div className={dark ? '' : 'max-w-2xl mx-auto'}>
         {/* Header: nella pagina standalone il titolo lo mette già la sezione .ph
             sopra (stesso dict.hero_title/subtitle); qui resta solo per l'embed,
             dove serve perché l'iframe non ha un proprio H1. */}
@@ -285,18 +306,23 @@ export default function RoiCalculatorClient({ dict, locale, trialUrl, embed = fa
 
         {/* Progress bar (steps 0-2) */}
         {step < 3 && (
+          dark ? (
+            <div className="pp-prog">
+              {[0, 1, 2].map(i => <i key={i} className={i <= step ? 'on' : ''} />)}
+            </div>
+          ) : (
           <div className="flex gap-2 mb-8">
             {[0, 1, 2].map(i => (
               <div
                 key={i}
-                className={dark ? 'flex-1 h-1.5 rounded-full transition-colors duration-300' : `flex-1 h-1.5 rounded-full transition-colors duration-300 ${i <= step ? 'bg-blue-600' : 'bg-gray-200'}`}
-                style={dark ? { background: i <= step ? 'var(--seal)' : 'rgba(247,249,252,.18)' } : undefined}
+                className={`flex-1 h-1.5 rounded-full transition-colors duration-300 ${i <= step ? 'bg-blue-600' : 'bg-gray-200'}`}
               />
             ))}
           </div>
+          )
         )}
 
-        <div className={dark ? 'form' : 'bg-white rounded-2xl shadow-lg overflow-hidden'}>
+        <div className={dark ? 'pp-card' : 'bg-white rounded-2xl shadow-lg overflow-hidden'}>
           <AnimatePresence mode="wait" custom={dir}>
             <motion.div
               key={step}
@@ -313,27 +339,24 @@ export default function RoiCalculatorClient({ dict, locale, trialUrl, embed = fa
                 <div className="space-y-6">
                   <div>
                     <h2 className={dark ? '' : 'text-xl font-bold text-gray-900'}>{dict.step1_title}</h2>
-                    <p className={dark ? 'mt-1' : 'text-gray-500 text-sm mt-1'} style={dark ? { color: 'rgba(247,249,252,.6)', fontSize: 14.5 } : undefined}>{dict.step1_subtitle}</p>
+                    <p className={dark ? 'pp-sub2' : 'text-gray-500 text-sm mt-1'}>{dict.step1_subtitle}</p>
                   </div>
                   <div>
-                    <p className={dark ? 'mb-3' : 'text-sm font-medium text-gray-700 mb-3'} style={dark ? { color: 'var(--lime)', fontSize: 12, letterSpacing: '.16em', textTransform: 'uppercase' } : undefined}>{dict.field_settore}</p>
-                    <div className="grid grid-cols-2 gap-3">
+                    <p className={dark ? 'pp-lab' : 'text-sm font-medium text-gray-700 mb-3'}>{dict.field_settore}</p>
+                    <div className={dark ? 'pp-sect' : 'grid grid-cols-2 gap-3'}>
                       {SETTORI.map(s => (
                         <button
                           key={s}
+                          type="button"
+                          aria-pressed={form.settore === s}
                           onClick={() => update('settore', s)}
                           className={dark
-                            ? 'p-3 rounded-xl border text-sm font-medium transition-all'
+                            ? ''
                             : `p-3 rounded-xl border-2 text-sm font-medium transition-all ${
                                 form.settore === s
                                   ? 'border-blue-600 bg-blue-50 text-blue-700'
                                   : 'border-gray-200 text-gray-600 hover:border-blue-300'
                               }`}
-                          style={dark ? {
-                            border: form.settore === s ? '1px solid var(--seal)' : '1px solid rgba(247,249,252,.22)',
-                            background: form.settore === s ? 'rgba(34,181,115,.14)' : 'transparent',
-                            color: form.settore === s ? 'var(--lime)' : 'rgba(247,249,252,.7)',
-                          } : undefined}
                         >
                           {dict[`settore_${s}` as keyof RoiDict] as string}
                         </button>
@@ -349,10 +372,10 @@ export default function RoiCalculatorClient({ dict, locale, trialUrl, embed = fa
                   <button
                     disabled={form.settore === ''}
                     onClick={goNext}
+                    type="button"
                     className={dark
-                      ? `${b1Cls} w-full text-center disabled:opacity-40 disabled:cursor-not-allowed`
+                      ? 'btn btn--terra'
                       : 'w-full py-3 rounded-xl font-semibold text-white bg-blue-600 hover:bg-blue-700 disabled:opacity-40 disabled:cursor-not-allowed transition-colors'}
-                    style={dark ? { border: 'none', cursor: 'pointer', font: 'inherit', fontWeight: 500 } : undefined}
                   >
                     {dict.next} →
                   </button>
@@ -364,24 +387,24 @@ export default function RoiCalculatorClient({ dict, locale, trialUrl, embed = fa
                 <div className="space-y-6">
                   <div>
                     <h2 className={dark ? '' : 'text-xl font-bold text-gray-900'}>{dict.step2_title}</h2>
-                    <p className={dark ? 'mt-1' : 'text-gray-500 text-sm mt-1'} style={dark ? { color: 'rgba(247,249,252,.6)', fontSize: 14.5 } : undefined}>{dict.step2_subtitle}</p>
+                    <p className={dark ? 'pp-sub2' : 'text-gray-500 text-sm mt-1'}>{dict.step2_subtitle}</p>
                   </div>
                   <SliderField label={dict.field_siti} value={form.siti} min={1} max={30} onChange={v => update('siti', v)} dark={dark} />
                   <SliderField label={dict.field_ore_admin} value={form.ore_admin} min={1} max={40} onChange={v => update('ore_admin', v)} dark={dark} />
                   <SliderField label={dict.field_contestazioni} value={form.contestazioni} min={0} max={30} onChange={v => update('contestazioni', v)} dark={dark} />
                   <SliderField label={dict.field_costo_orario.replace('€', curSymbol)} value={form.costo_orario} min={10} max={80} unit="money" symbol={curSymbol} onChange={v => update('costo_orario', v)} dark={dark} />
-                  <div className="flex gap-3">
+                  <div className={dark ? 'pp-btns' : 'flex gap-3'}>
                     <button
+                      type="button"
                       onClick={goBack}
-                      className={dark ? `${backCls} flex-1 text-center` : 'flex-1 py-3 rounded-xl font-semibold text-gray-600 border border-gray-300 hover:bg-gray-50 transition-colors'}
-                      style={dark ? { border: '1px solid rgba(247,249,252,.24)', borderRadius: 12, padding: '13px 0', cursor: 'pointer', background: 'none', font: 'inherit', fontWeight: 500 } : undefined}
+                      className={dark ? 'btn btn--ghost-ink' : 'flex-1 py-3 rounded-xl font-semibold text-gray-600 border border-gray-300 hover:bg-gray-50 transition-colors'}
                     >
                       ← {dict.back}
                     </button>
                     <button
+                      type="button"
                       onClick={goNext}
-                      className={dark ? `${b1Cls} flex-1 text-center` : 'flex-1 py-3 rounded-xl font-semibold text-white bg-blue-600 hover:bg-blue-700 transition-colors'}
-                      style={dark ? { border: 'none', cursor: 'pointer', font: 'inherit', fontWeight: 500 } : undefined}
+                      className={dark ? 'btn btn--terra' : 'flex-1 py-3 rounded-xl font-semibold text-white bg-blue-600 hover:bg-blue-700 transition-colors'}
                     >
                       {dict.next} →
                     </button>
@@ -394,7 +417,7 @@ export default function RoiCalculatorClient({ dict, locale, trialUrl, embed = fa
                 <div className="space-y-6">
                   <div>
                     <h2 className={dark ? '' : 'text-xl font-bold text-gray-900'}>{dict.step3_title}</h2>
-                    <p className={dark ? 'mt-1' : 'text-gray-500 text-sm mt-1'} style={dark ? { color: 'rgba(247,249,252,.6)', fontSize: 14.5 } : undefined}>{dict.step3_subtitle}</p>
+                    <p className={dark ? 'pp-sub2' : 'text-gray-500 text-sm mt-1'}>{dict.step3_subtitle}</p>
                   </div>
                   <div className="space-y-4">
                     {/* Honeypot: offscreen (non display:none, così i bot lo riempiono). Gli umani non lo vedono. */}
@@ -407,46 +430,48 @@ export default function RoiCalculatorClient({ dict, locale, trialUrl, embed = fa
                     <input
                       type="text" placeholder={dict.field_nome} value={form.nome}
                       onChange={e => update('nome', e.target.value)}
-                      className={dark ? 'in' : 'w-full px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm'}
+                      className={dark ? 'pp-in' : 'w-full px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm'}
                     />
                     <input
                       type="email" placeholder={dict.field_email} value={form.email}
                       onChange={e => update('email', e.target.value)}
-                      className={dark ? 'in' : 'w-full px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm'}
+                      className={dark ? 'pp-in' : 'w-full px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm'}
                     />
                     <input
                       type="tel" placeholder={dict.field_telefono} value={form.telefono}
                       onChange={e => update('telefono', e.target.value)}
-                      className={dark ? 'in' : 'w-full px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm'}
+                      className={dark ? 'pp-in' : 'w-full px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm'}
                     />
                   </div>
-                  {error && <p className="text-red-400 text-sm">{error}</p>}
-                  <label className="flex items-start gap-2.5 cursor-pointer select-none">
+                  {error && <p className={dark ? 'pp-err' : 'text-red-400 text-sm'} role="alert">{error}</p>}
+                  <label className={dark ? 'pp-chk' : 'flex items-start gap-2.5 cursor-pointer select-none'}>
                     <input
                       type="checkbox"
                       checked={subscribeNewsletter}
                       onChange={(e) => setSubscribeNewsletter(e.target.checked)}
-                      className="mt-0.5 h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500 cursor-pointer flex-shrink-0"
+                      className={dark ? '' : 'mt-0.5 h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500 cursor-pointer flex-shrink-0'}
                     />
-                    <span className={dark ? 'text-xs leading-relaxed' : 'text-xs text-gray-500 leading-relaxed'} style={dark ? { color: 'rgba(247,249,252,.55)' } : undefined}>
+                    <span className={dark ? '' : 'text-xs text-gray-500 leading-relaxed'}>
                       {dict.newsletter_opt_in ?? 'Voglio anche ricevere la newsletter mensile con consigli pratici per realizzare il ROI calcolato (GPS, GDPR, gestione campo). Disiscrizione in 1 click.'}
                     </span>
                   </label>
+                  <div className={dark ? 'pp-btns' : undefined}>
                   <button
+                    type="button"
                     onClick={handleSubmit}
                     disabled={loading}
                     className={dark
-                      ? `${b1Cls} w-full text-center disabled:opacity-60 disabled:cursor-not-allowed`
+                      ? 'btn btn--terra'
                       : 'w-full py-3 rounded-xl font-bold text-white bg-green-700 hover:bg-green-800 disabled:opacity-60 disabled:cursor-not-allowed transition-colors text-base'}
-                    style={dark ? { border: 'none', cursor: 'pointer', font: 'inherit', fontWeight: 500 } : undefined}
                   >
                     {loading ? '...' : dict.cta_calcola}
                   </button>
-                  <p className={dark ? 'text-xs text-center leading-relaxed' : 'text-xs text-gray-400 text-center leading-relaxed'} style={dark ? { color: 'rgba(247,249,252,.68)' } : undefined}>{dict.consent_text}</p>
+                  </div>
+                  <p className={dark ? 'pp-small' : 'text-xs text-gray-400 text-center leading-relaxed'}>{dict.consent_text}</p>
                   <button
+                    type="button"
                     onClick={goBack}
-                    className={dark ? 'w-full text-sm text-center' : 'w-full text-sm text-gray-500 hover:text-gray-700'}
-                    style={dark ? { color: 'rgba(247,249,252,.55)', background: 'none', border: 'none', cursor: 'pointer', font: 'inherit' } : undefined}
+                    className={dark ? 'pp-back' : 'w-full text-sm text-gray-500 hover:text-gray-700'}
                   >
                     ← {dict.back}
                   </button>
@@ -454,7 +479,43 @@ export default function RoiCalculatorClient({ dict, locale, trialUrl, embed = fa
               )}
 
               {/* STEP 3: Results */}
-              {step === 3 && result && (
+              {step === 3 && result && dark && (
+                <div>
+                  <h2>{dict.results_title}</h2>
+                  <p className="pp-sub2">{dict.results_subtitle}</p>
+                  <div className="pp-res3">
+                    <ResultCard label={dict.results_admin} value={result.risparmio_admin} countActive={countActive} locale={locale} cur={cur} dark />
+                    <ResultCard label={dict.results_dispute} value={result.risparmio_dispute} countActive={countActive} locale={locale} cur={cur} dark />
+                    <ResultCard label={dict.results_coord} value={result.risparmio_coord} countActive={countActive} locale={locale} cur={cur} dark />
+                  </div>
+                  <div className="pp-total">
+                    <small>{dict.results_total}</small>
+                    <b><AnimatedTotal value={result.risparmio_totale} locale={locale} active={countActive} cur={cur} /></b>
+                    <small>{dict.per_anno}</small>
+                  </div>
+                  <div className="pp-kpi">
+                    <div>
+                      <small>{dict.results_payback}</small>
+                      <b>{result.payback_mesi}</b>
+                      <span>{dict.results_payback_unit}</span>
+                    </div>
+                    <div>
+                      <small>{dict.results_roi}</small>
+                      <b>{result.roi_pct}%</b>
+                    </div>
+                  </div>
+                  <a
+                    href={trialUrl}
+                    onClick={() => trackEvent('trial_click', { cta_source: 'roi_calculator' })}
+                    className="btn btn--terra"
+                    style={{ width: '100%' }}
+                  >
+                    {dict.results_cta} →
+                  </a>
+                  <p className="pp-small" style={{ textAlign: 'center' }}>{dict.results_disclaimer}</p>
+                </div>
+              )}
+              {step === 3 && result && !dark && (
                 <div className="space-y-6">
                   <div className="text-center">
                     <div
@@ -466,7 +527,7 @@ export default function RoiCalculatorClient({ dict, locale, trialUrl, embed = fa
                       </svg>
                     </div>
                     <h2 className={dark ? '' : 'text-xl font-bold text-gray-900'}>{dict.results_title}</h2>
-                    <p className={dark ? 'mt-1' : 'text-gray-500 text-sm mt-1'} style={dark ? { color: 'rgba(247,249,252,.6)', fontSize: 14.5 } : undefined}>{dict.results_subtitle}</p>
+                    <p className={dark ? 'pp-sub2' : 'text-gray-500 text-sm mt-1'}>{dict.results_subtitle}</p>
                   </div>
                   <div className={dark ? 'res2' : 'grid grid-cols-1 gap-3'} style={dark ? { marginTop: 0 } : undefined}>
                     <ResultCard label={dict.results_admin} value={result.risparmio_admin} countActive={countActive} locale={locale} cur={cur} dark={dark} />

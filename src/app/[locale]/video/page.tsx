@@ -5,7 +5,9 @@ import { translatePath } from '@/lib/i18n/slug-map';
 import type { AppLocale } from '@/lib/i18n/config';
 import { getDictionary } from '@/lib/i18n/dictionaries';
 import VideoGiro from '@/components/VideoGiro';
-import LNastro from '@/components/LNastro';
+import { V8Css } from '@/components/v8/V8Js';
+import V8Closing from '@/components/v8/V8Closing';
+import { az, issueLabel, pageNo } from '@/lib/v8/azienda';
 import {
   GIRO_CAPITOLI,
   giroMiniatura,
@@ -53,6 +55,10 @@ export default async function VideoPage({ params }: { params: Promise<{ locale: 
   const dict = getDictionary(locale as AppLocale);
   const t = dict.videoGiro;
   const contenuto = GIRO_CONTENUTI[linguaGiro(locale)];
+  // Il titolo in due tempi come nel prototipo: l'ultima parte, in corsivo, e' la promessa.
+  const parole = t.page.h1.split(' ');
+  const taglio = Math.max(1, parole.length - Math.ceil(parole.length * 0.45));
+  const h1 = { head: `${parole.slice(0, taglio).join(' ')} `, last: parole.slice(taglio).join(' ') };
 
   const percorso = `/${locale}${translatePath('/video/', locale as AppLocale)}`;
   const trialHref = `/${locale}${translatePath('/trial/', locale as AppLocale)}`;
@@ -77,86 +83,70 @@ export default async function VideoPage({ params }: { params: Promise<{ locale: 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(videoSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
 
-      <div className="lp-l">
-        <section className="ph">
-          <div className="crumb"><div className="w"><Link href={`/${locale}/`}>Home</Link> / {t.kicker}</div></div>
-          <div className="w">
-            <h1>{t.page.h1}</h1>
-            <p className="lede">{t.page.intro}</p>
+      <V8Css href="pagine-prodotti.css" />
+      <V8Css href="next-azienda.css" />
+      <section className="pp-hero" data-hero=""><div className="wrap">
+        <div className="pp-hero__top"><span>{t.kicker}</span><span>{az(locale, 'no')} 01</span><span>{pageNo(locale, 1)}</span></div>
+        <div className="pp-hero__g"><div className="pp-hero__txt">
+          <h1 className="pp-h1" aria-label={t.page.h1}><span className="mask"><span className="ln">{h1.head}<em>{h1.last}</em></span></span></h1>
+          <p className="pp-sub hero__fade">{t.page.intro}</p>
+        </div></div>
+      </div></section>
+
+      {/* ── il video, alto nella pagina: chi e' arrivato qui e' venuto per questo ── */}
+      <section className="sec pp-sec"><div className="wrap">
+        <div className="folio"><span>GeoTapp · {issueLabel(locale)}</span><span>{az(locale, 'theVideo')}</span><span>{pageNo(locale, 2)}</span></div>
+        <div data-rv="">
+          <VideoGiro locale={locale as AppLocale} capitoli subito id="giro" v8 />
+        </div>
+      </div></section>
+
+      {/* ── la trascrizione: quello che Google legge, e quello che si legge in ufficio senza cuffie ── */}
+      <section className="sec pp-sec pp-sec--paper2"><div className="wrap">
+        <div className="folio"><span>GeoTapp · {issueLabel(locale)}</span><span>{t.page.transcriptTitle}</span><span>{pageNo(locale, 3)}</span></div>
+        <div className="pp-intro"><h2 className="h2" data-rv="">{t.page.transcriptTitle}</h2><p data-rv="">{t.page.transcriptNote}</p></div>
+        <ol className="pp-tr2" data-rv="">
+          {contenuto.trascrizione.map((voce) => (
+            <li key={voce.da}><time>{orologio(voce.da)}</time><span>{voce.testo}</span></li>
+          ))}
+        </ol>
+      </div></section>
+
+      {/* ── i sette atti, come indice e come rimando alle tre pagine ── */}
+      <section className="sec pp-sec"><div className="wrap">
+        <div className="folio"><span>GeoTapp · {issueLabel(locale)}</span><span>{t.page.actsTitle}</span><span>{pageNo(locale, 4)}</span></div>
+        <div className="pp-intro"><h2 className="h2" data-rv="">{t.page.actsTitle}</h2></div>
+        <ol className="pp-acts7" data-rv="">
+          {contenuto.atti.map((atto, i) => (
+            // Il minuto e' scritto, non linkato: i salti veri stanno sotto al video.
+            <li key={atto}><time>{orologio(GIRO_CAPITOLI[i].da)}</time><span>{atto}</span></li>
+          ))}
+        </ol>
+        <p className="pp-note" data-rv="">
+          {prodotti.map((p, i) => (
+            <span key={p.nome}>{i > 0 ? ' · ' : ''}<Link href={p.href} className="pp-link">{p.nome}</Link></span>
+          ))}
+        </p>
+      </div></section>
+
+      {/* ── quello che il video non e': sta scritto qui, non in una nota in fondo ── */}
+      <section className="sec pp-sec"><div className="wrap">
+        <div className="folio"><span>GeoTapp · {issueLabel(locale)}</span><span>{t.page.honestyTitle}</span><span>{pageNo(locale, 5)}</span></div>
+        <div className="pp-two">
+          <div data-rv=""><h2 className="h2" style={{ fontSize: 'clamp(2rem,3.8vw,3.4rem)' }}>{t.page.honestyTitle}</h2></div>
+          <div className="pp-txt" data-rv="">
+            <p>{t.page.honesty}</p>
+            <p><a className="pp-link" href={giroYouTube(locale)} target="_blank" rel="noopener">{t.youtube}</a> {t.page.youtubeNote}</p>
           </div>
-        </section>
+        </div>
+      </div></section>
 
-        {/* ── il video, alto nella pagina: chi e' arrivato qui e' venuto per questo ── */}
-        <section className="sec"><div className="wn">
-          <VideoGiro locale={locale as AppLocale} capitoli subito id="giro" />
-          <p className="r d1" style={{ color: '#475467', marginTop: 26, fontSize: 17.5, lineHeight: 1.7 }}>
-            {t.page.intro2}
-          </p>
-        </div></section>
-
-        {/* ── la trascrizione: quello che Google legge, e quello che si legge in
-             ufficio senza cuffie ── */}
-        <section className="sec warm"><div className="wt">
-          <h2 className="r">{t.page.transcriptTitle}</h2>
-          <p className="r d1" style={{ color: '#475467', marginTop: 14 }}>{t.page.transcriptNote}</p>
-          <ol className="r d1" style={{ marginTop: 26, listStyle: 'none', padding: 0 }}>
-            {contenuto.trascrizione.map((voce) => (
-              <li key={voce.da} style={{ display: 'flex', gap: 16, padding: '7px 0', borderTop: '1px solid rgba(11,23,54,.08)' }}>
-                <span style={{ color: '#475467', fontVariantNumeric: 'tabular-nums', minWidth: 46 }}>
-                  {orologio(voce.da)}
-                </span>
-                <span style={{ color: '#1D2939', lineHeight: 1.6 }}>{voce.testo}</span>
-              </li>
-            ))}
-          </ol>
-        </div></section>
-
-        {/* ── i sette atti, come indice e come rimando alle tre pagine ── */}
-        <section className="sec"><div className="wt">
-          <h2 className="r">{t.page.actsTitle}</h2>
-          <ol className="r d1" style={{ marginTop: 22, paddingLeft: 0, listStyle: 'none' }}>
-            {contenuto.atti.map((atto, i) => (
-              <li key={atto} style={{ padding: '9px 0', color: '#1D2939', fontSize: 17.5 }}>
-                {/* Il minuto e' scritto, non linkato: i salti veri stanno sotto
-                    al video, e un'ancora che porta al lettore senza spostarlo
-                    prometterebbe una cosa che non fa. */}
-                <span style={{ color: '#475467', fontVariantNumeric: 'tabular-nums', marginRight: 14 }}>
-                  {orologio(GIRO_CAPITOLI[i].da)}
-                </span>
-                {atto}
-              </li>
-            ))}
-          </ol>
-          <p className="r d1" style={{ color: '#475467', marginTop: 26, fontSize: 17.5, lineHeight: 1.7 }}>
-            {prodotti.map((p, i) => (
-              <span key={p.nome}>
-                {i > 0 ? ' · ' : ''}
-                <Link href={p.href} className="b2">{p.nome}</Link>
-              </span>
-            ))}
-          </p>
-        </div></section>
-
-        {/* ── quello che il video non è: sta scritto qui, non in una nota in fondo ── */}
-        <section className="sec warm"><div className="wt">
-          <h2 className="r">{t.page.honestyTitle}</h2>
-          <p className="r d1" style={{ color: '#475467', marginTop: 22, fontSize: 17.5, lineHeight: 1.7 }}>{t.page.honesty}</p>
-          <p className="r d1" style={{ color: '#475467', marginTop: 18 }}>
-            <a href={giroYouTube(locale)} target="_blank" rel="noopener" className="b2">{t.youtube}</a>
-            {' '}{t.page.youtubeNote}
-          </p>
-        </div></section>
-
-        <LNastro />
-
-        <section className="sec ink"><div className="wt">
-          <h2 className="r">{t.page.ctaTitle}</h2>
-          <p className="r d1" style={{ color: 'rgba(247,249,252,.75)', marginTop: 22, fontSize: 17.5, lineHeight: 1.7 }}>{t.page.ctaText}</p>
-          <div className="acts r d2" style={{ marginTop: 30 }}>
-            <Link className="b1" href={trialHref}>{dict.landing.hero_cta_primary}</Link>
-          </div>
-        </div></section>
-      </div>
+      <V8Closing
+        title={<>{t.page.ctaTitle}</>}
+        text={<>{t.page.ctaText}</>}
+        cta={dict.landing.hero_cta_primary}
+        href={trialHref}
+      />
     </>
   );
 }

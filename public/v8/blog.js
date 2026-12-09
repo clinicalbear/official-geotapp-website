@@ -5,7 +5,8 @@
 
   /* filtri per tema: la pagina impaginata lascia il posto a un elenco dei pezzi del tema */
   var pills = $('.bl-pill');
-  if (pills.length) {
+  /* sul sito vero il filtro lo fa React (BlogClient): qui solo nel prototipo statico, dove c'e' [data-mag] */
+  if (pills.length && $('[data-mag]')[0] && $('.bl-res')[0]) {
     var mag = $('[data-mag]')[0], res = $('.bl-res')[0];
     var items = $('.bl-res [data-f]'), empty = $('.bl-res .bl-empty')[0];
     pills.forEach(function (b) {
@@ -65,7 +66,7 @@
     });
   }
 
-  var main = document.querySelector('main[data-read]');
+  var main = document.querySelector('[data-read]');
   var bar = document.querySelector('[data-bar]');
   var art = document.querySelector('[data-art]');
   var left = document.querySelector('[data-left]');
@@ -90,7 +91,7 @@
       if (bar) bar.style.transform = 'scaleX(' + p + ')';
       /* orologio di lettura: funzione pura della posizione, nei due sensi; la lancetta raggiunge il bersaglio con smorzamento */
       target = total * (1 - p);   /* minuti rimasti: funzione pura della posizione */
-      if (left) left.textContent = reduce ? (total + ' min') : (Math.max(0, Math.ceil(target)) + ' min');
+      if (left) { var u = left.getAttribute('data-unit') || 'min'; left.textContent = reduce ? (total + ' ' + u) : (Math.max(0, Math.ceil(target)) + ' ' + u); }
       if (!reduce) kick();
       var cur = -1;
       heads.forEach(function (el, i) { if (el && el.getBoundingClientRect().top < window.innerHeight * 0.4) cur = i; });

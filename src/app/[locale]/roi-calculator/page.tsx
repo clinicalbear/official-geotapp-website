@@ -6,9 +6,12 @@ import { SUPPORTED_LOCALES } from '@/lib/i18n/config';
 import type { AppLocale } from '@/lib/i18n/config';
 import { localizePath } from '@/lib/i18n/locale-routing';
 import RoiCalculatorClient from '@/components/roi-calculator/RoiCalculatorClient';
-import LNastro from '@/components/LNastro';
+import { v8DefaultVars } from '@/lib/v8/render';
+import { V8Css } from '@/components/v8/V8Js';
+import V8Hero, { V8Folio, ARROW } from '@/components/v8/prodotti/V8Hero';
+import V8Closing from '@/components/v8/V8Closing';
+import { qaMarks } from '@/components/v8/prodotti/qa-marks';
 import UpdatedOnLine, { updatedIsoFor } from '@/components/seo/UpdatedOnLine';
-import './l-page.css';
 
 import RegionalNote from '@/components/RegionalNote';
 import { isRegionLocale, regionalPageBlock } from '@/content/regional-pages';
@@ -100,50 +103,53 @@ export default async function RoiCalculatorPage({
     dateModified: updatedIsoFor(pageKey),
   };
 
+  const issue = v8DefaultVars(safeLocale).issue;
+  const [qm, am] = qaMarks(safeLocale);
   return (
-    <div className="lp-l lp-roi">
+    <>
+      <V8Css href="pagine-prodotti.css" />
+      <V8Css href="next-prodotti.css" />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }}
       />
-      <section className="ph">
-        <div className="w">
-          <p className="kk k"><s />{dict.navbar.resources}</p>
-          <h1>{roi.hero_title}</h1>
-          <p className="lede">{roi.hero_subtitle}</p>
-          <div className="acts">
-            <a className="b1" href="#calcolatore">{roi.cta_calcola}</a>
-            <Link className="b2" href={getLink('/pricing')}>{dict.navbar.pricing}</Link>
+      <V8Hero kicker={dict.navbar.resources} issue={issue} title={roi.hero_title} sub={roi.hero_subtitle}>
+        <a className="btn btn--terra" href="#calcolatore">{roi.cta_calcola}{ARROW}</a>
+        <Link className="btn btn--line" href={getLink('/pricing')}>{dict.navbar.pricing}</Link>
+      </V8Hero>
+
+      <section className="sec pp-sec">
+        <div className="wrap">
+          <V8Folio issue={issue} label={roi.hero_title} />
+          <div className="pp-roi">
+            <RoiCalculatorClient
+              dict={dict.roi}
+              locale={safeLocale}
+              trialUrl={trialUrl}
+              embed={false}
+              currency={safeCurrency}
+            />
+            {roi.intro && (
+              <div className="pp-roi__side" data-rv>
+                <p>{roi.intro}</p>
+              </div>
+            )}
           </div>
         </div>
       </section>
 
-      <section className="sec">
-        <div className="w">
-          <RoiCalculatorClient
-            dict={dict.roi}
-            locale={safeLocale}
-            trialUrl={trialUrl}
-            embed={false}
-            currency={safeCurrency}
-          />
-          {roi.intro && <p className="roi-intro">{roi.intro}</p>}
-        </div>
-      </section>
-
-      <LNastro />
-
       {roi.faq?.length ? (
-        <section className="fq">
-          <div className="w">
-            <div className="g">
-              <h2>{roi.faq_title}</h2>
-              <div>
+        <section className="sec pp-sec pp-sec--paper2">
+          <div className="wrap">
+            <V8Folio issue={issue} label={roi.faq_title} />
+            <div className="qa">
+              <div className="qa__head"><h2 className="h2" data-rv>{roi.faq_title}</h2></div>
+              <div className="qa__list">
                 {roi.faq.map((item, i) => (
-                  <details key={i}>
-                    <summary><h3>{item.q}</h3></summary>
-                    <div className="ct"><p>{item.a}</p></div>
-                  </details>
+                  <div className="qa__i" data-rv key={i}>
+                    <h3 className="qa__q"><b>{qm}</b><span>{item.q}</span></h3>
+                    <div className="qa__a"><b>{am}</b><p>{item.a}</p></div>
+                  </div>
                 ))}
               </div>
             </div>
@@ -157,23 +163,15 @@ export default async function RoiCalculatorPage({
         />
       ) : null}
 
-      <section className="end">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="bg" src="/bg2.webp" alt="" aria-hidden="true" loading="lazy" />
-        <div className="ov" />
-        <div className="w">
-          <h2 className="r" dangerouslySetInnerHTML={{ __html: dict.home_sections.footer_cta.title }} />
-          <p className="r d1">{dict.home_sections.footer_cta.subtitle}</p>
-          <div className="acts r d2">
-            <Link className="b1" href={getLink('/trial')}>{dict.landing.hero_cta_primary}</Link>
-            <Link className="b2" href={getLink('/contact')}>{dict.navbar.contact}</Link>
-          </div>
-        </div>
-      </section>
-
-      <RegionalNote block={isRegionLocale(safeLocale) ? regionalPageBlock('roi', safeLocale) : null} />
+      <RegionalNote variant="v8" block={isRegionLocale(safeLocale) ? regionalPageBlock('roi', safeLocale) : null} />
       <UpdatedOnLine pageKey={pageKey} locale={safeLocale} />
-    </div>
+      <V8Closing
+        title={<span dangerouslySetInnerHTML={{ __html: dict.home_sections.footer_cta.title }} />}
+        text={dict.home_sections.footer_cta.subtitle}
+        cta={dict.landing.hero_cta_primary}
+        href={getLink('/trial')}
+      />
+    </>
   );
 }
 

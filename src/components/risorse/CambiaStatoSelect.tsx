@@ -40,25 +40,9 @@ export default function CambiaStatoSelect({
   };
 
   return (
-    <div className="cambia-stato">
-      <label htmlFor="cambia-stato" className="k" style={{ display: 'block', color: 'var(--lime)', marginBottom: 10 }}>
-        {label}
-      </label>
-      <select
-        id="cambia-stato"
-        defaultValue={currentHref}
-        onChange={onChange}
-        style={{
-          width: '100%',
-          maxWidth: 360,
-          background: 'transparent',
-          border: '1px solid rgba(11,23,54,.2)',
-          color: 'inherit',
-          padding: '13px 16px',
-          fontSize: 15,
-          fontFamily: 'inherit',
-        }}
-      >
+    <div className="rs-sw" id="cambia-paese">
+      <label htmlFor="cambia-stato">{label}</label>
+      <select id="cambia-stato" className="rs-in" defaultValue={currentHref} onChange={onChange}>
         {ordinati.map((c) => {
           const inArrivo = c.stato === 'in-arrivo';
           return (

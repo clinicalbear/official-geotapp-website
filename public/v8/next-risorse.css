@@ -1,0 +1,31 @@
+/* Correzioni per le pagine Risorse nel sito Next (fuori dal prototipo statico). */
+.page-ris{--ocra:#8A6A1E;--ok:#2B5B43;--line:rgba(25,23,20,.28)}
+.page-ris main{display:block}
+.av-submit{margin-top:22px}
+.av-submit:disabled{opacity:.4;cursor:not-allowed}
+.av-submit:disabled:hover{transform:none}
+.rs-sh{display:block}
+/* mappa: stati dal tema (nel prototipo erano i link dentro .eu-map) */
+.eu-map .eu-c{pointer-events:none}
+.eu-map .eu-c path{fill:#D9D1BF;stroke:var(--paper);stroke-width:.4;stroke-linejoin:round}
+.eu-map .eu-c.is-soon path{fill:#C9A24A}
+.eu-map .eu-c.is-on{pointer-events:auto;cursor:pointer;outline:none}
+.eu-map .eu-c.is-on path{fill:var(--forest);transition:fill .2s}
+.eu-map .eu-c.is-on:hover path,.eu-map .eu-c.is-on:focus-visible path{fill:var(--terra)}
+/* elenco paesi: link semplici */
+.eu-list a{display:block;padding:9px 0;text-decoration:none;font-weight:500}
+.eu-list a:hover{color:var(--terra-d)}
+.eu-list li{break-inside:avoid;border-top:1px solid var(--line)}
+/* il h1 della testata puo' essere lungo (schede paese) */
+.rs-h1 .ln{display:block}
+/* il sommario puo' contenere ritorni a capo (dizionario dell'hub) */
+.rs-sum{overflow-wrap:anywhere}
+/* tabella dell'indice: il pulsante d'ordinamento */
+.ix-tab th button{font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit}
+/* checkbox/etichette dei moduli: stesso aspetto del prototipo */
+.rs-chk input{flex:none}
+/* i box con dentro un solo blocco non vanno in griglia */
+.rs-box>h2{margin-bottom:.4em}
+/* Testata sempre su carta (nel prototipo la pagina mette hd--solid; qui la testata sta nel layout). */
+body:has(.page-ris) .hd{background:var(--paper);color:var(--ink);box-shadow:0 1px 0 var(--ink)}
+body:has(.page-ris) .hd .btn--terra{color:#fff}

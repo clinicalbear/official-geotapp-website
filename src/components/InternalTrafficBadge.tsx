@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import s from './modali/modali.module.css';
 
 /**
  * Visual indicator shown when the current browser has been opted out of analytics
@@ -28,25 +29,9 @@ export default function InternalTrafficBadge() {
     <button
       onClick={disable}
       title="Click to re-enable analytics tracking on this browser"
-      style={{
-        position: 'fixed',
-        top: 12,
-        right: 12,
-        zIndex: 9999,
-        background: '#dc2626',
-        color: 'white',
-        fontSize: 12,
-        fontWeight: 700,
-        padding: '6px 12px',
-        borderRadius: 999,
-        border: 'none',
-        cursor: 'pointer',
-        boxShadow: '0 4px 12px rgba(220,38,38,0.4)',
-        fontFamily: 'system-ui, -apple-system, sans-serif',
-        letterSpacing: '0.02em',
-      }}
+      className={s.internal}
     >
-      🚫 ANALYTICS OFF
+      Analytics off
     </button>
   );
 }

@@ -12,6 +12,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { trackEvent } from '@/lib/analytics';
+import s from '../modali/modali.module.css';
 import { localizePath } from '@/lib/i18n/locale-routing';
 import {
   bannerText, copyForLocale, matchReferrer, analyticsConsentito,
@@ -104,7 +105,7 @@ export default function ReferrerBanner({ rules }: { rules: ReferrerRule[] }) {
     <div
       role="region"
       aria-label={shown.outlet}
-      className="w-full bg-brand-blue/[0.06] border-b border-brand-blue/20 px-4 py-2 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-sm text-slate-700"
+      className={s.strip}
     >
       <span>{shown.text}</span>
       <Link
@@ -113,7 +114,7 @@ export default function ReferrerBanner({ rules }: { rules: ReferrerRule[] }) {
           try { sessionStorage.setItem(CTA_CLICKED_KEY, '1'); } catch { /* ignore */ }
           trackEvent('press_referrer_banner_click', { outlet: shown.outlet });
         }}
-        className="font-semibold text-brand-blue-ink hover:underline whitespace-nowrap"
+        className={s.stripLink}
       >
         {shown.cta} →
       </Link>
@@ -121,7 +122,7 @@ export default function ReferrerBanner({ rules }: { rules: ReferrerRule[] }) {
         type="button"
         onClick={dismiss}
         aria-label={shown.close}
-        className="ml-2 text-slate-600 hover:text-slate-800 text-lg leading-none"
+        className={s.stripX}
       >
         ×
       </button>

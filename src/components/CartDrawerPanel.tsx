@@ -3,6 +3,7 @@
 import PolicyConsentField from '@/components/PolicyConsentField';
 import { buildPolicyAcceptancePayload } from '@/lib/policyAcceptance';
 import { useCart } from '@/store/cart';
+import s from './modali/modali.module.css';
 import { X, Trash2, ShoppingCart, CreditCard } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useEffect, useState } from 'react';
@@ -171,7 +172,7 @@ export default function CartDrawerPanel() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={toggleCart}
-            className="fixed inset-0 bg-slate-900/40 z-[60] backdrop-blur-sm"
+            className={s.cartBack}
           />
 
           <motion.div
@@ -179,58 +180,46 @@ export default function CartDrawerPanel() {
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-            className="fixed top-0 right-0 h-full w-full max-w-md bg-white border-l border-slate-200 z-[70] shadow-2xl flex flex-col"
+            className={s.cart}
+            role="dialog"
+            aria-modal="true"
+            aria-label={dict.title}
           >
-            <div className="p-6 border-b border-slate-100 flex items-center justify-between bg-white">
-              <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2">
-                <ShoppingCart className="text-primary" /> {dict.title}
+            <div className={s.cartHead}>
+              <h2 className={s.title}>
+                <ShoppingCart size={22} /> {dict.title}
               </h2>
-              <button
-                onClick={toggleCart}
-                className="p-2 hover:bg-slate-100 rounded-full text-slate-500 hover:text-slate-900 transition-colors"
-              >
+              <button onClick={toggleCart} className={s.close}>
                 <X size={20} />
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto p-6 space-y-4 bg-white text-slate-900">
+            <div className={s.cartList}>
               {items.length === 0 ? (
-                <div className="h-full flex flex-col items-center justify-center text-slate-400 space-y-4">
-                  <ShoppingCart size={48} className="opacity-20" />
+                <div className={s.cartEmpty}>
+                  <ShoppingCart size={48} />
                   <p>{dict.empty}</p>
                 </div>
               ) : (
                 righe.map((item) => (
-                  <div
-                    key={item.id}
-                    className="bg-slate-50 p-4 rounded-xl border border-slate-200 flex gap-4"
-                  >
-                    <div className="flex-1">
-                      <div className="flex justify-between items-start mb-1">
-                        <h3 className="font-bold text-slate-900">
-                          {item.name}
-                        </h3>
-                        <button
-                          onClick={() => removeItem(item.id)}
-                          className="text-slate-400 hover:text-red-500 transition-colors"
-                        >
-                          <Trash2 size={16} />
-                        </button>
+                  <div key={item.id} className={s.item}>
+                    <div className={s.itemTop}>
+                      <h3 className={s.itemName}>{item.name}</h3>
+                      <button onClick={() => removeItem(item.id)} className={s.trash}>
+                        <Trash2 size={16} />
+                      </button>
+                    </div>
+                    <div className={s.itemDet}>
+                      {item.metadata?.details || dict.license_default}
+                      {item.nota && <span className={s.itemNote}>{item.nota}</span>}
+                    </div>
+                    <div className={s.itemBot}>
+                      <div className={s.qty}>
+                        {dict.quantity}: {item.quantity}
                       </div>
-                      <div className="text-sm text-slate-500 mb-2">
-                        {item.metadata?.details || dict.license_default}
-                        {item.nota && <span className="block mt-1 font-semibold text-[#126E36]">{item.nota}</span>}
-                      </div>
-                      <div className="flex items-end justify-between">
-                        <div className="text-xs text-slate-400 font-bold uppercase tracking-wider">
-                          {dict.quantity}: {item.quantity}
-                        </div>
-                        <div className="font-bold text-slate-900 text-lg">
-                          {item.displayFormatted}
-                          <span className="text-xs text-slate-500 font-normal">
-                            /{item.period === 'mo' ? dict.per_month : dict.per_year}
-                          </span>
-                        </div>
+                      <div className={s.price}>
+                        {item.displayFormatted}
+                        <small> /{item.period === 'mo' ? dict.per_month : dict.per_year}</small>
                       </div>
                     </div>
                   </div>
@@ -239,61 +228,50 @@ export default function CartDrawerPanel() {
             </div>
 
             {items.length > 0 && (
-              <div className="p-6 border-t border-slate-100 bg-slate-50 safe-area-pb">
-                <div className="space-y-3 mb-6">
+              <div className={`${s.cartFoot} safe-area-pb`}>
+                <div>
                   {monthlyDisplay > 0 && (
-                    <div className="flex justify-between text-slate-600">
+                    <div className={s.sum}>
                       <span>{dict.total_monthly}</span>
-                      <span className="text-slate-900 font-bold">
-                        {formatLocalAmount(monthlyDisplay, cartCurrency, locale)}
-                      </span>
+                      <b>{formatLocalAmount(monthlyDisplay, cartCurrency, locale)}</b>
                     </div>
                   )}
                   {yearlyDisplay > 0 && (
-                    <div className="flex justify-between text-slate-600">
+                    <div className={s.sum}>
                       <span>{dict.total_yearly}</span>
-                      <span className="text-slate-900 font-bold">
-                        {formatLocalAmount(yearlyDisplay, cartCurrency, locale)}
-                      </span>
+                      <b>{formatLocalAmount(yearlyDisplay, cartCurrency, locale)}</b>
                     </div>
                   )}
-                  <div className="flex justify-between text-xs text-slate-400 pt-3 border-t border-slate-200">
+                  <div className={s.vat}>
                     <span>{dict.vat_note}</span>
                     <span>--</span>
                   </div>
                 </div>
-                <div className="space-y-2 mb-4">
-                  <label
-                    htmlFor="cart-email"
-                    className="text-xs font-semibold uppercase tracking-wide text-slate-500"
-                  >
-                    {dict.email_label}
-                  </label>
-                  <input
-                    id="cart-email"
-                    type="email"
-                    value={email}
-                    onChange={(event) => {
-                      setEmail(event.target.value);
-                      if (emailError) setEmailError('');
-                    }}
-                    onBlur={() => {
-                      if (!email) {
-                        setEmailError(dict.email_error_empty);
-                        return;
-                      }
-                      validateEmail(email);
-                    }}
-                    placeholder={dict.email_placeholder}
-                    className="w-full px-4 py-3 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-slate-900 transition"
-                  />
-                  <p
-                    className={`text-xs ${emailError ? 'text-red-500' : 'text-slate-500'}`}
-                  >
-                    {emailError || dict.email_hint}
-                  </p>
-                </div>
-                <div className="mb-4">
+                <label htmlFor="cart-email" className={s.lbl}>
+                  {dict.email_label}
+                </label>
+                <input
+                  id="cart-email"
+                  type="email"
+                  value={email}
+                  onChange={(event) => {
+                    setEmail(event.target.value);
+                    if (emailError) setEmailError('');
+                  }}
+                  onBlur={() => {
+                    if (!email) {
+                      setEmailError(dict.email_error_empty);
+                      return;
+                    }
+                    validateEmail(email);
+                  }}
+                  placeholder={dict.email_placeholder}
+                  className={s.field}
+                />
+                <p className={`${s.hint} ${emailError ? s.hintErr : ''}`}>
+                  {emailError || dict.email_hint}
+                </p>
+                <div className={s.consents}>
                   <PolicyConsentField
                     termsAccepted={termsAccepted}
                     privacyRead={privacyRead}
@@ -305,7 +283,7 @@ export default function CartDrawerPanel() {
                 <button
                   onClick={handleCheckout}
                   disabled={isCheckoutDisabled}
-                  className="w-full py-4 bg-slate-900 text-white font-bold rounded-xl hover:bg-primary hover:text-slate-900 transition-all flex items-center justify-center gap-2 shadow-lg shadow-slate-900/20 disabled:opacity-50 disabled:cursor-not-allowed transform hover:-translate-y-1"
+                  className={`${s.btn} ${s.btnTerra} ${s.btnBlock}`}
                 >
                   {loading ? dict.checkout_loading : dict.checkout_button}{' '}
                   <CreditCard size={18} />

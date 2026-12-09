@@ -9,6 +9,7 @@ import {
 } from '@/lib/pricing';
 import type { AppLocale } from '@/lib/i18n/config';
 import UpdatedOnLine, { updatedIsoFor } from '@/components/seo/UpdatedOnLine';
+import { qaMarks } from '@/components/v8/prodotti/qa-marks';
 import RegionalNote from '@/components/RegionalNote';
 import { isRegionLocale, regionalPageBlock } from '@/content/regional-pages';
 import { applyRegionalMeta } from '@/content/regional-pages';
@@ -367,21 +368,23 @@ export default async function LocalePricingPage({ params }: { params: Promise<{ 
         beforeEnd={
           <>
             {faqItems.length > 0 && (
-              <section className="sec faq-sec">
-                <div className="w">
-                  <h2 className="r">{faqTitle}</h2>
-                  <div className="faq-list">
-                    {faqItems.map((q) => (
-                      <div key={q.name} className="faq-item">
-                        <h3>{q.name}</h3>
-                        <p>{q.acceptedAnswer.text}</p>
-                      </div>
-                    ))}
+              <section className="sec pp-sec pp-sec--paper2">
+                <div className="wrap">
+                  <div className="qa">
+                    <div className="qa__head"><h2 className="h2">{faqTitle}</h2></div>
+                    <div className="qa__list">
+                      {faqItems.map((q) => (
+                        <div key={q.name} className="qa__i">
+                          <h3 className="qa__q"><b>{qaMarks(locale as AppLocale)[0]}</b><span>{q.name}</span></h3>
+                          <div className="qa__a"><b>{qaMarks(locale as AppLocale)[1]}</b><p>{q.acceptedAnswer.text}</p></div>
+                        </div>
+                      ))}
+                    </div>
                   </div>
                 </div>
               </section>
             )}
-            <RegionalNote block={isRegionLocale(locale) ? regionalPageBlock('pricing', locale) : null} />
+            <RegionalNote variant="v8" block={isRegionLocale(locale) ? regionalPageBlock('pricing', locale) : null} />
             <UpdatedOnLine pageKey="pricing" locale={locale as AppLocale} />
           </>
         }

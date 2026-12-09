@@ -1,6 +1,5 @@
 'use client';
 
-import { FileCheck } from 'lucide-react';
 import { trackEvent } from '@/lib/analytics';
 import { infLocale, type InfLocale } from '@/lib/risorse/gps-lavoratori-ue/informativa';
 import {
@@ -203,16 +202,14 @@ export default function ChecklistDownload({ locale, countryISO, data }: Props) {
   }
 
   return (
-    <div className="my-4 border border-[rgba(14,14,12,.18)] bg-white p-8 text-center">
-      <p className="text-lg font-bold text-[#0E0E0C]">{t.title.replace('{paese}', data.paese)}</p>
-      <p className="text-sm text-[#4F5A49] mt-2 max-w-md mx-auto">{t.desc}</p>
-      <button
-        onClick={download}
-        className="b1"
-        style={{ marginTop: 22, display: 'inline-flex', alignItems: 'center', gap: 8, border: 0, cursor: 'pointer', background: 'var(--sky)', color: '#fff' }}
-      >
-        <FileCheck size={18} /> {t.download}
-      </button>
+    <div className="rs-box">
+      <p className="t">{t.title.replace('{paese}', data.paese)}</p>
+      <p className="desc">{t.desc}</p>
+      <div className="rs-acts">
+        <button type="button" onClick={download} className="btn btn--terra">
+          {t.download}
+        </button>
+      </div>
     </div>
   );
 }

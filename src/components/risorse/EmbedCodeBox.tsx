@@ -24,9 +24,11 @@ interface Props {
   pageUrl: string; // https://geotapp.com/it/risorse/gps-lavoratori-ue/
   pageTitle: string; // anchor a tema (senza "- GeoTapp")
   labels: EmbedLabels;
+  /** "v8": box nella veste della rivista. */
+  variant?: 'v8';
 }
 
-export default function EmbedCodeBox({ embedUrl, pageUrl, pageTitle, labels }: Props) {
+export default function EmbedCodeBox({ embedUrl, pageUrl, pageTitle, labels, variant }: Props) {
   const code =
     `<iframe src="${embedUrl}" width="100%" height="640" loading="lazy" ` +
     `style="border:1px solid #e2e8f0;border-radius:12px;max-width:760px" ` +
@@ -42,6 +44,29 @@ export default function EmbedCodeBox({ embedUrl, pageUrl, pageTitle, labels }: P
       setTimeout(() => setCopied(false), 1800);
     });
   };
+
+  if (variant === 'v8') {
+    return (
+      <div className="rs-cite" style={{ marginTop: 0 }}>
+        <h2>{labels.titolo}</h2>
+        <p>{labels.desc}</p>
+        {/* Sola lettura, ma resta raggiungibile da tastiera (audit EAA 23/09/2026). */}
+        <textarea
+          readOnly
+          className="os-code"
+          aria-label={labels.copia}
+          value={code}
+          rows={4}
+          onFocus={(e) => e.currentTarget.select()}
+        />
+        <p style={{ marginTop: 10 }}>
+          <button type="button" className="rs-cp" onClick={copy}>
+            {copied ? labels.copiato : labels.copia}
+          </button>
+        </p>
+      </div>
+    );
+  }
 
   return (
     <section className="mt-10 border border-[rgba(14,14,12,.18)] bg-white p-6">

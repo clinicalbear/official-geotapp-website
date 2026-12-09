@@ -3,8 +3,8 @@
 import { useEffect, useState } from 'react';
 import { trackEvent } from '@/lib/analytics';
 import { SURVEY, type SurveyLocale, type SurveyContent } from '@/lib/survey/content';
-
-const ACCENT = '#22B573';
+import { AzClosing, Folio, PageAz } from '@/components/v8/azienda/parts';
+import { az, splitLast } from '@/lib/v8/azienda';
 
 /** Mappa un locale del sito (anche en-gb, en-us, ...) sul contenuto a 11 lingue. */
 function pickContent(locale: string): { key: SurveyLocale; c: SurveyContent } {
@@ -55,29 +55,24 @@ function ShareBlock({ locale, c, side }: { locale: SurveyLocale; c: SurveyConten
   }
 
   return (
-    <div className="mt-8 border-t border-slate-200 pt-8 text-left">
-      <p className="font-bold text-slate-900">{c.share.title}</p>
-      <p className="mt-2 text-sm text-slate-500">{c.share.intro}</p>
-      <div className="mt-5 grid gap-2 sm:grid-cols-2">
+    <div style={{ marginTop: 28, paddingTop: 24, borderTop: '1px solid var(--ink)' }}>
+      <p style={{ font: '400 1.4rem/1.2 var(--serif)' }}>{c.share.title}</p>
+      <p className="az-small" style={{ marginTop: 8 }}>{c.share.intro}</p>
+      <div className="az-acts" style={{ marginTop: 18 }}>
         <a
+          className="btn btn--terra"
           href={`https://wa.me/?text=${encodeURIComponent(text)}`}
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => track('whatsapp')}
-          className="rounded-xl px-4 py-3 text-center text-sm font-bold text-white"
-          style={{ backgroundColor: ACCENT }}
         >
           {c.share.whatsapp}
         </a>
-        <button
-          type="button"
-          onClick={canNative ? nativeShare : copy}
-          className="rounded-xl border border-slate-200 px-4 py-3 text-sm font-semibold text-slate-700 hover:border-slate-300"
-        >
+        <button type="button" className="btn btn--line" onClick={canNative ? nativeShare : copy}>
           {canNative ? c.share.native : copied ? c.share.copied : c.share.copy}
         </button>
       </div>
-      <p className="mt-3 break-all text-center text-xs text-slate-400">{url}</p>
+      <p className="az-small" style={{ marginTop: 12, wordBreak: 'break-all' }}>{url}</p>
     </div>
   );
 }
@@ -85,52 +80,25 @@ function ShareBlock({ locale, c, side }: { locale: SurveyLocale; c: SurveyConten
 function Radio({ name, value, current, onChange, label }: {
   name: string; value: string; current: string; onChange: (v: string) => void; label: string;
 }) {
-  const active = current === value;
   return (
-    <label
-      className={`flex cursor-pointer items-center gap-3 rounded-xl border p-3 text-sm transition ${
-        active ? 'border-[color:var(--accent)] bg-[color:var(--accent)]/10 font-semibold' : 'border-slate-200 hover:border-slate-300'
-      }`}
-      style={{ ['--accent' as string]: ACCENT }}
-    >
-      <input
-        type="radio"
-        name={name}
-        checked={active}
-        onChange={() => onChange(value)}
-        className="h-4 w-4 accent-[color:var(--accent)]"
-        style={{ ['--accent' as string]: ACCENT }}
-      />
-      <span className="text-slate-700">{label}</span>
+    <label className="az-op">
+      <input type="radio" name={name} value={value} checked={current === value} onChange={() => onChange(value)} /> <span>{label}</span>
     </label>
   );
 }
 
-function Scale({ value, onChange, low, high }: {
-  value: number; onChange: (n: number) => void; low: string; high: string;
+function Scale({ name, value, onChange, low, high }: {
+  name: string; value: number; onChange: (n: number) => void; low: string; high: string;
 }) {
   return (
-    <div>
-      <div className="flex gap-2">
+    <>
+      <div className="az-scale">
         {[1, 2, 3, 4, 5].map((n) => (
-          <button
-            key={n}
-            type="button"
-            onClick={() => onChange(n)}
-            className={`h-11 flex-1 rounded-xl border text-sm font-semibold transition ${
-              value === n ? 'border-transparent text-white' : 'border-slate-200 text-slate-600 hover:border-slate-300'
-            }`}
-            style={value === n ? { backgroundColor: ACCENT } : undefined}
-          >
-            {n}
-          </button>
+          <label key={n}><input type="radio" name={name} value={n} checked={value === n} onChange={() => onChange(n)} /><span>{n}</span></label>
         ))}
       </div>
-      <div className="mt-1 flex justify-between text-xs text-slate-400">
-        <span>{low}</span>
-        <span>{high}</span>
-      </div>
-    </div>
+      <div className="az-scale__k"><span>{low}</span><span>{high}</span></div>
+    </>
   );
 }
 
@@ -193,94 +161,110 @@ export default function SurveyForm({ locale }: { locale: string }) {
     }
   }
 
+  const t = splitLast(c.title);
+  const page = (inner: React.ReactNode) => (
+    <PageAz>
+      <section className="az-top"><div className="wrap">
+        <Folio locale={locale} name={az(locale, 'survey')} n={5} first />
+        <div className="az-head az-head--split"><div>
+          <span className="az-occ" data-rv="">{az(locale, 'survey')}</span>
+          <h1 className="az-h1 az-h1--m" data-rv="">{t.head}<em>{t.last}</em></h1></div>
+        <div className="az-head__r"><p className="az-sum" data-rv="">{c.intro}</p></div></div>
+      </div></section>
+      <section className="az-sec" style={{ paddingTop: 'clamp(20px,4vh,40px)' }}><div className="wrap">
+        <Folio locale={locale} name={az(locale, 'theQuestionnaire')} n={2} />
+        <div className="az-doc az-doc--sv">
+          <div className="az-toc rd-toc"><div className="az-toc__in" style={{ maxHeight: 'none', overflow: 'visible' }}>
+            <p className="az-toc__h">{az(locale, 'anon')}</p>
+            <p className="az-small" style={{ marginTop: 14, fontSize: 15 }}>{c.privacyNote}</p>
+          </div></div>
+          <div className="az-sv__f">{inner}</div>
+        </div>
+      </div></section>
+      <AzClosing locale={locale} />
+    </PageAz>
+  );
+
   if (status === 'success') {
-    return (
-      <div className="mx-auto max-w-xl rounded-2xl border border-slate-200 p-10 text-center">
-        <p className="text-2xl">🙏</p>
-        <p className="mt-3 text-lg font-bold text-slate-900">{c.thankYou}</p>
+    return page(
+      <div className="az-card" role="status">
+        <p style={{ font: '400 1.6rem/1.2 var(--serif)' }}>{c.thankYou}</p>
         <ShareBlock locale={key} c={c} side={side} />
-      </div>
+      </div>,
     );
   }
 
-  return (
-    <form onSubmit={handleSubmit} className="mx-auto max-w-xl">
-      <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">{c.title}</h1>
-      <p className="mt-2 text-slate-500">{c.intro}</p>
-
-      {/* Q1, settore */}
-      <fieldset className="mt-8">
-        <legend className="mb-3 font-semibold text-slate-900">{c.q1.label}</legend>
-        <div className="grid gap-2 sm:grid-cols-2">
+  return page(
+    <form onSubmit={handleSubmit} className="az-sv az-card" noValidate>
+      <fieldset>
+        <legend>{c.q1.label}</legend>
+        <div className="az-opts az-opts--2">
           {c.q1.options.map((opt, i) => (
             <Radio key={i} name="sector" value={String(i)} current={sector} onChange={setSector} label={opt} />
           ))}
         </div>
       </fieldset>
 
-      {/* Branch, smistamento A/B */}
-      <fieldset className="mt-8">
-        <legend className="mb-3 font-semibold text-slate-900">{c.branch.label}</legend>
-        <div className="grid gap-2">
+      <fieldset>
+        <legend>{c.branch.label}</legend>
+        <div className="az-opts">
           <Radio name="side" value="A" current={side} onChange={(v) => selectSide(v as 'A')} label={c.branch.optionA} />
           <Radio name="side" value="B" current={side} onChange={(v) => selectSide(v as 'B')} label={c.branch.optionB} />
         </div>
       </fieldset>
 
-      {/* Percorso A, chi svolge */}
       {side === 'A' && (
-        <div className="mt-8 space-y-8">
+        <div>
           <fieldset>
-            <legend className="mb-3 font-semibold text-slate-900">{c.pathA.a1.label}</legend>
-            <div className="grid gap-2">
+            <legend>{c.pathA.a1.label}</legend>
+            <div className="az-opts">
               {c.pathA.a1.options.map((o, i) => <Radio key={i} name="a1" value={String(i)} current={a1} onChange={setA1} label={o} />)}
             </div>
           </fieldset>
           <fieldset>
-            <legend className="mb-3 font-semibold text-slate-900">{c.pathA.a2.label}</legend>
-            <div className="grid gap-2 sm:grid-cols-3">
+            <legend>{c.pathA.a2.label}</legend>
+            <div className="az-opts az-opts--3">
               {c.pathA.a2.options.map((o, i) => <Radio key={i} name="a2" value={String(i)} current={a2} onChange={setA2} label={o} />)}
             </div>
           </fieldset>
           <fieldset>
-            <legend className="mb-3 font-semibold text-slate-900">{c.pathA.a3.label}</legend>
-            <Scale value={a3} onChange={setA3} low={c.pathA.a3.lowLabel} high={c.pathA.a3.highLabel} />
+            <legend>{c.pathA.a3.label}</legend>
+            <Scale name="a3" value={a3} onChange={setA3} low={c.pathA.a3.lowLabel} high={c.pathA.a3.highLabel} />
           </fieldset>
         </div>
       )}
 
-      {/* Percorso B, chi commissiona */}
       {side === 'B' && (
-        <div className="mt-8 space-y-8">
+        <div>
           <fieldset>
-            <legend className="mb-3 font-semibold text-slate-900">{c.pathB.b1.label}</legend>
-            <div className="grid gap-2">
+            <legend>{c.pathB.b1.label}</legend>
+            <div className="az-opts">
               {c.pathB.b1.options.map((o, i) => <Radio key={i} name="b1" value={String(i)} current={b1} onChange={setB1} label={o} />)}
             </div>
           </fieldset>
           <fieldset>
-            <legend className="mb-3 font-semibold text-slate-900">{c.pathB.b2.label}</legend>
-            <div className="grid gap-2 sm:grid-cols-2">
+            <legend>{c.pathB.b2.label}</legend>
+            <div className="az-opts az-opts--2">
               {c.pathB.b2.options.map((o, i) => <Radio key={i} name="b2" value={String(i)} current={b2} onChange={setB2} label={o} />)}
             </div>
           </fieldset>
           <fieldset>
-            <legend className="mb-3 font-semibold text-slate-900">{c.pathB.b3.label}</legend>
-            <Scale value={b3} onChange={setB3} low={c.pathB.b3.lowLabel} high={c.pathB.b3.highLabel} />
+            <legend>{c.pathB.b3.label}</legend>
+            <Scale name="b3" value={b3} onChange={setB3} low={c.pathB.b3.lowLabel} high={c.pathB.b3.highLabel} />
           </fieldset>
         </div>
       )}
 
-      {/* Email facoltativa */}
       {side && (
-        <div className="mt-8">
-          <label className="mb-2 block text-sm text-slate-600">{c.emailLabel}</label>
+        <div className="az-fld">
+          <label htmlFor="sv-email" style={{ textTransform: 'none', letterSpacing: 0, fontSize: 15, fontWeight: 400 }}>{c.emailLabel}</label>
           <input
+            id="sv-email"
+            className="az-in"
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder={c.emailPlaceholder}
-            className="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none focus:border-slate-400"
           />
         </div>
       )}
@@ -292,32 +276,27 @@ export default function SurveyForm({ locale }: { locale: string }) {
         autoComplete="off"
         value={hp}
         onChange={(e) => setHp(e.target.value)}
-        className="absolute left-[-9999px] h-0 w-0 opacity-0"
+        style={{ position: 'absolute', left: -9999, width: 0, height: 0, opacity: 0 }}
         aria-hidden="true"
       />
 
-      <p className="mt-6 text-xs text-slate-400">{c.privacyNote}</p>
+      <p className="az-small" style={{ marginBottom: 16 }}>{c.privacyNote}</p>
 
-      <button
-        type="submit"
-        disabled={!complete || status === 'loading'}
-        className="mt-4 w-full rounded-xl px-6 py-3.5 text-sm font-bold text-white transition disabled:opacity-40 disabled:cursor-not-allowed"
-        style={{ backgroundColor: ACCENT }}
-      >
+      <button type="submit" className="btn btn--terra az-send" disabled={!complete || status === 'loading'}>
         {status === 'loading' ? '…' : c.submit}
       </button>
 
       {side && !complete && (
-        <p className="mt-3 text-center text-sm text-slate-400">
+        <p className="az-small az-hint" style={{ marginTop: 12, textAlign: 'center' }}>
           {key === 'it' ? 'Rispondi a tutte le domande per inviare.' : key === 'pt' ? 'Responda a todas as perguntas para enviar.' : key === 'da' ? 'Besvar alle spørgsmål for at sende.' : key === 'sv' ? 'Svara på alla frågor för att skicka.' : key === 'nb' ? 'Svar på alle spørsmålene for å sende.' : key === 'el' ? 'Απάντησε σε όλες τις ερωτήσεις για να στείλεις.' : key === 'ru' ? 'Ответьте на все вопросы, чтобы отправить.' : 'Please answer all questions to submit.'}
         </p>
       )}
 
       {status === 'error' && (
-        <p className="mt-3 text-center text-sm text-red-500">
+        <p className="az-proto is-on" role="alert">
           {key === 'it' ? 'Qualcosa non ha funzionato. Riprova.' : key === 'pt' ? 'Algo correu mal. Tente novamente.' : key === 'da' ? 'Noget gik galt. Prøv igen.' : key === 'sv' ? 'Något gick fel. Försök igen.' : key === 'nb' ? 'Noe gikk galt. Prøv igjen.' : key === 'el' ? 'Κάτι πήγε στραβά. Δοκίμασε ξανά.' : key === 'ru' ? 'Что-то пошло не так. Попробуйте снова.' : 'Something went wrong. Please try again.'}
         </p>
       )}
-    </form>
+    </form>,
   );
 }

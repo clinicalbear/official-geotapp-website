@@ -6,8 +6,20 @@ import type { RegionalBlock } from '@/content/regional-pages';
  * sfondo di pagina senza dipendere dal CSS della pagina che lo ospita.
  * Testi e fonti: src/content/regional-pages.ts.
  */
-export default function RegionalNote({ block }: { block: RegionalBlock | null | undefined }) {
+export default function RegionalNote({ block, variant }: { block: RegionalBlock | null | undefined; variant?: 'v8' }) {
   if (!block) return null;
+  if (variant === 'v8') {
+    return (
+      <section className="rs-sec" aria-label={block.title}>
+        <div className="wrap">
+          <div className="rs-box">
+            <h2 className="rs-h2" style={{ fontSize: '1.5rem' }}>{block.title}</h2>
+            {block.paras.map((para, i) => <p key={i} className="desc" style={{ marginTop: '.7em' }}>{para}</p>)}
+          </div>
+        </div>
+      </section>
+    );
+  }
   return (
     <section
       aria-label={block.title}

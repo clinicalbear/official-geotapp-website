@@ -11,8 +11,7 @@ import CalcolatoreSanzioniClient from '@/components/risorse/CalcolatoreSanzioniC
 import PannelloStrumento from '@/components/risorse/PannelloStrumento';
 import RisorsaAttribuzione from '@/components/risorse/RisorsaAttribuzione';
 import RisorsaFaq from '@/components/risorse/RisorsaFaq';
-import '../tside.css';
-import './l-page.css';
+import { ResPage, ResTop, ResSec, ResBtn } from '@/components/risorse/v8/ResKit';
 import RegionalNote from '@/components/RegionalNote';
 import { isRegionLocale, regionalToolBlock, regionalCountryBlock } from '@/content/regional-pages';
 import { applyRegionalMeta } from '@/content/regional-pages';
@@ -92,75 +91,45 @@ export default async function CalcolatoreSanzioniPage({
     inRegola: dict.inRegola,
     vediScheda: dict.vediScheda,
     disclaimer: shared.disclaimer,
+    tipoCasoGps: shared.sanzioneTipoCasoGps,
+    tipoCasoAffine: shared.sanzioneTipoCasoAffine,
+    tipoMassimale: shared.sanzioneTipoMassimale,
   };
 
-  const homeHref = `/${resolvedLocale}/`;
-  const trialUrl = `/${resolvedLocale}/trial/`;
+  const pageUrl = `https://geotapp.com${localizePath('/risorse/sanzioni-gps/', resolvedLocale)}`;
 
   return (
-    <div className="lp-l lp-risorsa-strumento">
-      {/* ── testata scura ── */}
-      <section className="ph">
-        <div className="crumb">
-          <div className="w">
-            <Link href={homeHref}>GeoTapp</Link> / {d.navbar.resources} / {dict.h1}
-          </div>
-        </div>
-        <div className="w">
-          <p className="kk k"><s></s>{d.navbar.resources}</p>
-          <h1>{dict.h1}</h1>
-          <p className="lede">{dict.intro}</p>
-          <div className="acts">
-            <a className="b1" href="#calcolatore">{shared.scegliPaese}</a>
-          </div>
-        </div>
-      </section>
-
-      {/* ── il calcolatore vero: intatto, solo incorniciato ── */}
-      <section className="sec">
-        <div className="w" id="calcolatore">
-          <div className="tool">
+    <ResPage locale={resolvedLocale}>
+      <ResTop
+        locale={resolvedLocale}
+        n={8}
+        title={dict.h1}
+        sum={dict.intro}
+        acts={<ResBtn href="#calcolatore">{shared.scegliPaese}</ResBtn>}
+      />
+      {/* il calcolatore vero: intatto, solo rivestito */}
+      <ResSec>
+        <PannelloStrumento tool="sanzioni-gps" locale={resolvedLocale} variant="v8" />
+        <div className="rs-tool">
+          <div className="rs-card" id="calcolatore">
             <CalcolatoreSanzioniClient paesi={paesi} labels={labels} hrefPerIso={hrefPerIso} />
-            <PannelloStrumento tool="sanzioni-gps" locale={resolvedLocale} />
           </div>
         </div>
-      </section>
-
-      <section className="fq fq-wrap">
-        <div className="w">
-          <LinkGeneratore locale={locale} />
-          <RisorsaFaq title={dict.faq.title} items={dict.faq.items} />
-        </div>
-      </section>
-
-      <section className="sec">
-        <div className="w">
-          <RisorsaAttribuzione
-            pageUrl={`https://geotapp.com${localizePath('/risorse/sanzioni-gps/', resolvedLocale)}`}
-            pageTitle={d.risorseHub.cards.sanzioni.title}
-            contactHref={localizePath('/contact', resolvedLocale)}
-            labels={d.attribuzione}
-            anno={2026}
-          />
-        </div>
-      </section>
-
-      {/* ── chiusura fotografica ── */}
-      <section className="end">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="bg" src="/bg1.webp" alt="" aria-hidden="true" loading="lazy" />
-        <div className="ov"></div>
-        <div className="w">
-          <h2 className="r">{shared.ctaTitolo}</h2>
-          <p className="r d1">{shared.ctaTesto}</p>
-          <div className="acts r d2">
-            <a className="b1" href={trialUrl}>{shared.ctaBottone}</a>
-            <a className="b2" href="#calcolatore">{shared.scegliPaese}</a>
-          </div>
-        </div>
-      </section>
-      <RegionalNote block={isRegionLocale(resolvedLocale) ? regionalToolBlock('penalties', resolvedLocale) : null} />
-    </div>
+        <LinkGeneratore locale={locale} className="rs-note" />
+      </ResSec>
+      <RisorsaFaq title={dict.faq.title} items={dict.faq.items} />
+      <ResSec>
+        <RisorsaAttribuzione
+          variant="v8"
+          pageUrl={pageUrl}
+          pageTitle={d.risorseHub.cards.sanzioni.title}
+          contactHref={localizePath('/contact', resolvedLocale)}
+          labels={d.attribuzione}
+          anno={2026}
+        />
+      </ResSec>
+      <RegionalNote variant="v8" block={isRegionLocale(resolvedLocale) ? regionalToolBlock('penalties', resolvedLocale) : null} />
+    </ResPage>
   );
 }
 

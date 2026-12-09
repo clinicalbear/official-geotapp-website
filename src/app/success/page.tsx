@@ -1,6 +1,6 @@
 'use client';
 
-import './l-page.css';
+import { V8Css } from '@/components/v8/V8Js';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { useState, useEffect, Suspense } from 'react';
@@ -75,7 +75,9 @@ function SuccessContent() {
   }, [sessionId]);
 
   return (
-    <div className="lp-l lp-success">
+    <div className="cv-page lp-success">
+      <V8Css href="pagine-prodotti.css" />
+      <V8Css href="next-conversione.css" />
       <div className="card">
         <motion.div
           className="box"

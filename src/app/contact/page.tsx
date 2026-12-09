@@ -1,8 +1,6 @@
 'use client';
 
 import { FormEvent, useState } from 'react';
-import { Mail, MapPin, Send, Clock, Newspaper } from 'lucide-react';
-import { motion } from 'framer-motion';
 import { usePathname } from 'next/navigation';
 import { getDictionary } from '@/lib/i18n/dictionaries';
 import {
@@ -11,9 +9,9 @@ import {
   localizePath,
 } from '@/lib/i18n/locale-routing';
 import { submitContact } from '@/lib/api';
-import LNastro from '@/components/LNastro';
-import FeaturedIn from '@/components/FeaturedIn';
-import { featuredLabel } from '@/lib/press/labels';
+import { Arrow, AzClosing, Folio, PageAz } from '@/components/v8/azienda/parts';
+import { V8Css } from '@/components/v8/V8Js';
+import { az } from '@/lib/v8/azienda';
 
 export default function ContactPage() {
   const pathname = usePathname();
@@ -39,13 +37,8 @@ export default function ContactPage() {
 
   const isValid = (v: string) => v.trim().length > 0;
 
-  // Bordo del campo sul form scuro: neutro finche' non si tenta l'invio,
-  // poi verde/rosso in base alla validita'. Stessa logica di prima, solo
-  // espressa come stile inline sopra la classe .in (che fissa il resto).
-  const fieldBorder = (value: string) => {
-    if (!submitted) return 'rgba(247,249,252,.24)';
-    return isValid(value) ? 'var(--seal)' : '#f36a6a';
-  };
+  // Dopo il primo tentativo d'invio i campi vuoti si segnano (classe is-bad).
+  const bad = (value: string) => (submitted && !isValid(value) ? ' is-bad' : '');
 
   const allFieldsValid = () =>
     Object.values(formData).every((v) => isValid(v));
@@ -76,215 +69,89 @@ export default function ContactPage() {
     }
   };
 
+  const h1 = dict.title.replace(/<span[^>]*>/g, '<em>').replace(/<\/span>/g, '</em>');
+  const f = dict.form;
   return (
-    <div className="lp-l lp-contatti">
-      {/* ── testata, sul nero ── */}
-      <section className="ph">
-        <div className="w">
-          <p className="kk k r"><s></s>{nav.contact}</p>
-          <h1
-            className="r d1"
-            dangerouslySetInnerHTML={{ __html: dict.title }}
-          />
-          <p className="lede r d2">{dict.subtitle}</p>
-          <div className="acts r d3">
-            <a className="b1" href={localizePath('/trial/', currentLocale)}>{nav.cta}</a>
-            <a className="b2" href={localizePath('/pricing/', currentLocale)}>{nav.pricing}</a>
+    <PageAz>
+      <V8Css href="pagine-azienda.css" />
+      <section className="az-top"><div className="wrap">
+        <Folio locale={currentLocale} name={nav.contact} n={3} first />
+        <div className="az-head"><div>
+          <span className="az-occ" data-rv="">{nav.contact}</span>
+          <h1 className="az-h1" data-rv="" dangerouslySetInnerHTML={{ __html: h1 }} />
+          <p className="az-sum" data-rv="">{dict.subtitle}</p>
+          <div className="az-acts" data-rv="">
+            <a className="btn btn--terra" href={localizePath('/trial/', currentLocale)}>{nav.cta} <Arrow /></a>
+            <a className="btn btn--line" href={localizePath('/pricing/', currentLocale)}>{nav.pricing}</a>
           </div>
         </div>
-      </section>
+        <figure className="rd-side az-fig" data-reveal-photo="">
+          <div className="ph"><img src="/v8/shared/img/11-furgone-mattino.webp" alt={az(currentLocale, 'altFurgone')} width={1920} height={1280} style={{ objectPosition: '50% 40%' }} /></div>
+        </figure></div>
+      </div></section>
 
-      {/* ── il form vero, vestito su nero, con a fianco i canali diretti ── */}
-      <section className="sec">
-        <div className="w">
-          <div className="cnt">
-            <motion.div
-              className="form r"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-            >
-              <form onSubmit={handleSubmit}>
-                <p className="k" style={{ color: 'rgba(247,249,252,.5)', marginBottom: 26 }}>{dict.form.all_required}</p>
-
-                <div className="two">
-                  <div className="fld">
-                    <label htmlFor="ct-first">{dict.form.first_name}</label>
-                    <input
-                      id="ct-first"
-                      type="text"
-                      value={formData.firstName}
-                      onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
-                      className="in"
-                      style={{ borderColor: fieldBorder(formData.firstName) }}
-                      placeholder={dict.form.first_name_placeholder}
-                    />
-                  </div>
-                  <div className="fld">
-                    <label htmlFor="ct-last">{dict.form.last_name}</label>
-                    <input
-                      id="ct-last"
-                      type="text"
-                      value={formData.lastName}
-                      onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
-                      className="in"
-                      style={{ borderColor: fieldBorder(formData.lastName) }}
-                      placeholder={dict.form.last_name_placeholder}
-                    />
-                  </div>
+      <section className="az-sec" style={{ paddingTop: 'clamp(20px,4vh,40px)' }}><div className="wrap">
+        <Folio locale={currentLocale} name={az(currentLocale, 'theForm')} n={2} />
+        <div className="az-two az-two--e">
+          <div id="scrivici"><div className="rd-side az-card" data-rv="">
+            <form onSubmit={handleSubmit} noValidate>
+              <p className="az-small" style={{ marginBottom: 22 }}>{f.all_required}</p>
+              <div className="az-two-f">
+                <div className="az-fld">
+                  <label htmlFor="ct-first">{f.first_name}</label>
+                  <input className={`az-in${bad(formData.firstName)}`} id="ct-first" type="text" value={formData.firstName} onChange={(e) => setFormData({ ...formData, firstName: e.target.value })} placeholder={f.first_name_placeholder} />
                 </div>
-
-                <div className="fld">
-                  <label htmlFor="ct-sector">{dict.form.sector}</label>
-                  <select
-                    id="ct-sector"
-                    value={formData.sector}
-                    onChange={(e) => setFormData({ ...formData, sector: e.target.value })}
-                    className="in"
-                    style={{ borderColor: fieldBorder(formData.sector), appearance: 'none' }}
-                  >
-                    <option value="" disabled>{dict.form.sector_placeholder}</option>
-                    {(dict.form.sector_options as { value: string; label: string }[]).map((opt) => (
-                      <option key={opt.value} value={opt.value}>{opt.label}</option>
-                    ))}
-                  </select>
+                <div className="az-fld">
+                  <label htmlFor="ct-last">{f.last_name}</label>
+                  <input className={`az-in${bad(formData.lastName)}`} id="ct-last" type="text" value={formData.lastName} onChange={(e) => setFormData({ ...formData, lastName: e.target.value })} placeholder={f.last_name_placeholder} />
                 </div>
-
-                <div className="fld">
-                  <label htmlFor="ct-company">{dict.form.company}</label>
-                  <input
-                    id="ct-company"
-                    type="text"
-                    value={formData.company}
-                    onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                    className="in"
-                    style={{ borderColor: fieldBorder(formData.company) }}
-                    placeholder={dict.form.company_placeholder}
-                  />
-                </div>
-
-                <div className="fld">
-                  <label htmlFor="ct-email">{dict.form.email}</label>
-                  <input
-                    id="ct-email"
-                    type="email"
-                    value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="in"
-                    style={{ borderColor: fieldBorder(formData.email) }}
-                    placeholder={dict.form.email_placeholder}
-                  />
-                </div>
-
-                <div className="fld">
-                  <label htmlFor="ct-reason">{dict.form.reason}</label>
-                  <select
-                    id="ct-reason"
-                    value={formData.reason}
-                    onChange={(e) => setFormData({ ...formData, reason: e.target.value })}
-                    className="in"
-                    style={{ borderColor: fieldBorder(formData.reason), appearance: 'none' }}
-                  >
-                    <option value="" disabled>{dict.form.reason_placeholder}</option>
-                    {dict.form.reason_options.map((opt: string) => (
-                      <option key={opt} value={opt}>{opt}</option>
-                    ))}
-                  </select>
-                </div>
-
-                <div className="fld">
-                  <label htmlFor="ct-message">{dict.form.message}</label>
-                  <textarea
-                    id="ct-message"
-                    rows={4}
-                    value={formData.message}
-                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    className="in ta"
-                    style={{ borderColor: fieldBorder(formData.message) }}
-                    placeholder="..."
-                  />
-                </div>
-
-                {status && (
-                  <p
-                    className={`rounded-lg border px-4 py-3 text-sm ${
-                      status.type === 'success'
-                        ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
-                        : 'border-red-200 bg-red-50 text-red-700'
-                    }`}
-                    style={{ marginBottom: 20 }}
-                  >
-                    {status.text}
-                  </p>
-                )}
-
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className="b1"
-                  style={{
-                    width: '100%', border: 0, font: 'inherit', fontWeight: 500,
-                    display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
-                    cursor: loading ? 'not-allowed' : 'pointer', opacity: loading ? 0.6 : 1,
-                  }}
-                >
-                  <Send size={18} /> {loading ? dict.sending : dict.form.send}
-                </button>
-
-                <p style={{ marginTop: 20, fontSize: 13, color: 'rgba(247,249,252,.5)' }}>
-                  {dict.privacy_note}
-                </p>
-              </form>
-            </motion.div>
-
-            <div className="r d1">
-              <p className="kk k" style={{ color: 'var(--seal-testo)' }}>{dict.channels_title}</p>
-              <ul className="ch">
-                <li className="it">
-                  <p className="lb k">{dict.email_label}</p>
-                  <b><a href="mailto:info@geotapp.com">info@geotapp.com</a></b>
-                  <p>{dict.email_desc}</p>
-                </li>
-                <li className="it">
-                  <p className="lb k">{dict.phone_label}</p>
-                  <b><a href="tel:+390305370348">+39 030 537 0348</a></b>
-                  <p>{dict.phone_desc}</p>
-                </li>
-                <li className="it">
-                  <b>{dict.hours}</b>
-                  <p>{dict.location_city}</p>
-                </li>
-                <li className="it">
-                  <p className="lb k">{dict.hq_label}</p>
-                  <b>{dict.hq_city}</b>
-                  <p>{dict.hq_note}</p>
-                </li>
-                <li className="it">
-                  <p className="lb k">
-                    <Newspaper size={13} style={{ display: 'inline', marginRight: 6, verticalAlign: -2 }} />
-                    {press.hero_title}
-                  </p>
-                  <b><a href={`mailto:${press.contact_email}`}>{press.contact_email}</a></b>
-                </li>
-              </ul>
-              <div className="gar">
-                <b>{dict.guarantee_title}</b>
-                <p>{dict.guarantee_text}</p>
               </div>
-            </div>
-          </div>
+              <div className="az-fld">
+                <label htmlFor="ct-sector">{f.sector}</label>
+                <select className={`az-in${bad(formData.sector)}`} id="ct-sector" value={formData.sector} onChange={(e) => setFormData({ ...formData, sector: e.target.value })}>
+                  <option value="" disabled>{f.sector_placeholder}</option>
+                  {(f.sector_options as { value: string; label: string }[]).map((opt) => <option key={opt.value} value={opt.value}>{opt.label}</option>)}
+                </select>
+              </div>
+              <div className="az-fld">
+                <label htmlFor="ct-company">{f.company}</label>
+                <input className={`az-in${bad(formData.company)}`} id="ct-company" type="text" value={formData.company} onChange={(e) => setFormData({ ...formData, company: e.target.value })} placeholder={f.company_placeholder} />
+              </div>
+              <div className="az-fld">
+                <label htmlFor="ct-email">{f.email}</label>
+                <input className={`az-in${bad(formData.email)}`} id="ct-email" type="email" value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })} placeholder={f.email_placeholder} />
+              </div>
+              <div className="az-fld">
+                <label htmlFor="ct-reason">{f.reason}</label>
+                <select className={`az-in${bad(formData.reason)}`} id="ct-reason" value={formData.reason} onChange={(e) => setFormData({ ...formData, reason: e.target.value })}>
+                  <option value="" disabled>{f.reason_placeholder}</option>
+                  {f.reason_options.map((opt: string) => <option key={opt} value={opt}>{opt}</option>)}
+                </select>
+              </div>
+              <div className="az-fld">
+                <label htmlFor="ct-message">{f.message}</label>
+                <textarea className={`az-in${bad(formData.message)}`} id="ct-message" rows={4} value={formData.message} onChange={(e) => setFormData({ ...formData, message: e.target.value })} placeholder="..." />
+              </div>
+              <button className="btn btn--terra az-send" type="submit" disabled={loading}>{loading ? dict.sending : f.send}</button>
+              {status && <p className="az-proto is-on" role="status">{status.text}</p>}
+              <p className="az-small" style={{ marginTop: 18 }}>{dict.privacy_note} <a href={localizePath('/privacy/', currentLocale)}>{getDictionary(currentLocale).footer.privacy}</a></p>
+            </form>
+          </div></div>
+          <div id="canali"><div className="az-col" data-rv="">
+            <p className="az-kick">{dict.channels_title}</p>
+            <ul className="az-ch">
+              <li><p className="lb">{dict.email_label}</p><b><a href="mailto:info@geotapp.com">info@geotapp.com</a></b><p>{dict.email_desc}</p></li>
+              <li><p className="lb">{dict.phone_label}</p><b><a href="tel:+390305370348">+39 030 537 0348</a></b><p>{dict.phone_desc}</p></li>
+              <li><b>{dict.hours}</b><p>{dict.location_city}</p></li>
+              <li><p className="lb">{dict.hq_label}</p><b>{dict.hq_city}</b><p>{dict.hq_note}</p></li>
+              <li><p className="lb">{press.hero_title}</p><b><a href={`mailto:${press.contact_email}`}>{press.contact_email}</a></b></li>
+            </ul>
+            <div className="rd-side az-note"><b>{dict.guarantee_title}</b><p>{dict.guarantee_text}</p></div>
+          </div></div>
         </div>
-      </section>
+      </div></section>
 
-      <LNastro />
-
-      {/* ── presenti su: directory e stampa vere del sito ── */}
-      {/* ── citati su: solo stampa vera. "Presente su" (directory) resta nel footer, non si ripete qui ── */}
-      <section className="dirs">
-        <div className="w"><p className="kk k r dirs-kk">{featuredLabel(currentLocale)}</p></div>
-        <div className="host">
-          <FeaturedIn locale={currentLocale} />
-        </div>
-      </section>
-    </div>
+      <AzClosing locale={currentLocale} />
+    </PageAz>
   );
 }

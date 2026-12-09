@@ -1,177 +1,104 @@
 'use client';
 
 /**
- * Chi siamo nella direzione L, ricostruita sul mockup
- * docs/redesign-sito-2026-07/esplorazione/chi-siamo.html.
+ * Chi siamo nella veste v8 "Rivista + Quadrante" (prototipo: chi-siamo.html).
  * I contenuti sono quelli veri del dizionario (chi_siamo): cambia come sono vestiti.
  */
 
 import Link from 'next/link';
-import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import FounderViewTracker from '@/components/analytics/FounderViewTracker';
 import { getDictionary } from '@/lib/i18n/dictionaries';
-import {
-  DEFAULT_LOCALE,
-  getLocaleFromPathname,
-  localizePath,
-} from '@/lib/i18n/locale-routing';
+import { DEFAULT_LOCALE, getLocaleFromPathname, localizePath } from '@/lib/i18n/locale-routing';
 import { trackEvent } from '@/lib/analytics';
-import FeaturedIn from '@/components/FeaturedIn';
-import { featuredLabel } from '@/lib/press/labels';
-import LNastro from '@/components/LNastro';
+import { Arrow, AzClosing, Folio, PageAz } from '@/components/v8/azienda/parts';
+import { az } from '@/lib/v8/azienda';
+import { V8Css } from '@/components/v8/V8Js';
 
-/** Etichetta breve per il fil di briciole: stessa traduzione gia' usata in Footer.tsx (voce "about"). */
-const CRUMB_LABEL: Record<string, string> = {
-  it: 'Chi siamo', en: 'About us', de: 'Über uns', fr: 'À propos', es: 'Sobre nosotros',
-  pt: 'Sobre nós', nl: 'Over ons', da: 'Om os', sv: 'Om oss', nb: 'Om oss', el: 'Ποιοι είμαστε', ru: 'О нас',
-};
-
-/** "Presenti su": stessa etichetta gia' pubblicata in HomeClient.tsx. */
 export default function AboutPage() {
   const pathname = usePathname();
-  const currentLocale = getLocaleFromPathname(pathname) ?? DEFAULT_LOCALE;
-  const dict = getDictionary(currentLocale);
+  const locale = getLocaleFromPathname(pathname) ?? DEFAULT_LOCALE;
+  const dict = getDictionary(locale);
   const cs = dict.chi_siamo;
   const press = dict.stampa;
-  const getLink = (path: string) => localizePath(path, currentLocale);
-  const crumb = CRUMB_LABEL[currentLocale] ?? CRUMB_LABEL.en;
-
+  const getLink = (path: string) => localizePath(path, locale);
+  // Il titolo ha due righe nel dizionario: la seconda e' in corsivo, come nel prototipo.
   return (
-    <div className="lp-l lp-chi-siamo">
-      {/* ── testata ── */}
-      <section className="ph img">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="bg" src="/bg1.webp" alt="" aria-hidden="true" fetchPriority="high" />
-        <div className="sc" />
-        <div className="crumb"><div className="w"><Link href={getLink('/')}>Home</Link> / {crumb}</div></div>
-        <div className="w">
-          <p className="kk k"><s />{cs.badge}</p>
-          <h1>{cs.hero_title_line1}<br /><em>{cs.hero_title_line2}</em></h1>
-          <p className="lede">{cs.hero_desc}</p>
-          <div className="acts">
-            <Link
-              className="b1"
-              href={getLink('/trial')}
-              onClick={() => trackEvent('trial_click', { cta_source: 'chi_siamo_hero', cta_locale: currentLocale })}
-            >
-              {dict.landing.hero_cta_primary}
-            </Link>
-            <Link className="b2" href={getLink('/contact')}>{cs.cta_btn}</Link>
+    <PageAz>
+      <V8Css href="pagine-azienda.css" />
+      <section className="az-top"><div className="wrap">
+        <Folio locale={locale} name={cs.badge} n={2} first />
+        <div className="az-head"><div>
+          <span className="az-occ" data-rv="">{cs.badge}</span>
+          <h1 className="az-h1" data-rv="">{cs.hero_title_line1} <br /><em>{cs.hero_title_line2}</em></h1>
+          <p className="az-sum" data-rv="">{cs.hero_desc}</p>
+          <div className="az-acts" data-rv="">
+            <Link className="btn btn--terra" href={getLink('/trial')} onClick={() => trackEvent('trial_click', { cta_source: 'chi_siamo_hero', cta_locale: locale })}>{dict.landing.hero_cta_primary} <Arrow /></Link>
+            <Link className="btn btn--line" href={getLink('/contact')}>{cs.cta_btn}</Link>
           </div>
         </div>
-      </section>
-
-      {/* ── il racconto ── */}
-      <section className="sec"><div className="w">
-        <div className="story r">
-          {cs.story.map((para: string, i: number) => (
-            <p key={i} dangerouslySetInnerHTML={{ __html: para }} />
-          ))}
-        </div>
-        <div className="quote r d1" style={{ marginTop: 56 }}>{cs.mission_quote}</div>
+        <figure className="rd-side az-fig" data-reveal-photo="">
+          <div className="ph"><img src="/v8/shared/img/07-tavolo-sera.webp" alt={az(locale, 'altTavolo')} width={1920} height={1280} /></div>
+        </figure></div>
       </div></section>
 
-      {/* ── tre numeri, su nero ── */}
-      <section className="sec ink" style={{ padding: 0 }}>
-        <div className="stats r-s">
-          {cs.stats.map((s: { number: string; label: string }, i: number) => (
-            <div key={i}><b>{s.number}</b><span>{s.label}</span></div>
-          ))}
+      <section className="az-sec" style={{ paddingTop: 'clamp(28px,5vh,56px)' }}><div className="wrap">
+        <Folio locale={locale} name={cs.badge} n={2} />
+        <div className="az-story" data-rv="">
+          {cs.story.map((para: string, i: number) => <p key={i} dangerouslySetInnerHTML={{ __html: para }} />)}
         </div>
-      </section>
-
-      {/* ── i valori ── */}
-      <section className="sec"><div className="w">
-        <div className="hd"><h2 className="r">{cs.values_title}</h2></div>
-        <div className="grid4">
-          {cs.values.map((v: { title: string; desc: string }, i: number) => (
-            <article key={i} className={`cardn r d${i + 1}`}>
-              <span className="nn">{String(i + 1).padStart(2, '0')}</span>
-              <b>{v.title}</b>
-              <p>{v.desc}</p>
-            </article>
-          ))}
-        </div>
+        <p className="az-quote" data-rv="">{cs.mission_quote}</p>
       </div></section>
 
-      {/* ── il fondatore ── */}
-      <section className="sec warm"><div className="w"><div className="fnd">
-        <div className="r-s">
-          <Image
-            src="/michele-petraroli-closeup.webp"
-            alt={`${cs.founder.name}, ${cs.founder.role} GeoTapp`}
-            width={640}
-            height={640}
-          />
-        </div>
-        <div className="r d1">
-          <FounderViewTracker source="chi_siamo" />
-          <p className="kk k" style={{ color: 'var(--seal-testo)' }}>{cs.founder.section_label}</p>
-          <h2 style={{ fontSize: 'clamp(26px,3.2vw,46px)' }}>{cs.founder.name}</h2>
-          <p style={{ color: '#475467', marginTop: 8 }}>{cs.founder.role}</p>
-          <p style={{ color: '#344054', marginTop: 22, maxWidth: '60ch' }}>{cs.founder.bio}</p>
-          <div style={{ marginTop: 24 }}>
-            <p className="k" style={{ color: '#475467', marginBottom: 12 }}>{cs.founder.expertise_label}</p>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-              {cs.founder.expertise.map((e: string) => (
-                <span
-                  key={e}
-                  style={{
-                    fontSize: 13.5, padding: '7px 14px', border: '1px solid rgba(11,23,54,.18)',
-                    color: '#344054', borderRadius: 999,
-                  }}
-                >
-                  {e}
-                </span>
-              ))}
-            </div>
-          </div>
-          <div className="acts" style={{ marginTop: 26 }}>
-            <a
-              className="b2"
-              href="https://www.linkedin.com/in/mikepetraroli/"
-              target="_blank"
-              rel="noopener noreferrer nofollow me"
-            >
-              {cs.founder.cta_linkedin}
-            </a>
-            <Link className="b2" href={getLink('/contact')}>{cs.founder.cta_email}</Link>
-            <Link className="b2" href={getLink('/stampa')}>{press.hero_title}</Link>
-          </div>
-        </div>
+      <section className="az-dark" aria-label={cs.stats.map((s: { label: string }) => s.label).join(', ')}><div className="wrap"><div className="az-stats">
+        {cs.stats.map((s: { number: string; label: string }, i: number) => <div key={i} data-rv=""><b>{s.number}</b><span>{s.label}</span></div>)}
       </div></div></section>
 
-      <LNastro />
-
-      {/* ── citati su: solo stampa vera. "Presente su" (directory) resta nel footer, non si ripete qui ── */}
-      <section className="dirs">
-        <div className="w"><p className="kk k r dirs-kk">{featuredLabel(currentLocale)}</p></div>
-        <div className="host">
-          <FeaturedIn locale={currentLocale} />
+      <section className="az-sec"><div className="wrap">
+        <Folio locale={locale} name={cs.values_title} n={3} />
+        <h2 className="az-h2" data-rv="">{cs.values_title}</h2>
+        <div className="az-vals">
+          {cs.values.map((v: { title: string; desc: string }, i: number) => (
+            <article key={i} data-rv=""><span className="nn">{String(i + 1).padStart(2, '0')}</span><b>{v.title}</b><p>{v.desc}</p></article>
+          ))}
         </div>
-      </section>
+      </div></section>
 
-      {/* ── chiusura ── */}
-      <section className="end">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="bg" src="/bg2.webp" alt="" aria-hidden="true" loading="lazy" />
-        <div className="ov" />
-        <div className="w">
-          <h2 className="r">{cs.cta_title}</h2>
-          <p className="r d1">{cs.cta_desc}</p>
-          <div className="acts r d2">
-            <Link
-              className="b1"
-              href={getLink('/trial')}
-              onClick={() => trackEvent('trial_click', { cta_source: 'chi_siamo_end', cta_locale: currentLocale })}
-            >
-              {dict.landing.hero_cta_primary}
-            </Link>
-            <Link className="b2" href={getLink('/contact')}>{cs.cta_btn}</Link>
+      <section className="az-sec az-sec--alt"><div className="wrap">
+        <Folio locale={locale} name={cs.founder.section_label} n={4} />
+        <div className="az-fnd rd-side">
+          <figure className="az-fig" data-reveal-photo="">
+            <div className="ph"><img src="/michele-petraroli-closeup.webp" alt={`${cs.founder.name}, ${cs.founder.role} GeoTapp`} width={1254} height={1254} loading="lazy" /></div>
+          </figure>
+          <div data-rv="">
+            <FounderViewTracker source="chi_siamo" />
+            <p className="az-kick">{cs.founder.section_label}</p>
+            <h2 className="az-name">{cs.founder.name}</h2>
+            <p className="az-role">{cs.founder.role}</p>
+            <p className="az-pro" style={{ marginTop: 20, maxWidth: '60ch' }}>{cs.founder.bio}</p>
+            <p className="az-kick" style={{ marginTop: 28, marginBottom: 0 }}>{cs.founder.expertise_label}</p>
+            <div className="az-chips2">{cs.founder.expertise.map((e: string) => <span key={e}>{e}</span>)}</div>
+            <div className="az-acts">
+              <a className="btn btn--line" href="https://www.linkedin.com/in/mikepetraroli/" target="_blank" rel="noopener noreferrer nofollow me">{cs.founder.cta_linkedin}</a>
+              <Link className="btn btn--line" href={getLink('/contact')}>{cs.founder.cta_email}</Link>
+              <Link className="btn btn--line" href={getLink('/stampa')}>{press.hero_title}</Link>
+            </div>
           </div>
         </div>
-      </section>
-    </div>
+      </div></section>
+
+      <section className="az-sec"><div className="wrap">
+        <Folio locale={locale} name={cs.cta_btn} n={5} />
+        <div className="az-two rd-side">
+          <h2 className="az-h2" data-rv="">{cs.cta_title}</h2>
+          <div data-rv="">
+            <p className="az-lede">{cs.cta_desc}</p>
+            <div className="az-acts"><Link className="btn btn--terra" href={getLink('/contact')}>{cs.cta_btn} <Arrow /></Link></div>
+          </div>
+        </div>
+      </div></section>
+
+      <AzClosing locale={locale} source="chi_siamo_end" />
+    </PageAz>
   );
 }

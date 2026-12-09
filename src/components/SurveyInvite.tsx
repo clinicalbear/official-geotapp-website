@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { trackEvent } from '@/lib/analytics';
 import { ePaginaDiCompito } from '@/lib/pagine-di-compito';
 import { arrivatoDallaStampa } from '@/lib/press/referrer';
+import s from './modali/modali.module.css';
 
 // Chiave PROPRIA (permanente): l'unica che spegne il modale per sempre.
 const STORAGE_KEY = 'gtapp_survey_modal_seen';
@@ -134,36 +135,19 @@ export default function SurveyInvite() {
       role="dialog"
       aria-modal="false"
       aria-labelledby="survey-modal-title"
-      className="fixed inset-x-4 bottom-4 mx-auto w-[calc(100vw-32px)] sm:inset-x-auto sm:right-4 sm:left-auto sm:mx-0 sm:w-[380px]"
-      style={{
-        background: '#f7f9fc', borderRadius: 16,
-        overflow: 'hidden', zIndex: 9997, boxShadow: '0 12px 36px rgba(11,23,54,0.28)',
-      }}
+      className={`${s.panel} ${s.corner}`}
     >
-        <div style={{
-          background: 'linear-gradient(135deg, #66d97a 0%, #46bdc0 50%, #19b5d8 100%)',
-          padding: '18px 22px', display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-        }}>
-          <Image src="/LogoGeoTapp.webp" alt="GeoTapp" width={140} height={48}
-            style={{ filter: 'brightness(0) invert(1)', height: '36px', width: 'auto' }} />
-          <button onClick={dismiss} aria-label={(() => { const l = (document.documentElement.lang || '').toLowerCase(); return l.startsWith('fr') ? 'Fermer' : l.startsWith('es') ? 'Cerrar' : l.startsWith('pt') ? 'Fechar' : l.startsWith('da') ? 'Luk' : l.startsWith('sv') ? 'Stäng' : l.startsWith('nb') || l.startsWith('no') ? 'Lukk' : l.startsWith('ru') ? 'Закрыть' : l.startsWith('el') ? 'Κλείσιμο' : 'Close'; })()} style={{
-            background: 'rgba(247,249,252,0.25)', border: 'none', borderRadius: '50%',
-            width: 44, height: 44, display: 'flex', alignItems: 'center', justifyContent: 'center',
-            color: '#fff', fontSize: 18, cursor: 'pointer', lineHeight: 1,
-          }}>×</button>
-        </div>
-        <div style={{ padding: '24px' }}>
-          <p id="survey-modal-title" style={{ fontSize: 20, fontWeight: 800, color: '#0b1736', margin: '0 0 8px' }}>{c.title}</p>
-          <p style={{ fontSize: 15, color: '#475569', margin: '0 0 20px', lineHeight: 1.5 }}>{c.body}</p>
-          <a href={surveyHref()} onClick={() => { trackEvent('survey_cta_click', { locale: (typeof document !== 'undefined' ? document.documentElement.lang : 'en') || 'en', placement: 'modal' }); dismiss(); }} style={{
-            // 🔴 Bianco su lime fa 2,07:1. Il lime e' un colore da riempimento e vuole
-            // testo SCURO sopra (9,31:1), come la CTA principale del sito: cosi' il
-            // verde del marchio resta e il bottone si legge. Trovato collaudando sul
-            // telefono vero, non da scrivania. (Audit EAA del 23/09/2026.)
-            display: 'block', textAlign: 'center', background: '#22B573', color: '#0B1736',
-            fontWeight: 800, fontSize: 16, padding: '14px 20px', borderRadius: 999, textDecoration: 'none',
-          }}>{c.cta}</a>
-        </div>
+      <div className={s.cornerTop}>
+        <span className={s.logoPill}>
+          <Image src="/LogoGeoTapp.webp" alt="GeoTapp" width={140} height={48} />
+        </span>
+        <button onClick={dismiss} aria-label={(() => { const l = (document.documentElement.lang || '').toLowerCase(); return l.startsWith('fr') ? 'Fermer' : l.startsWith('es') ? 'Cerrar' : l.startsWith('pt') ? 'Fechar' : l.startsWith('da') ? 'Luk' : l.startsWith('sv') ? 'Stäng' : l.startsWith('nb') || l.startsWith('no') ? 'Lukk' : l.startsWith('ru') ? 'Закрыть' : l.startsWith('el') ? 'Κλείσιμο' : 'Close'; })()} className={s.close}>×</button>
       </div>
+      <div className={s.cornerBody}>
+        <p id="survey-modal-title" className={s.title}>{c.title}</p>
+        <p className={s.text}>{c.body}</p>
+        <a href={surveyHref()} onClick={() => { trackEvent('survey_cta_click', { locale: (typeof document !== 'undefined' ? document.documentElement.lang : 'en') || 'en', placement: 'modal' }); dismiss(); }} className={`${s.btn} ${s.btnTerra} ${s.btnBlock}`}>{c.cta}</a>
+      </div>
+    </div>
   );
 }

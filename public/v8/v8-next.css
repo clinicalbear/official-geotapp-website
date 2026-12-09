@@ -29,3 +29,8 @@ body:not(:has(.v8-closing)) .v8-ft .closing__low{border-top:0}
 
 /* Lingua attiva nel selettore. */
 .lg__l a[aria-current="true"]{font-weight:600}
+
+/* Banner di chi arriva dalla stampa (#press-slot sopra la pagina): ReferrerBanner
+   scrive --press-bar con la sua altezza, la testata fissa scende di tanto. */
+.hd{top:var(--press-bar,0px)}
+.sheet{top:var(--press-bar,0px)}

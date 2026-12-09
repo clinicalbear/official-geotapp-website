@@ -1,7 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import { FileText, Upload } from 'lucide-react';
 import { trackEvent } from '@/lib/analytics';
 import { buildInformativaDoc, infLocale, type InfInputs } from '@/lib/risorse/gps-lavoratori-ue/informativa';
 
@@ -118,58 +117,56 @@ export default function GeneratoreInformativaClient({ locale, paesi, labels }: P
   }
 
   return (
-    <div className="form r">
-      <div className="fld">
+    <div>
+      <div className="rs-fld">
         <label htmlFor="info-azienda">{labels.azienda} *</label>
-        <input id="info-azienda" className="in" value={azienda} onChange={(e) => setAzienda(e.target.value)} placeholder={labels.aziendaPlaceholder} />
+        <input id="info-azienda" className="rs-in" value={azienda} onChange={(e) => setAzienda(e.target.value)} placeholder={labels.aziendaPlaceholder} />
       </div>
 
-      <div className="two">
-        <div className="fld">
+      <div className="rs-two">
+        <div className="rs-fld">
           {/* label associata al campo con htmlFor/id: una <label> che sta solo VICINO
               al campo non lo etichetta, e chi usa uno screen reader sente un menu
               senza nome. Associata, diventa anche cliccabile. (Audit EAA 23/09/2026.) */}
           <label htmlFor="info-paese">{labels.paese}</label>
-          <select id="info-paese" className="in" value={paeseId} onChange={(e) => setPaeseId(e.target.value)}>
+          <select id="info-paese" className="rs-in" value={paeseId} onChange={(e) => setPaeseId(e.target.value)}>
             {paesi.map((p) => (
               <option key={p.id} value={p.id}>{p.nome}</option>
             ))}
           </select>
         </div>
 
-        <div className="fld">
+        <div className="rs-fld">
           <label htmlFor="info-quando">{labels.quando} *</label>
-          <input id="info-quando" className="in" value={quando} onChange={(e) => setQuando(e.target.value)} placeholder={labels.quandoPlaceholder} />
+          <input id="info-quando" className="rs-in" value={quando} onChange={(e) => setQuando(e.target.value)} placeholder={labels.quandoPlaceholder} />
         </div>
       </div>
 
-      <div className="fld">
+      <div className="rs-fld">
         <label htmlFor="info-finalita">{labels.finalita} *</label>
-        <input id="info-finalita" className="in" value={finalita} onChange={(e) => setFinalita(e.target.value)} placeholder={labels.finalitaPlaceholder} />
+        <input id="info-finalita" className="rs-in" value={finalita} onChange={(e) => setFinalita(e.target.value)} placeholder={labels.finalitaPlaceholder} />
       </div>
 
-      <div className="two">
-        <div className="fld">
+      <div className="rs-two">
+        <div className="rs-fld">
           <label htmlFor="info-conservazione">{labels.conservazione}</label>
-          <input id="info-conservazione" className="in" value={conservazione} onChange={(e) => setConservazione(e.target.value)} placeholder={labels.conservazionePlaceholder} />
+          <input id="info-conservazione" className="rs-in" value={conservazione} onChange={(e) => setConservazione(e.target.value)} placeholder={labels.conservazionePlaceholder} />
         </div>
 
-        <div className="fld">
+        <div className="rs-fld">
           <label htmlFor="info-dpo">{labels.dpo}</label>
-          <input id="info-dpo" className="in" value={dpo} onChange={(e) => setDpo(e.target.value)} placeholder={labels.dpoPlaceholder} />
+          <input id="info-dpo" className="rs-in" value={dpo} onChange={(e) => setDpo(e.target.value)} placeholder={labels.dpoPlaceholder} />
         </div>
       </div>
 
-      <div className="fld">
-        <label>{labels.logo}</label>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
-          <label className="flogo">
-            <Upload size={16} /> {labels.logo}
-            <input type="file" accept="image/*" onChange={onLogo} style={{ display: 'none' }} />
-          </label>
-          {logo && <img src={logo} alt="logo" style={{ height: 40, maxWidth: 120, objectFit: 'contain' }} />}
-        </div>
-        <p className="hint">{labels.logoHint}</p>
+      <div className="rs-fld">
+        <span className="rs-lab">{labels.logo}</span>
+        <label className="rs-file">
+          <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M3.5 1.5h6l3 3v10h-9zM9.5 1.5v3h3" /></svg> {labels.logo}
+          <input type="file" accept="image/*" onChange={onLogo} />
+        </label>
+        {logo && <img src={logo} alt="logo" className="rs-logoprev" />}
+        <p className="rs-hint">{labels.logoHint}</p>
       </div>
 
       {/* Opzionale: chi esegue controlli anti-manomissione raccoglie dati sul
@@ -177,8 +174,8 @@ export default function GeneratoreInformativaClient({ locale, paesi, labels }: P
           impone di dichiararli tra le categorie di dati. Spento di default:
           non tutti i sistemi li fanno, e dichiarare una categoria non
           trattata sarebbe scorretto quanto ometterla. */}
-      <div className="fld">
-        <label className="fchk">
+      <div className="rs-fld">
+        <label className="rs-chk">
           <input
             type="checkbox"
             checked={integrita}
@@ -186,20 +183,18 @@ export default function GeneratoreInformativaClient({ locale, paesi, labels }: P
           />
           <span>
             <span style={{ display: 'block' }}>{labels.integrita}</span>
-            <span className="hint" style={{ marginTop: 4 }}>{labels.integritaHint}</span>
+            <span className="rs-hint" style={{ display: 'block' }}>{labels.integritaHint}</span>
           </span>
         </label>
       </div>
 
-      {err && <p style={{ color: '#FF9E9E', fontSize: 13.5, marginTop: -8, marginBottom: 20 }}>{labels.required}</p>}
+      {err && <p className="rs-err" role="alert">{labels.required}</p>}
 
-      <button onClick={genera} className="b1" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, border: 0, cursor: 'pointer' }}>
-        <FileText size={18} /> {labels.genera}
+      <button type="button" onClick={genera} className="btn btn--terra">
+        {labels.genera}
       </button>
 
-      <p className="hint" style={{ display: 'flex', alignItems: 'flex-start', gap: 6 }}>
-        <span>🔒</span><span>{labels.privacyNote}</span>
-      </p>
+      <p className="rs-priv"><span aria-hidden="true">&#128274;</span><span>{labels.privacyNote}</span></p>
     </div>
   );
 }

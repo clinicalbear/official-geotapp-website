@@ -101,16 +101,16 @@ export default function SurveyInline({ locale }: { locale: string }) {
 
   return (
     <aside
-      className="my-10 rounded-2xl border border-slate-200 bg-slate-50 p-6 sm:p-7"
+      className="rd-box rd-box--survey"
       aria-label={c.kicker}
     >
-      <p className="text-xs font-bold uppercase tracking-wider text-[#126E36]">{c.kicker}</p>
-      <p className="mt-2 text-lg font-extrabold leading-snug text-slate-900 sm:text-xl">{c.title}</p>
-      <p className="mt-2 text-sm leading-relaxed text-slate-600">{c.body}</p>
+      <p className="rd-box__k">{c.kicker}</p>
+      <p className="rd-box__t">{c.title}</p>
+      <p className="rd-box__d">{c.body}</p>
       <Link
         href={href}
         onClick={() => trackEvent('survey_cta_click', { locale, placement: 'article_inline' })}
-        className="mt-5 inline-block rounded-full bg-[#22B573] px-6 py-3 text-sm font-bold text-[#0B1736] no-underline transition hover:brightness-105"
+        className="btn btn--terra rd-box__btn"
       >
         {c.cta}
       </Link>

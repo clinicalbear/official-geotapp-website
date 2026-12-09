@@ -3,7 +3,12 @@ import Link from 'next/link';
 import { buildLocaleAlternates, buildCanonicalUrl } from '@/lib/i18n/locale-metadata';
 import { DynamicComparison } from '@/components/DynamicComparison';
 import { TrialCTALink } from '@/components/analytics/TrialCTALink';
-import LNastro from '@/components/LNastro';
+import { V8Css, V8Js } from '@/components/v8/V8Js';
+import { PcFolio, PcFolioTop } from '@/components/v8/PcFolio';
+import PcNastro from '@/components/v8/PcNastro';
+import V8PressBar from '@/components/v8/V8PressBar';
+import { ArrowIcon } from '@/components/v8/PcClosing';
+import { pcUi } from '@/lib/v8/pc-ui';
 import { applyRegionalMeta } from '@/content/regional-pages';
 export { generateLocaleStaticParams as generateStaticParams } from '@/lib/i18n/static-params';
 
@@ -345,42 +350,55 @@ export default async function Page({
   const { locale } = await params;
   const c = COPY[locale] ?? COPY.en;
 
+  const u = pcUi(locale);
+
   return (
-    <div className="lp-l lp-confronto-vs">
-      <section className="ph">
-        <div className="crumb"><div className="w">
-          <Link href={`/${locale}/`}>{c.breadcrumbHome}</Link> / <Link href={`/${locale}/confronto/`}>{c.breadcrumbCompare}</Link> / {c.breadcrumbDynamic}
-        </div></div>
-        <div className="w">
-          <p className="kk k"><s />{c.badge}</p>
-          <h1>{c.title}</h1>
-          <p className="lede">{c.subtitle}</p>
-          <div className="acts">
-            <TrialCTALink href={`/${locale}/trial/`} source="confronto_dinamico_hero" className="b1">{c.ctaBtn}</TrialCTALink>
+    <div className="pc pc-dynamic">
+      <V8Css href="pagine-confronti.css" />
+      <V8Css href="next-confronti.css" />
+      <V8Js src="pagine-confronti.js" />
+
+      <section className="pc-top" data-hero>
+        <div className="wrap">
+          <nav className="pc-crumb" aria-label={u.crumbAria}>
+            <Link href={`/${locale}/`}>{c.breadcrumbHome}</Link><i>/</i>
+            <Link href={`/${locale}/confronto/`}>{c.breadcrumbCompare}</Link><i>/</i>
+            <span aria-current="page">{c.breadcrumbDynamic}</span>
+          </nav>
+          <PcFolioTop locale={locale} section={c.breadcrumbCompare} page={1} />
+          <div className="pc-mast">
+            <p className="kicker pc-badge hero__fade">{c.badge}</p>
+            <h1 className="pc-h1" aria-label={c.title}><span className="mask"><span className="ln">{c.title}</span></span></h1>
+            <div className="pc-lede hero__fade">
+              <p>{c.subtitle}</p>
+              <div className="hero__fade">
+                <TrialCTALink href={`/${locale}/trial/`} source="confronto_dinamico_hero" className="btn btn--terra">{c.ctaBtn} <ArrowIcon /></TrialCTALink>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="sec"><div className="wn">
-        <DynamicComparison
-          locale={locale}
-          copy={{
-            chooseCompetitor: c.chooseCompetitor,
-            geotappCol: c.geotappCol,
-            featureCol: c.featureCol,
-            pricingLabel: c.pricingLabel,
-            pricingTrial: c.pricingTrial,
-            visitWebsite: c.visitWebsite,
-            ctaTitle: c.ctaTitle,
-            ctaDesc: c.ctaDesc,
-            ctaBtn: c.ctaBtn,
-            keyDifference: c.keyDifference,
-            differenceText: c.differenceText,
-          }}
-        />
-      </div></section>
-
-      <LNastro />
+      <DynamicComparison
+        locale={locale}
+        folio={<PcFolio locale={locale} section={u.secTool} page={2} />}
+        copy={{
+          chooseCompetitor: c.chooseCompetitor,
+          geotappCol: c.geotappCol,
+          featureCol: c.featureCol,
+          pricingLabel: c.pricingLabel,
+          pricingTrial: c.pricingTrial,
+          visitWebsite: c.visitWebsite,
+          ctaTitle: c.ctaTitle,
+          ctaDesc: c.ctaDesc,
+          ctaBtn: c.ctaBtn,
+          keyDifference: c.keyDifference,
+          differenceText: c.differenceText,
+        }}
+      >
+        <PcNastro locale={locale} />
+        <V8PressBar locale={locale} />
+      </DynamicComparison>
     </div>
   );
 }

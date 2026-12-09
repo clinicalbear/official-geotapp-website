@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { CheckCircle2, AlertTriangle, ArrowRight, RotateCcw } from 'lucide-react';
 import { trackEvent } from '@/lib/analytics';
 import {
   calcolaPunteggio,
@@ -51,29 +50,27 @@ export default function AutovalutazioneClient({ locale, contenuto, hrefs }: Prop
   // colore della fascia in base alla soglia (rischio / medio / buono)
   const soglie = [...fasce].map((f) => f.min).sort((a, b) => a - b);
   const livello = soglie.indexOf(fascia.min); // 0,1,2
-  const barColor = livello === 2 ? '#22B573' : livello === 1 ? '#f59e0b' : '#ef4444';
+  const barColor = livello === 2 ? '#2B5B43' : livello === 1 ? '#8A6A1E' : '#C2583A';
 
   const optLabel: Record<AvRisposta, string> = { si: opt.si, parziale: opt.parziale, no: opt.no };
 
   if (inviato) {
     return (
-      <div className="form">
-        <div className="av-result-head">
-          <h2>{fascia.titolo}</h2>
-          <span className="av-score">
-            {contenuto.punteggio}: <b>{punteggio}/{max}</b>
-          </span>
-        </div>
+      <div className="av-res" aria-live="polite">
+        <h2>{fascia.titolo}</h2>
+        <span className="av-score">
+          {contenuto.punteggio}: <b>{punteggio}/{max}</b>
+        </span>
 
-        <div className="av-bar">
+        <div className="av-bar" role="img" aria-label={`${punteggio}/${max}`}>
           <div style={{ width: `${(punteggio / max) * 100}%`, backgroundColor: barColor }} />
         </div>
 
-        <p className="av-fascia-testo">{fascia.testo}</p>
+        <p>{fascia.testo}</p>
 
         {aree.length > 0 ? (
           <div className="av-aree">
-            <h3><AlertTriangle size={16} /> {contenuto.areeTitolo}</h3>
+            <h3>{contenuto.areeTitolo}</h3>
             <ul>
               {aree.map((d) => (
                 <li key={d.id}>
@@ -84,14 +81,12 @@ export default function AutovalutazioneClient({ locale, contenuto, hrefs }: Prop
             </ul>
           </div>
         ) : (
-          <p className="av-ok">
-            <CheckCircle2 size={20} /> {contenuto.tuttoOk}
-          </p>
+          <p className="rs-lead" style={{ marginTop: 18 }}>{contenuto.tuttoOk}</p>
         )}
 
         <div className="av-risorse">
           <h3>{contenuto.risorseTitolo}</h3>
-          <div className="av-risorse-grid">
+          <div className="av-reslinks">
             <ResourceLink href={hrefs.generatore} label={contenuto.risorse.generatore} />
             <ResourceLink href={hrefs.conservazione} label={contenuto.risorse.conservazione} />
             <ResourceLink href={hrefs.mappa} label={contenuto.risorse.mappa} />
@@ -99,20 +94,20 @@ export default function AutovalutazioneClient({ locale, contenuto, hrefs }: Prop
           </div>
         </div>
 
-        <button onClick={ricomincia} className="av-restart">
-          <RotateCcw size={16} /> {contenuto.ricomincia}
+        <button type="button" onClick={ricomincia} className="btn btn--line av-restart">
+          {contenuto.ricomincia}
         </button>
       </div>
     );
   }
 
   return (
-    <div className="form">
+    <div className="av-form">
       <ol className="av-list">
         {domande.map((d, i) => (
-          <li key={d.id} className="fld">
+          <li key={d.id} className="av-li">
             <p className="av-q">
-              <span className="av-n">{i + 1}.</span>{d.testo}
+              <span className="av-n">{i + 1}.</span><span>{d.testo}</span>
             </p>
             <div className="av-opts" role="radiogroup" aria-label={d.testo}>
               {OPZIONI.map((o) => {
@@ -124,7 +119,7 @@ export default function AutovalutazioneClient({ locale, contenuto, hrefs }: Prop
                     role="radio"
                     aria-checked={attiva}
                     onClick={() => scegli(d.id, o)}
-                    className={`av-opt${attiva ? ' on' : ''}`}
+                    className="av-opt"
                   >
                     {optLabel[o]}
                   </button>
@@ -135,12 +130,13 @@ export default function AutovalutazioneClient({ locale, contenuto, hrefs }: Prop
         ))}
       </ol>
 
-      <button onClick={vediRisultato} disabled={!completo} className="b1 av-submit">
-        {contenuto.vediRisultato} <ArrowRight size={18} />
+      <button type="button" onClick={vediRisultato} disabled={!completo} className="btn btn--terra av-submit">
+        {contenuto.vediRisultato}{' '}
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" /></svg>
       </button>
 
-      <p className="av-privacy">
-        <span>🔒</span><span>{contenuto.privacyNote}</span>
+      <p className="rs-priv">
+        <span aria-hidden="true">&#128274;</span><span>{contenuto.privacyNote}</span>
       </p>
     </div>
   );
@@ -148,9 +144,9 @@ export default function AutovalutazioneClient({ locale, contenuto, hrefs }: Prop
 
 function ResourceLink({ href, label }: { href: string; label: string }) {
   return (
-    <Link href={href} className="av-reslink">
+    <Link href={href}>
       <span>{label}</span>
-      <ArrowRight size={16} />
+      <span aria-hidden="true">&rarr;</span>
     </Link>
   );
 }

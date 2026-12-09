@@ -1,5 +1,3 @@
-'use client';
-
 /**
  * Dichiarazione di accessibilita'.
  *
@@ -12,11 +10,14 @@
  * e' una dichiarazione che cade alla prima obiezione. Qui si scrive cosa e'
  * stato provato, come, e cosa NON e' stato provato: il perimetro e' la parte
  * che regge.
+ *
+ * Veste v8 (09/12/2026): stessi testi del dizionario, resi nel guscio comune dei
+ * documenti legali. Prima era un componente client; ora e' server, i testi sono gli stessi.
  */
-
-import { useParams } from 'next/navigation';
+import { Fragment } from 'react';
 import { getDictionary } from '@/lib/i18n/dictionaries';
 import type { AppLocale } from '@/lib/i18n/config';
+import { LegalShell } from '@/components/legal/LegalMarkdownPage';
 
 /** Rende il **grassetto** del testo tradotto senza passare da un parser markdown. */
 function ConGrassetto({ testo }: { testo: string }) {
@@ -28,32 +29,33 @@ function ConGrassetto({ testo }: { testo: string }) {
   );
 }
 
-export default function AccessibilitaPage() {
-  const { locale } = useParams<{ locale: string }>();
+export default async function AccessibilitaPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
   const t = getDictionary(locale as AppLocale).accessibilita;
 
   const sezioni = [
-    [t.stato_t, t.stato],
-    [t.fatto_t, t.fatto],
-    [t.limiti_t, t.limiti],
-    [t.metodo_t, t.metodo],
-    [t.segnala_t, t.segnala],
-    [t.data_t, t.data],
+    ['stato', t.stato_t, t.stato],
+    ['fatto', t.fatto_t, t.fatto],
+    ['limiti', t.limiti_t, t.limiti],
+    ['metodo', t.metodo_t, t.metodo],
+    ['segnala', t.segnala_t, t.segnala],
+    ['data', t.data_t, t.data],
   ] as const;
 
   return (
-    <article className="sec">
-      <div className="w" style={{ maxWidth: '72ch' }}>
-        <h1>{t.title}</h1>
-        <p style={{ marginBottom: 32 }}>{t.intro}</p>
-
-        {sezioni.map(([titolo, corpo]) => (
-          <section key={titolo} style={{ marginBottom: 28 }}>
-            <h2 style={{ marginBottom: 10 }}>{titolo}</h2>
-            <p><ConGrassetto testo={corpo} /></p>
-          </section>
-        ))}
-      </div>
-    </article>
+    <LegalShell
+      locale={locale as AppLocale}
+      current="accessibilita"
+      title={t.title}
+      lede={t.intro}
+      toc={sezioni.map(([id, titolo]) => ({ id, text: titolo }))}
+    >
+      {sezioni.map(([id, titolo, corpo]) => (
+        <Fragment key={id}>
+          <h2 id={id}>{titolo}</h2>
+          <p><ConGrassetto testo={corpo} /></p>
+        </Fragment>
+      ))}
+    </LegalShell>
   );
 }

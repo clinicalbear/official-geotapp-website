@@ -1,6 +1,7 @@
 'use client';
 
 import { useMemo } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import type { SiteDictionary } from '@/lib/i18n/dictionaries';
 import EuropaMappa, { type StatoMappa } from './EuropaMappa';
@@ -33,6 +34,8 @@ interface SelettorePaesiClientProps {
   h1: string;
   /** Modalità widget incorporabile: apre la scheda su geotapp.com in nuova tab + mini-logo. */
   embed?: boolean;
+  /** "v8": veste della rivista (elenco + selettore a sinistra, mappa a destra). */
+  variant?: 'v8';
 }
 
 const SITE_ORIGIN = 'https://geotapp.com';
@@ -42,6 +45,7 @@ export default function SelettorePaesiClient({
   dict,
   h1,
   embed = false,
+  variant,
 }: SelettorePaesiClientProps) {
   const router = useRouter();
 
@@ -86,6 +90,56 @@ export default function SelettorePaesiClient({
       }),
     [countries],
   );
+
+  if (variant === 'v8' && !embed) {
+    return (
+      <div className="eu-sel">
+        <div>
+          {/* Selettore accessibile: percorso primario, sempre usabile da tastiera. */}
+          <div className="rs-fld">
+            <label htmlFor="selettore-paese">{dict.scegliPaese}</label>
+            <select id="selettore-paese" className="rs-in" defaultValue="" onChange={onSelectChange}>
+              <option value="" disabled>{dict.scegliPaese}</option>
+              {ordinati.map((c) => {
+                const inArrivo = c.stato === 'in-arrivo';
+                return (
+                  <option key={c.slugCanonico} value={c.href} disabled={inArrivo}>
+                    {c.nome}{inArrivo ? ` (${dict.inArrivo})` : ''}
+                  </option>
+                );
+              })}
+            </select>
+          </div>
+          {/* Lista paesi nell'HTML: fallback crawlabile della mappa (fix 16/07/2026),
+              instrada l'autorita' interna a ogni scheda-paese. */}
+          <nav aria-label={h1}>
+            <ul className="eu-list">
+              {[...countries].sort((a, b) => a.nome.localeCompare(b.nome)).map((c) => (
+                <li key={c.slugCanonico}><Link href={c.href}>{c.nome}</Link></li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+        <div>
+          <EuropaMappa
+            v8
+            statoPerIso={statoPerIso}
+            nomePerIso={nomePerIso}
+            inArrivoLabel={dict.inArrivo}
+            onSelezione={onMapSelect}
+            ariaLabel={dict.scegliPaese}
+          />
+          {/* Attribuzione richiesta dalla licenza CC BY-SA 3.0. */}
+          <p className="eu-credit">
+            {dict.mappaFonte}{' '}
+            <a href="https://github.com/flekschas/simple-world-map" target="_blank" rel="noopener noreferrer nofollow">simple-world-map</a>{' '}
+            {dict.mappaDi} Fritz Lekschas,{' '}
+            <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer nofollow">CC BY-SA 3.0</a>
+          </p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <main className={`container mx-auto max-w-6xl px-4 ${embed ? 'relative py-6 pb-12' : 'py-12 md:py-16'}`}>

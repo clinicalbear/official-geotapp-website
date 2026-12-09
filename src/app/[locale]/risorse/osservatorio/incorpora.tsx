@@ -42,19 +42,19 @@ export default function Incorpora({
   }
 
   return (
-    <section className="oss-prendi">
+    <section className="rs-cite" style={{ marginTop: 34 }}>
       <h2>{s.datiTitolo}</h2>
       <p>{s.datiLicenza}</p>
 
-      <h3>{s.incorporaTitolo}</h3>
+      <h3 style={{ fontFamily: 'var(--serif)', fontWeight: 400, fontSize: '1.25rem', margin: '6px 0' }}>{s.incorporaTitolo}</h3>
       <p>{s.incorporaIstruzioni}</p>
 
-      <div className="oss-codice">
-        <textarea readOnly rows={3} value={codice} aria-label={s.incorporaTitolo} />
-        <button type="button" className="oss-copia" onClick={copia}>
+      <textarea id="os-code" className="os-code" readOnly rows={3} value={codice} aria-label={s.incorporaTitolo} onFocus={(e) => e.currentTarget.select()} />
+      <p style={{ marginTop: 10 }}>
+        <button type="button" className="rs-cp" onClick={copia}>
           {copiato ? s.copiato : s.copia}
         </button>
-      </div>
+      </p>
     </section>
   );
 }

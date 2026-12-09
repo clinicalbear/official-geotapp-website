@@ -1,13 +1,12 @@
-'use client';
-
 import Link from 'next/link';
 import { getDictionary } from '@/lib/i18n/dictionaries';
 import type { AppLocale } from '@/lib/i18n/config';
-import { trackEvent } from '@/lib/analytics';
-import { CTA_LABELS } from './ArticleContent';
+import { v8DefaultVars } from '@/lib/v8/render';
+import { MDial, bu } from './v8';
 
 interface ArticleHeroProps {
   title: string;
+  excerpt?: string;
   image: string | null;
   imageSrcSet?: string | null;
   categories: Array<{ slug: string; name: string }>;
@@ -17,67 +16,57 @@ interface ArticleHeroProps {
   blogHref: string;
 }
 
-export default function ArticleHero({
-  title,
-  image,
-  imageSrcSet,
-  categories,
-  date,
-  readingTime,
-  locale,
-  blogHref,
-}: ArticleHeroProps) {
+/**
+ * Testata dell'articolo nella veste v8 (prototipo articolo.html: .rd-top, .rd-head,
+ * .rd-hero). Server component. Il titolo e' l'H1 della pagina, identico a prima.
+ */
+export default function ArticleHero({ title, excerpt, image, imageSrcSet, categories, date, readingTime, locale, blogHref }: ArticleHeroProps) {
   const primaryCategory = categories[0];
   const dict = getDictionary(locale as AppLocale);
-  const cta = CTA_LABELS[locale] || CTA_LABELS.en;
-
-  const formattedDate = new Date(date).toLocaleDateString(locale, {
-    timeZone: 'UTC',
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-  });
+  const vars = v8DefaultVars(locale as AppLocale);
+  const formattedDate = new Date(date).toLocaleDateString(locale, { timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric' });
+  const lungo = title.length > 100 ? ' rd-h1--xl' : title.length > 60 ? ' rd-h1--l' : '';
 
   return (
-    <section className={`ph${image ? ' img' : ''}`}>
-      {/* Sfondo decorativo sotto la velatura: sui telefoni (fino a 700 px) basta la 768,
-          anche a densita' 3 (250 px x 3 = 750); "100vw" avrebbe fatto scegliere la 1024. */}
+    <>
+      <header className="rd-top">
+        <div className="wrap">
+          <div className="folio bl-folio">
+            <MDial />
+            <span>GeoTapp · {vars.issue}</span>
+            <Link className="rd-back" href={blogHref}>{dict.navbar.blog}</Link>
+            <span>{bu(locale, 'page')} 01</span>
+          </div>
+          <div className="rd-head">
+            <div className="rd-head__l">
+              {primaryCategory && <span className="bl-occ">{primaryCategory.name}</span>}
+              <h1 className={`rd-h1${lungo}`}>{title}</h1>
+              {excerpt && <p className="rd-sum">{excerpt}</p>}
+            </div>
+            <dl className="rd-meta">
+              <div><dt>{bu(locale, 'date')}</dt><dd><time dateTime={date}>{formattedDate}</time></dd></div>
+              {readingTime > 0 && <div><dt>{bu(locale, 'reading')}</dt><dd>{readingTime} {bu(locale, 'min')}</dd></div>}
+              {primaryCategory && <div><dt>{bu(locale, 'topic')}</dt><dd>{primaryCategory.name}</dd></div>}
+            </dl>
+          </div>
+        </div>
+      </header>
       {image && (
-        <img
-          className="bg"
-          src={image}
-          srcSet={imageSrcSet ?? undefined}
-          sizes={imageSrcSet ? '(max-width: 700px) 250px, 100vw' : undefined}
-          alt=""
-          aria-hidden="true"
-          fetchPriority="high"
-        />
+        <figure className="rd-hero">
+          <div className="ph">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={image}
+              srcSet={imageSrcSet ?? undefined}
+              sizes={imageSrcSet ? '(max-width: 800px) 100vw, 1100px' : undefined}
+              alt=""
+              width={1600}
+              height={893}
+              fetchPriority="high"
+            />
+          </div>
+        </figure>
       )}
-      <div className="sc" />
-      <div className="crumb">
-        <div className="w">
-          <Link href={blogHref}>{dict.navbar.blog}</Link>
-          {primaryCategory && <> / {primaryCategory.name}</>}
-        </div>
-      </div>
-      <div className="w">
-        <p className="kk k">
-          <s></s>
-          {primaryCategory && <>{primaryCategory.name} &middot; </>}
-          {formattedDate}
-          {readingTime > 0 && <> &middot; {readingTime} min</>}
-        </p>
-        <h1 className={title.length > 100 ? 'molto-lungo' : title.length > 60 ? 'lungo' : undefined}>{title}</h1>
-        <div className="acts">
-          <Link
-            className="b1"
-            href={`/${locale}/trial/`}
-            onClick={() => trackEvent('trial_click', { cta_source: 'blog_article_hero' })}
-          >
-            {cta.btn}
-          </Link>
-        </div>
-      </div>
-    </section>
+    </>
   );
 }

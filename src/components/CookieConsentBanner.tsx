@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { trackEvent } from '@/lib/analytics';
+import s from './modali/modali.module.css';
 
 const STORAGE_KEY = 'gtapp_cookie_consent';
 
@@ -401,123 +402,54 @@ export default function CookieConsentBanner({ locale }: { locale: string }) {
           role="dialog"
           aria-modal="true"
           aria-label={t.modalTitle}
-          style={{
-            position: 'fixed',
-            inset: 0,
-            zIndex: 9999,
-            // 01/10/2026: era blur(4px) + 0.6 di scurimento, che rendeva la hero
-            // sotto illeggibile anche nei pochi secondi prima della scelta (trovato
-            // nel giro di chiarezza). La scelta resta obbligata uguale (vedi nota
-            // sopra); si vede solo meglio cosa c'e' dietro mentre si decide.
-            background: 'rgba(11, 23, 54, 0.4)',
-            backdropFilter: 'blur(1.5px)',
-            WebkitBackdropFilter: 'blur(1.5px)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            padding: 16,
-          }}
+          className={s.cookieOverlay}
         >
-          <div
-            style={{
-              position: 'relative',
-              maxWidth: 460,
-              width: '100%',
-              background: 'rgba(11, 23, 54, 0.98)',
-              borderRadius: 20,
-              border: '1px solid rgba(247,249,252,0.08)',
-              padding: '26px 24px 22px',
-              boxShadow: '0 32px 80px rgba(11, 23, 54, 0.5)',
-              color: '#f7f9fc',
-              fontFamily: 'var(--font-body)',
-            }}
-          >
+          <div className={`${s.panel} ${s.cookieCard}`}>
             {/* Rifiuto a un clic, stessa evidenza visiva dei pulsanti. */}
             <button
               type="button"
               aria-label={t.closeRefuse}
               title={t.closeRefuse}
               onClick={() => persist(false, 'dismissed_x')}
-              style={{
-                position: 'absolute',
-                top: 12,
-                right: 12,
-                width: 32,
-                height: 32,
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                borderRadius: 10,
-                border: '1px solid rgba(148,163,184,0.35)',
-                background: 'transparent',
-                color: '#d0d5dd',
-                fontSize: 18,
-                lineHeight: 1,
-                cursor: 'pointer',
-              }}
+              className={`${s.close} ${s.cookieX}`}
             >
               &times;
             </button>
 
-            {/* Heading ARIA e non <h2>: redesign-l.css impone agli h2 Anton
-                maiuscolo con clamp(26px,3.6vw,58px) e !important, che vince
-                sullo stile inline e dentro la card manda il titolo a capo. */}
-            <p
-              role="heading"
-              aria-level={2}
-              style={{
-                margin: '0 0 8px 0',
-                fontFamily: 'var(--font-body)',
-                fontSize: '1.02rem',
-                fontWeight: 700,
-                lineHeight: 1.3,
-                color: 'white',
-                paddingRight: 40,
-              }}
-            >
-              🍪 {t.modalTitle}
+            {/* Heading ARIA e non <h2>: i fogli globali impongono stili agli h2
+                che dentro la scheda manderebbero il titolo a capo. */}
+            <p className={s.kicker}>Cookie</p>
+            <p role="heading" aria-level={2} className={s.title}>
+              {t.modalTitle}
             </p>
-            <p style={{ margin: '0 0 16px 0', fontSize: '0.84rem', color: '#d0d5dd', lineHeight: 1.5 }}>
+            <p className={s.cookieBody}>
               {t.body}{' '}
-              <a
-                href={`/${locale}/cookies/`}
-                style={{ color: '#22B573', textDecoration: 'underline', textUnderlineOffset: 3 }}
-              >
+              <a href={`/${locale}/cookies/`} className={s.link}>
                 {t.policyLabel}
               </a>
             </p>
 
-            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+            {/* Stessa misura, stesso peso, stesso raggio: cambia solo il colore. */}
+            <div className={s.choices}>
               <button
                 type="button"
                 onClick={() => persist(false, 'necessary_only')}
-                style={{ ...btnChoiceBase, ...btnChoiceSecondary }}
+                className={`${s.btn} ${s.btnLine}`}
               >
                 {t.necessaryOnly}
               </button>
               <button
                 type="button"
                 onClick={() => persist(true, 'accept_all')}
-                style={{ ...btnChoiceBase, ...btnChoicePrimary }}
+                className={`${s.btn} ${s.btnTerra}`}
               >
                 {t.acceptAll}
               </button>
             </div>
 
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                gap: 12,
-                marginTop: 14,
-                flexWrap: 'wrap',
-              }}
-            >
-              <p style={{ margin: 0, fontSize: '0.75rem', color: '#b8c2d6', lineHeight: 1.4, flex: '1 1 200px' }}>
-                {t.dismissHint}
-              </p>
-              <button type="button" onClick={() => setModalOpen(true)} style={btnGhostStyle}>
+            <div className={s.cookieFoot}>
+              <p className={s.cookieHint}>{t.dismissHint}</p>
+              <button type="button" onClick={() => setModalOpen(true)} className={s.textBtn}>
                 {t.customize}
               </button>
             </div>
@@ -531,61 +463,27 @@ export default function CookieConsentBanner({ locale }: { locale: string }) {
           role="dialog"
           aria-modal="true"
           aria-label={t.modalTitle}
-          style={{
-            position: 'fixed',
-            inset: 0,
-            zIndex: 10000,
-            background: 'rgba(11, 23, 54, 0.55)',
-            backdropFilter: 'blur(4px)',
-            WebkitBackdropFilter: 'blur(4px)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            padding: 16,
-          }}
+          className={`${s.cookieOverlay} ${s.cookieOverlay2}`}
           onClick={(e) => {
             if (e.target === e.currentTarget) setModalOpen(false);
           }}
         >
-          <div
-            style={{
-              maxWidth: 480,
-              width: '100%',
-              background: 'rgba(11, 23, 54, 0.98)',
-              backdropFilter: 'blur(20px)',
-              WebkitBackdropFilter: 'blur(20px)',
-              borderRadius: 20,
-              border: '1px solid rgba(247,249,252,0.08)',
-              padding: 28,
-              boxShadow: '0 32px 80px rgba(11, 23, 54, 0.5)',
-              color: '#f7f9fc',
-              fontFamily: 'var(--font-body)',
-            }}
-          >
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 6 }}>
-              <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 700, color: 'white' }}>
-                {t.modalTitle}
-              </h3>
+          <div className={`${s.panel} ${s.cookieCard}`}>
+            <div className={s.prefHead}>
+              <div>
+                <p className={s.kicker}>Cookie</p>
+                <h3 className={s.title}>{t.modalTitle}</h3>
+              </div>
               <button
                 type="button"
                 aria-label={t.close}
                 onClick={() => setModalOpen(false)}
-                style={{
-                  background: 'transparent',
-                  border: 'none',
-                  color: '#94a3b8',
-                  cursor: 'pointer',
-                  fontSize: 20,
-                  lineHeight: 1,
-                  padding: 4,
-                }}
+                className={s.close}
               >
                 ×
               </button>
             </div>
-            <p style={{ margin: '0 0 18px 0', fontSize: '0.82rem', color: '#94a3b8', lineHeight: 1.5 }}>
-              {t.modalIntro}
-            </p>
+            <p className={s.prefIntro}>{t.modalIntro}</p>
 
             {/* Necessari, sempre on */}
             <CategoryRow
@@ -606,18 +504,18 @@ export default function CookieConsentBanner({ locale }: { locale: string }) {
               onChange={(v) => setAnalyticsToggle(v)}
             />
 
-            <div style={{ display: 'flex', gap: 8, marginTop: 22, justifyContent: 'flex-end', flexWrap: 'wrap' }}>
+            <div className={s.prefActions}>
               <button
                 type="button"
                 onClick={() => persist(analyticsToggle, analyticsToggle ? 'custom_yes' : 'custom_no')}
-                style={btnSecondaryStyle}
+                className={`${s.btn} ${s.btnLine}`}
               >
                 {t.save}
               </button>
               <button
                 type="button"
                 onClick={() => persist(true, 'accept_all_from_modal')}
-                style={btnPrimaryStyle}
+                className={`${s.btn} ${s.btnTerra}`}
               >
                 {t.acceptAll}
               </button>
@@ -645,38 +543,15 @@ function CategoryRow({
   onChange: (v: boolean) => void;
 }) {
   return (
-    <div
-      style={{
-        display: 'flex',
-        justifyContent: 'space-between',
-        alignItems: 'flex-start',
-        gap: 16,
-        padding: '14px 0',
-        borderTop: '1px solid rgba(247,249,252,0.06)',
-      }}
-    >
-      <div style={{ flex: 1, minWidth: 0 }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4 }}>
-          <span style={{ fontSize: '0.9rem', fontWeight: 600, color: 'white' }}>{title}</span>
-          {alwaysOnLabel && (
-            <span
-              style={{
-                fontSize: '0.65rem',
-                color: '#22B573',
-                background: 'rgba(34, 181, 115, 0.12)',
-                padding: '2px 8px',
-                borderRadius: 99,
-                fontWeight: 600,
-                textTransform: 'lowercase',
-              }}
-            >
-              {alwaysOnLabel}
-            </span>
-          )}
+    <div className={s.cat}>
+      <div className={s.catMain}>
+        <div className={s.catName}>
+          <span>{title}</span>
+          {alwaysOnLabel && <span className={s.catTag}>{alwaysOnLabel}</span>}
         </div>
-        <p style={{ margin: 0, fontSize: '0.76rem', color: '#94a3b8', lineHeight: 1.45 }}>{desc}</p>
+        <p className={s.catDesc}>{desc}</p>
       </div>
-      <Toggle checked={checked} disabled={disabled} onChange={onChange} />
+      <Toggle checked={checked} disabled={disabled} onChange={onChange} label={title} />
     </div>
   );
 }
@@ -685,112 +560,22 @@ function Toggle({
   checked,
   disabled,
   onChange,
+  label,
 }: {
   checked: boolean;
   disabled: boolean;
   onChange: (v: boolean) => void;
+  label: string;
 }) {
   return (
     <button
       type="button"
       role="switch"
       aria-checked={checked}
+      aria-label={label}
       disabled={disabled}
       onClick={() => !disabled && onChange(!checked)}
-      style={{
-        width: 40,
-        height: 22,
-        borderRadius: 999,
-        border: 'none',
-        background: checked ? '#22B573' : '#334155',
-        position: 'relative',
-        cursor: disabled ? 'not-allowed' : 'pointer',
-        opacity: disabled ? 0.6 : 1,
-        transition: 'background 180ms ease',
-        flexShrink: 0,
-      }}
-    >
-      <span
-        style={{
-          position: 'absolute',
-          top: 2,
-          left: checked ? 20 : 2,
-          width: 18,
-          height: 18,
-          borderRadius: 99,
-          background: 'white',
-          transition: 'left 180ms ease',
-          boxShadow: '0 1px 3px rgba(11,23,54,0.3)',
-        }}
-      />
-    </button>
+      className={s.switch}
+    />
   );
 }
-
-/* Accetta e rifiuta devono costare lo stesso clic e pesare lo stesso a
-   schermo (EDPB 05/2020, Linee guida Garante 231/2021): stessa dimensione,
-   stesso font-weight, stesso raggio. Cambia solo il colore. */
-const btnChoiceBase: React.CSSProperties = {
-  flex: '1 1 140px',
-  padding: '11px 16px',
-  borderRadius: 12,
-  fontFamily: 'var(--font-body)',
-  fontSize: '0.85rem',
-  fontWeight: 700,
-  cursor: 'pointer',
-  transition: 'all 180ms ease',
-};
-
-const btnChoicePrimary: React.CSSProperties = {
-  border: '1px solid #22B573',
-  background: '#22B573',
-  color: '#0b1736',
-};
-
-const btnChoiceSecondary: React.CSSProperties = {
-  border: '1px solid rgba(148,163,184,0.45)',
-  background: 'transparent',
-  color: '#f7f9fc',
-};
-
-const btnPrimaryStyle: React.CSSProperties = {
-  padding: '6px 14px',
-  borderRadius: 10,
-  border: 'none',
-  background: '#22B573',
-  color: '#0b1736',
-  fontFamily: 'var(--font-body)',
-  fontSize: '0.8rem',
-  fontWeight: 700,
-  cursor: 'pointer',
-  transition: 'all 180ms ease',
-  boxShadow: '0 2px 8px rgba(34, 181, 115, 0.3)',
-};
-
-const btnSecondaryStyle: React.CSSProperties = {
-  padding: '6px 12px',
-  borderRadius: 10,
-  border: '1px solid rgba(148,163,184,0.3)',
-  background: 'transparent',
-  color: '#d0d5dd',
-  fontFamily: 'var(--font-body)',
-  fontSize: '0.8rem',
-  fontWeight: 600,
-  cursor: 'pointer',
-  transition: 'all 180ms ease',
-};
-
-const btnGhostStyle: React.CSSProperties = {
-  padding: '6px 10px',
-  borderRadius: 10,
-  border: 'none',
-  background: 'transparent',
-  color: '#94a3b8',
-  fontFamily: 'var(--font-body)',
-  fontSize: '0.8rem',
-  fontWeight: 600,
-  cursor: 'pointer',
-  transition: 'all 180ms ease',
-  textDecoration: 'underline',
-  textUnderlineOffset: 3,
-};

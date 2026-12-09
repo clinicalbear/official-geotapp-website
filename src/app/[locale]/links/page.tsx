@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import './l-page.css';
 import LinksClient, { type Article, type Sector } from '../../links/LinksClient';
 import { detectPostLocale, toBlogLocale } from '@/lib/blog-locale';
 import { getPostIndex, type WpIndexPost } from '@/lib/wp-post-index';

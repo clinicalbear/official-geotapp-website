@@ -1,0 +1,213 @@
+/* Blog v8 nel sito Next: cio' che il prototipo statico (blog.css) non ha.
+   Corpo WordPress dentro .rd-txt, widget veri (newsletter, sondaggio, lead magnet,
+   commenti), indice a sinistra, autore, paginazione, pagina autore.
+   Si carica DOPO blog.css (vedi src/app/blog/layout.tsx e V8Css nelle pagine). */
+
+/* ---------- indice del blog ---------- */
+.bl-mast .bl-title.bl-title--long{font-size:clamp(2.3rem,4.8vw,4.6rem);line-height:1;letter-spacing:-.03em}
+.page-blog .bl-mast{align-items:end}
+.bl-sum:empty{display:none}
+.bl-mag .mg-h1 a,.bl-mag .mg-t a,.bl-mag .ov__h a{text-decoration:none}
+.bl-mag .mg-fig--e .mg-ph img{width:100%;height:100%;object-fit:cover}
+.bl-pill{font-family:var(--sans)}
+.bl-grid--res{margin-top:clamp(36px,5vh,64px)}
+.bl-mag>.ov,.bl-mag>.mg-open{margin-bottom:clamp(36px,6vh,72px)}
+.bl-card .bl-ph img{aspect-ratio:3/2}
+.bl-card .bl-bd .bl-meta{margin-top:10px}
+.bl-pag{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin-top:clamp(40px,6vh,72px)}
+.bl-pag button{min-width:44px;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:500 14px var(--sans);cursor:pointer;transition:background .2s,color .2s}
+.bl-pag button:hover{background:var(--paper2)}
+.bl-pag button.on{background:var(--ink);color:var(--paper)}
+.bl-pag span{color:var(--ink2);padding:0 4px}
+.bl-news-s .bl-news{margin:0}
+.bl-news .bl-news__f,.bl-news form{display:block}
+.bl-news .rd-box__ok{font:400 1.2rem var(--serif);color:var(--forest);align-self:center}
+
+/* ---------- testata dell'articolo ---------- */
+.rd-head .rd-h1.rd-h1--l{font-size:clamp(2.1rem,4.4vw,4.2rem)}
+.rd-head .rd-h1.rd-h1--xl{font-size:clamp(1.8rem,3.4vw,3.2rem);line-height:1.04}
+.rd-back{white-space:nowrap}
+.rd-hero .ph{aspect-ratio:21/9}
+.rd-hero .ph img{width:100%;height:100%;object-fit:cover}
+.rd-meta time{font-style:normal}
+
+/* ---------- colonna sinistra: orologio, indice, condividi ---------- */
+.rd-toc__b{display:none}
+.rd-toc__l{counter-reset:t;border-left:1px solid rgba(25,23,20,.25)}
+.rd-toc__l li{counter-increment:t}
+.rd-toc__l li.is-sub a{padding-left:34px;font-size:13.5px}
+.rd-toc__l a{position:relative;display:block;padding:9px 0 9px 18px;font-size:14.5px;line-height:1.35;color:var(--ink2);text-decoration:none;transition:color .25s}
+.rd-toc__l a::before{content:"";position:absolute;left:-1px;top:6px;bottom:6px;width:2px;background:var(--terra);transform:scaleY(0);transition:transform .3s}
+.rd-toc__l a.is-on{color:var(--ink);font-weight:500}
+.rd-toc__l a.is-on::before{transform:scaleY(1)}
+.rd-toc__in{max-height:calc(100vh - var(--hd) - 40px);overflow-y:auto;scrollbar-width:thin}
+.rd-share{margin-top:26px;padding-top:16px;border-top:1px solid rgba(25,23,20,.3)}
+.rd-share__r{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.rd-share__r a,.rd-share__r button{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:999px;border:1px solid rgba(25,23,20,.35);background:transparent;color:var(--ink);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.rd-share__r a:hover,.rd-share__r button:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.rd-share__r button.is-ok{background:var(--forest);color:var(--paper);border-color:var(--forest)}
+.rd-share__ok{flex-basis:100%;font-size:12.5px;color:var(--forest);min-height:1.2em}
+
+/* ---------- colonna destra ---------- */
+.rd-prod{display:block;text-decoration:none;color:var(--ink)}
+.rd-prod .ad__col{display:flex;flex-direction:column;gap:10px;padding:26px 18px 22px}
+.rd-prod .ad__logo{height:auto;max-height:44px;width:auto;max-width:150px;object-fit:contain;margin:0 0 6px}
+.rd-prod .ad__p{margin:0}
+.rd-prod:hover .ad__s{color:var(--ink)}
+.rd-eu{display:block;margin-top:18px;padding:16px 18px;border:1px solid var(--ink);border-radius:6px;text-decoration:none;color:var(--ink);background:var(--paper3)}
+.rd-eu b{display:block;font:400 1.15rem var(--serif);letter-spacing:-.01em}
+.rd-eu span{display:block;margin-top:4px;font-size:14px;line-height:1.45;color:var(--ink2)}
+.rd-eu:hover{background:var(--paper2)}
+
+/* ---------- autore sotto il testo ---------- */
+.rd-wrap>.rd-auth{grid-column:2;grid-row:2;max-width:70ch}
+.rd-auth__ph{width:72px;height:72px;border-radius:50%;object-fit:cover;flex:none;background:var(--paper2)}
+.rd-auth p+p{margin-top:8px}
+.rd-auth__l a{color:var(--terra-d);text-underline-offset:3px}
+
+/* ---------- il corpo che arriva da WordPress ---------- */
+.rd-txt .article-content{font-family:var(--sans);font-size:inherit;line-height:inherit;color:var(--ink)}
+.rd-txt .article-content p{margin:0 0 1.15em;color:var(--ink)}
+.rd-txt>.article-content:first-of-type>p:first-of-type::first-letter{font-family:var(--serif);font-weight:400;float:left;font-size:5.6em;line-height:.76;padding:.07em .11em 0 0;color:var(--terra-d)}
+.rd-txt .article-content h2{font-family:var(--serif);font-weight:380;font-size:clamp(1.75rem,2.8vw,2.4rem);line-height:1.1;letter-spacing:-.022em;margin:2.1em 0 .7em;color:var(--ink);scroll-margin-top:calc(var(--hd) + 20px)}
+.rd-txt .article-content h3{font-family:var(--serif);font-weight:400;font-size:clamp(1.35rem,2vw,1.7rem);line-height:1.15;letter-spacing:-.015em;margin:1.8em 0 .55em;color:var(--ink);scroll-margin-top:calc(var(--hd) + 20px)}
+.rd-txt .article-content h4{font-family:var(--sans);font-weight:600;font-size:1.05rem;margin:1.6em 0 .4em;color:var(--ink)}
+.rd-txt .article-content h2:first-child,.rd-txt .article-content h3:first-child{margin-top:0}
+.rd-txt .article-content a{color:var(--terra-d);text-decoration:underline;text-underline-offset:3px;transition:color .2s}
+.rd-txt .article-content a:hover{color:var(--ink);text-decoration:underline}
+.rd-txt .article-content strong,.rd-txt .article-content b{font-weight:600;color:var(--ink)}
+.rd-txt .article-content ul,.rd-txt .article-content ol{padding-left:1.3em;margin:0 0 1.15em}
+.rd-txt .article-content ul{list-style:disc}
+.rd-txt .article-content ol{list-style:decimal}
+.rd-txt .article-content li{margin:.4em 0;padding-left:.2em}
+.rd-txt .article-content li>ul,.rd-txt .article-content li>ol{margin:.4em 0 0}
+.rd-txt .article-content hr{border:0;border-top:1px solid var(--ink);margin:2.2em 0}
+.rd-txt .article-content img{display:block;max-width:100%;height:auto;margin:1.8em 0;border-radius:4px;box-shadow:none;filter:saturate(.92) contrast(1.04) sepia(.07);transition:none;clip-path:none}
+.rd-txt .article-content img:hover{transform:none;box-shadow:none}
+.rd-txt .article-content figure{margin:1.8em 0}
+.rd-txt .article-content figure img{margin:0}
+.rd-txt .article-content figcaption{margin-top:9px;text-align:left;font-size:13px;line-height:1.4;color:var(--ink2)}
+.rd-txt .article-content iframe,.rd-txt .article-content video,.rd-txt .article-content embed{display:block;max-width:100%;border:0}
+.rd-txt .article-content .wp-block-embed__wrapper,.rd-txt .article-content .wp-has-aspect-ratio{position:relative;max-width:100%}
+.rd-txt .article-content blockquote{margin:2em 0;padding:1.2em 0 1.2em 1.4em;border-left:3px solid var(--terra);font-style:italic;color:var(--ink)}
+.rd-txt .article-content blockquote p{font-family:var(--serif);font-weight:330;font-size:clamp(1.3rem,2.2vw,1.8rem);line-height:1.2;letter-spacing:-.015em;margin:0}
+.rd-txt .article-content blockquote p+p{margin-top:.6em}
+.rd-txt .article-content blockquote cite{display:block;margin-top:12px;font:500 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--terra-d);font-style:normal}
+.rd-txt .article-content pre{margin:1.6em 0;padding:18px 20px;overflow-x:auto;background:var(--paper3);border:1px solid rgba(25,23,20,.3);border-radius:6px;font:400 14px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink)}
+.rd-txt .article-content code{padding:2px 6px;background:var(--paper2);border-radius:4px;font:400 .88em ui-monospace,SFMono-Regular,Menlo,monospace}
+.rd-txt .article-content pre code{padding:0;background:none}
+/* Tabelle: WP non le avvolge, lo scorrimento di lato sta sulla tabella stessa */
+.rd-txt .article-content table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border-collapse:collapse;margin:1.8em 0;font-size:15.5px;line-height:1.45}
+.rd-txt .article-content th,.rd-txt .article-content td{border:1px solid rgba(25,23,20,.3);padding:10px 14px;text-align:left;vertical-align:top;color:var(--ink)}
+.rd-txt .article-content th{background:var(--paper2);font-weight:600}
+.rd-txt .article-content tr:nth-child(even) td{background:rgba(246,242,233,.6)}
+.rd-txt .article-content .wp-block-table{overflow-x:auto;margin:1.8em 0}
+.rd-txt .article-content .wp-block-table table{margin:0}
+/* Riquadri scritti dentro il testo dalla pipeline editoriale */
+.rd-txt .article-content .article-cta{margin:2em 0;padding:1.4em 1.6em;background:var(--paper3);border:1px solid var(--ink);border-radius:20px}
+.rd-txt .article-content .article-cta:has(a[href*="/trial"]){display:none}
+.rd-txt .article-content .article-cta p{margin:0 0 .6em}
+.rd-txt .article-content a.btn-ring,.rd-txt .article-content a.btn-modern-sm{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border:0;border-radius:999px;background:var(--terra);color:#fff;font:500 15px var(--sans);text-decoration:none;box-shadow:none;filter:none;transform:none}
+.rd-txt .article-content a.btn-ring::before,.rd-txt .article-content a.btn-ring::after,.rd-txt .article-content a.btn-modern-sm::before,.rd-txt .article-content a.btn-modern-sm::after{content:none;display:none;animation:none}
+.rd-txt .article-content a.btn-ring:hover,.rd-txt .article-content a.btn-modern-sm:hover{background:var(--ink);color:#fff;transform:none;box-shadow:none}
+.rd-txt .article-content a.btn-modern-sm[href*="/trial"]{display:none}
+/* Domande frequenti (.gt-faq) */
+.rd-txt .article-content .gt-faq{margin:2.4em 0;border-top:1px solid var(--ink)}
+.rd-txt .article-content .gt-faq details,.rd-txt .article-content .gt-faq .gt-faq-item{border-bottom:1px solid rgba(25,23,20,.3);padding:14px 0}
+.rd-txt .article-content .gt-faq summary{cursor:pointer;font:400 1.2rem var(--serif);letter-spacing:-.01em;list-style:none}
+.rd-txt .article-content .gt-faq summary::-webkit-details-marker{display:none}
+.rd-txt .article-content .gt-faq p{margin:.6em 0 0}
+/* Fonti in coda */
+.rd-txt .article-content .rd-src{margin-top:2.4em}
+.rd-txt>*{max-width:70ch}
+.rd-txt>.rd-aside,.rd-txt>.rd-box{max-width:none}
+
+/* ---------- widget veri dentro il corpo (newsletter, sondaggio, lead magnet, commenti) ---------- */
+.rd-box{margin:2.2em 0;padding:1.5em 1.6em;background:var(--paper3);border:1px solid var(--ink);border-radius:20px;color:var(--ink)}
+.rd-box__k{font:500 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--terra-d)}
+.rd-box__t{font-family:var(--serif);font-size:1.35rem;line-height:1.2;letter-spacing:-.01em;margin-top:2px}
+.rd-box__d{margin-top:8px;font-size:15px;line-height:1.5;color:var(--ink2)}
+.rd-box__btn{margin-top:16px;min-height:48px}
+.rd-box__ask{margin-top:20px;padding-top:16px;border-top:1px solid rgba(25,23,20,.3)}
+.rd-box__ask p{font-size:15px;color:var(--ink2)}
+.rd-box__f{margin-top:16px}
+.rd-box__ok{margin-top:14px;font:400 1.15rem var(--serif);color:var(--forest)}
+.rd-box__err{display:block;margin-top:8px;color:var(--terra-d)}
+.rd-box .bl-news__row,.bl-news__row{display:flex;gap:10px;flex-wrap:wrap}
+.rd-box .bl-news__row input,.rd-box input[type=text],.rd-box input[type=email],.rd-box textarea{flex:1 1 220px;min-height:48px;border:1.5px solid var(--ink);border-radius:999px;background:var(--paper);padding:0 20px;font:400 16px var(--sans);color:var(--ink);width:100%}
+.rd-box textarea{border-radius:18px;padding:14px 20px;resize:vertical}
+.rd-box input::placeholder,.rd-box textarea::placeholder{color:var(--ink2)}
+.rd-box input:focus,.rd-box textarea:focus{outline:2px solid var(--terra);outline-offset:2px}
+.rd-box--form{margin-top:2.4em}
+.rd-box--form label{color:var(--ink2)}
+.rd-box--form a{color:var(--terra-d)}
+.rd-box--form input[type=checkbox]{width:20px;min-height:20px;flex:none;accent-color:var(--terra)}
+.rd-box--form .grid{display:grid;gap:12px}
+.rd-box--form form{display:grid;gap:12px;margin-top:16px}
+
+.bl-cm{padding:clamp(28px,5vh,56px) 0}
+.bl-cm__in{width:min(100% - 2*var(--gut),70ch);margin:0 auto 0 max(var(--gut),calc((100% - 1280px)/2 + 230px + clamp(24px,4vw,64px)));border-top:1px solid var(--ink);padding-top:clamp(22px,3vh,32px)}
+.bl-cm__h{font-family:var(--serif);font-weight:380;font-size:clamp(1.6rem,2.4vw,2.1rem);letter-spacing:-.02em;color:var(--ink)}
+.bl-cm__h span{color:var(--ink2)}
+.bl-cm ul{margin-top:24px}
+.bl-cm li{margin-top:22px}
+.bl-cm .text-slate-900{color:var(--ink)}
+.bl-cm .text-slate-600,.bl-cm .text-slate-500{color:var(--ink2)}
+.bl-cm a{color:var(--terra-d);text-underline-offset:3px}
+.bl-cm .bg-\[\#22B573\]\/15{background:var(--paper2);color:var(--forest)}
+.bl-cm .text-\[\#22B573\]{color:var(--forest)}
+.bl-cm .text-red-500{color:var(--terra-d)}
+
+/* ---------- in fondo all'articolo ---------- */
+.bl-feat{padding:clamp(28px,5vh,56px) 0 clamp(14px,2vh,24px);border-top:1px solid rgba(25,23,20,.3)}
+.bl-feat__k{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;color:var(--ink2);text-align:center}
+.bl-disc{padding:clamp(20px,3vh,32px) 0;max-width:calc(70ch + 2*var(--gut))}
+.bl-disc p{padding:16px 20px;border-left:3px solid var(--terra);background:var(--paper3);font-size:14px;line-height:1.6;color:var(--ink2)}
+.bl-disc strong{color:var(--ink)}
+.bl-lic{background:var(--forest);color:rgba(238,232,220,.8)}
+.bl-lic>div{background:transparent;border:0}
+.bl-lic p{color:rgba(238,232,220,.8)}
+.bl-rel .bl-grid--3{margin-top:0}
+.bl-totop{position:fixed;right:24px;bottom:24px;z-index:40;width:44px;height:44px;border-radius:999px;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s,color .2s}
+.bl-totop:hover{background:var(--ink);color:var(--paper)}
+
+/* ---------- pagina autore ---------- */
+.au-head{display:grid;grid-template-columns:minmax(0,160px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;padding:clamp(28px,5vh,56px) 0 clamp(32px,5vh,56px)}
+.au-head__ph{width:160px;height:160px;border-radius:50%;object-fit:cover;background:var(--paper2)}
+.au-head__job{margin-top:10px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;color:var(--ink2)}
+.au-head .rd-sum a{color:var(--terra-d);text-underline-offset:3px}
+.au-head__act{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.au-folio{margin:clamp(20px,4vh,40px) 0 clamp(24px,4vh,40px)}
+
+/* ---------- telefono e tablet ---------- */
+@media (max-width:1100px){
+  .rd-toc{display:block;grid-column:1;grid-row:auto}
+  .rd-wrap>.rd-auth{grid-column:1;grid-row:auto}
+  .rd-txt{grid-column:1}
+  .rd-wrap>*{margin-inline:0;width:100%;max-width:100%;justify-self:stretch}
+  .rd-wrap>.rd-toc{width:auto}
+  .rd-toc__in{position:static;max-height:none;overflow:visible}
+  .rd-toc__h{display:none}
+  .rd-toc__b{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:48px;padding:0 16px;border:1px solid var(--ink);border-radius:12px;background:var(--paper3);color:var(--ink);font:500 13px var(--sans);letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+  .rd-toc__b span{font-size:20px;letter-spacing:0;line-height:1}
+  .rd-toc__l{display:none;margin-top:12px}
+  .rd-toc__l.open{display:block}
+  .bl-cm__in{margin-inline:auto}
+}
+@media (max-width:900px){
+  .au-head{grid-template-columns:1fr}
+  .au-head__ph{width:110px;height:110px}
+}
+@media (max-width:640px){
+  .rd-txt .article-content th,.rd-txt .article-content td{min-width:112px;padding:9px 10px;font-size:14px;overflow-wrap:normal;hyphens:manual}
+  .rd-txt>.article-content:first-of-type>p:first-of-type::first-letter{font-size:4.6em}
+  .bl-totop{right:14px;bottom:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  .rd-toc__l a::before{transition:none}
+}
+
+/* le colonne della griglia non si allargano al contenuto (tabelle, pre, iframe) */
+.rd-wrap>*{min-width:0}
+.rd-txt .article-content{min-width:0;max-width:100%}
+.rd-txt .article-content pre{max-width:100%}

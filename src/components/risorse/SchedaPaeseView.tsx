@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import type { SchedaPaese, RispostaChecklist, Fonte } from '@/lib/risorse/gps-lavoratori-ue/types';
 import LinkGeneratore from '@/components/risorse/LinkGeneratore';
 import type { AppLocale } from '@/lib/i18n/config';
@@ -6,7 +5,7 @@ import type { SiteDictionary } from '@/lib/i18n/dictionaries';
 import { loc } from '@/lib/risorse/gps-lavoratori-ue/localize';
 import InformativaFacsimile from '@/components/risorse/InformativaFacsimile';
 import ChecklistDownload from '@/components/risorse/ChecklistDownload';
-import LNastro from '@/components/LNastro';
+import { ResPage, ResTop, ResSec, ResBtn, ResLong } from '@/components/risorse/v8/ResKit';
 
 /**
  * Vista presentazionale di una scheda-paese per la risorsa "GPS sui lavoratori in UE".
@@ -55,25 +54,11 @@ function FonteConAvviso({
   return (
     <span>
       {link}{' '}
-      <span
-        style={{
-          display: 'inline-block',
-          fontSize: 12,
-          lineHeight: '18px',
-          padding: '0 8px',
-          borderRadius: 999,
-          border: '1px solid #C9A227',
-          color: '#8A6D1B',
-          whiteSpace: 'nowrap',
-          verticalAlign: 'middle',
-        }}
-      >
+      <span className="rs-warn">
         {d.fonteNonUfficialeEtichetta}
         {tipo ? ' \u00b7 ' + tipo : ''}
       </span>
-      <span style={{ display: 'block', fontSize: 13, color: '#475467', marginTop: 4, maxWidth: '62ch' }}>
-        {d.fonteNonUfficialeAvviso}
-      </span>
+      <span className="rs-warn-t">{d.fonteNonUfficialeAvviso}</span>
     </span>
   );
 }
@@ -100,12 +85,16 @@ interface SchedaPaeseViewProps {
   homeHref: string;
   /** Etichetta "Risorse" del menu (navbar.resources), per il filo del pane. */
   resourcesLabel: string;
+  /** Numero d'ordine della scheda (folio della testata). */
+  numero?: number;
+  /** Nota per mercato delle varianti inglesi, resa prima della chiusura. */
+  regional?: React.ReactNode;
 }
 
-const BADGE_COLOR: Record<RispostaChecklist, string> = {
-  si: '#15803D',
-  no: '#B3261E',
-  dipende: '#8A6D1E',
+const BADGE_CLASS: Record<RispostaChecklist, string> = {
+  si: 'rs-badge--si',
+  no: 'rs-badge--no',
+  dipende: 'rs-badge--dip',
 };
 
 function rispostaLabel(dict: RisorseGpsDict, risposta: RispostaChecklist): string {
@@ -133,13 +122,7 @@ function formatDate(iso: string, locale: AppLocale): string {
 
 function ExternalLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer nofollow"
-      className="underline underline-offset-2 break-words"
-      style={{ color: 'var(--seal-testo)' }}
-    >
+    <a href={href} target="_blank" rel="noopener noreferrer nofollow" style={{ overflowWrap: 'anywhere' }}>
       {children}
     </a>
   );
@@ -156,29 +139,25 @@ export default function SchedaPaeseView({
   hubHref,
   homeHref,
   resourcesLabel,
+  numero = 1,
+  regional,
 }: SchedaPaeseViewProps) {
   const nomeLocale = nomePaese ?? scheda.nome;
 
   // Percorso in-arrivo: niente dossier, solo l'avviso "in preparazione".
   if (scheda.stato === 'in-arrivo') {
     return (
-      <div className="lp-l lp-risorsa-paese">
-        <section className="ph">
-          <div className="crumb">
-            <div className="w">
-              <Link href={homeHref}>GeoTapp</Link> / <Link href={hubHref}>{resourcesLabel}</Link> / {nomeLocale}
-            </div>
-          </div>
-          <div className="w">
-            <p className="kk k"><s></s>{dict.h1Selettore}</p>
-            <h1>{nomeLocale}</h1>
-            <p className="lede">{dict.inArrivoNota}</p>
-            <div className="acts">
-              <a className="b1" href={hubHref}>{dict.scegliPaese}</a>
-            </div>
-          </div>
-        </section>
-      </div>
+      <ResPage locale={locale}>
+        <ResTop
+          locale={locale}
+          n={numero}
+          sheet
+          occ={dict.h1Selettore}
+          title={nomeLocale}
+          sum={dict.inArrivoNota}
+          acts={<ResBtn href={hubHref}>{dict.scegliPaese}</ResBtn>}
+        />
+      </ResPage>
     );
   }
 
@@ -186,222 +165,175 @@ export default function SchedaPaeseView({
   const [titoloPaese, ...restoTitolo] = titolo.split(':');
   const titoloResto = restoTitolo.join(':').trim();
 
+  const toc = [
+    { id: 's1', label: dict.titoloChecklist },
+    { id: 's2', label: dict.sezioneProcedura },
+    { id: 's3', label: dict.sezioneAChiInviare },
+    { id: 's4', label: dict.sezioneModello },
+    { id: 's5', label: dict.sezioneSanzione },
+    { id: 's6', label: dict.sezioneFonti },
+  ];
+  const nn = (n: number) => <span className="n">{String(n).padStart(2, '0')}</span>;
+
   return (
-    <div className="lp-l lp-risorsa-paese">
-      {/* ── testata scura ── */}
-      <section className="ph">
-        <div className="crumb">
-          <div className="w">
-            <Link href={homeHref}>GeoTapp</Link> / <Link href={hubHref}>{resourcesLabel}</Link> / {nomeLocale}
-          </div>
-        </div>
-        <div className="w">
-          <p className="kk k"><s></s>{dict.h1Selettore}</p>
-          <h1>
+    <ResPage locale={locale}>
+      {/* testata */}
+      <ResTop
+        locale={locale}
+        n={numero}
+        sheet
+        occ={dict.h1Selettore}
+        title={
+          <>
             {titoloPaese}
-            {titoloResto && <><span className="sr-only">: </span><br /><em>{titoloResto}</em></>}
-          </h1>
-          <p className="lede">{dict.aggiornatoIl} {formatDate(scheda.aggiornatoIl, locale)}</p>
-          <div className="acts">
-            <a className="b1" href={trialUrl}>{dict.ctaBottone}</a>
-            <a className="b2" href="#cambia-paese">{dict.scegliPaese}</a>
+            {titoloResto && <><span className="sr-only">: </span>{' '}<em>{titoloResto}</em></>}
+          </>
+        }
+        sum={<>{dict.aggiornatoIl} {formatDate(scheda.aggiornatoIl, locale)}</>}
+        acts={<>
+          <ResBtn href={trialUrl}>{dict.ctaBottone}</ResBtn>
+          <ResBtn href="#cambia-paese" line>{dict.scegliPaese}</ResBtn>
+        </>}
+      />
+
+      {/* tre dati chiave + selettore-paese */}
+      <ResSec>
+        <div className="rs-info">
+          <div>
+            <p className="lb">{dict.autoritaCompetente}</p>
+            <b>{loc(scheda.autoritaCompetente.ente, locale)}</b>
+            <p>{dict.verificatoIl} {formatDate(scheda.autoritaCompetente.verificatoIl, locale)}</p>
+          </div>
+          <div>
+            <p className="lb">{dict.sezioneSanzione}</p>
+            <b>{loc(scheda.sanzioneMax.importo, locale)}</b>
+            <p>{qualificaImporto(scheda.sanzioneMax.tipoImporto, dict)}</p>
+            <p>{dict.aggiornatoIl} {formatDate(scheda.aggiornatoIl, locale)}</p>
+          </div>
+          <div>
+            <p className="lb">{dict.sezioneCosaServe}</p>
+            <b>{scheda.checklist.length}</b>
+            <p>{dict.cosaServeLegenda}</p>
           </div>
         </div>
-      </section>
+        {switcher}
+      </ResSec>
 
-      {/* ── tre dati chiave + selettore-paese ── */}
-      <section className="sec">
-        <div className="w">
-          <div className="info r-s">
-            <div>
-              <p className="lb k">{dict.autoritaCompetente}</p>
-              <b>{loc(scheda.autoritaCompetente.ente, locale)}</b>
-              <p>{dict.verificatoIl} {formatDate(scheda.autoritaCompetente.verificatoIl, locale)}</p>
-            </div>
-            <div>
-              <p className="lb k">{dict.sezioneSanzione}</p>
-              <b>{loc(scheda.sanzioneMax.importo, locale)}</b>
-              <p>{qualificaImporto(scheda.sanzioneMax.tipoImporto, dict)}</p>
-              <p>{dict.aggiornatoIl} {formatDate(scheda.aggiornatoIl, locale)}</p>
-            </div>
-            <div>
-              <p className="lb k">{dict.sezioneCosaServe}</p>
-              <b>{scheda.checklist.length}</b>
-              <p>{dict.cosaServeLegenda}</p>
-            </div>
-          </div>
-          {switcher && (
-            <div id="cambia-paese" className="r d1" style={{ marginTop: 34 }}>
-              {switcher}
-            </div>
-          )}
-        </div>
-      </section>
-
-      {/* ── 1. cosa serve ── */}
-      <section className="sec warm">
-        <div className="w">
-          <div className="hd">
-            <h2 className="r">{dict.titoloChecklist}</h2>
-            <p className="r d1">{dict.cosaServeLegenda}</p>
-          </div>
-          <ul className="rows r d1">
-            {scheda.checklist.map((item, i) => (
-              <li key={i}>
-                <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: 12, marginBottom: 8 }}>
-                  <p style={{ fontWeight: 600, color: 'var(--ink)', flex: 1, minWidth: 200 }}>{loc(item.voce, locale)}</p>
-                  <span style={{ display: 'flex', gap: 10, alignItems: 'center', flexShrink: 0 }}>
-                    <span
-                      className="k"
-                      style={{ padding: '3px 12px', border: `1px solid ${BADGE_COLOR[item.risposta]}`, color: BADGE_COLOR[item.risposta] }}
-                    >
-                      {rispostaLabel(dict, item.risposta)}
-                    </span>
-                    <span style={{ fontSize: 13, color: '#475467' }}>{serveGloss(dict, item.risposta)}</span>
+      <ResLong locale={locale} toc={toc} current="/risorse/gps-lavoratori-ue/">
+        {/* 1. cosa serve */}
+        <h2 id="s1">{nn(1)}{dict.titoloChecklist}</h2>
+        <p className="rs-note">{dict.cosaServeLegenda}</p>
+        <ul className="rs-rows">
+          {scheda.checklist.map((item, i) => (
+            <li className="rs-row" key={i}>
+              <div className="rs-row__h">
+                <b>{loc(item.voce, locale)}</b>
+                <span className="rs-row__r">
+                  <span className={`rs-badge ${BADGE_CLASS[item.risposta]}`}>{rispostaLabel(dict, item.risposta)}</span>
+                  <span>{serveGloss(dict, item.risposta)}</span>
+                </span>
+              </div>
+              <p>{loc(item.dettaglio, locale)}</p>
+              <p className="rs-src">
+                <FonteConAvviso fonte={item.fonte} dict={dict} locale={locale} />
+                {(Array.isArray(item.fonteAggiuntiva) ? item.fonteAggiuntiva : item.fonteAggiuntiva ? [item.fonteAggiuntiva] : []).map((f, k) => (
+                  <span key={k}>
+                    {' · '}
+                    <FonteConAvviso fonte={f} dict={dict} locale={locale} />
                   </span>
-                </div>
-                <p style={{ marginBottom: 8 }}>{loc(item.dettaglio, locale)}</p>
-                <p style={{ fontSize: 14 }}>
-                  <FonteConAvviso fonte={item.fonte} dict={dict} locale={locale} />
-                  {(Array.isArray(item.fonteAggiuntiva) ? item.fonteAggiuntiva : item.fonteAggiuntiva ? [item.fonteAggiuntiva] : []).map((f, k) => (
-                    <span key={k}>
-                      {' · '}
-                      <FonteConAvviso fonte={f} dict={dict} locale={locale} />
-                    </span>
-                  ))}
-                </p>
-              </li>
-            ))}
-          </ul>
-          <ChecklistDownload
-            locale={locale}
-            countryISO={scheda.codiceISO}
-            data={{
-              paese: nomeLocale,
-              autorita: loc(scheda.autoritaCompetente.ente, locale),
-              verificatoIl: formatDate(scheda.aggiornatoIl, locale),
-              sezioneVoci: dict.sezioneCosaServe,
-              sezioneProcedura: dict.sezioneProcedura,
-              sezioneContatti: dict.sezioneAChiInviare,
-              voci: scheda.checklist.map((item) => ({
-                voce: loc(item.voce, locale),
-                rispostaLabel: rispostaLabel(dict, item.risposta),
-                risposta: item.risposta,
-                dettaglio: loc(item.dettaglio, locale),
-                fonteTitolo: item.fonte.titolo,
-                fonteUrl: item.fonte.url,
-              })),
-              passi: scheda.procedura.map((passo) => loc(passo.descrizione, locale)),
-              contatti: scheda.contatti.map((k) => ({
-                ente: loc(k.ente, locale),
-                email: k.email,
-                portale: k.portale,
-              })),
-            }}
-          />
-        </div>
-      </section>
-
-      {/* ── 2. la procedura, passo per passo ── */}
-      <section className="sec">
-        <div className="w">
-          <div className="hd">
-            <h2 className="r">{dict.sezioneProcedura}</h2>
-          </div>
-          <ol className="steps r d1">
-            {scheda.procedura.map((passo) => (
-              <li key={passo.passo}>
-                <p>{loc(passo.descrizione, locale)}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      <LNastro />
-
-      {/* ── 3. a chi rivolgerti ── */}
-      <section className="sec warm">
-        <div className="w">
-          <div className="hd">
-            <h2 className="r">{dict.sezioneAChiInviare}</h2>
-          </div>
-          <ul className="rows r d1">
-            <li>
-              <Contatto contatto={scheda.autoritaCompetente} dict={dict} locale={locale} />
+                ))}
+              </p>
             </li>
-            {scheda.contatti
-              .filter((c) => loc(c.ente, locale) !== loc(scheda.autoritaCompetente.ente, locale))
-              .map((contatto, i) => (
-                <li key={i}>
-                  <Contatto contatto={contatto} dict={dict} locale={locale} />
-                </li>
-              ))}
-          </ul>
-        </div>
-      </section>
+          ))}
+        </ul>
+        <ChecklistDownload
+          locale={locale}
+          countryISO={scheda.codiceISO}
+          data={{
+            paese: nomeLocale,
+            autorita: loc(scheda.autoritaCompetente.ente, locale),
+            verificatoIl: formatDate(scheda.aggiornatoIl, locale),
+            sezioneVoci: dict.sezioneCosaServe,
+            sezioneProcedura: dict.sezioneProcedura,
+            sezioneContatti: dict.sezioneAChiInviare,
+            voci: scheda.checklist.map((item) => ({
+              voce: loc(item.voce, locale),
+              rispostaLabel: rispostaLabel(dict, item.risposta),
+              risposta: item.risposta,
+              dettaglio: loc(item.dettaglio, locale),
+              fonteTitolo: item.fonte.titolo,
+              fonteUrl: item.fonte.url,
+            })),
+            passi: scheda.procedura.map((passo) => loc(passo.descrizione, locale)),
+            contatti: scheda.contatti.map((k) => ({
+              ente: loc(k.ente, locale),
+              email: k.email,
+              portale: k.portale,
+            })),
+          }}
+        />
 
-      {/* ── 4. il modello da scaricare ── */}
-      <section className="sec">
-        <div className="w">
-          <div className="hd">
-            <h2 className="r">{dict.sezioneModello}</h2>
-          </div>
-          <InformativaFacsimile
-            locale={locale}
-            countryName={nomeLocale}
-            authority={loc(scheda.autoritaCompetente.ente, locale)}
-            countryISO={scheda.codiceISO}
-          />
-        </div>
-      </section>
+        {/* 2. la procedura, passo per passo */}
+        <h2 id="s2">{nn(2)}{dict.sezioneProcedura}</h2>
+        <ol className="rs-steps">
+          {scheda.procedura.map((passo) => (
+            <li key={passo.passo}>
+              <p>{loc(passo.descrizione, locale)}</p>
+            </li>
+          ))}
+        </ol>
 
-      {/* ── 5. quanto si rischia ── */}
-      <section className="sec warm">
-        <div className="w">
-          <div className="ctain r">
-            <b>{dict.sezioneSanzione}: {loc(scheda.sanzioneMax.importo, locale)}</b>
-            <p>{loc(scheda.sanzioneMax.casoCitato, locale)}</p>
-            <p style={{ marginTop: 14 }}>
-              <ExternalLink href={scheda.sanzioneMax.urlFonte}>{scheda.sanzioneMax.urlFonte}</ExternalLink>
-            </p>
-          </div>
-
-          {attribuzione}
-
-          {/* ── 6. fonti ── */}
-          <div className="hd" style={{ marginTop: 64 }}>
-            <h2 className="r">{dict.sezioneFonti}</h2>
-          </div>
-          <ul className="rows r d1">
-            {scheda.fonti.map((fonte, i) => (
-              <li key={i}>
-                <FonteConAvviso fonte={fonte} dict={dict} locale={locale} />
+        {/* 3. a chi rivolgerti */}
+        <h2 id="s3">{nn(3)}{dict.sezioneAChiInviare}</h2>
+        <ul>
+          <li className="rs-contli">
+            <Contatto contatto={scheda.autoritaCompetente} dict={dict} locale={locale} />
+          </li>
+          {scheda.contatti
+            .filter((c) => loc(c.ente, locale) !== loc(scheda.autoritaCompetente.ente, locale))
+            .map((contatto, i) => (
+              <li className="rs-contli" key={i}>
+                <Contatto contatto={contatto} dict={dict} locale={locale} />
               </li>
             ))}
-          </ul>
+        </ul>
 
-          {/* ── 7. disclaimer ── */}
-          <LinkGeneratore locale={locale} style={{ marginTop: 28 }} />
-          <p style={{ marginTop: 34, fontSize: 13.5, color: '#475467', maxWidth: '62ch' }}>{dict.disclaimer}</p>
-        </div>
-      </section>
+        {/* 4. il modello da scaricare */}
+        <h2 id="s4">{nn(4)}{dict.sezioneModello}</h2>
+        <InformativaFacsimile
+          locale={locale}
+          countryName={nomeLocale}
+          authority={loc(scheda.autoritaCompetente.ente, locale)}
+          countryISO={scheda.codiceISO}
+        />
 
-      {/* ── 8. chiusura fotografica ── */}
-      <section className="end">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="bg" src="/bg2.webp" alt="" aria-hidden="true" loading="lazy" />
-        <div className="ov"></div>
-        <div className="w">
-          <h2 className="r">{dict.ctaTitolo}</h2>
-          <p className="r d1">{dict.ctaTesto}</p>
-          <div className="acts r d2">
-            <a className="b1" href={trialUrl}>{dict.ctaBottone}</a>
-            <a className="b2" href={hubHref}>{dict.scegliPaese}</a>
-          </div>
+        {/* 5. quanto si rischia */}
+        <h2 id="s5">{nn(5)}{dict.sezioneSanzione}</h2>
+        <div className="sz-dark">
+          <p className="k">{dict.sezioneSanzione}</p>
+          <b>{loc(scheda.sanzioneMax.importo, locale)}</b>
+          <p>{loc(scheda.sanzioneMax.casoCitato, locale)}</p>
+          <p className="sz-sub">{qualificaImporto(scheda.sanzioneMax.tipoImporto, dict)}</p>
+          <ExternalLink href={scheda.sanzioneMax.urlFonte}>{scheda.sanzioneMax.urlFonte}</ExternalLink>
         </div>
-      </section>
-    </div>
+
+        {/* 6. fonti */}
+        <h2 id="s6">{nn(6)}{dict.sezioneFonti}</h2>
+        <ul className="rs-rows">
+          {scheda.fonti.map((fonte, i) => (
+            <li className="rs-row" key={i}>
+              <p><FonteConAvviso fonte={fonte} dict={dict} locale={locale} /></p>
+            </li>
+          ))}
+        </ul>
+
+        {attribuzione}
+
+        <LinkGeneratore locale={locale} style={{ marginTop: 28 }} />
+        <p className="rs-note" style={{ marginTop: 18 }}>{dict.disclaimer}</p>
+      </ResLong>
+      {regional}
+    </ResPage>
   );
 }
 
@@ -418,26 +350,18 @@ function Contatto({
     // `data-verificato-il` espone la data di verifica per tooling interno
     // (es. monitor di freschezza). Nessun effetto visivo: la staleness e una
     // preoccupazione di report, non un allarme per l'utente.
-    <div data-verificato-il={contatto.verificatoIl}>
-      <p style={{ fontWeight: 600, color: 'var(--ink)' }}>{loc(contatto.ente, locale)}</p>
+    <div className="rs-cont" data-verificato-il={contatto.verificatoIl}>
+      <p><b>{loc(contatto.ente, locale)}</b></p>
       {contatto.email && (
-        <p style={{ fontSize: 14, marginTop: 4 }}>
-          <a href={`mailto:${contatto.email}`} className="underline underline-offset-2" style={{ color: 'var(--seal-testo)' }}>
-            {contatto.email}
-          </a>
-        </p>
+        <p><a href={`mailto:${contatto.email}`}>{contatto.email}</a></p>
       )}
       {contatto.portale && (
-        <p style={{ fontSize: 14, marginTop: 4 }}>
-          <ExternalLink href={contatto.portale}>{contatto.portale}</ExternalLink>
-        </p>
+        <p><ExternalLink href={contatto.portale}>{contatto.portale}</ExternalLink></p>
       )}
-      <p style={{ fontSize: 14, marginTop: 4 }}>
-        <ExternalLink href={contatto.urlFonte}>{contatto.urlFonte}</ExternalLink>
-      </p>
-      {contatto.note && <p style={{ fontSize: 14, marginTop: 4, color: '#475467' }}>{loc(contatto.note, locale)}</p>}
-      <p style={{ fontSize: 12.5, marginTop: 6, color: '#B8C2D6' }}>
-        {dict.verificatoIl} {formatDate(contatto.verificatoIl, locale)}
+      <p><ExternalLink href={contatto.urlFonte}>{contatto.urlFonte}</ExternalLink></p>
+      {contatto.note && <p style={{ color: 'var(--ink2)' }}>{loc(contatto.note, locale)}</p>}
+      <p>
+        <small>{dict.verificatoIl} {formatDate(contatto.verificatoIl, locale)}</small>
       </p>
     </div>
   );

@@ -22,19 +22,8 @@ const DISCLAIMERS: Record<string, { label: string; text: string }> = {
 export default function ArticleDisclaimer({ locale = 'it' }: { locale?: string }) {
   const d = DISCLAIMERS[locale] ?? DISCLAIMERS.en;
   return (
-    <aside role="note" className="wt" style={{ margin: '0 auto 56px' }}>
-      <div
-        style={{
-          borderLeft: '3px solid var(--seal)',
-          background: 'rgba(34,181,115,.06)',
-          padding: '16px 20px',
-          fontSize: '14px',
-          lineHeight: 1.6,
-          color: '#475467',
-        }}
-      >
-        <strong style={{ color: 'var(--ink)' }}>{d.label}.</strong> {d.text}
-      </div>
+    <aside role="note" className="wrap bl-disc">
+      <p><strong>{d.label}.</strong> {d.text}</p>
     </aside>
   );
 }

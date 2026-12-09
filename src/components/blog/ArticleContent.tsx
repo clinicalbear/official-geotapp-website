@@ -2,7 +2,6 @@
 
 import { useMemo, useEffect, useRef } from 'react';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
 import { trackEvent } from '@/lib/analytics';
 
 interface ArticleContentProps {
@@ -40,24 +39,23 @@ export const CTA_LABELS: Record<string, { title: string; desc: string; btn: stri
   ru: { title: 'Попробуйте GeoTapp бесплатно 14 дней', desc: 'Без банковской карты. Запуск за 2 минуты.', btn: 'Начать бесплатно' },
 };
 
-// Il pulsante e' quello del template (.b1 di l-mockup.css), non piu' la
-// pillola con l'anello che pulsa (.btn-ring): sulle route /blog/* non viene
-// caricato redesign-l.css, che nel resto del sito spegne l'anello, quindi la
-// pulsazione era rimasta accesa solo dentro gli articoli.
+// Riquadro di meta' articolo: nella veste v8 e' il ".rd-aside" del prototipo (carta,
+// filo d'inchiostro, un solo pulsante). L'evento di analytics e' quello di prima.
 function MidArticleCta({ locale }: { locale: string }) {
   const labels = CTA_LABELS[locale] || CTA_LABELS.en;
   return (
-    <div className="my-12 rounded-2xl border border-primary/20 bg-gradient-to-r from-[#22B573]/5 to-[#19B5D8]/5 p-8 text-center">
-      <p className="text-lg font-bold text-slate-900">{labels.title}</p>
-      <p className="text-sm text-slate-600 mt-2">{labels.desc}</p>
+    <aside className="rd-aside">
+      <p>{labels.title}</p>
+      <small>{labels.desc}</small>
       <Link
         href={`/${locale}/trial/`}
         onClick={() => trackEvent('trial_click', { cta_source: 'blog_article' })}
-        className="b1 mt-4"
+        className="rd-aside__a"
       >
-        {labels.btn}
+        {labels.btn}{' '}
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" /></svg>
       </Link>
-    </div>
+    </aside>
   );
 }
 
@@ -109,41 +107,33 @@ export default function ArticleContent({ html, newsletter, leadMagnet, survey, l
   }, [locale]);
 
   return (
-    <motion.article
-      ref={articleRef}
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4, delay: 0.15 }}
-      className="body"
-    >
-      <div className="py-16">
-        {apertura && (
-          <div
-            key="article-open"
-            className="article-content"
-            suppressHydrationWarning
-            dangerouslySetInnerHTML={{ __html: apertura }}
-          />
-        )}
-        {leadMagnet}
+    <article ref={articleRef} className="rd-txt body" data-art>
+      {apertura && (
         <div
-          key="article-first"
+          key="article-open"
           className="article-content"
           suppressHydrationWarning
-          dangerouslySetInnerHTML={{ __html: firstHalf }}
+          dangerouslySetInnerHTML={{ __html: apertura }}
         />
-        {secondHalf && <MidArticleCta key="article-cta" locale={locale} />}
-        {secondHalf && (
-          <div
-            key="article-second"
-            className="article-content"
-            suppressHydrationWarning
-            dangerouslySetInnerHTML={{ __html: secondHalf }}
-          />
-        )}
-        {survey}
-        {!leadMagnet && !survey && newsletter}
-      </div>
-    </motion.article>
+      )}
+      {leadMagnet}
+      <div
+        key="article-first"
+        className="article-content"
+        suppressHydrationWarning
+        dangerouslySetInnerHTML={{ __html: firstHalf }}
+      />
+      {secondHalf && <MidArticleCta key="article-cta" locale={locale} />}
+      {secondHalf && (
+        <div
+          key="article-second"
+          className="article-content"
+          suppressHydrationWarning
+          dangerouslySetInnerHTML={{ __html: secondHalf }}
+        />
+      )}
+      {survey}
+      {!leadMagnet && !survey && newsletter}
+    </article>
   );
 }

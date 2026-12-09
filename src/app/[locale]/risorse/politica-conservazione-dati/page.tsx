@@ -11,8 +11,7 @@ import ConservazioneClient from '@/components/risorse/ConservazioneClient';
 import PannelloStrumento from '@/components/risorse/PannelloStrumento';
 import RisorsaFaq from '@/components/risorse/RisorsaFaq';
 import LicenzaContenuto from '@/components/LicenzaContenuto';
-import '../tside.css';
-import './l-page.css';
+import { ResPage, ResTop, ResSec, ResBtn } from '@/components/risorse/v8/ResKit';
 import RegionalNote from '@/components/RegionalNote';
 import { isRegionLocale, regionalToolBlock, regionalCountryBlock } from '@/content/regional-pages';
 import { applyRegionalMeta } from '@/content/regional-pages';
@@ -77,51 +76,33 @@ export default async function ConservazionePage({
     { name: c.heading, item: absoluteLocalizedUrl(CANONICAL, rl) },
   ]);
 
-  const homeHref = `/${rl}/`;
-
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
-      <div className="lp-l lp-risorsa-strumento">
-        {/* ── testata scura ── */}
-        <section className="ph">
-          <div className="crumb">
-            <div className="w">
-              <Link href={homeHref}>GeoTapp</Link> / {fullDict.navbar.resources} / {c.heading}
-            </div>
-          </div>
-          <div className="w">
-            <p className="kk k"><s></s>{fullDict.navbar.resources}</p>
-            <h1>{c.heading}</h1>
-            <p className="lede">{c.intro}</p>
-            <div className="acts">
-              <a className="b1" href="#tool">{c.genera}</a>
-            </div>
-          </div>
-        </section>
-
-        {/* ── strumento: form scuro, logica intatta ── */}
-        <section className="sec">
-          <div className="w" id="tool">
-            <div className="tool">
+      <ResPage locale={rl}>
+        <ResTop
+          locale={rl}
+          n={7}
+          title={c.heading}
+          sum={c.intro}
+          acts={<ResBtn href="#tool">{c.genera}</ResBtn>}
+        />
+        {/* strumento: logica intatta, solo rivestito */}
+        <ResSec>
+          <PannelloStrumento tool="conservazione" locale={rl} variant="v8" />
+          <div className="rs-tool">
+            <div className="rs-card" id="tool">
               <ConservazioneClient locale={rl} contenuto={c} paesi={paesi} />
-              <PannelloStrumento tool="conservazione" locale={rl} />
             </div>
           </div>
-        </section>
-
-        <section className="fq fq-wrap">
-          <div className="w">
-            <RisorsaFaq title={c.faq.title} items={c.faq.items} />
-          </div>
-        </section>
-
-        <LicenzaContenuto locale={rl} />
-      </div>
-      <RegionalNote block={isRegionLocale(rl) ? regionalToolBlock('retention', rl) : null} />
+        </ResSec>
+        <RisorsaFaq title={c.faq.title} items={c.faq.items} />
+        <LicenzaContenuto locale={rl} variant="v8" />
+        <RegionalNote variant="v8" block={isRegionLocale(rl) ? regionalToolBlock('retention', rl) : null} />
+      </ResPage>
     </>
   );
 }

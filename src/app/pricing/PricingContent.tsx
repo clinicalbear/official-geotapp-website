@@ -1,8 +1,8 @@
 'use client';
 
-import './l-page.css';
 import Link from 'next/link';
 import Image from 'next/image';
+import pricingStrings from '@/content/v8/pricing.json';
 import dynamic from 'next/dynamic';
 // Removed framer-motion import on this page: the only usage was a `whileInView`
 // reveal on the price cards. That single intersection-observer driven animation
@@ -34,6 +34,7 @@ import {
 } from '@/lib/pricing';
 import type { AppLocale } from '@/lib/i18n/config';
 import { POSTAZIONI_PIANO } from '@/lib/piano-per-operatori';
+import { v8DefaultVars } from '@/lib/v8/render';
 
 interface Product {
   id: string;
@@ -153,6 +154,21 @@ function resolveProductPricing(
     monthly: plan.monthly,
     annualSavings: plan.annualSavings,
   };
+}
+
+/** Stringhe nuove della veste v8 (src/content/v8/pricing.json): lingua, poi inglese, poi italiano. */
+function v8Str(locale: string, key: 'annual_saving' | 'monthly_total'): string {
+  const st = pricingStrings.strings as Record<string, Record<string, string>>;
+  return st[locale]?.[key] ?? st[locale.split('-')[0]]?.[key] ?? st.en[key] ?? st.it[key];
+}
+
+/** "Per aziende strutturate." -> "Aziende strutturate": le etichette dei piani non portano la preposizione. */
+function taglineSenzaPer(tagline: string): string {
+  const t = String(tagline).replace(/\.$/, '').trim();
+  const m = t.match(/^(Per|For|Für|Pour|Para|Voor|Til|För|Για|Для)\s+(.+)$/u);
+  if (!m) return t;
+  const rest = m[2];
+  return rest.charAt(0).toLocaleUpperCase() + rest.slice(1);
 }
 
 /** Limiti per piano: geotapp-flow subscription_tier.dart e geotapp-crm plan-limits.ts. null = senza limiti.
@@ -285,7 +301,7 @@ export default function PricingContent({ beforeEnd, promoIniziale = false }: { b
     });
   };
 
-  const renderPlanCard = (product: any, delayClass: string) => {
+  const renderPlanCard = (product: any) => {
     const key = product.priceKey as keyof typeof PLAN_LIMITS;
     const l = PLAN_LIMITS[key];
     const rows: Array<[string, string, string?]> = [
@@ -297,31 +313,34 @@ export default function PricingContent({ beforeEnd, promoIniziale = false }: { b
       [c.reports, c[l.reports]],
       [c.support, c[l.support]],
     ];
+    const eur = EUR_PRICES.flow[key as FlowPlanCode];
+    const monthlyTotal = convertEurToLocale(eur.monthly * 12, currentLocale).formatted;
     return (
-      <div key={product.name} className={`plan r-s ${delayClass}${product.isBestValue ? ' plan-rec' : ''}`}>
-        {product.isBestValue && <span className="plan-rec-badge">{p.recommended as string}</span>}
-        {promoT && <span className="plan-promo">{promoT.badge}</span>}
+      <div key={product.name} className="pp-plan" data-rv>
+        {promoT && <span className="pp-plan__pr">{promoT.badge}</span>}
 
-        <p className="tag k">{String(product.tagline).replace(/\.$/, '')}</p>
+        <p className="pp-plan__tag">{taglineSenzaPer(product.tagline)}</p>
         <h3>{product.name}</h3>
 
-        <div className="plan-price">
-          <span className="big">{product.price}</span>{' '}
-          <span className="plan-unit">{p.per_year ?? '/year'}</span>
-          {p.price_excl_vat && <span className="plan-unit plan-vat">{p.price_excl_vat}</span>}
+        <div className="pp-plan__p">
+          <b>{product.price}</b>
+          <span>{p.per_year ?? '/year'}</span>
+          {p.price_excl_vat && <small>{p.price_excl_vat}</small>}
+          {/* Il risparmio sta sotto il prezzo annuale; il mensile e' la seconda riga. */}
+          {product.savings && (
+            <p className="pp-sv2">{v8Str(currentLocale, 'annual_saving').replace('{saving}', product.savings)}</p>
+          )}
           {product.monthlyPrice && (
-            <div className="plan-monthly">
+            <p className="pp-mo">
               {p.or_monthly ?? 'or'} <strong>{product.monthlyPrice}{p.per_month_short ?? '/month'}</strong>
-              {product.savings && (
-                <span className="plan-save">{p.annual_savings ?? 'Annual savings:'} {product.savings}</span>
-              )}
-            </div>
+              <span className="pp-sv">{v8Str(currentLocale, 'monthly_total').replace('{total}', monthlyTotal)}</span>
+            </p>
           )}
         </div>
 
-        <p className="desc">{product.desc}</p>
+        <p>{product.desc}</p>
 
-        <dl className="plan-rows">
+        <dl className="pp-rows">
           {rows.map(([label, value, note]) => (
             <div key={label}>
               <dt>{label}</dt>
@@ -336,13 +355,13 @@ export default function PricingContent({ beforeEnd, promoIniziale = false }: { b
         {/* Trial-first: l'azione primaria della card e' provare, non comprare a
             freddo. Il carrello resta come azione secondaria. */}
         <Link
-          className="b1"
+          className="btn btn--terra"
           href={getLink('/trial')}
           onClick={() => trackEvent('trial_click', { cta_source: `pricing_card_${key}`, cta_locale: currentLocale })}
         >
           {dict.navbar.cta_start ?? dict.navbar.cta}
         </Link>
-        <button className="b2 plan-add" onClick={() => handleAddToCart(product)}>
+        <button type="button" className="btn btn--ghost-ink plan-add" onClick={() => handleAddToCart(product)}>
           {p.add_to_cart_btn}
         </button>
       </div>
@@ -354,90 +373,99 @@ export default function PricingContent({ beforeEnd, promoIniziale = false }: { b
   const tracker = appCategory?.products[0] as any;
   const footnote = String(promoT?.footnote ?? p.tracker_footnote ?? '').replace(/^\*\s*/, '');
 
+  const issue = v8DefaultVars(currentLocale).issue;
+  const planList = (['solo', 'team', 'business'] as const)
+    .map((key) => flowCategory?.products.find((prod) => (prod as any).priceKey === key))
+    .filter((prod): prod is NonNullable<typeof prod> => Boolean(prod));
+
   return (
-    <div className="lp-l lp-prezzi">
-      <section className="ph">
-        <div className="crumb">
-          <div className="w">
-            <Link href={getLink('/')}>Home</Link> / {dict.navbar.pricing}
+    <div className="v8-pricing">
+      <section className="pp-hero" data-hero="">
+        <div className="wrap">
+          <div className="pp-hero__top">
+            <span>{dict.pricing.badge}</span>
+            <span>GeoTapp &middot; {issue}</span>
           </div>
-        </div>
-        <div className="w">
-          <p className="kk k r">
-            <s></s>
-            {dict.pricing.badge}
-          </p>
-          <h1 className="r">
-            <span dangerouslySetInnerHTML={{ __html: dict.pricing.title }} />
-            <br />
-            <em>{p.title_gradient ?? 'Scale Your Business.'}</em>
-          </h1>
-          <p className="lede r d1">{dict.pricing.subtitle}</p>
-          <p className="hero-price r d1">
-            {String(p.hero_price).replace('{flow}', flowFrom).replace('{seat}', seatMonthly)}
-          </p>
-          {promoT && <p className="promo-banner r d1">{promoT.banner_short}</p>}
-          <div className="acts r d2">
-            <Link
-              className="b1"
-              href={getLink('/trial')}
-              onClick={() => trackEvent('trial_click', { cta_source: 'pricing_hero', cta_locale: currentLocale })}
-            >
-              {dict.navbar.cta_start ?? dict.navbar.cta}
-            </Link>
-            <Link className="b2" href={getLink('/contact')}>
-              {dict.kairos.quick_contact}
-            </Link>
+          <div className="pp-hero__g">
+            <div className="pp-hero__txt">
+              <h1 className="pp-h1" aria-label={`${dict.pricing.title} ${p.title_gradient ?? ''}`.trim()}>
+                <span className="mask">
+                  <span className="ln">
+                    <span dangerouslySetInnerHTML={{ __html: dict.pricing.title }} />
+                    {p.title_gradient ? <> <em>{p.title_gradient}</em></> : null}
+                  </span>
+                </span>
+              </h1>
+              <p className="pp-lead hero__fade">
+                {String(p.hero_price).replace('{flow}', flowFrom).replace('{seat}', seatMonthly)}
+              </p>
+              <p className="pp-sub hero__fade">{dict.pricing.subtitle}</p>
+              {promoT && <p className="pp-promo hero__fade">{promoT.banner_short}</p>}
+              <div className="pp-acts hero__fade">
+                <Link
+                  className="btn btn--terra"
+                  href={getLink('/trial')}
+                  onClick={() => trackEvent('trial_click', { cta_source: 'pricing_hero', cta_locale: currentLocale })}
+                >
+                  {dict.navbar.cta_start ?? dict.navbar.cta}
+                  <svg aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" viewBox="0 0 16 16"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" /></svg>
+                </Link>
+                <Link className="btn btn--line" href={getLink('/contact')}>
+                  {dict.kairos.quick_contact}
+                </Link>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="sec">
-        <div className="w">
-          {flowCategory && (
-            <h2 className="plans-title kk k r">
-              {flowCategory.title} &middot; {flowCategory.description}
-            </h2>
-          )}
-          <div className="plans">
-            {/* Ordine di lettura: dal piano d'ingresso al piano grande. Il
-                dizionario mappa le card per indice, quindi il riordino avviene
-                qui al render, mai dentro baseCategories. */}
-            {(['solo', 'team', 'business'] as const)
-              .map((key) => flowCategory?.products.find((prod) => (prod as any).priceKey === key))
-              .filter((prod): prod is NonNullable<typeof prod> => Boolean(prod))
-              .map((product, i) => renderPlanCard(product, `d${i + 1}`))}
+      <section className="sec pp-sec">
+        <div className="wrap">
+          <div className="folio">
+            <span>GeoTapp &middot; {issue}</span>
+            <span>{flowCategory?.title}</span>
           </div>
-          <p className="plans-trial r">{dict.trial.page_title}</p>
+          {flowCategory && (
+            <p className="pp-ey" data-rv>
+              {flowCategory.title} &middot; {flowCategory.description}
+            </p>
+          )}
+          {/* Ordine di lettura: dal piano d'ingresso al piano grande. Il dizionario mappa le
+              card per indice, quindi il riordino avviene qui al render, mai dentro baseCategories.
+              Nessun piano e' "consigliato": le tre card hanno lo stesso peso. */}
+          <div className="pp-plans">
+            {planList.map((product) => renderPlanCard(product))}
+          </div>
+          <p className="pp-trialnote" data-rv>{dict.trial.page_title}</p>
 
           {/* TimeTracker non e' un quarto piano: si aggiunge a uno dei tre. */}
           {tracker && (
-            <div className="addon r">
-              <div className="addon-head">
-                <Image src="/logoTT.webp" alt="GeoTapp TimeTracker" width={260} height={100} className="addon-logo" />
+            <div className="pp-addon" data-rv>
+              <div>
+                <Image src="/logoTT.webp" alt="GeoTapp TimeTracker" width={210} height={81} />
                 <h3>{p.addon_title}</h3>
-                <p className="desc">{tracker.desc}</p>
+                <p>{tracker.desc}</p>
               </div>
-              <ul className="addon-list">
+              <ul className="pp-ticks">
                 {tracker.features.map((f: string) => (
                   <li key={f}>{f}</li>
                 ))}
               </ul>
-              <div className="addon-price">
-                <p className="tag k">{tracker.tagline}</p>
-                <span className="big">{seatMonthly}</span>{' '}
-                <span className="plan-unit">{p.per_month_short ?? '/month'}</span>
-                <span className="plan-unit plan-vat">{tracker.price}{p.per_year ?? '/year'} &middot; {p.price_excl_vat}</span>
-                <Link className="b1" href="#calculator">{tracker.button}</Link>
+              <div className="pp-addon__p">
+                <span className="pp-plan__tag">{tracker.tagline}</span>
+                <b>{seatMonthly}</b>
+                <span>{p.per_month_short ?? '/month'}</span>
+                <small>{tracker.price}{p.per_year ?? '/year'} &middot; {p.price_excl_vat}</small>
+                <Link className="btn btn--terra" href="#calculator">{tracker.button}</Link>
               </div>
             </div>
           )}
 
-          {footnote && <p className="vat r">{footnote}</p>}
-          <p className="vat r">{dict.pricing.vat_note}</p>
+          {footnote && <p className="pp-note" data-rv>{footnote}</p>}
+          <p className="pp-note" data-rv style={{ marginTop: 10 }}>{dict.pricing.vat_note}</p>
           {(dict as any).roi?.pricing_link && (
-            <p className="vat" style={{ marginTop: '10px' }}>
-              <Link href={`/${currentLocale}/roi-calculator/`} className="b2">
+            <p className="pp-more" data-rv style={{ marginTop: 12 }}>
+              <Link href={`/${currentLocale}/roi-calculator/`} className="pp-link">
                 {(dict as any).roi.pricing_link} &rarr;
               </Link>
             </p>
@@ -445,57 +473,41 @@ export default function PricingContent({ beforeEnd, promoIniziale = false }: { b
         </div>
       </section>
 
-      <section className="sec ink">
-        <div className="w">
+      <section className="sec pp-sec dark">
+        <div className="wrap">
+          <div className="folio">
+            <span>GeoTapp &middot; {issue}</span>
+            <span>{dict.pricing.categories.app.title}</span>
+          </div>
           <PricingCalculator promoIniziale={promoIniziale} aggiungiPiano={aggiungiPianoAlCarrello} />
         </div>
       </section>
 
-      <section className="sec proof">
-        <div className="w proof-grid">
-          <div>
-            <h2 className="r">{p.proof_title}</h2>
-            <p className="proof-body r d1">{p.proof_body}</p>
-            <Link className="b2 r d2" href={getLink('/products/geotapp-verifier')}>
-              {p.proof_link}
-            </Link>
+      <section className="sec pp-sec">
+        <div className="wrap">
+          <div className="folio">
+            <span>GeoTapp &middot; {issue}</span>
+            <span>Verifier</span>
           </div>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="proof-img r d1" src="/verifier-report.webp" alt={p.proof_title} width={1240} height={2909} loading="lazy" />
+          <div className="pp-two pp-two--c">
+            <div data-rv>
+              <h2 className="h2" style={{ fontSize: 'clamp(2rem,3.8vw,3.4rem)' }}>{p.proof_title}</h2>
+              <p className="pp-txt" style={{ margin: '18px 0' }}>{p.proof_body}</p>
+              <Link className="btn btn--ink" href={getLink('/products/geotapp-verifier')}>
+                {p.proof_link}
+              </Link>
+            </div>
+            <figure className="pp-fig" data-rv>
+              <div className="pp-crop">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/verifier-report.webp" alt={p.proof_title} width={1240} height={2909} loading="lazy" />
+              </div>
+            </figure>
+          </div>
         </div>
       </section>
 
       {beforeEnd}
-
-      <section className="end">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="bg" src="/bg2.webp" alt="" aria-hidden="true" loading="lazy" />
-        <div className="ov"></div>
-        <div className="w">
-          <h2 className="r">
-            {trialTitleFirst}{trialTitleRest ? '.' : ''}
-            {trialTitleRest && (
-              <>
-                <br />
-                <i>{trialTitleRest}</i>
-              </>
-            )}
-          </h2>
-          <p className="r d1">{dict.trial.page_subtitle}</p>
-          <div className="acts r d2">
-            <Link
-              className="b1"
-              href={getLink('/trial')}
-              onClick={() => trackEvent('trial_click', { cta_source: 'pricing_end', cta_locale: currentLocale })}
-            >
-              {dict.navbar.cta_start ?? dict.navbar.cta}
-            </Link>
-            <Link className="b2" href={getLink('/contact')}>
-              {dict.kairos.quick_contact}
-            </Link>
-          </div>
-        </div>
-      </section>
     </div>
   );
 }

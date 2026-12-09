@@ -1,7 +1,6 @@
 'use client';
 
-import { useState } from 'react';
-import { Check, X, ChevronDown } from 'lucide-react';
+import { useState, type ReactNode } from 'react';
 import {
   COMPETITORS,
   FEATURE_KEYS,
@@ -12,6 +11,7 @@ import {
 } from '@/content/competitors';
 import { trackEvent } from '@/lib/analytics';
 import Link from 'next/link';
+import { yesNo } from '@/lib/v8/yesno';
 
 interface Props {
   locale: string;
@@ -30,21 +30,11 @@ interface Props {
   };
   /** id competitor da preselezionare (es. da query string). Default = primo. */
   initialId?: string;
+  /** Riga folio della sezione (server component, arriva gia' pronta). */
+  folio?: ReactNode;
+  /** Cio' che sta fra lo strumento e la chiusura (nastro, barra stampa). */
+  children?: ReactNode;
 }
-
-// Etichette accessibili del segno di spunta e della croce, per lingua (le altre ricadono sull'inglese).
-const YES_NO: Record<string, [string, string]> = {
-  de: ['Ja', 'Nein'],
-  fr: ['Oui', 'Non'],
-  es: ['Sí', 'No'],
-  nl: ['Ja', 'Nee'],
-  pt: ['Sim', 'Não'],
-  da: ['Ja', 'Nej'],
-  sv: ['Ja', 'Nej'],
-  nb: ['Ja', 'Nei'],
-  el: ['Ναι', 'Όχι'],
-  ru: ['Да', 'Нет'],
-};
 
 // Da quando e da dove vengono i dati dei concorrenti (01/12/2026): un "no" e' cio' che non
 // compare sulle loro pagine pubbliche, non una prova che la funzione non esista.
@@ -62,9 +52,10 @@ const NOTA_FONTI: Record<string, string> = {
   el: 'Τα στοιχεία των ανταγωνιστών προέρχονται από τις δημόσιες σελίδες τους (προϊόν, υποστήριξη, τιμές) την 1η Δεκεμβρίου 2026. «Όχι» σημαίνει ότι η λειτουργία δεν αναφέρεται σε αυτές τις σελίδες. Αν κάτι έχει αλλάξει, γράψτε μας και θα το διορθώσουμε.',
 };
 
-export function DynamicComparison({ locale, copy, initialId }: Props) {
+export function DynamicComparison({ locale, copy, initialId, folio, children }: Props) {
   const initial = COMPETITORS.find((c) => c.id === initialId) ?? COMPETITORS[0];
   const [selected, setSelected] = useState<Competitor>(initial);
+  const [yes, no] = yesNo(locale);
 
   const handleChange = (id: string) => {
     const next = COMPETITORS.find((c) => c.id === id);
@@ -73,163 +64,91 @@ export function DynamicComparison({ locale, copy, initialId }: Props) {
     trackEvent('compare_competitor_change', { competitor: id, locale });
   };
 
+  const price = selected.pricingFromEur != null
+    ? copy.pricingLabel.replace('{eur}', selected.pricingFromEur.toLocaleString(locale || 'it'))
+    : '';
+  const mark = (v: boolean) => (
+    <>
+      {v ? <span className="y" aria-hidden="true">✓</span> : <span className="n" aria-hidden="true">—</span>}
+      <span className="sr">{v ? yes : no}</span>
+    </>
+  );
+
   return (
-    <div className="mx-auto w-full max-w-5xl">
-      {/* Selector */}
-      <div className="mb-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-        <label
-          htmlFor="competitor-select"
-          className="mb-2 block text-sm font-semibold text-slate-700"
-        >
-          {copy.chooseCompetitor}
-        </label>
-        <div className="relative">
-          <select
-            id="competitor-select"
-            value={selected.id}
-            onChange={(e) => handleChange(e.target.value)}
-            className="w-full appearance-none rounded-xl border border-slate-300 bg-white px-4 py-3 pr-10 text-lg font-semibold text-slate-900 shadow-sm focus:border-[#22B573] focus:outline-none focus:ring-2 focus:ring-[#22B573]/30"
-          >
-            {COMPETITORS.map((c) => (
-              <option key={c.id} value={c.id}>
-                GeoTapp vs {c.name}
-              </option>
-            ))}
-          </select>
-          <ChevronDown
-            size={20}
-            className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-slate-500"
-          />
-        </div>
-        <p className="mt-4 text-sm leading-relaxed text-slate-600">
-          {getCompetitorTagline(selected, locale)}
-        </p>
-        <div className="mt-3 flex flex-wrap items-center gap-4 text-sm">
-          <span className="font-semibold text-slate-700">
-            {selected.pricingFromEur != null
-              ? copy.pricingLabel.replace('{eur}', selected.pricingFromEur.toLocaleString(locale || 'it'))
-              : '-'}
-          </span>
-        </div>
-      </div>
-
-      {/* Comparison table */}
-      <div className="mb-8 overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
-        <table className="w-full">
-          <thead className="bg-slate-50">
-            <tr>
-              <th className="px-4 py-4 text-left text-sm font-semibold text-slate-600 sm:px-6">
-                {copy.featureCol}
-              </th>
-              <th className="px-4 py-4 text-center text-sm font-bold text-slate-900 sm:px-6">
-                <div className="flex flex-col items-center gap-1">
-                  <span className="rounded-full bg-[#22B573]/10 px-3 py-1 text-[#15803d]">
-                    GeoTapp
-                  </span>
-                  <span className="text-xs font-normal text-slate-500">
-                    {copy.pricingTrial}
-                  </span>
+    <>
+      <section className="sec pc-dyn" id="strumento">
+        <div className="wrap">
+          {folio}
+          <div className="pc-dyn__g">
+            <div className="pc-dyn__side">
+              <div className="pc-sel" data-rv>
+                <label htmlFor="competitor-select">{copy.chooseCompetitor}</label>
+                <div className="pc-sel__w">
+                  <select id="competitor-select" value={selected.id} onChange={(e) => handleChange(e.target.value)}>
+                    {COMPETITORS.map((c) => (
+                      <option key={c.id} value={c.id}>GeoTapp vs {c.name}</option>
+                    ))}
+                  </select>
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M3 6l5 5 5-5" /></svg>
                 </div>
-              </th>
-              <th className="px-4 py-4 text-center text-sm font-bold text-slate-700 sm:px-6">
-                <div className="flex flex-col items-center gap-1">
-                  <span className="rounded-full bg-slate-100 px-3 py-1">
-                    {selected.name}
-                  </span>
-                  <span className="text-xs font-normal text-slate-500">
-                    {/* Prima era «da X€/u/mese» fisso, in italiano su tutte le lingue. */}
-                    {selected.pricingFromEur != null
-                      ? copy.pricingLabel.replace('{eur}', selected.pricingFromEur.toLocaleString(locale || 'it'))
-                      : ''}
-                  </span>
-                </div>
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {FEATURE_KEYS.map((key, i) => {
-              const geo = GEOTAPP_FEATURES[key];
-              const comp = selected.features[key];
-              const onlyGeotapp = geo && !comp;
-              return (
-                <tr
-                  key={key}
-                  className={`border-t border-slate-100 ${
-                    onlyGeotapp ? 'bg-[#22B573]/5' : ''
-                  } ${i % 2 === 1 && !onlyGeotapp ? 'bg-slate-50/40' : ''}`}
-                >
-                  <td className="px-4 py-3 text-sm text-slate-700 sm:px-6">
-                    {getFeatureLabel(key, locale)}
-                  </td>
-                  <td className="px-4 py-3 text-center sm:px-6">
-                    {geo ? (
-                      <Check
-                        size={20}
-                        className="inline-block text-[#15803d]"
-                        aria-label={YES_NO[locale]?.[0] ?? 'yes'}
-                      />
-                    ) : (
-                      <X
-                        size={20}
-                        className="inline-block text-slate-300"
-                        aria-label={YES_NO[locale]?.[1] ?? 'no'}
-                      />
-                    )}
-                  </td>
-                  <td className="px-4 py-3 text-center sm:px-6">
-                    {comp ? (
-                      <Check
-                        size={20}
-                        className="inline-block text-slate-500"
-                        aria-label={YES_NO[locale]?.[0] ?? 'yes'}
-                      />
-                    ) : (
-                      <X
-                        size={20}
-                        className="inline-block text-slate-300"
-                        aria-label={YES_NO[locale]?.[1] ?? 'no'}
-                      />
-                    )}
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      </div>
-      <p className="mb-8 text-xs leading-relaxed text-slate-600">{NOTA_FONTI[locale ?? 'it'] ?? NOTA_FONTI[(locale ?? 'it').split('-')[0]] ?? NOTA_FONTI.en}</p>
+                <p className="pc-sel__t">{getCompetitorTagline(selected, locale)}</p>
+                <p className="pc-sel__p">{selected.pricingFromEur != null ? price : '-'}</p>
+              </div>
+              <div className="pc-note pc-note--key" data-rv>
+                <h3>{copy.keyDifference}</h3>
+                <p>{copy.differenceText}</p>
+              </div>
+            </div>
+            <div className="pc-dyn__main" data-rv>
+              <table className="pc-t pc-t--dyn" aria-live="polite">
+                <caption className="sr">{copy.featureCol}</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">{copy.featureCol}</th>
+                    <th scope="col" className="c gt">{copy.geotappCol}<small>{copy.pricingTrial}</small></th>
+                    <th scope="col" className="c">{selected.name}<small>{price}</small></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {FEATURE_KEYS.map((key) => {
+                    const geo = GEOTAPP_FEATURES[key];
+                    const comp = selected.features[key];
+                    return (
+                      <tr key={key} className={geo && !comp ? 'only' : undefined}>
+                        <th scope="row">{getFeatureLabel(key, locale)}</th>
+                        <td className="c gt">{mark(geo)}</td>
+                        <td className="c">{mark(!!comp)}</td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+              <p className="pc-foot">{NOTA_FONTI[locale ?? 'it'] ?? NOTA_FONTI[(locale ?? 'it').split('-')[0]] ?? NOTA_FONTI.en}</p>
+            </div>
+          </div>
+        </div>
+      </section>
 
-      {/* Key difference callout */}
-      <div className="mb-8 rounded-2xl border border-[#22B573]/30 bg-[#22B573]/5 p-6">
-        <h3 className="mb-2 text-lg font-bold text-slate-900">
-          {copy.keyDifference}
-        </h3>
-        <p className="text-sm leading-relaxed text-slate-700">
-          {copy.differenceText}
-        </p>
-      </div>
+      {children}
 
-      {/* CTA */}
-      {/* fondo nero pieno esplicito: i gradienti vengono azzerati dallo strato L
-          e il testo bianco restava su avorio, illeggibile */}
-      <div className="rounded-2xl p-10 text-center" style={{ background: '#0B1736' }}>
-        <h2 className="mb-3 text-2xl font-bold text-white sm:text-3xl" style={{ lineHeight: 1.05 }}>
-          {copy.ctaTitle}
-        </h2>
-        <p className="mb-6 text-base text-slate-300">{copy.ctaDesc}</p>
-        <Link
-          href={`/${locale}/trial/`}
-          onClick={() =>
-            trackEvent('trial_click', {
-              source: `dynamic_compare_${selected.id}`,
-              locale,
-            })
-          }
-          className="btn-ring"
-        >
-          {copy.ctaBtn}
-        </Link>
-      </div>
-    </div>
+      <section className="closing dark v8-closing" id="chiusura">
+        <div className="wrap">
+          <div className="closing__top">
+            <h2 className="h2" data-rv>{copy.ctaTitle}</h2>
+            <div className="side" data-rv>
+              <p>{copy.ctaDesc}</p>
+              <Link
+                href={`/${locale}/trial/`}
+                onClick={() => trackEvent('trial_click', { source: `dynamic_compare_${selected.id}`, locale })}
+                className="btn btn--terra"
+              >
+                {copy.ctaBtn}{' '}
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" /></svg>
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }

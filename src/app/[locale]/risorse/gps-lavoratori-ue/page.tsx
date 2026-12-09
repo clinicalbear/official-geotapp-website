@@ -16,6 +16,7 @@ import SelettorePaesiClient, {
 } from '@/components/risorse/SelettorePaesiClient';
 import EmbedCodeBox from '@/components/risorse/EmbedCodeBox';
 import RisorsaFaq from '@/components/risorse/RisorsaFaq';
+import { ResPage, ResTop, ResSec, ResBtn } from '@/components/risorse/v8/ResKit';
 import RegionalNote from '@/components/RegionalNote';
 import { isRegionLocale, regionalToolBlock, regionalCountryBlock } from '@/content/regional-pages';
 import { applyRegionalMeta } from '@/content/regional-pages';
@@ -82,9 +83,6 @@ export default async function SelettorePaesiPage({
     ),
   }));
 
-  const homeHref = `/${resolvedLocale}/`;
-  const trialUrl = `/${resolvedLocale}/trial/`;
-
   // Structured data: BreadcrumbList (Home -> Strumento).
   const breadcrumbJsonLd = buildBreadcrumbJsonLd(
     buildBreadcrumbItems(resolvedLocale, dict.h1Selettore),
@@ -96,106 +94,59 @@ export default async function SelettorePaesiPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
-      <div className="lp-l lp-risorsa-paese">
-        {/* ── testata scura ── */}
-        <section className="ph">
-          <div className="crumb">
-            <div className="w">
-              <Link href={homeHref}>GeoTapp</Link> / {fullDict.navbar.resources} / {dict.h1Selettore}
-            </div>
-          </div>
-          <div className="w">
-            <p className="kk k"><s></s>{fullDict.navbar.resources}</p>
-            <h1>{dict.h1Selettore}</h1>
-            <p className="lede">{dict.introSelettore}</p>
-            <div className="acts">
-              <a className="b1" href="#selettore">{dict.scegliPaese}</a>
-            </div>
-          </div>
-        </section>
+      <ResPage locale={resolvedLocale}>
+        <ResTop
+          locale={resolvedLocale}
+          n={2}
+          title={dict.h1Selettore}
+          sum={dict.introSelettore}
+          acts={<ResBtn href="#selettore">{dict.scegliPaese}</ResBtn>}
+        />
 
-        {/* ── mappa + selettore: intatti, solo incorniciati ── */}
-        <section className="sec" id="selettore">
-          <div className="w">
-            <SelettorePaesiClient
-              countries={countries}
-              dict={dict}
-              h1={dict.h1Selettore}
-            />
+        {/* mappa + selettore: intatti, solo rivestiti */}
+        <ResSec id="selettore">
+          <SelettorePaesiClient
+            variant="v8"
+            countries={countries}
+            dict={dict}
+            h1={dict.h1Selettore}
+          />
+        </ResSec>
 
-            {/* Lista paesi server-rendered come FALLBACK CRAWLABILE della mappa JS.
-                La mappa (SelettorePaesiClient) e' interattiva ma i suoi link vivono in
-                JS: i crawler non li seguono, quindi le pagine per-paese (le piu' citate
-                dagli AI, es. gps-workers-eu/hungary) restavano orfane di link interni e
-                ricevevano autorita' solo dalla sitemap. Questi <Link> HTML instradano
-                l'autorita' interna a ogni scheda-paese. Fix 16/07/2026. */}
-            <nav aria-label={dict.h1Selettore} style={{ marginTop: 44 }}>
-              <ul className="rows r d1" style={{ display: 'flex', flexWrap: 'wrap', gap: '0 28px' }}>
-                {countries.map((c) => (
-                  <li key={c.slugCanonico} style={{ padding: '10px 0 10px 22px', flex: '0 0 auto' }}>
-                    <Link href={c.href}>{c.bandiera} {c.nome}</Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
+        {/* regole comuni a tutta l'Europa: il GDPR si applica identico ovunque, le
+            schede-paese sono cio' che ci sta sopra (art. 88 GDPR). */}
+        <ResSec line id="regole-comuni">
+          <div className="rs-sech">
+            <h2 className="rs-h2">{dict.regoleComuni.titolo}</h2>
+            <p>{dict.regoleComuni.intro}</p>
           </div>
-        </section>
+          <ul className="eu-rules">
+            {dict.regoleComuni.regole.map((regola) => (
+              <li key={regola.titolo}>
+                <strong>{regola.titolo}</strong>
+                <p>{regola.testo}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="rs-note" style={{ marginTop: 24 }}>{dict.regoleComuni.nota}</p>
+        </ResSec>
 
-        {/* ── regole comuni a tutta l'Europa ──
-            La mappa raccontava solo cio' che cambia da paese a paese. Il GDPR pero'
-            si applica identico ovunque: questi sei principi sono il pavimento comune,
-            e le schede-paese sono cio' che ci sta sopra (art. 88 GDPR). */}
-        <section className="sec" id="regole-comuni">
-          <div className="w">
-            <h2>{dict.regoleComuni.titolo}</h2>
-            <p className="lede">{dict.regoleComuni.intro}</p>
-            <ul className="rows r d1" style={{ marginTop: 28 }}>
-              {dict.regoleComuni.regole.map((regola) => (
-                <li key={regola.titolo} style={{ padding: '14px 0 14px 22px' }}>
-                  <strong>{regola.titolo}</strong>
-                  <br />
-                  {regola.testo}
-                </li>
-              ))}
-            </ul>
-            <p className="r d2" style={{ marginTop: 24 }}>{dict.regoleComuni.nota}</p>
-          </div>
-        </section>
+        <ResSec>
+          <EmbedCodeBox
+            variant="v8"
+            embedUrl={`https://geotapp.com/embed/${resolvedLocale}/gps-lavoratori-ue/`}
+            pageUrl={`https://geotapp.com${localizePath('/risorse/gps-lavoratori-ue/', resolvedLocale)}`}
+            pageTitle={dict.h1Selettore}
+            labels={fullDict.embedStrumento}
+          />
+        </ResSec>
 
-        <section className="sec warm">
-          <div className="w">
-            <EmbedCodeBox
-              embedUrl={`https://geotapp.com/embed/${resolvedLocale}/gps-lavoratori-ue/`}
-              pageUrl={`https://geotapp.com${localizePath('/risorse/gps-lavoratori-ue/', resolvedLocale)}`}
-              pageTitle={dict.h1Selettore}
-              labels={fullDict.embedStrumento}
-            />
-          </div>
-        </section>
-
-        <section className="fq fq-wrap">
-          <div className="w">
-            <LinkGeneratore locale={locale} />
-            <RisorsaFaq title={dict.faq.title} items={dict.faq.items} />
-          </div>
-        </section>
-
-        {/* ── chiusura fotografica ── */}
-        <section className="end">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="bg" src="/bg3.webp" alt="" aria-hidden="true" loading="lazy" />
-          <div className="ov"></div>
-          <div className="w">
-            <h2 className="r">{dict.ctaTitolo}</h2>
-            <p className="r d1">{dict.ctaTesto}</p>
-            <div className="acts r d2">
-              <a className="b1" href={trialUrl}>{dict.ctaBottone}</a>
-              <a className="b2" href="#selettore">{dict.scegliPaese}</a>
-            </div>
-          </div>
-        </section>
-      </div>
-      <RegionalNote block={isRegionLocale(resolvedLocale) ? regionalToolBlock('hub', resolvedLocale) : null} />
+        <div className="wrap">
+          <LinkGeneratore locale={locale} className="rs-note" />
+        </div>
+        <RisorsaFaq title={dict.faq.title} items={dict.faq.items} />
+        <RegionalNote variant="v8" block={isRegionLocale(resolvedLocale) ? regionalToolBlock('hub', resolvedLocale) : null} />
+      </ResPage>
     </>
   );
 }
