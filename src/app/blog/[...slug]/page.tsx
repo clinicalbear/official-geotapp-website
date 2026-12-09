@@ -48,7 +48,11 @@ function stripHtml(html: string): string {
 }
 
 function extractHeadings(html: string): Array<{ id: string; text: string; level: number }> {
-  const regex = /<h([23])[^>]*(?:id="([^"]*)")?[^>]*>(.*?)<\/h[23]>/gi;
+  // L'id si legge dall'attributo che addHeadingIds ha messo sul titolo. Prima la regex
+  // mangiava l'attributo col primo [^>]* e l'id veniva ricalcolato dal testo gia' ripulito
+  // dalle entita': diverso da quello del titolo, e nella colonna di sinistra quelle voci
+  // non si accendevano mai (titoli con apostrofi, accenti, greco).
+  const regex = /<h([23])([^>]*)>(.*?)<\/h[23]>/gi;
   const headings: Array<{ id: string; text: string; level: number }> = [];
   let match;
   while ((match = regex.exec(html)) !== null) {
@@ -57,17 +61,28 @@ function extractHeadings(html: string): Array<{ id: string; text: string; level:
     // entita' (&#8217; per l'apostrofo), e React poi ne ri-scappa la & , quindi
     // nell'indice si leggeva "l&#8217;accordo". Si vedeva solo sui titoli con apostrofo.
     const text = stripHtml(match[3]);
-    const id = match[2] || text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-    headings.push({ id, text, level });
+    const id = (match[2].match(/\bid="([^"]*)"/) || [])[1];
+    if (id) headings.push({ id, text, level });
   }
   return headings;
 }
 
 function addHeadingIds(html: string): string {
+  const usati = new Set<string>();
+  for (const m of html.matchAll(/<h[23][^>]*\bid="([^"]*)"/gi)) usati.add(m[1]);
   return html.replace(/<h([23])([^>]*)>(.*?)<\/h[23]>/gi, (match, level, attrs, text) => {
-    if (attrs.includes('id=')) return match;
-    const id = text.replace(/<[^>]*>/g, '').trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-    return `<h${level}${attrs} id="${id}">${text}</h${level}>`;
+    if (/\bid=/.test(attrs)) return match;
+    const grezzo = text.replace(/<[^>]*>/g, '').trim();
+    // Stesso id di sempre per i titoli latini (i link con # gia' in giro restano validi);
+    // i titoli greci uscivano vuoti o tutti uguali: per quelli si tengono le lettere.
+    let id = grezzo.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    if (id.replace(/[0-9-]/g, '').length < 3) {
+      id = stripHtml(grezzo).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'sezione';
+    }
+    let unico = id;
+    for (let n = 2; usati.has(unico); n++) unico = `${id}-${n}`;
+    usati.add(unico);
+    return `<h${level}${attrs} id="${unico}">${text}</h${level}>`;
   });
 }
 
