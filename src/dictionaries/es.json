@@ -1152,12 +1152,24 @@
     "trust_offline": "Verificador sin conexión",
     "form_field_employees": "¿Cuántas personas trabajan en campo?",
     "form_field_employees_hint": "Opcional. Nos sirve para escribirte sobre tu caso, no sobre uno genérico.",
-    "form_field_sector": "¿A qué se dedica su empresa?",
-    "form_field_sector_hint": "Así solo quedan las herramientas de su trabajo.",
-    "error_sector_required": "Elija el sector de su empresa.",
-    "form_sectors": {"security": "Seguridad y vigilancia", "cleaning": "Limpieza", "construction": "Construcción", "electricians": "Electricistas", "plumbing": "Fontanería y calefacción", "installers": "Instaladores", "maintenance": "Mantenimiento y facility", "logistics": "Logística", "other": "Otro"},
+    "form_field_sector": "¿A qué se dedica tu empresa?",
+    "form_field_sector_hint": "Nos sirve para activar solo las herramientas de tu oficio.",
+    "error_sector_required": "Elige el sector de tu empresa.",
+    "form_sectors": {
+      "security": "Seguridad y vigilancia",
+      "cleaning": "Limpieza",
+      "construction": "Construcción",
+      "electricians": "Electricistas",
+      "plumbing": "Fontanería y calefacción",
+      "installers": "Instaladores",
+      "maintenance": "Mantenimiento y facility",
+      "logistics": "Logística",
+      "other": "Otro"
+    },
     "trust_gps": "Ubicación solo al fichar",
-    "trust_no_card": "Sin tarjeta de crédito"
+    "trust_no_card": "Sin tarjeta de crédito",
+    "form_field_sector_why_title": "Por qué te lo preguntamos",
+    "form_field_sector_why": "Además de los fichajes y los partes de trabajo, Flow tiene herramientas pensadas para un solo oficio: las rondas de vigilancia y el trabajador aislado para la seguridad privada, el control de calidad y las fichas de seguridad de los productos para la limpieza, las revisiones de calderas y el registro de gases fluorados para fontanería y calefacción, el almacén de la furgoneta para los instaladores. Si estuvieran todas activas, una empresa de limpieza se encontraría un menú lleno de cosas que nunca usa y tardaría el doble en encontrar las que usa cada día.\n\nCon el sector que elijas aquí, Flow y TimeTracker arrancan ya con las herramientas de tu trabajo. Si tu oficio no está en la lista, elige Otro: tendrás todas las funciones básicas. ¿Te has equivocado o tu empresa cambia de actividad? Escríbenos y lo corregimos nosotros."
   },
   "roi": {
     "meta_title": "Calculadora ROI GeoTapp: estima tu ahorro anual",

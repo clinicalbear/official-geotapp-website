@@ -379,6 +379,12 @@ export default function TrialPage() {
                         ))}
                       </div>
                       <p className="hint">{(d as any).form_field_sector_hint ?? 'It keeps only the tools for your kind of work.'}</p>
+                      {(d as any).form_field_sector_why ? (
+                        <details className="sector-why">
+                          <summary>{(d as any).form_field_sector_why_title}</summary>
+                          {String((d as any).form_field_sector_why).split('\n\n').map((par: string, i: number) => <p key={i}>{par}</p>)}
+                        </details>
+                      ) : null}
                     </div>
 
                     {/* A19: quanti operai stanno sul campo. Facoltativo e su una

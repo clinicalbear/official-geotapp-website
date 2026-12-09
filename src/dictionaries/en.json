@@ -894,11 +894,23 @@
     "form_field_employees": "How many people work in the field?",
     "form_field_employees_hint": "Optional. It helps us write to you about your case, not a generic one.",
     "form_field_sector": "What does your company do?",
-    "form_field_sector_hint": "It keeps only the tools for your kind of work.",
+    "form_field_sector_hint": "We use it to switch on only the tools for your trade.",
     "error_sector_required": "Please choose your company's sector.",
-    "form_sectors": {"security": "Security", "cleaning": "Cleaning", "construction": "Construction", "electricians": "Electricians", "plumbing": "Plumbing and heating", "installers": "Installers", "maintenance": "Maintenance and facility", "logistics": "Logistics", "other": "Other"},
+    "form_sectors": {
+      "security": "Security",
+      "cleaning": "Cleaning",
+      "construction": "Construction",
+      "electricians": "Electricians",
+      "plumbing": "Plumbing and heating",
+      "installers": "Installers",
+      "maintenance": "Maintenance and facility",
+      "logistics": "Logistics",
+      "other": "Other"
+    },
     "trust_gps": "Location only at clock-in",
-    "trust_no_card": "No credit card required"
+    "trust_no_card": "No credit card required",
+    "form_field_sector_why_title": "Why we ask",
+    "form_field_sector_why": "Besides clock-ins and job sheets, Flow has tools built for one trade only: patrol rounds and lone worker for security, quality checks and product safety data sheets for cleaning, boiler checks and the F-gas register for plumbing and heating, van stock for installers. Switched on all at once, a cleaning company would open a menu full of things it never uses and spend twice as long finding the ones it needs every day.\n\nWith the sector you pick here, Flow and TimeTracker start with the tools for your work already in place. If your trade isn't on the list, choose Other and you get all the core features. Picked the wrong one, or your business changes? Write to us and we'll fix it."
   },
   "demo": {
     "page_title": "Book your Personalised Demo",

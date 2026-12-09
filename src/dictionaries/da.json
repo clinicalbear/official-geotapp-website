@@ -893,12 +893,24 @@
     "trust_offline": "Offline-verifier",
     "form_field_employees": "Hvor mange arbejder i marken?",
     "form_field_employees_hint": "Frivilligt. Så skriver vi til dig om din situation, ikke en generisk.",
-    "form_field_sector": "Hvad arbejder jeres virksomhed med?",
-    "form_field_sector_hint": "Så vises kun værktøjerne til jeres arbejde.",
+    "form_field_sector": "Hvad arbejder din virksomhed med?",
+    "form_field_sector_hint": "Så slår vi kun værktøjerne til dit fag til.",
     "error_sector_required": "Vælg virksomhedens branche.",
-    "form_sectors": {"security": "Vagt og sikkerhed", "cleaning": "Rengøring", "construction": "Byggeri", "electricians": "Elektrikere", "plumbing": "VVS", "installers": "Installatører", "maintenance": "Vedligehold og facility", "logistics": "Logistik", "other": "Andet"},
+    "form_sectors": {
+      "security": "Vagt og sikkerhed",
+      "cleaning": "Rengøring",
+      "construction": "Byggeri",
+      "electricians": "Elektrikere",
+      "plumbing": "VVS",
+      "installers": "Installatører",
+      "maintenance": "Vedligehold og facility",
+      "logistics": "Logistik",
+      "other": "Andet"
+    },
     "trust_gps": "Position kun ved stempling",
-    "trust_no_card": "Intet kreditkort"
+    "trust_no_card": "Intet kreditkort",
+    "form_field_sector_why_title": "Hvorfor vi spørger",
+    "form_field_sector_why": "Ud over stempling og arbejdssedler har Flow værktøjer, der er lavet til ét fag: vagtrunde og alenearbejder til vagt og sikkerhed, kvalitetskontrol og sikkerhedsdatablade til rengøring, kedelkontroller og F-gas-registeret til VVS og varme, lageret i bilen til installatører. Var de alle slået til på én gang, ville et rengøringsfirma få en menu fuld af ting, det aldrig bruger, og bruge dobbelt så lang tid på at finde dem, det bruger hver dag.\n\nMed den branche, du vælger her, starter Flow og TimeTracker med værktøjerne til dit arbejde fra begyndelsen. Står dit fag ikke på listen, så vælg Andet: du får alle grundfunktionerne. Valgte du forkert, eller skifter virksomheden fag? Skriv til os, så retter vi det."
   },
   "demo": {
     "page_title": "Book din personlige demo",

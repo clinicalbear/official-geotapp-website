@@ -1152,12 +1152,24 @@
     "trust_offline": "Frakoblet verifikator",
     "form_field_employees": "Hvor mange jobber ute i felt?",
     "form_field_employees_hint": "Frivillig. Da skriver vi til deg om din situasjon, ikke en generisk.",
-    "form_field_sector": "Hva driver bedriften med?",
-    "form_field_sector_hint": "Da vises bare verktøyene for arbeidet deres.",
-    "error_sector_required": "Velg bedriftens bransje.",
-    "form_sectors": {"security": "Vakthold og sikkerhet", "cleaning": "Renhold", "construction": "Bygg og anlegg", "electricians": "Elektrikere", "plumbing": "Rørleggere og VVS", "installers": "Installatører", "maintenance": "Vedlikehold og facility", "logistics": "Logistikk", "other": "Annet"},
+    "form_field_sector": "Hva driver bedriften din med?",
+    "form_field_sector_hint": "Da slår vi bare på verktøyene for faget ditt.",
+    "error_sector_required": "Velg bransjen til bedriften din.",
+    "form_sectors": {
+      "security": "Vakthold og sikkerhet",
+      "cleaning": "Renhold",
+      "construction": "Bygg og anlegg",
+      "electricians": "Elektrikere",
+      "plumbing": "Rørleggere og VVS",
+      "installers": "Installatører",
+      "maintenance": "Vedlikehold og facility",
+      "logistics": "Logistikk",
+      "other": "Annet"
+    },
     "trust_gps": "Posisjon bare ved innstempling",
-    "trust_no_card": "Ingen kredittkort"
+    "trust_no_card": "Ingen kredittkort",
+    "form_field_sector_why_title": "Hvorfor vi spør",
+    "form_field_sector_why": "I tillegg til stempling og arbeidsrapporter har Flow verktøy som er laget for ett fag: runde og alenearbeid for vakthold, kvalitetskontroll og sikkerhetsdatablader for renhold, kjelkontroller og F-gassregisteret for rørlegging og varme, lageret i bilen for installatører. Var alle slått på samtidig, ville et renholdsfirma fått en meny full av ting det aldri bruker, og brukt dobbelt så lang tid på å finne det det trenger hver dag.\n\nMed bransjen du velger her, starter Flow og TimeTracker med verktøyene for arbeidet ditt allerede på plass. Står ikke faget ditt på listen, velg Annet: da får du alle grunnfunksjonene. Valgte du feil, eller bytter bedriften virksomhet? Skriv til oss, så retter vi det."
   },
   "roi": {
     "meta_title": "GeoTapp ROI-kalkulator: anslå årlige besparelser",

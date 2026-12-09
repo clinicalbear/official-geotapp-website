@@ -894,11 +894,23 @@
     "form_field_employees": "Wie viele Personen arbeiten im Außendienst?",
     "form_field_employees_hint": "Freiwillig. So schreiben wir Ihnen zu Ihrem Fall, nicht zu einem allgemeinen.",
     "form_field_sector": "Was macht Ihr Unternehmen?",
-    "form_field_sector_hint": "So bleiben nur die Werkzeuge für Ihre Arbeit.",
+    "form_field_sector_hint": "Damit schalten wir nur die Werkzeuge für Ihr Gewerk ein.",
     "error_sector_required": "Bitte wählen Sie die Branche Ihres Unternehmens.",
-    "form_sectors": {"security": "Sicherheitsdienst", "cleaning": "Gebäudereinigung", "construction": "Bau", "electricians": "Elektro", "plumbing": "Sanitär und Heizung", "installers": "Installation und Anlagenbau", "maintenance": "Instandhaltung und Facility", "logistics": "Logistik", "other": "Sonstiges"},
+    "form_sectors": {
+      "security": "Sicherheitsdienst",
+      "cleaning": "Gebäudereinigung",
+      "construction": "Bau",
+      "electricians": "Elektro",
+      "plumbing": "Sanitär und Heizung",
+      "installers": "Installation und Anlagenbau",
+      "maintenance": "Instandhaltung und Facility",
+      "logistics": "Logistik",
+      "other": "Sonstiges"
+    },
     "trust_gps": "Standort nur beim Stempeln",
-    "trust_no_card": "Keine Kreditkarte erforderlich"
+    "trust_no_card": "Keine Kreditkarte erforderlich",
+    "form_field_sector_why_title": "Warum wir danach fragen",
+    "form_field_sector_why": "Neben Zeiterfassung und Leistungsnachweisen hat Flow Werkzeuge, die für ein einziges Gewerk gedacht sind: Kontrollgang und Alleinarbeit für den Wachdienst, Qualitätskontrolle und Sicherheitsdatenblätter für die Reinigung, Heizkesselkontrollen und das F-Gas-Register für Sanitär und Heizung, das Lager im Fahrzeug für Installateure. Wären alle gleichzeitig eingeschaltet, fände ein Reinigungsbetrieb ein Menü voller Punkte, die er nie braucht, und bräuchte doppelt so lange für die, die er täglich nutzt.\n\nMit der hier gewählten Branche starten Flow und TimeTracker gleich mit den Werkzeugen für Ihre Arbeit. Steht Ihr Gewerk nicht in der Liste, wählen Sie Sonstiges: Sie erhalten alle Grundfunktionen. Falsch gewählt oder ändert sich Ihre Tätigkeit? Schreiben Sie uns, wir stellen es um."
   },
   "demo": {
     "page_title": "Buchen Sie Ihre persönliche Demo",

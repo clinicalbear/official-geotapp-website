@@ -1153,11 +1153,23 @@
     "form_field_employees": "Combien de personnes travaillent sur le terrain ?",
     "form_field_employees_hint": "Facultatif. Cela nous aide à vous écrire sur votre cas, pas sur un cas générique.",
     "form_field_sector": "Que fait votre entreprise ?",
-    "form_field_sector_hint": "Cela ne garde que les outils de votre métier.",
+    "form_field_sector_hint": "Cela nous permet d'activer seulement les outils de votre métier.",
     "error_sector_required": "Choisissez le secteur de votre entreprise.",
-    "form_sectors": {"security": "Sécurité et gardiennage", "cleaning": "Nettoyage", "construction": "Bâtiment", "electricians": "Électriciens", "plumbing": "Plomberie et chauffage", "installers": "Installateurs", "maintenance": "Maintenance et facility", "logistics": "Logistique", "other": "Autre"},
+    "form_sectors": {
+      "security": "Sécurité et gardiennage",
+      "cleaning": "Nettoyage",
+      "construction": "Bâtiment",
+      "electricians": "Électriciens",
+      "plumbing": "Plomberie et chauffage",
+      "installers": "Installateurs",
+      "maintenance": "Maintenance et facility",
+      "logistics": "Logistique",
+      "other": "Autre"
+    },
     "trust_gps": "Position uniquement au pointage",
-    "trust_no_card": "Aucune carte bancaire"
+    "trust_no_card": "Aucune carte bancaire",
+    "form_field_sector_why_title": "Pourquoi nous vous le demandons",
+    "form_field_sector_why": "En plus des pointages et des bons d'intervention, Flow propose des outils pensés pour un seul métier : les rondes et le travailleur isolé pour le gardiennage, le contrôle qualité et les fiches de sécurité des produits pour le nettoyage, les contrôles de chaudières et le registre F-gaz pour la plomberie et le chauffage, le stock du véhicule pour les installateurs. Tous activés en même temps, une entreprise de nettoyage trouverait un menu rempli d'outils dont elle ne se sert jamais et mettrait deux fois plus de temps à trouver ceux qu'elle utilise chaque jour.\n\nAvec le secteur choisi ici, Flow et TimeTracker démarrent directement avec les outils de votre travail. Si votre métier n'est pas dans la liste, choisissez Autre : vous aurez toutes les fonctions de base. Vous vous êtes trompé, ou votre activité change ? Écrivez-nous et nous le corrigeons."
   },
   "roi": {
     "meta_title": "Calculateur ROI GeoTapp : estimez vos économies annuelles",

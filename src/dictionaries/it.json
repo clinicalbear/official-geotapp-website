@@ -909,12 +909,24 @@
     "trust_offline": "Verificatore offline",
     "form_field_employees": "Quante persone lavorano sul campo?",
     "form_field_employees_hint": "Facoltativo. Ci serve per scriverti del tuo caso, non di uno generico.",
-    "form_field_sector": "Di cosa vi occupate?",
-    "form_field_sector_hint": "Serve a tenere solo gli strumenti del vostro lavoro.",
-    "error_sector_required": "Scegli il settore dell'azienda.",
-    "form_sectors": {"security": "Vigilanza", "cleaning": "Pulizie", "construction": "Edilizia", "electricians": "Elettricisti", "plumbing": "Idraulici e termoidraulici", "installers": "Installatori e impiantisti", "maintenance": "Manutenzione e facility", "logistics": "Logistica", "other": "Altro"},
+    "form_field_sector": "Di cosa si occupa la tua azienda?",
+    "form_field_sector_hint": "Ci serve per accendere solo gli strumenti del tuo mestiere.",
+    "error_sector_required": "Scegli il settore della tua azienda.",
+    "form_sectors": {
+      "security": "Vigilanza",
+      "cleaning": "Pulizie",
+      "construction": "Edilizia",
+      "electricians": "Elettricisti",
+      "plumbing": "Idraulici e termoidraulici",
+      "installers": "Installatori e impiantisti",
+      "maintenance": "Manutenzione e facility",
+      "logistics": "Logistica",
+      "other": "Altro"
+    },
     "trust_gps": "Posizione solo alla timbratura",
-    "trust_no_card": "Nessuna carta di credito"
+    "trust_no_card": "Nessuna carta di credito",
+    "form_field_sector_why_title": "Perché te lo chiediamo",
+    "form_field_sector_why": "Oltre a timbrature e rapportini, Flow ha strumenti pensati per un mestiere solo: il giro di ronda e il lavoratore isolato per la vigilanza, il controllo qualità e le schede di sicurezza dei prodotti per le pulizie, i controlli caldaie e il registro F-gas per idraulici e termoidraulici, il magazzino del furgone per gli installatori. Accesi tutti insieme, chi fa pulizie si ritroverebbe il menu pieno di voci che non gli servono e ci metterebbe il doppio a trovare quelle che usa ogni giorno.\n\nCon il settore scelto qui, Flow e TimeTracker partono già con gli strumenti del tuo lavoro. Se il tuo mestiere non è nell'elenco scegli Altro: avrai tutte le funzioni di base. Se hai sbagliato, o la tua azienda cambia attività, scrivici e lo correggiamo noi."
   },
   "demo": {
     "page_title": "Prenota la tua Demo Personalizzata",

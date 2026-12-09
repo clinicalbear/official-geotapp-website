@@ -1152,12 +1152,24 @@
     "trust_offline": "Offlineverifierare",
     "form_field_employees": "Hur många arbetar ute i fält?",
     "form_field_employees_hint": "Frivilligt. Då skriver vi till dig om ditt fall, inte ett allmänt.",
-    "form_field_sector": "Vad arbetar ert företag med?",
-    "form_field_sector_hint": "Då visas bara verktygen för ert arbete.",
+    "form_field_sector": "Vad arbetar ditt företag med?",
+    "form_field_sector_hint": "Då slår vi bara på verktygen för ditt yrke.",
     "error_sector_required": "Välj företagets bransch.",
-    "form_sectors": {"security": "Bevakning och säkerhet", "cleaning": "Städning", "construction": "Bygg", "electricians": "Elektriker", "plumbing": "VVS", "installers": "Installatörer", "maintenance": "Underhåll och fastighetsservice", "logistics": "Logistik", "other": "Annat"},
+    "form_sectors": {
+      "security": "Bevakning och säkerhet",
+      "cleaning": "Städning",
+      "construction": "Bygg",
+      "electricians": "Elektriker",
+      "plumbing": "VVS",
+      "installers": "Installatörer",
+      "maintenance": "Underhåll och fastighetsservice",
+      "logistics": "Logistik",
+      "other": "Annat"
+    },
     "trust_gps": "Plats bara vid stämpling",
-    "trust_no_card": "Inget kreditkort"
+    "trust_no_card": "Inget kreditkort",
+    "form_field_sector_why_title": "Varför vi frågar",
+    "form_field_sector_why": "Utöver stämplingar och arbetsrapporter har Flow verktyg som är gjorda för ett enda yrke: ronder och ensamarbetare för bevakning, kvalitetskontroll och säkerhetsdatablad för städning, pannkontroller och registret för F-gas för VVS och värme, lagret i bilen för installatörer. Om alla var påslagna samtidigt skulle ett städföretag möta en meny full av saker det aldrig använder och behöva dubbelt så lång tid för att hitta det som används varje dag.\n\nMed branschen du väljer här startar Flow och TimeTracker med verktygen för ditt arbete redan på plats. Finns ditt yrke inte i listan, välj Annat: då får du alla grundfunktioner. Valde du fel, eller byter företaget verksamhet? Skriv till oss så ändrar vi det."
   },
   "roi": {
     "meta_title": "GeoTapp ROI-kalkylator: uppskatta din årliga besparing",

@@ -1153,11 +1153,23 @@
     "form_field_employees": "Quantas pessoas trabalham no terreno?",
     "form_field_employees_hint": "Facultativo. Serve para lhe escrevermos sobre o seu caso, não sobre um genérico.",
     "form_field_sector": "A que se dedica a sua empresa?",
-    "form_field_sector_hint": "Assim ficam só as ferramentas do seu trabalho.",
+    "form_field_sector_hint": "Serve para ativarmos só as ferramentas do seu ofício.",
     "error_sector_required": "Escolha o setor da sua empresa.",
-    "form_sectors": {"security": "Segurança e vigilância", "cleaning": "Limpeza", "construction": "Construção", "electricians": "Eletricistas", "plumbing": "Canalização e aquecimento", "installers": "Instaladores", "maintenance": "Manutenção e facility", "logistics": "Logística", "other": "Outro"},
+    "form_sectors": {
+      "security": "Segurança e vigilância",
+      "cleaning": "Limpeza",
+      "construction": "Construção",
+      "electricians": "Eletricistas",
+      "plumbing": "Canalização e aquecimento",
+      "installers": "Instaladores",
+      "maintenance": "Manutenção e facility",
+      "logistics": "Logística",
+      "other": "Outro"
+    },
     "trust_gps": "Posição só na picagem",
-    "trust_no_card": "Sem cartão de crédito"
+    "trust_no_card": "Sem cartão de crédito",
+    "form_field_sector_why_title": "Porque lhe perguntamos",
+    "form_field_sector_why": "Além dos registos de ponto e dos relatórios de intervenção, o Flow tem ferramentas pensadas para um único ofício: as rondas e o trabalho isolado para a vigilância, o controlo de qualidade e as fichas de segurança dos produtos para a limpeza, os controlos de caldeiras e o registo de gases fluorados para canalização e aquecimento, o armazém da carrinha para os instaladores. Ativadas todas ao mesmo tempo, uma empresa de limpeza encontraria um menu cheio de coisas que nunca usa e levaria o dobro do tempo a encontrar as que usa todos os dias.\n\nCom o setor escolhido aqui, o Flow e o TimeTracker arrancam já com as ferramentas do seu trabalho. Se o seu ofício não está na lista, escolha Outro: terá todas as funções base. Enganou-se, ou a sua empresa muda de atividade? Escreva-nos e nós corrigimos."
   },
   "roi": {
     "meta_title": "Calculadora ROI GeoTapp: estime quanto poupa num ano",
