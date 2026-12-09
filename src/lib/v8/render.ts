@@ -82,5 +82,19 @@ export function renderV8Html(html: string, model: V8Model, locale: AppLocale, va
     const r = v8Route(file);
     return r ? `href="${localizePath(r, locale)}${hash ?? ''}"` : all;
   });
-  return out;
+  return conSrcset(out);
 }
+
+/**
+ * Foto condivise della v8 (public/v8/shared/img, 1920 px): accanto all'originale ci sono
+ * le copie da 768 e 1280 px (09/12/2026), cosi' il telefono non scarica 300 KB per foto.
+ */
+export function conSrcset(html: string): string {
+  return html.replace(/<img\b([^>]*?)\ssrc="\/v8\/shared\/img\/(\d\d-[a-z-]+)\.webp"([^>]*)>/g, (all, a: string, nome: string, b: string) => {
+    if (/\ssrcset=/.test(a + b)) return all;
+    const base = `/v8/shared/img/${nome}`;
+    const extra = /\sdecoding=/.test(a + b) ? '' : ' decoding="async"';
+    return `<img${a} src="${base}.webp" srcset="${base}-768.webp 768w, ${base}-1280.webp 1280w, ${base}.webp 1920w" sizes="100vw"${extra}${b}>`;
+  });
+}
+

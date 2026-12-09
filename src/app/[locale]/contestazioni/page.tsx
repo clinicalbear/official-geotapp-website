@@ -17,6 +17,7 @@ import DemoReportBanner from '@/components/DemoReportBanner';
 import { DEMO_REPORT_DISPONIBILE } from '@/lib/demo-report';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { applyRegionalMeta } from '@/content/regional-pages';
+import { srcsetV8 } from '@/lib/v8/srcset';
 
 /**
  * "Quando qualcuno contesta il lavoro: cosa cambia con GeoTapp": la stessa contestazione vista da
@@ -121,7 +122,7 @@ export default async function ContestazioniPage({
         <div className="az-head__r"><p className="az-sum" data-rv="">{copy.lede}</p><p className="az-small" style={{ marginTop: 14 }}>{copy.updatedLabel}</p></div></div>
       </div></section>
       <div className="wrap az-fighold"><figure className="az-fig" data-reveal-photo="" style={{ marginBottom: 'clamp(28px,5vh,48px)' }}>
-        <div className="ph" style={{ aspectRatio: '21/9' }}><img src="/v8/shared/img/08-foto-raccordo.webp" alt={az(loc, 'altRaccordo')} width={1920} height={1280} style={{ objectPosition: '50% 45%' }} /></div>
+        <div className="ph" style={{ aspectRatio: '21/9' }}><img src="/v8/shared/img/08-foto-raccordo.webp" {...srcsetV8('/v8/shared/img/08-foto-raccordo.webp')} alt={az(loc, 'altRaccordo')} width={1920} height={1280} style={{ objectPosition: '50% 45%' }} /></div>
       </figure></div>
 
       <div className="wrap az-doc">

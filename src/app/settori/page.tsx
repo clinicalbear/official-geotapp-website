@@ -11,6 +11,7 @@ import { pcUi } from '@/lib/v8/pc-ui';
 
 import RegionalNote from '@/components/RegionalNote';
 import { isRegionLocale, regionalPageBlock } from '@/content/regional-pages';
+import { srcsetV8 } from '@/lib/v8/srcset';
 interface Props {
   locale?: AppLocale;
 }
@@ -123,7 +124,7 @@ export default function SettoriPage({ locale }: Props) {
                 <Link key={c.slug} className={`pc-sc pc-sc--${i + 1}`} data-rv="" href={localizePath(`/settori/${c.slug}`, l)}>
                   <div className="ph pc-sc__ph">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={img.img} alt={c.label} width={1920} height={1080} loading="lazy" style={{ objectPosition: img.pos }} />
+                    <img src={img.img} {...srcsetV8(img.img)} sizes="(max-width:900px) 100vw, 50vw" alt={c.label} width={1920} height={1080} loading="lazy" style={{ objectPosition: img.pos }} />
                   </div>
                   <span className="pc-card__n">{String(i + 1).padStart(2, '0')}</span>
                   <h3>{c.label}</h3>

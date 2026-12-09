@@ -16,6 +16,7 @@ import { RISORSE_LABELS } from '@/components/v8/settori/settore-dati';
 import RegionalNote from '@/components/RegionalNote';
 import { isRegionLocale, regionalSectorGuidesBlock } from '@/content/regional-pages';
 import { applyRegionalMeta } from '@/content/regional-pages';
+import { srcsetV8 } from '@/lib/v8/srcset';
 const CTA_LABELS: Record<string, { discover: string; cta: string }> = {
   it: { discover: 'Scopri', cta: 'Vai al prodotto →' },
   en: { discover: 'Discover', cta: 'Go to product →' },
@@ -1160,7 +1161,7 @@ export default async function RisorseSettorePage({ params }: { params: Promise<P
             <figure className="pc-fig" data-reveal-photo="">
               <div className="ph">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={foto.img} alt={label.heading} width={1920} height={1080} style={{ objectPosition: foto.pos }} />
+                <img src={foto.img} {...srcsetV8(foto.img)} alt={label.heading} width={1920} height={1080} style={{ objectPosition: foto.pos }} />
               </div>
             </figure>
           </div>

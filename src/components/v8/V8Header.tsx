@@ -83,7 +83,7 @@ export default function V8Header({ localeFissa }: { localeFissa?: AppLocale } = 
   const langLinks = V8_LANGS.map((l) => (
     <a key={l.code} href={localizePath(pathname, l.code as AppLocale)} lang={l.code} hrefLang={l.code} onClick={() => setLocaleCookie(l.code)} aria-current={l.code === base ? 'true' : undefined}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className="flg" src={`/v8/flags/${l.flag}.svg`} alt="" width={20} height={15} />
+      <img className="flg" src={`/v8/flags/${l.flag}.svg`} alt="" width={20} height={15} loading="lazy" decoding="async" />
       <span>{l.label}</span>
     </a>
   ));

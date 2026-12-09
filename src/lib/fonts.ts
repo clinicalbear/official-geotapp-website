@@ -61,6 +61,9 @@ const titoli = Manrope({
   display: 'swap',
   fallback: ['system-ui', 'Segoe UI', 'Roboto', 'Arial', 'sans-serif'],
   adjustFontFallback: false,
+  // 09/12/2026: le pagine v8 scrivono in Fraunces e Inter (public/v8/fonts); Manrope
+  // resta per i pochi componenti vecchi e si scarica solo se una pagina lo usa.
+  preload: false,
 });
 
 const corpo = Source_Sans_3({
@@ -69,6 +72,9 @@ const corpo = Source_Sans_3({
   display: 'optional',
   fallback: ['Source Sans Pro', 'system-ui', 'Segoe UI', 'Roboto', 'Arial', 'sans-serif'],
   adjustFontFallback: true,
+  // 09/12/2026: nessun testo delle pagine v8 usa Source Sans 3 (misurato su home e
+  // articolo): il preload scaricava 25 KB per niente a ogni visita.
+  preload: false,
 });
 
 // Il mono serve per il codice sigillo (8QK4-P2NX), gli hash e le coordinate:

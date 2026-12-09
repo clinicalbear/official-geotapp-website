@@ -14,6 +14,7 @@ import { trackEvent } from '@/lib/analytics';
 import { Arrow, AzClosing, Folio, PageAz } from '@/components/v8/azienda/parts';
 import { az } from '@/lib/v8/azienda';
 import { V8Css } from '@/components/v8/V8Js';
+import { srcsetV8 } from '@/lib/v8/srcset';
 
 export default function AboutPage() {
   const pathname = usePathname();
@@ -38,7 +39,7 @@ export default function AboutPage() {
           </div>
         </div>
         <figure className="rd-side az-fig" data-reveal-photo="">
-          <div className="ph"><img src="/v8/shared/img/07-tavolo-sera.webp" alt={az(locale, 'altTavolo')} width={1920} height={1280} /></div>
+          <div className="ph"><img src="/v8/shared/img/07-tavolo-sera.webp" {...srcsetV8('/v8/shared/img/07-tavolo-sera.webp')} alt={az(locale, 'altTavolo')} width={1920} height={1280} /></div>
         </figure></div>
       </div></section>
 
