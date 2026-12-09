@@ -281,11 +281,15 @@ async function fetchAllRelated(postId: number, locale: string, path: string): Pr
     // window and filter by locale client-side. class_list carries the language-suffixed
     // category used for detection; _fields keeps the payload light despite per_page=100
     // (this runs per request: force-dynamic + no-store).
-    const res = await wpFetch(
-      `${WP}/wp-json/wp/v2/posts/?exclude=${postId}&per_page=100&_embed=wp:featuredmedia&_fields=id,slug,title,excerpt,date,link,class_list,_links,_embedded`,
-    );
-    if (!res.ok) return { related: [], more: [] };
-    const posts: any[] = await res.json();
+    // Tre pagine da sei (09/12/2026): le ultime 100 in tutte le lingue non bastavano per
+    // 18 correlati in inglese, quindi si leggono tre pagine da 100 in parallelo.
+    const pagine = await Promise.all([1, 2, 3].map((n) =>
+      wpFetch(
+        `${WP}/wp-json/wp/v2/posts/?exclude=${postId}&per_page=100&page=${n}&_embed=wp:featuredmedia&_fields=id,slug,title,excerpt,date,link,class_list,_links,_embedded`,
+      ).then((r) => (r.ok ? r.json() : [])).catch(() => []),
+    ));
+    const posts: any[] = pagine.flat();
+    if (posts.length === 0 && stessoTema.length === 0) return { related: [], more: [] };
     // Only ever show same-language posts. Never fall back to the mixed-language pool.
     const visti = new Set(stessoTema.map((p) => p.id));
     const pool = [...stessoTema, ...posts.filter((p: any) => detectPostLocale(p) === locale && !visti.has(p.id))];
