@@ -3,8 +3,15 @@
 /* Prima dell'avvio di main.js (dopo l'idratazione) il primo schermo resta nella
    posizione di partenza dell'animazione: niente lampo del titolo gia' composto.
    La classe la mette uno script in testa e la toglie main.js (o un timer a 4 s). */
-html.v8-pre [data-hero] .ln{transform:translateY(115%)}
-html.v8-pre [data-hero] .hero__fade{opacity:0;visibility:hidden}
+/* 09/12/2026: prima il primo schermo restava nascosto (html.v8-pre) finche' main.js non
+   partiva dopo l'idratazione: sul telefono con rete lenta il titolo compariva a 5-6 s.
+   Ora l'entrata e' CSS e parte al primo disegno; main.js non la ripete (vedi v8-in). */
+@keyframes v8ln{from{transform:translateY(115%)}to{transform:none}}
+@keyframes v8fade{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes v8zoom{from{transform:scale(1.12)}to{transform:none}}
+html.v8-in [data-hero] .ln{animation:v8ln .95s cubic-bezier(.16,1,.3,1) .05s both}
+html.v8-in [data-hero] .hero__fade{animation:v8fade .6s cubic-bezier(.16,1,.3,1) .35s both}
+html.v8-in [data-hero] .hero__bg img,html.v8-in .ihero__img img{animation:v8zoom 2s cubic-bezier(.25,.46,.45,.94) both}
 
 /* Pagine senza foto in testa: la testata nasce gia' carta. */
 body:not(:has([data-hero])) .hd{background:var(--paper);color:var(--ink);box-shadow:0 1px 0 var(--ink)}

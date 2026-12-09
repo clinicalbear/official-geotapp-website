@@ -190,15 +190,17 @@
   }
 
   /* ---- entrata del primo schermo (tutte le larghezze) ---- */
-  var heroImg = $('.hero__bg img')[0];
+  // con html.v8-in l'entrata l'ha gia' fatta il CSS (public/v8/v8-next.css): non si ripete
+  var cssIn = doc.documentElement.classList.contains('v8-in');
+  var heroImg = cssIn ? null : $('.hero__bg img')[0];
   var tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
   // 09/12/2026: entrata piu' corta (prima il sottotitolo compariva a ~1,9 s dall'avvio)
   if (heroImg) tl.from(heroImg, { scale: 1.12, duration: 2, ease: 'power2.out' }, 0);
-  var ihImg = $('.ihero__img img')[0];
+  var ihImg = cssIn ? null : $('.ihero__img img')[0];
   if (ihImg) tl.from(ihImg, { scale: 1.12, duration: 2, ease: 'power2.out' }, 0);
-  var lines = $('[data-hero] .ln');
-  tl.from(lines, { yPercent: 115, duration: 0.95, stagger: 0.09 }, 0.05);
-  var fades = $('[data-hero] .hero__fade');
+  var lines = cssIn ? [] : $('[data-hero] .ln');
+  if (lines.length) tl.from(lines, { yPercent: 115, duration: 0.95, stagger: 0.09 }, 0.05);
+  var fades = cssIn ? [] : $('[data-hero] .hero__fade');
   if (fades.length) tl.from(fades, { autoAlpha: 0, y: 18, duration: 0.6, stagger: 0.08 }, 0.35);
 
   var mm = gsap.matchMedia();

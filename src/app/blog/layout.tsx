@@ -41,8 +41,8 @@ export default async function BlogLayout({ children }: { children: ReactNode }) 
     <html lang={locale} suppressHydrationWarning>
       <head>
         <AssetRecoveryScript />
-        {/* v8: il primo schermo aspetta main.js (vedi public/v8/v8-next.css) */}
-        <script dangerouslySetInnerHTML={{ __html: "(function(){var d=document.documentElement;if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('v8-pre');setTimeout(function(){d.classList.remove('v8-pre')},4000)}})()" }} />
+        {/* v8: il primo schermo entra con un'animazione CSS che parte subito (public/v8/v8-next.css) */}
+        <script dangerouslySetInnerHTML={{ __html: "(function(){var d=document.documentElement;if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('v8-in')}})()" }} />
         <script dangerouslySetInnerHTML={{ __html: `window.V8L=${JSON.stringify(V8_JS_LABELS[locale] ?? V8_JS_LABELS[locale.split('-')[0]] ?? V8_JS_LABELS.en)}` }} />
         <link rel="stylesheet" href="/v8/fonts/7705bc64db.css" />
         <link rel="stylesheet" href="/v8/style.css" />
