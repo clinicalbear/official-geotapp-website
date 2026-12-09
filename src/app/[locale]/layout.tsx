@@ -329,6 +329,8 @@ export default async function LocaleLayout({ children, params }: Props) {
         <link rel="stylesheet" href="/v8/v8-next.css" />
         <link rel="preload" as="script" href="/v8/vendor/gsap.min.js" />
         <link rel="preload" as="script" href="/v8/main.js" />
+        <link rel="preload" as="script" href="/v8/vendor/ScrollTrigger.min.js" />
+        <link rel="preload" as="script" href="/v8/vendor/lenis.min.js" />
         {/* ── Critical preconnects ───────────────────────────────────────────
             next/font/google already handles fonts.googleapis.com and
             fonts.gstatic.com internally, no manual preconnect needed.

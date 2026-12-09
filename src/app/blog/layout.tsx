@@ -51,6 +51,8 @@ export default async function BlogLayout({ children }: { children: ReactNode }) 
         <link rel="stylesheet" href="/v8/next-blog.css" />
         <link rel="preload" as="script" href="/v8/vendor/gsap.min.js" />
         <link rel="preload" as="script" href="/v8/main.js" />
+        <link rel="preload" as="script" href="/v8/vendor/ScrollTrigger.min.js" />
+        <link rel="preload" as="script" href="/v8/vendor/lenis.min.js" />
         {/* Internal traffic toggle, same as [locale]/layout.tsx. Visit
             ?gt_internal=on/off to opt-out/in for this browser. */}
         <Script id="internal-traffic-toggle" strategy="beforeInteractive">

@@ -42,6 +42,17 @@
 /_next/static/chunks/*
   Cache-Control: public, max-age=31536000, immutable
 
+# CSS e script della v8 (09/12/2026): nomi senza hash, quindi niente immutable, ma 5 minuti
+# di cache. Con max-age=0 ogni pagina rifaceva 8-10 richieste di controllo prima di
+# dipingere, e da quando i link ricaricano la pagina intera si pagavano a ogni clic.
+# Dopo un rilascio al massimo 5 minuti di file vecchi. Una regola sola per tipo: due
+# regole sullo stesso file sommano l'header.
+/v8/*.css
+  Cache-Control: public, max-age=300
+
+/v8/*.js
+  Cache-Control: public, max-age=300
+
 # Security header on all paths (no Cache-Control here → won't concatenate)
 /*
   X-Content-Type-Options: nosniff

@@ -192,13 +192,14 @@
   /* ---- entrata del primo schermo (tutte le larghezze) ---- */
   var heroImg = $('.hero__bg img')[0];
   var tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
-  if (heroImg) tl.from(heroImg, { scale: 1.2, duration: 2.6, ease: 'power2.out' }, 0);
+  // 09/12/2026: entrata piu' corta (prima il sottotitolo compariva a ~1,9 s dall'avvio)
+  if (heroImg) tl.from(heroImg, { scale: 1.12, duration: 2, ease: 'power2.out' }, 0);
   var ihImg = $('.ihero__img img')[0];
-  if (ihImg) tl.from(ihImg, { scale: 1.2, duration: 2.6, ease: 'power2.out' }, 0);
+  if (ihImg) tl.from(ihImg, { scale: 1.12, duration: 2, ease: 'power2.out' }, 0);
   var lines = $('[data-hero] .ln');
-  tl.from(lines, { yPercent: 115, duration: 1.35, stagger: 0.14 }, 0.2);
+  tl.from(lines, { yPercent: 115, duration: 0.95, stagger: 0.09 }, 0.05);
   var fades = $('[data-hero] .hero__fade');
-  if (fades.length) tl.from(fades, { autoAlpha: 0, y: 26, duration: 1, stagger: 0.12 }, 0.85);
+  if (fades.length) tl.from(fades, { autoAlpha: 0, y: 18, duration: 0.6, stagger: 0.08 }, 0.35);
 
   var mm = gsap.matchMedia();
 
