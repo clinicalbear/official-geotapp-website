@@ -47,25 +47,72 @@ function formatDate(iso: string, locale: string): string {
   }
 }
 
-function PostGrid({ posts, locale, read }: { posts: RelatedPost[]; locale: string; read: string }) {
+function Cover({ post, cls = 'mg-fig mg-fig--e' }: { post: RelatedPost; cls?: string }) {
+  if (!post.image) return null;
   return (
-    <div className="bl-grid bl-grid--3">
-      {posts.map((post) => (
-        <article key={post.id} className="bl-it bl-card">
-          {post.image && (
-            <Link className="bl-ph" href={post.url} tabIndex={-1} aria-hidden="true">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={post.image} alt="" width={post.imageW} height={post.imageH} loading="lazy" decoding="async" />
-            </Link>
-          )}
-          <div className="bl-bd">
-            <h3 className="bl-h3"><Link href={post.url}>{post.title}</Link></h3>
-            <p className="bl-meta"><span>{formatDate(post.date, locale)}</span></p>
-            <Link className="bl-ext" href={post.url}>{read} {ARROW_EXT}</Link>
+    <figure className={cls}>
+      <Link className="mg-ph" href={post.url} tabIndex={-1} aria-hidden="true">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={post.image} alt="" width={post.imageW ?? 768} height={post.imageH ?? 430} loading="lazy" decoding="async" />
+      </Link>
+    </figure>
+  );
+}
+
+function Meta({ post, locale }: { post: RelatedPost; locale: string }) {
+  return <p className="bl-meta"><span>{formatDate(post.date, locale)}</span></p>;
+}
+
+/**
+ * Correlati impaginati come la rivista del blog (09/12/2026): apertura con un pezzo grande
+ * e due di spalla, poi una riga a tre colonne con la scheda centrale a foto piena.
+ * Stesse classi mg-* dell'indice (public/v8/blog.css), cosi' la logica di pagina e' una.
+ */
+function Rivista({ posts, locale, read }: { posts: RelatedPost[]; locale: string; read: string }) {
+  const apri = posts.length >= 3;
+  const lead = apri ? posts[0] : null;
+  const side = apri ? posts.slice(1, 3) : [];
+  const riga = apri ? posts.slice(3, 6) : posts;
+  return (
+    <>
+      {lead && (
+        <section className="mg-open">
+          <article className="mg-lead">
+            <h3 className="mg-t mg-t--xxl"><Link href={lead.url}>{lead.title}</Link></h3>
+            {lead.excerpt && <p className="mg-cat mg-cat--lead">{lead.excerpt}</p>}
+            <Cover post={lead} />
+            <div className="mg-lead__f">
+              <Meta post={lead} locale={locale} />
+              <Link className="bl-ext" href={lead.url}>{read} {ARROW_EXT}</Link>
+            </div>
+          </article>
+          <div className="mg-side">
+            {side.map((p, i) => (
+              <article key={p.id} className={`mg-pc mg-pc--s mg-pc--e${i === 1 && p.image ? ' mg-pc--ov' : ''}`}>
+                <h3 className="mg-t mg-t--l"><Link href={p.url}>{p.title}</Link></h3>
+                {p.excerpt && <p className="mg-cat">{p.excerpt}</p>}
+                <Cover post={p} cls="mg-fig mg-fig--e mg-fig--s" />
+                <Meta post={p} locale={locale} />
+                <Link className="bl-ext" href={p.url}>{read} {ARROW_EXT}</Link>
+              </article>
+            ))}
           </div>
-        </article>
-      ))}
-    </div>
+        </section>
+      )}
+      {riga.length > 0 && (
+        <div className={`mg-norm__l${lead ? ' bl-rel__riga' : ''}`}>
+          {riga.map((p, i) => (
+            <article key={p.id} className={`mg-pc mg-pc--e${i === 1 && p.image ? ' mg-pc--ov' : ''}`}>
+              <h3 className="mg-t"><Link href={p.url}>{p.title}</Link></h3>
+              {p.excerpt && <p className="mg-cat">{p.excerpt}</p>}
+              <Cover post={p} />
+              <Meta post={p} locale={locale} />
+              <Link className="bl-ext" href={p.url}>{read} {ARROW_EXT}</Link>
+            </article>
+          ))}
+        </div>
+      )}
+    </>
   );
 }
 
@@ -82,7 +129,7 @@ export default function ArticleFooter({ relatedPosts, morePosts, locale }: Artic
             <div className="folio">
               <span>{labels.related}</span><span></span><span>{bu(locale, 'page')} 02</span>
             </div>
-            <PostGrid posts={altri} locale={locale} read={labels.read} />
+            <Rivista posts={altri} locale={locale} read={labels.read} />
           </div>
         </section>
       )}

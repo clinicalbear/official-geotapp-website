@@ -226,3 +226,6 @@
 .rd-share__r a,.rd-share__r button{width:100%;height:auto;aspect-ratio:1;max-width:46px;padding:0;line-height:0}
 .rd-share__r svg{width:16px;height:16px;display:block}
 .rd-share__ok{grid-column:1/-1}
+/* Correlati impaginati come la rivista (09/12/2026) */
+.bl-rel .mg-t--xxl{margin-top:0}
+.bl-rel .bl-rel__riga{margin-top:clamp(40px,6vh,64px);padding-top:clamp(28px,4vh,40px);border-top:4px solid var(--ink)}
