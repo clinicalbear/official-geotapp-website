@@ -41,3 +41,12 @@ body:not(:has(.v8-closing)) .v8-ft .closing__low{border-top:0}
    scrive --press-bar con la sua altezza, la testata fissa scende di tanto. */
 .hd{top:var(--press-bar,0px)}
 .sheet{top:var(--press-bar,0px)}
+
+/* home, "Come funziona": testo dei passi piu' leggibile (09/12/2026) */
+.qd .gs li{font-size:16px}
+.qd .nb{font-size:14.5px}
+@media (min-width:1024px){
+  .qd__g{grid-template-columns:minmax(240px,270px) minmax(0,1fr) minmax(250px,270px)}
+  .qd .gs li{font-size:15px;padding:8px 0}
+  .qd .nb{font-size:13.5px}
+}
