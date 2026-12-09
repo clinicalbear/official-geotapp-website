@@ -229,3 +229,26 @@
 /* Correlati impaginati come la rivista (09/12/2026) */
 .bl-rel .mg-t--xxl{margin-top:0}
 .bl-rel .bl-rel__riga{margin-top:clamp(40px,6vh,64px);padding-top:clamp(28px,4vh,40px);border-top:4px solid var(--ink)}
+/* Correlati in tre pagine: numeri nella testatina */
+.bl-rel__folio{align-items:center}
+.bl-rel__pp{display:inline-flex;align-items:center;gap:6px}
+.bl-rel__n{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;border-bottom:1px solid transparent;padding:4px 4px 2px;cursor:pointer;opacity:.55;transition:opacity .2s,border-color .2s,color .2s}
+.bl-rel__n:hover{opacity:1}
+.bl-rel__n[aria-current=page]{opacity:1;color:var(--terra-d);border-bottom-color:currentColor}
+.bl-rel__n:focus-visible{outline:2px solid var(--terra-d);outline-offset:2px}
+.bl-rel__pag[hidden]{display:none}
+.bl-rel__pag:not([hidden]){animation:blRelIn .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes blRelIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.bl-rel__pag:not([hidden]){animation:none}}
+.bl-rel__piede{display:flex;justify-content:flex-end;margin-top:clamp(24px,4vh,40px);padding-top:14px;border-top:1px solid var(--ink)}
+.bl-rel__vai{background:none;border:0;cursor:pointer;font:inherit;padding:0}
+.bl-rel .mg-campo .mg-pc--xl{display:flex;flex-direction:column}
+.bl-rel__ix{list-style:none;padding-left:0}
+@media (min-width:901px){
+  .bl-rel .mg-campo__r{display:flex;flex-direction:column;gap:22px}
+  .bl-rel .mg-campo__r>.mg-pc--e:not(.mg-pc--ov){flex:none}
+  .bl-rel .mg-campo__r>.mg-pc--e:not(.mg-pc--ov) .mg-fig--e{order:-1;flex:none;margin:0 0 18px}
+  .bl-rel .mg-campo__r>.mg-pc--e:not(.mg-pc--ov) .mg-fig--e .mg-ph{flex:none;min-height:0;aspect-ratio:16/9}
+  .bl-rel .mg-campo__r>.mg-pc--e:not(.mg-pc--ov) .bl-meta{margin-top:10px}
+  .bl-rel__ix{grid-template-columns:repeat(var(--n,3),minmax(0,1fr))}
+}

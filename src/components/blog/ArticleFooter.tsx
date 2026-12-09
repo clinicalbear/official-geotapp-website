@@ -1,5 +1,6 @@
 'use client';
 
+import { useRef, useState } from 'react';
 import Link from 'next/link';
 import { trackEvent } from '@/lib/analytics';
 import LicenzaContenuto from '@/components/LicenzaContenuto';
@@ -63,76 +64,182 @@ function Meta({ post, locale }: { post: RelatedPost; locale: string }) {
   return <p className="bl-meta"><span>{formatDate(post.date, locale)}</span></p>;
 }
 
-/**
- * Correlati impaginati come la rivista del blog (09/12/2026): apertura con un pezzo grande
- * e due di spalla, poi una riga a tre colonne con la scheda centrale a foto piena.
- * Stesse classi mg-* dell'indice (public/v8/blog.css), cosi' la logica di pagina e' una.
- */
-function Rivista({ posts, locale, read }: { posts: RelatedPost[]; locale: string; read: string }) {
-  const apri = posts.length >= 3;
-  const lead = apri ? posts[0] : null;
-  const side = apri ? posts.slice(1, 3) : [];
-  const riga = apri ? posts.slice(3, 6) : posts;
+function Scheda({ post, locale, read, t = 'mg-t', ov = false, fig = 'mg-fig mg-fig--e', extra = '' }: {
+  post: RelatedPost; locale: string; read: string; t?: string; ov?: boolean; fig?: string; extra?: string;
+}) {
+  return (
+    <article className={`mg-pc mg-pc--e${extra}${ov && post.image ? ' mg-pc--ov' : ''}`}>
+      <h3 className={t}><Link href={post.url}>{post.title}</Link></h3>
+      {post.excerpt && <p className="mg-cat">{post.excerpt}</p>}
+      <Cover post={post} cls={fig} />
+      <Meta post={post} locale={locale} />
+      <Link className="bl-ext" href={post.url}>{read} {ARROW_EXT}</Link>
+    </article>
+  );
+}
+
+function Riga({ posts, locale, read, ov, sep }: { posts: RelatedPost[]; locale: string; read: string; ov: number; sep: boolean }) {
+  if (posts.length === 0) return null;
+  return (
+    <div className={`mg-norm__l${sep ? ' bl-rel__riga' : ''}`}>
+      {posts.map((p, i) => <Scheda key={p.id} post={p} locale={locale} read={read} ov={i === ov} />)}
+    </div>
+  );
+}
+
+/** Pag. 01: apertura con un pezzo grande e due di spalla, poi una riga a tre. */
+function Pagina1({ posts, locale, read }: { posts: RelatedPost[]; locale: string; read: string }) {
+  if (posts.length < 3) return <Riga posts={posts} locale={locale} read={read} ov={1} sep={false} />;
+  const [lead, ...resto] = posts;
   return (
     <>
-      {lead && (
-        <section className="mg-open">
-          <article className="mg-lead">
-            <h3 className="mg-t mg-t--xxl"><Link href={lead.url}>{lead.title}</Link></h3>
-            {lead.excerpt && <p className="mg-cat mg-cat--lead">{lead.excerpt}</p>}
-            <Cover post={lead} />
-            <div className="mg-lead__f">
-              <Meta post={lead} locale={locale} />
-              <Link className="bl-ext" href={lead.url}>{read} {ARROW_EXT}</Link>
-            </div>
-          </article>
-          <div className="mg-side">
-            {side.map((p, i) => (
-              <article key={p.id} className={`mg-pc mg-pc--s mg-pc--e${i === 1 && p.image ? ' mg-pc--ov' : ''}`}>
-                <h3 className="mg-t mg-t--l"><Link href={p.url}>{p.title}</Link></h3>
-                {p.excerpt && <p className="mg-cat">{p.excerpt}</p>}
-                <Cover post={p} cls="mg-fig mg-fig--e mg-fig--s" />
-                <Meta post={p} locale={locale} />
-                <Link className="bl-ext" href={p.url}>{read} {ARROW_EXT}</Link>
-              </article>
-            ))}
+      <section className="mg-open">
+        <article className="mg-lead">
+          <h3 className="mg-t mg-t--xxl"><Link href={lead.url}>{lead.title}</Link></h3>
+          {lead.excerpt && <p className="mg-cat mg-cat--lead">{lead.excerpt}</p>}
+          <Cover post={lead} />
+          <div className="mg-lead__f">
+            <Meta post={lead} locale={locale} />
+            <Link className="bl-ext" href={lead.url}>{read} {ARROW_EXT}</Link>
           </div>
-        </section>
-      )}
-      {riga.length > 0 && (
-        <div className={`mg-norm__l${lead ? ' bl-rel__riga' : ''}`}>
-          {riga.map((p, i) => (
-            <article key={p.id} className={`mg-pc mg-pc--e${i === 1 && p.image ? ' mg-pc--ov' : ''}`}>
-              <h3 className="mg-t"><Link href={p.url}>{p.title}</Link></h3>
-              {p.excerpt && <p className="mg-cat">{p.excerpt}</p>}
-              <Cover post={p} />
-              <Meta post={p} locale={locale} />
-              <Link className="bl-ext" href={p.url}>{read} {ARROW_EXT}</Link>
-            </article>
+        </article>
+        <div className="mg-side">
+          {resto.slice(0, 2).map((p, i) => (
+            <Scheda key={p.id} post={p} locale={locale} read={read} t="mg-t mg-t--l" ov={i === 1} fig="mg-fig mg-fig--e mg-fig--s" extra=" mg-pc--s" />
           ))}
         </div>
+      </section>
+      <Riga posts={resto.slice(2, 5)} locale={locale} read={read} ov={1} sep />
+    </>
+  );
+}
+
+/** Pag. 02: riga a tre con la foto piena a sinistra, poi un pezzo grande e una colonna di due. */
+function Pagina2({ posts, locale, read }: { posts: RelatedPost[]; locale: string; read: string }) {
+  const riga = posts.slice(0, 3);
+  const [xl, ...col] = posts.slice(3, 6);
+  return (
+    <>
+      <Riga posts={riga} locale={locale} read={read} ov={0} sep={false} />
+      {xl && (
+        <section className="mg-campo bl-rel__riga">
+          <article className="mg-pc mg-pc--xl mg-pc--e">
+            <h3 className="mg-t mg-t--xl"><Link href={xl.url}>{xl.title}</Link></h3>
+            {xl.excerpt && <p className="mg-cat mg-cat--lead">{xl.excerpt}</p>}
+            <Cover post={xl} />
+            <div className="mg-lead__f">
+              <Meta post={xl} locale={locale} />
+              <Link className="bl-ext" href={xl.url}>{read} {ARROW_EXT}</Link>
+            </div>
+          </article>
+          {col.length > 0 && (
+            <div className="mg-campo__r">
+              {col.map((p, i) => (
+                <Scheda key={p.id} post={p} locale={locale} read={read} t="mg-t mg-t--l" ov={i === 0} fig="mg-fig mg-fig--e mg-fig--s" extra=" mg-pc--s" />
+              ))}
+            </div>
+          )}
+        </section>
       )}
     </>
   );
 }
 
+/** Pag. 03: riga a tre con la foto piena a destra, poi un sommario numerato. */
+function Pagina3({ posts, locale, read }: { posts: RelatedPost[]; locale: string; read: string }) {
+  const riga = posts.slice(0, 3);
+  const elenco = posts.slice(3, 6);
+  return (
+    <>
+      <Riga posts={riga} locale={locale} read={read} ov={2} sep={false} />
+      {elenco.length > 0 && (
+        <ol className="mg-ix__l bl-rel__riga bl-rel__ix" style={{ ['--n' as string]: elenco.length }}>
+          {elenco.map((p, i) => (
+            <li key={p.id}>
+              <span className="ix-n">{String(i + 16).padStart(2, '0')}</span>
+              <Link href={p.url}>{p.title}</Link>
+              <span className="ix-d">{formatDate(p.date, locale)}</span>
+            </li>
+          ))}
+        </ol>
+      )}
+    </>
+  );
+}
+
+const PAGINE = [Pagina1, Pagina2, Pagina3];
+
+/**
+ * Correlati impaginati come la rivista del blog (09/12/2026), in tre pagine da sei
+ * sfogliabili dalla testatina (Pag. 01, 02, 03), ognuna con uno schema diverso.
+ * Stesse classi mg-* dell'indice (public/v8/blog.css). Tutte le pagine stanno
+ * nell'HTML: quelle non aperte sono solo nascoste, cosi' i link restano leggibili.
+ */
+function Rivista({ posts, locale, read, label }: { posts: RelatedPost[]; locale: string; read: string; label: string }) {
+  const [pag, setPag] = useState(0);
+  const sezione = useRef<HTMLElement>(null);
+  const gruppi = [0, 1, 2].map((i) => posts.slice(i * 6, i * 6 + 6)).filter((g) => g.length > 0);
+  const vai = (i: number) => {
+    setPag(i);
+    const el = sezione.current;
+    if (el && el.getBoundingClientRect().top < 0) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+  const pp = bu(locale, 'page');
+  return (
+    <section className="sec bl-rel" ref={sezione}>
+      <div className="wrap">
+        <div className="folio bl-rel__folio">
+          <span>{label}</span><span></span>
+          <span className="bl-rel__pp">
+            <span aria-hidden="true">{pp}</span>
+            {gruppi.map((_, i) => (
+              <button
+                key={i}
+                type="button"
+                className="bl-rel__n"
+                aria-current={i === pag ? 'page' : undefined}
+                aria-label={`${pp} ${String(i + 1).padStart(2, '0')}`}
+                onClick={() => vai(i)}
+              >
+                {String(i + 1).padStart(2, '0')}
+              </button>
+            ))}
+          </span>
+        </div>
+        {gruppi.map((g, i) => {
+          const P = PAGINE[i];
+          return (
+            <div key={i} className="bl-rel__pag" hidden={i !== pag}>
+              <P posts={g} locale={locale} read={read} />
+            </div>
+          );
+        })}
+        {gruppi.length > 1 && (
+          <div className="bl-rel__piede">
+            {pag < gruppi.length - 1 ? (
+              <button type="button" className="bl-ext bl-rel__vai" onClick={() => vai(pag + 1)}>
+                {pp} {String(pag + 2).padStart(2, '0')} {ARROW_EXT}
+              </button>
+            ) : (
+              <button type="button" className="bl-ext bl-rel__vai" onClick={() => vai(0)}>
+                {pp} 01 {ARROW_EXT}
+              </button>
+            )}
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
+
 export default function ArticleFooter({ relatedPosts, morePosts, locale }: ArticleFooterProps) {
   const labels = FOOTER_LABELS[locale] || FOOTER_LABELS.en;
-  const altri = [...relatedPosts, ...morePosts].slice(0, 6);
+  const altri = [...relatedPosts, ...morePosts].slice(0, 18);
 
   return (
     <>
       {/* Continua a leggere: correlati + altri articoli, in un blocco solo */}
-      {altri.length > 0 && (
-        <section className="sec bl-rel">
-          <div className="wrap">
-            <div className="folio">
-              <span>{labels.related}</span><span></span><span>{bu(locale, 'page')} 02</span>
-            </div>
-            <Rivista posts={altri} locale={locale} read={labels.read} />
-          </div>
-        </section>
-      )}
+      {altri.length > 0 && <Rivista posts={altri} locale={locale} read={labels.read} label={labels.related} />}
 
       {/* Chiusura verde con l'invito alla prova */}
       <V8Closing

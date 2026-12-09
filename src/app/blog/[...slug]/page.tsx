@@ -290,7 +290,8 @@ async function fetchAllRelated(postId: number, locale: string, path: string): Pr
     const visti = new Set(stessoTema.map((p) => p.id));
     const pool = [...stessoTema, ...posts.filter((p: any) => detectPostLocale(p) === locale && !visti.has(p.id))];
     const related = pool.slice(0, 3).map(mapRelatedPost);
-    const more = pool.slice(3, 6).map(mapRelatedPost);
+    // Tre pagine di correlati da sei (09/12/2026): fino a diciotto articoli.
+    const more = pool.slice(3, 18).map(mapRelatedPost);
     return { related, more };
   } catch {
     return { related: [], more: [] };
