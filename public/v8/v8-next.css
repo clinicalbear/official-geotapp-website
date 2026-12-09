@@ -1,0 +1,31 @@
+/* Aggiunte della v8 per il sito Next (non esistono nel prototipo statico). */
+
+/* Prima dell'avvio di main.js (dopo l'idratazione) il primo schermo resta nella
+   posizione di partenza dell'animazione: niente lampo del titolo gia' composto.
+   La classe la mette uno script in testa e la toglie main.js (o un timer a 4 s). */
+html.v8-pre [data-hero] .ln{transform:translateY(115%)}
+html.v8-pre [data-hero] .hero__fade{opacity:0;visibility:hidden}
+
+/* Pagine senza foto in testa: la testata nasce gia' carta. */
+body:not(:has([data-hero])) .hd{background:var(--paper);color:var(--ink);box-shadow:0 1px 0 var(--ink)}
+
+/* Chiusura (nella pagina) e piede (nel layout) sono due blocchi: un solo fondo. */
+.v8-ft{padding-top:0}
+.v8-closing .closing__top{padding-bottom:clamp(60px,11vh,120px)}
+body:not(:has(.v8-closing)) .v8-ft{padding-top:clamp(28px,5vh,48px)}
+body:not(:has(.v8-closing)) .v8-ft .closing__low{border-top:0}
+.ft-dirs a{gap:8px}
+.ft-dirs a img{width:20px;height:20px;border-radius:5px;flex:none;background:#fff;object-fit:contain;opacity:.92;transition:opacity .2s}
+.ft-dirs a:hover img{opacity:1}
+
+/* Carrello nella testata: compare solo se c'e' qualcosa dentro. */
+.hd__cart{position:relative;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:0;background:transparent;color:inherit;cursor:pointer;border-radius:999px}
+.hd__cart svg{width:22px;height:22px}
+.hd__cart span{position:absolute;top:4px;right:2px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--terra-d);color:#fff;font:600 11px/18px var(--sans);text-align:center}
+
+/* Salto al contenuto (accessibilita'): fuori schermo finche' non prende il fuoco. */
+.salta-al-contenuto{position:absolute;left:12px;top:-60px;z-index:100;background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:999px;text-decoration:none;font:500 14px var(--sans)}
+.salta-al-contenuto:focus{top:12px}
+
+/* Lingua attiva nel selettore. */
+.lg__l a[aria-current="true"]{font-weight:600}

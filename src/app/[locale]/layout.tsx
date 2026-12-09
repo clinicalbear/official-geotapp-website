@@ -7,17 +7,14 @@ import WebVitals from '@/components/analytics/WebVitals';
 import { fontiPerLingua } from '@/lib/fonts';
 import { SCRIPT_VARIANTI } from '@/lib/esperimento';
 import '../globals.css';
-import '../redesign-l.css';
-import '../l-mockup.css';
-// La coda vive in un foglio a parte perche' la carica anche blog/layout.tsx:
-// vedi src/app/l-footer.css.
-import '../l-footer.css';
-import '../l-palette.css';
-import '../ibrida.css'; // stile ibrido 30/10/2026: barra a pillola, pulsanti, ombre, testi a riempimento (public/ibrida/ibrida.js)
+// Veste v8 "Rivista + Quadrante" (09/12/2026): fogli e script in public/v8/,
+// caricati dal <head> qui sotto e da V8Scripts. Gli stili della direzione L
+// (redesign-l, l-mockup, l-footer, l-palette, ibrida) non si caricano piu'.
 import { clsx } from 'clsx';
-import Navbar from '@/components/Navbar';
-import LEffetti from '@/components/LEffetti';
-import Footer from '@/components/Footer';
+import V8Header from '@/components/v8/V8Header';
+import V8Footer from '@/components/v8/V8Footer';
+import V8Scripts from '@/components/v8/V8Scripts';
+import { V8_JS_LABELS } from '@/lib/v8/ui';
 import { Toaster } from 'react-hot-toast';
 import CartDrawer from '@/components/CartDrawer';
 import Script from 'next/script';
@@ -324,6 +321,14 @@ export default async function LocaleLayout({ children, params }: Props) {
     <html lang={locale} suppressHydrationWarning>
       <head>
         <AssetRecoveryScript />
+        {/* v8: il primo schermo aspetta main.js (vedi public/v8/v8-next.css) */}
+        <script dangerouslySetInnerHTML={{ __html: "(function(){var d=document.documentElement;if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('v8-pre');setTimeout(function(){d.classList.remove('v8-pre')},4000)}})()" }} />
+        <script dangerouslySetInnerHTML={{ __html: `window.V8L=${JSON.stringify(V8_JS_LABELS[locale] ?? V8_JS_LABELS[locale.split('-')[0]] ?? V8_JS_LABELS.en)}` }} />
+        <link rel="stylesheet" href="/v8/fonts/7705bc64db.css" />
+        <link rel="stylesheet" href="/v8/style.css" />
+        <link rel="stylesheet" href="/v8/v8-next.css" />
+        <link rel="preload" as="script" href="/v8/vendor/gsap.min.js" />
+        <link rel="preload" as="script" href="/v8/main.js" />
         {/* ── Critical preconnects ───────────────────────────────────────────
             next/font/google already handles fonts.googleapis.com and
             fonts.gstatic.com internally, no manual preconnect needed.
@@ -347,12 +352,11 @@ export default async function LocaleLayout({ children, params }: Props) {
       <body
         className={clsx(
           ...fontiPerLingua(locale),
-          'bg-background text-text-primary font-sans antialiased selection:bg-primary selection:text-black',
+          'v8',
         )}
       >
         <WebVitals />
         <DictionaryBridge locale={locale} dict={dizionarioComune(locale as AppLocale)}>
-        <LEffetti />
         {/* ── Organization schema ───────────────────────────────────────────
             Standalone entity for Google Knowledge Graph. @id anchors all
             other schemas (SoftwareApplication.publisher) to this entity.
@@ -604,35 +608,19 @@ export default async function LocaleLayout({ children, params }: Props) {
         </div>
         <script dangerouslySetInnerHTML={{ __html: slotScript(buildReferrerRules(PRESS_COVERAGE)) }} />
         {/* Navbar FUORI dal wrapper overflow: un antenato con overflow!=visible rompe position:sticky */}
-        <Navbar />
+        <V8Header />
         {/* overflow-x-clip (non hidden): clip non crea uno scroll container,
             quindi position:sticky dei parallax (seq/deck) continua a funzionare */}
-        <div className="relative min-h-screen overflow-x-clip">
-          {/* Background Glow Effects - CSS radial-gradient instead of
-              filter:blur() to avoid GPU compositing overhead on mobile.
-              Visual output is identical; no per-frame repaint cost. */}
-          <div
-            aria-hidden="true"
-            style={{
-              position: 'fixed',
-              inset: 0,
-              zIndex: 0,
-              pointerEvents: 'none',
-              background:
-                'radial-gradient(ellipse 55% 45% at 0% 0%, rgb(224 242 254 / 0.6), transparent),' +
-                'radial-gradient(ellipse 55% 45% at 100% 100%, rgb(243 232 255 / 0.6), transparent)',
-            }}
-          />
-
+        <div className="v8-page">
           <CartDrawer />
 
-          <div className="relative z-10">
+          <div>
             {/* A13: il salto al contenuto. Senza, chi naviga da tastiera o con
                 uno screen reader si rifa' tutta la barra a ogni pagina: sono
                 una dozzina di link prima di arrivare al testo. Sta fuori
                 schermo e compare solo quando prende il fuoco. */}
             <main id="contenuto" tabIndex={-1}>{children}</main>
-            <Footer />
+            <V8Footer />
           </div>
         </div>
         <Toaster
@@ -656,8 +644,7 @@ export default async function LocaleLayout({ children, params }: Props) {
         <ChatWidget />
         <InternalTrafficBadge />
               </DictionaryBridge>
-        <Script id="ibrida" src="/ibrida/ibrida.js" strategy="afterInteractive" />
-        <Script id="titoli-integri" src="/ibrida/titoli.js" strategy="afterInteractive" />
+        <V8Scripts />
       </body>
     </html>
   );

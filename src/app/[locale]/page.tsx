@@ -5,8 +5,9 @@ import { PUBLISHED_LOCALES } from '@/lib/i18n/config';
 import type { AppLocale } from '@/lib/i18n/config';
 import { HREFLANG } from '@/lib/i18n/locale-metadata';
 import { HOME_META } from '@/lib/i18n/home-metadata';
-import HomeServer from '../HomeServer';
-import BlogHighlights from '@/components/BlogHighlights';
+import V8Page from '@/components/v8/V8Page';
+import homeModel from '@/content/v8/home.json';
+import type { V8Model } from '@/lib/v8/render';
 import FaqFromSchema from '@/components/FaqFromSchema';
 import LocaleSuggestionBanner from '@/components/LocaleSuggestionBanner';
 import { EUR_PRICES } from '@/lib/pricing';
@@ -250,21 +251,19 @@ export default async function LocalePage({ params }: Props) {
       {/* FAQ e blog entrano DENTRO la home come slot server, cosi' seguono
           l'ordine del mockup (letture → domande → ultima inquadratura).
           Lo schema FAQPage resta iniettato da RisorsaFaq dentro lo slot. */}
-      <HomeServer
-        locale={locale}
-        jrSlot={<BlogHighlights locale={locale as AppLocale} />}
-        // Le varianti inglesi regionali hanno blocco e FAQ proprie (content/regional-pages.ts).
-        // Senza FAQ per la lingua lo slot resta vuoto:
-        // da quando la home e' un componente server un elemento che rende null lascerebbe
-        // comunque la sezione vuota nell'HTML, mentre prima React la scartava.
-        fqSlot={
-          faq ? (
+      <V8Page
+        model={homeModel as V8Model}
+        locale={locale as AppLocale}
+        slots={{
+          // Le domande sono quelle dello schema FAQPage (gia' tradotte e riviste),
+          // nella veste v8; le varianti inglesi regionali hanno nota e FAQ proprie.
+          faq: faq ? (
             <>
               {regional && <RegionalNote block={regionalHomeBlock(locale)} />}
               <FaqFromSchema faq={faq} locale={locale} />
             </>
-          ) : undefined
-        }
+          ) : null,
+        }}
       />
     </>
   );

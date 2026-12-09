@@ -1,4 +1,3 @@
-import { ChevronDown } from 'lucide-react';
 import { JsonLd } from '@/components/seo/JsonLd';
 
 export interface RisorsaFaqItem {
@@ -9,16 +8,17 @@ export interface RisorsaFaqItem {
 export interface RisorsaFaqProps {
   title: string;
   items: RisorsaFaqItem[];
+  /** Riga di testata della v8 ("GeoTapp · Dicembre 2026 | Domande | Pag. 10"), facoltativa. */
+  folio?: [string, string, string];
 }
 
 /**
- * FAQ ad accordion (domanda visibile, risposta collassabile) + JSON-LD FAQPage
- * per le pagine /risorse. Usa <details>/<summary> nativi: nessun JS lato client,
- * resta un server component e la risposta resta nel DOM (leggibile da Google
- * anche da chiusa). Il blocco `faq` arriva dal dizionario per-locale
- * (getDictionary(locale).<pagina>.faq); se manca o è vuoto non renderizza nulla.
+ * Domande frequenti nella veste v8 (sezione .sec.faq del prototipo): domanda in
+ * corsivo numerata, risposta sempre visibile, piu' lo schema FAQPage.
+ * Server component, nessun JS. Le domande restano H3 (citabilita' nei motori AI).
+ * Il blocco arriva dal dizionario o dallo schema della pagina; vuoto = niente.
  */
-export default function RisorsaFaq({ title, items }: RisorsaFaqProps) {
+export default function RisorsaFaq({ title, items, folio }: RisorsaFaqProps) {
   if (!items || items.length === 0) return null;
 
   const faqSchema = {
@@ -32,31 +32,21 @@ export default function RisorsaFaq({ title, items }: RisorsaFaqProps) {
   };
 
   return (
-    <section className="px-6 py-16 bg-slate-50 border-t border-slate-200">
-      <div className="container mx-auto max-w-3xl">
-        <h2 className="text-2xl md:text-3xl font-bold text-slate-900 mb-8 text-center">
-          {title}
-        </h2>
-        <div className="space-y-3">
-          {items.map((it, i) => (
-            <details
-              key={i}
-              className="group rounded-xl border border-slate-200 bg-white"
-            >
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-6 font-bold text-slate-900 [&::-webkit-details-marker]:hidden">
-                {/* Domanda come heading (H3) per la citabilità nei motori AI/GEO,
-                    stile invariato (eredita il font dal summary). */}
-                <h3 className="m-0 text-base font-bold leading-snug text-slate-900">{it.q}</h3>
-                <ChevronDown
-                  size={20}
-                  className="shrink-0 text-slate-400 transition-transform duration-200 group-open:rotate-180"
-                />
-              </summary>
-              <div className="px-6 pb-6">
-                <p className="text-sm leading-relaxed text-slate-600">{it.a}</p>
+    <section className="sec faq" id="faq">
+      <div className="wrap">
+        {folio ? (
+          <div className="folio"><span>{folio[0]}</span><span>{folio[1]}</span><span>{folio[2]}</span></div>
+        ) : null}
+        <div className="qa">
+          <div className="qa__head"><h2 className="h2" data-rv>{title}</h2></div>
+          <div className="qa__list">
+            {items.map((it, i) => (
+              <div className="qa__i" data-rv key={i}>
+                <h3 className="qa__q"><b>{String(i + 1).padStart(2, '0')}</b>{it.q}</h3>
+                <div className="qa__a"><b aria-hidden="true" /><p>{it.a}</p></div>
               </div>
-            </details>
-          ))}
+            ))}
+          </div>
         </div>
       </div>
       <JsonLd data={faqSchema} />
