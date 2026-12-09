@@ -109,9 +109,9 @@ export default function FeaturedIn({ locale }: { locale: string }) {
           style={{ ['--fi-duration' as string]: `${Math.max(24, copertura.length * 7)}s` }}
         >
           {[0, 1, 2].map((copy) =>
-            copertura.map((item) => (
+            copertura.map((item, i) => (
               <a
-                key={`${copy}-${item.outlet}`}
+                key={`${copy}-${i}-${item.outlet}`}
                 href={item.url}
                 target="_blank"
                 rel={pressRel(item)}

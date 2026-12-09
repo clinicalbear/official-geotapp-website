@@ -21,6 +21,7 @@ import { sanitizeWpHtml } from '@/lib/sanitize-wp';
 import { tagliaAParola } from '@/lib/taglia-testo';
 import { blogFaqJsonLd, extractBlogFaq } from '@/lib/blog-faq';
 import { aggiornaElencoWebp, wpImmagine } from '@/lib/wp-webp';
+import { fontiInElenco } from '@/lib/blog-fonti';
 import { inserisciLinkTema, risolviLinkReindirizzati, slugCorrelati } from '@/lib/blog-temi';
 import { eReindirizzato } from '@/lib/blog-redirect';
 import { getDictionary } from '@/lib/i18n/dictionaries';
@@ -519,7 +520,7 @@ export default async function BlogArticlePage({ params }: Props) {
       <div className="wrap rd-wrap">
         <ArticleSidebar headings={headings} locale={locale} title={title} readingTime={readingTime} />
         <ArticleContent
-          html={inserisciLinkTema(risolviLinkReindirizzati(contentWithIds, canonicalPath), canonicalPath)}
+          html={inserisciLinkTema(risolviLinkReindirizzati(fontiInElenco(contentWithIds), canonicalPath), canonicalPath)}
           locale={locale}
           leadMagnet={
             ARTICLE_LEAD_MAGNETS[articleSlug]

@@ -211,3 +211,18 @@
 .rd-wrap>*{min-width:0}
 .rd-txt .article-content{min-width:0;max-width:100%}
 .rd-txt .article-content pre{max-width:100%}
+/* "Citati su" in fondo all'articolo: niente riquadro, loghi che sfumano nella carta ai lati */
+.bl-feat section.r{background:transparent!important;padding:8px 0 24px!important}
+.bl-feat section.r>div[aria-hidden],.bl-feat section.r::before,.bl-feat section.r::after{display:none}
+.bl-feat .featured-in-viewport{margin-top:18px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18%,#000 82%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 18%,#000 82%,transparent 100%)}
+/* fonti dell'articolo: elenco puntato ordinato, un riferimento per riga */
+.rd-txt ul.rd-fonti{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid rgba(25,23,20,.18);font-size:15.5px;line-height:1.5}
+.rd-txt ul.rd-fonti li{position:relative;margin:0;padding:10px 0 10px 22px;border-bottom:1px solid rgba(25,23,20,.12)}
+.rd-txt ul.rd-fonti li::before{content:"";position:absolute;left:4px;top:19px;width:6px;height:6px;border-radius:50%;background:var(--terra,#b8502f)}
+.rd-txt ul.rd-fonti li::marker{content:none}
+.rd-txt p.rd-fonti__k{margin-top:2em;font:500 12px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ink2)}
+/* condividi: i cinque pulsanti su una riga, stessa misura, allineati alla colonna */
+.rd-share__r{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;align-items:center;justify-items:stretch}
+.rd-share__r a,.rd-share__r button{width:100%;height:auto;aspect-ratio:1;max-width:46px;padding:0;line-height:0}
+.rd-share__r svg{width:16px;height:16px;display:block}
+.rd-share__ok{grid-column:1/-1}
