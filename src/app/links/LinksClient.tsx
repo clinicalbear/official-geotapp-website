@@ -9,6 +9,7 @@ import type { AppLocale } from '@/lib/i18n/config';
 import { V8Css } from '@/components/v8/V8Js';
 import { AzClosing, Folio } from '@/components/v8/azienda/parts';
 import { az } from '@/lib/v8/azienda';
+import { SOCIAL_ICONS, socialProfiles } from '@/components/v8/social-icons';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -28,7 +29,8 @@ export type Article = {
 // variant 'l': usato SOLO da /[locale]/links (registro "direzione L", con il CSS
 // del sito caricato dal layout locale). Il default resta quello di sempre, usato
 // da /links senza locale (bio Instagram, layout separato, minimale, invariato).
-type Props = { articles: Article[]; locale?: string; variant?: 'legacy' | 'l' };
+export type SectorLink = { slug: string; label: string; desc: string };
+type Props = { articles: Article[]; locale?: string; variant?: 'legacy' | 'l'; sectorList?: SectorLink[] };
 
 // ─── Localized UI texts (11 languages) ───────────────────────────────────────
 
@@ -555,7 +557,7 @@ const FEATURED: Record<string, { label: string; sub: string }> = {
 };
 
 // ─── Veste v8 (solo /[locale]/links): prototipo links.html, classi az-* di pagine-azienda.css ─────────────
-function LinksV8({ articles, locale }: { articles: Article[]; locale: string }) {
+function LinksV8({ articles, locale, sectorList }: { articles: Article[]; locale: string; sectorList?: SectorLink[] }) {
   const textLocale = locale.startsWith('en-') ? 'en' : locale;
   const t = UI[textLocale] ?? UI['it'];
   const survey = SURVEY[textLocale] ?? SURVEY['it'];
@@ -575,11 +577,14 @@ function LinksV8({ articles, locale }: { articles: Article[]; locale: string }) 
   ];
   const azb = FEATURED[textLocale] || FEATURED.en;
   const arrow = <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" /></svg>;
-  const sectors: [string, string, string, string][] = [
-    ['pulizie', t.sectorPulizie, t.sectorPulizieDesc, 'P'],
-    ['installatori', t.sectorInstallatori, t.sectorInstallatoriDesc, 'I'],
-    ['sicurezza', t.sectorSicurezza, t.sectorSicurezzaDesc, 'S'],
-  ];
+  // Tutti i settori del sito (stesso elenco e stessi testi della pagina Settori); i tre storici se manca.
+  const sectors: [string, string, string, string][] = sectorList?.length
+    ? sectorList.map((s) => [s.slug, s.label, s.desc, s.label.charAt(0).toUpperCase()])
+    : [
+      ['pulizie', t.sectorPulizie, t.sectorPulizieDesc, 'P'],
+      ['installatori', t.sectorInstallatori, t.sectorInstallatoriDesc, 'I'],
+      ['sicurezza', t.sectorSicurezza, t.sectorSicurezzaDesc, 'S'],
+    ];
 
   return (
     <div className="page-az" style={{ display: 'contents' }}>
@@ -610,6 +615,20 @@ function LinksV8({ articles, locale }: { articles: Article[]; locale: string }) 
           </div></aside>
           <div className="az-lkm">
             <div className="az-lk-grp" data-rv="">
+              <p className="az-kick">{t.blogLabel}</p><h2>{t.blogTitle}</h2>
+              {articles.length === 0 ? <p className="az-small">{t.blogEmpty}</p> : articles.map((a) => (
+                <a key={a.id} className="az-art" href={withUtm(a.url, 'ig_links_blog', `article_${a.slug}`)} target="_blank" rel="noopener noreferrer">
+                  <div className="ph">{a.image ? <img src={a.image} alt="" loading="lazy" decoding="async" /> : null}</div>
+                  <div>
+                    <b>{a.title}</b>
+                    <small>{a.sector ? `${sectorBadgeMap[a.sector]} · ` : ''}{a.excerpt}</small>
+                  </div>
+                </a>
+              ))}
+              <p style={{ marginTop: 14 }}><a className="az-lk" href={withUtm('https://geotapp.com/blog', 'ig_links_blog', 'blog_all')} target="_blank" rel="noopener noreferrer">{t.blogAll}</a></p>
+            </div>
+
+            <div className="az-lk-grp" data-rv="">
               <p className="az-kick">{az(locale, 'fromPress')}</p>
               {stampa.map((p) => (
                 <a key={p.src} className="az-lcard az-lcard--p" href={p.url} target="_blank" rel="noopener noreferrer nofollow"
@@ -628,20 +647,6 @@ function LinksV8({ articles, locale }: { articles: Article[]; locale: string }) 
                 <span className="az-lcard__i"><img src="/press/azbigmedia.webp" alt="" style={{ objectFit: 'contain', padding: 6 }} /></span>
                 <div><b>{azb.label}</b><small>{azb.sub}</small></div>{arrow}
               </a>
-            </div>
-
-            <div className="az-lk-grp" data-rv="">
-              <p className="az-kick">{t.blogLabel}</p><h2>{t.blogTitle}</h2>
-              {articles.length === 0 ? <p className="az-small">{t.blogEmpty}</p> : articles.map((a) => (
-                <a key={a.id} className="az-art" href={withUtm(a.url, 'ig_links_blog', `article_${a.slug}`)} target="_blank" rel="noopener noreferrer">
-                  <div className="ph">{a.image ? <img src={a.image} alt="" loading="lazy" decoding="async" /> : null}</div>
-                  <div>
-                    <b>{a.title}</b>
-                    <small>{a.sector ? `${sectorBadgeMap[a.sector]} · ` : ''}{a.excerpt}</small>
-                  </div>
-                </a>
-              ))}
-              <p style={{ marginTop: 14 }}><a className="az-lk" href={withUtm('https://geotapp.com/blog', 'ig_links_blog', 'blog_all')} target="_blank" rel="noopener noreferrer">{t.blogAll}</a></p>
             </div>
 
             <div className="az-lk-grp" data-rv="">
@@ -676,9 +681,12 @@ function LinksV8({ articles, locale }: { articles: Article[]; locale: string }) 
             <div className="az-lk-grp" data-rv="">
               <p className="az-kick">{t.followUs}</p>
               <div className="az-soc">
-                <a href="https://t.me/geotapp" target="_blank" rel="noopener noreferrer nofollow">Telegram</a>
-                <a href={withUtm('https://www.instagram.com/geotapp_official/', 'ig_links_social', 'instagram')} target="_blank" rel="noopener noreferrer nofollow">Instagram</a>
-                <a href={withUtm('https://www.linkedin.com/company/110850300/', 'ig_links_social', 'linkedin')} target="_blank" rel="noopener noreferrer nofollow">LinkedIn</a>
+                {socialProfiles(textLocale).map(([name, href]) => (
+                  <a key={name} href={href} target="_blank" rel="noopener noreferrer nofollow" aria-label={name}
+                    onClick={() => trackEvent('social_click', { cta_source: `links_follow_${name.toLowerCase()}`, cta_locale: locale })}>
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={SOCIAL_ICONS[name]} /></svg>{name}
+                  </a>
+                ))}
               </div>
               <p className="az-small" style={{ marginTop: 22 }}>© {new Date().getFullYear()} GeoTapp · <Link className="az-lk" href={`https://geotapp.com/${langPath}${translatePath('/privacy/', L)}`}>{t.privacy}</Link> · <Link className="az-lk" href={`https://geotapp.com/${langPath}${translatePath('/terms/', L)}`}>{t.terms}</Link></p>
             </div>
@@ -690,14 +698,14 @@ function LinksV8({ articles, locale }: { articles: Article[]; locale: string }) 
   );
 }
 
-export default function LinksClient({ articles, locale = 'it', variant = 'legacy' }: Props) {
+export default function LinksClient({ articles, locale = 'it', variant = 'legacy', sectorList }: Props) {
   // Le varianti regionali dell'inglese (en-us, en-gb...) usano i testi "en".
   const textLocale = locale.startsWith('en-') ? 'en' : locale;
   const t = UI[textLocale] ?? UI['it'];
   const survey = SURVEY[textLocale] ?? SURVEY['it'];
   const langPath = locale === 'it' ? 'it' : locale;
   const isL = variant === 'l';
-  if (isL) return <LinksV8 articles={articles} locale={locale} />;
+  if (isL) return <LinksV8 articles={articles} locale={locale} sectorList={sectorList} />;
 
   const trialHref = `https://geotapp.com/${langPath}${translatePath('/trial/', locale as AppLocale)}`;
   const demoHref = `https://geotapp.com/${langPath}${translatePath('/contact/', locale as AppLocale)}`;

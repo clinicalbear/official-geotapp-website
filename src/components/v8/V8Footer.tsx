@@ -14,7 +14,7 @@ import { DEFAULT_LOCALE, getLocaleFromPathname, localizePath } from '@/lib/i18n/
 import { trackEvent } from '@/lib/analytics';
 import { FOOTER_LABELS } from '@/lib/v8/footer-labels';
 import { v8Ui } from '@/lib/v8/ui';
-import { SOCIAL_ICONS } from './social-icons';
+import { SOCIAL_ICONS, socialProfiles } from './social-icons';
 
 const DIRS: ReadonlyArray<[string, string]> = [
   ['Product Hunt', 'https://www.producthunt.com/posts/geotapp'],
@@ -30,20 +30,9 @@ const DIRS: ReadonlyArray<[string, string]> = [
   ['SaaSworthy', 'https://www.saasworthy.com/product/geotapp-flow'],
 ];
 
-/** Profili per lingua dove esistono (stessa scelta del piede vecchio). */
+/** Profili dove seguirci (elenco condiviso con /links) piu' la pagina delle recensioni. */
 function socials(lang: string): ReadonlyArray<[string, string]> {
-  const ig: Record<string, string> = { fr: 'https://www.instagram.com/geotapp_france/', de: 'https://www.instagram.com/geotapp_german/', en: 'https://www.instagram.com/geotapp_english/' };
-  const fb: Record<string, string> = { fr: 'https://www.facebook.com/profile.php?id=61589271531399', de: 'https://www.facebook.com/profile.php?id=61560169964763', en: 'https://www.facebook.com/profile.php?id=61588876148784' };
-  return [
-    ['Instagram', ig[lang] ?? 'https://www.instagram.com/geotapp_official/'],
-    ['Facebook', fb[lang] ?? 'https://www.facebook.com/profile.php?id=61573628884608'],
-    ['LinkedIn', 'https://www.linkedin.com/company/110850300/'],
-    ['YouTube', 'https://www.youtube.com/@GeoTappOfficial'],
-    ['X', 'https://x.com/GeoTappOfficial'],
-    ['TikTok', 'https://www.tiktok.com/@geotapp'],
-    ['Telegram', 'https://t.me/geotapp'],
-    ['Trustpilot', 'https://it.trustpilot.com/review/geotapp.com'],
-  ];
+  return [...socialProfiles(lang), ['Trustpilot', 'https://it.trustpilot.com/review/geotapp.com']];
 }
 
 export default function V8Footer({ localeFissa }: { localeFissa?: AppLocale } = {}) {

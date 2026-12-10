@@ -3,6 +3,10 @@ import LinksClient, { type Article, type Sector } from '../../links/LinksClient'
 import { detectPostLocale, toBlogLocale } from '@/lib/blog-locale';
 import { getPostIndex, type WpIndexPost } from '@/lib/wp-post-index';
 import { aggiornaElencoWebp, wpImmagine } from '@/lib/wp-webp';
+import { HUB_COPY } from '@/lib/v8/settori-hub-copy';
+import { getDictionary } from '@/lib/i18n/dictionaries';
+import type { AppLocale } from '@/lib/i18n/config';
+import type { SectorLink } from '../../links/LinksClient';
 export { generateLocaleStaticParams as generateStaticParams } from '@/lib/i18n/static-params';
 
 // Render on demand (stesso pattern dell'hub blog): con ISR la pagina veniva
@@ -332,6 +336,18 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   };
 }
 
+// ─── Settori: gli stessi otto del menu e della pagina Settori, con i loro testi ─
+const SECTOR_KEYS = ['installatori', 'pulizie', 'sicurezza', 'elettricisti', 'idraulici', 'termoidraulici', 'edilizia', 'manutenzione'] as const;
+
+function sectorLinks(locale: string): SectorLink[] {
+  const textLocale = locale.startsWith('en-') ? 'en' : locale;
+  const copy = HUB_COPY[textLocale] ?? HUB_COPY.en;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const names: Record<string, string> = (getDictionary(locale as AppLocale) as any)?.navbar?.sectors ?? {};
+  const c = copy as unknown as Record<string, string>;
+  return SECTOR_KEYS.map((k) => ({ slug: k, label: c[k] ?? names[k] ?? k, desc: c[`${k}_desc`] ?? '' }));
+}
+
 // ─── Page ─────────────────────────────────────────────────────────────────────
 export default async function LocaleLinksPage({ params }: { params: Promise<{ locale: string }> }) {
   await aggiornaElencoWebp();
@@ -339,7 +355,7 @@ export default async function LocaleLinksPage({ params }: { params: Promise<{ lo
   const articles = await getArticles(toBlogLocale(locale));
   return (
     <div className="lp-l lp-links">
-      <LinksClient articles={articles} locale={locale} variant="l" />
+      <LinksClient articles={articles} locale={locale} variant="l" sectorList={sectorLinks(locale)} />
     </div>
   );
 }
