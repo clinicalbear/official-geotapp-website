@@ -61,6 +61,20 @@ export function pressRel(_item: PressItem): string {
 // VUOTI al lancio. Aggiungere una voce = la sezione compare da sola in pagina.
 export const PRESS_RELEASES: PressItem[] = [];
 export const PRESS_COVERAGE: PressItem[] = [
+  // Installatie Journaal (NL), blog a firma Michele Angelo Petraroli, online dal 10/12/2026 alle 09:50
+  // (article:published_time 08:50Z; hoofdredacteur Marjolein Eilander, testata di VMN media, Zeist). Riga d'autore
+  // "oprichter van GeoTapp, software voor urenregistratie en werkbonnen van teams in de buitendienst" senza link:
+  // zero ancore a geotapp.com (letto sul grezzo il 10/12/2026), quindi niente `referrer`. Pezzo dietro registrazione;
+  // il link regalo di 72 ore della redazione e' usato solo nei social.
+  {
+    date: '2026-12-10',
+    outlet: 'Installatie Journaal',
+    title: 'De werkbon als bewijs, niet als controle',
+    url: 'https://www.installatiejournaal.nl/25193/de-werkbon-als-bewijs-niet-als-controle',
+    locale: 'nl',
+    country: 'nl',
+    logo: '/press/installatiejournaal.webp',
+  },
   // PME Magazine (PT), secondo articolo a firma Michele Angelo Petraroli, online dal 26/11/2026 (via libera del
   // 20/10, redazione Daniela Felicio). Nessun link a geotapp.com (letto sul grezzo il 26/11/2026, zero ancore),
   // come da accordo: i link sono riservati agli sponsorizzati e non si richiede. Quindi niente `referrer`.

@@ -330,6 +330,23 @@ const UI: Record<string, UIStrings> = {
 
 const GASTGEWERBE_URL = 'https://gastgewerbe-magazin.de/zeiterfassung-ohne-ortung-was-gesetz-und-datenschutz-tatsaechlich-verlangen-73774';
 
+// Uscita su Installatie Journaal (10/12/2026): blog di Michele Angelo Petraroli, il titolo resta quello del pezzo, in olandese.
+const INSTALLATIE_JOURNAAL_URL = 'https://www.installatiejournaal.nl/25193/de-werkbon-als-bewijs-niet-als-controle';
+const INSTALLATIE_JOURNAAL_NOTE: Record<string, string> = {
+  it: 'Il nostro intervento su Installatie Journaal',
+  en: 'Our opinion piece in Installatie Journaal',
+  de: 'Unser Gastbeitrag im Installatie Journaal',
+  fr: 'Notre tribune dans Installatie Journaal',
+  es: 'Nuestro artículo de opinión en Installatie Journaal',
+  pt: 'O nosso artigo de opinião na Installatie Journaal',
+  nl: 'Ons opiniestuk in Installatie Journaal',
+  da: 'Vores debatindlæg i Installatie Journaal',
+  sv: 'Vår debattartikel i Installatie Journaal',
+  nb: 'Vårt debattinnlegg i Installatie Journaal',
+  el: 'Το άρθρο γνώμης μας στο Installatie Journaal',
+  ru: 'Наша авторская статья в Installatie Journaal',
+};
+
 // Uscita su Computerworld (12/11/2026): klumme di Michele Angelo Petraroli, il titolo resta quello del pezzo, in danese.
 const COMPUTERWORLD_URL = 'https://www.computerworld.dk/art/297496/jeres-it-systemer-ved-mere-om-medarbejderne-end-i-maaske-tror';
 const COMPUTERWORLD_NOTE: Record<string, string> = {
@@ -551,6 +568,7 @@ function LinksV8({ articles, locale }: { articles: Article[]; locale: string }) 
 
   const stampa: { url: string; logo: string; title: string; note: string; src: string }[] = [
     ...(textLocale === 'de' ? [{ url: GASTGEWERBE_URL, logo: '/press/gastgewerbemagazin.webp', title: 'Zeiterfassung ohne Ortung: Was Gesetz und Datenschutz tatsächlich verlangen', note: 'Unser Beitrag im Gastgewerbe-Magazin', src: 'links_featured_gastgewerbe' }] : []),
+    { url: INSTALLATIE_JOURNAAL_URL, logo: '/press/installatiejournaal.webp', title: 'De werkbon als bewijs, niet als controle', note: INSTALLATIE_JOURNAAL_NOTE[textLocale] ?? INSTALLATIE_JOURNAAL_NOTE.en, src: 'links_featured_installatiejournaal' },
     { url: COMPUTERWORLD_URL, logo: '/press/computerworld.webp', title: 'Jeres it-systemer ved mere om medarbejderne, end I måske tror', note: COMPUTERWORLD_NOTE[textLocale] ?? COMPUTERWORLD_NOTE.en, src: 'links_featured_computerworld' },
     { url: BYGTEK_URL, logo: '/press/bygtek.webp', title: 'Debat: Hvad tæller som dokumentation, når det er en anden, der har udført arbejdet?', note: BYGTEK_NOTE[textLocale] ?? BYGTEK_NOTE.en, src: 'links_featured_bygtek' },
     { url: HR_PORTUGAL_URL, logo: '/press/hrportugal.webp', title: 'O registo do tempo de quem trabalha na rua', note: HR_PORTUGAL_NOTE[textLocale] ?? HR_PORTUGAL_NOTE.en, src: 'links_featured_hrportugal' },
