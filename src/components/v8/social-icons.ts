@@ -13,8 +13,18 @@ export const SOCIAL_ICONS: Record<string, string> = {
 
 /** Profili dove seguirci, per lingua dove esistono (piede del sito e pagina /links). */
 export function socialProfiles(lang: string): ReadonlyArray<[string, string]> {
-  const ig: Record<string, string> = { fr: 'https://www.instagram.com/geotapp_france/', de: 'https://www.instagram.com/geotapp_german/', en: 'https://www.instagram.com/geotapp_english/' };
-  const fb: Record<string, string> = { fr: 'https://www.facebook.com/profile.php?id=61589271531399', de: 'https://www.facebook.com/profile.php?id=61560169964763', en: 'https://www.facebook.com/profile.php?id=61588876148784' };
+  const ig: Record<string, string> = {
+    fr: 'https://www.instagram.com/geotapp_francais/', de: 'https://www.instagram.com/geotapp_german/', en: 'https://www.instagram.com/geotapp_english/',
+    nl: 'https://www.instagram.com/geotapp_dutch/', es: 'https://www.instagram.com/geotapp_spanish/', pt: 'https://www.instagram.com/geotapp_portuguese/',
+    da: 'https://www.instagram.com/geotapp_danish/', sv: 'https://www.instagram.com/geotapp_swedish/', nb: 'https://www.instagram.com/geotapp_norwegian/',
+    el: 'https://www.instagram.com/geotapp_greek/',
+  };
+  const fb: Record<string, string> = {
+    fr: 'https://www.facebook.com/profile.php?id=61589271531399', de: 'https://www.facebook.com/profile.php?id=61560169964763', en: 'https://www.facebook.com/profile.php?id=61588876148784',
+    nl: 'https://www.facebook.com/1456822804188728', es: 'https://www.facebook.com/1521047984422525', pt: 'https://www.facebook.com/1509427958919865',
+    da: 'https://www.facebook.com/1449047574960818', sv: 'https://www.facebook.com/1407719062433899', nb: 'https://www.facebook.com/1464317653439077',
+    el: 'https://www.facebook.com/1490990487431165',
+  };
   return [
     ['Instagram', ig[lang] ?? 'https://www.instagram.com/geotapp_official/'],
     ['Facebook', fb[lang] ?? 'https://www.facebook.com/profile.php?id=61573628884608'],
