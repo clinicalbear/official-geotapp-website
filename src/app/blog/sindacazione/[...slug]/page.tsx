@@ -116,7 +116,7 @@ export default async function SyndicationPage({ params }: Props) {
   if (!post) notFound();
 
   const title = stripHtml(post.title.rendered);
-  const html = await aggiungiAltAlContenuto(stripCtaBlocks(sanitizeWpHtml(post.content.rendered)), title);
+  const html = await aggiungiAltAlContenuto(stripCtaBlocks(sanitizeWpHtml(post.content.rendered)), title, detectPostLocale(post));
   const canonical = `https://geotapp.com${canonicalBlogPath(post)}`;
 
   return (

@@ -17,6 +17,28 @@
  * titolo, e l'errore non viene messo in cache.
  */
 
+import altI18n from '@/content/blog-alt-i18n.json';
+
+/**
+ * Lingua di ogni scheda media e traduzioni dell'alt per le immagini usate in piu' lingue.
+ * La scheda di WordPress ha un solo `alt_text`, scritto nella lingua dell'articolo che usa
+ * l'immagine; quando la stessa immagine sta in un articolo di un'altra lingua, l'alt viene
+ * da qui. Se la traduzione manca e la lingua e' diversa, si ripiega sul titolo dell'articolo:
+ * meglio il titolo nella lingua giusta che una descrizione in una lingua che il lettore di
+ * schermo pronuncia male.
+ */
+const I18N = altI18n as { src: Record<string, string>; alt: Record<string, Record<string, string>> };
+
+/** Alt della scheda `id` nella lingua `lang`; stringa vuota se non c'e' nella lingua giusta. */
+export function altNellaLingua(id: number, altScheda: string, lang?: string): string {
+  if (!lang) return altScheda;
+  const tradotto = I18N.alt[String(id)]?.[lang]?.trim();
+  if (tradotto) return tradotto;
+  const origine = I18N.src[String(id)];
+  if (origine && origine !== lang) return '';
+  return altScheda;
+}
+
 const WP = 'https://blog.geotapp.com';
 const WP_HEADERS = {
   host: 'blog.geotapp.com',
@@ -70,13 +92,13 @@ export function idsSenzaAlt(html: string): number[] {
 /**
  * Mette l'alt dove manca. Funzione pura: `altPerId` ha gli `alt_text` gia' letti da WordPress.
  */
-export function applicaAlt(html: string, altPerId: ReadonlyMap<number, string>, titolo: string): string {
+export function applicaAlt(html: string, altPerId: ReadonlyMap<number, string>, titolo: string, lang?: string): string {
   if (!html) return html;
   const fallback = titolo.trim();
   return html.replace(IMG_RE, (tag) => {
     if (altCorrente(tag)) return tag;
     const id = ID_RE.exec(tag)?.[1];
-    const dalla = id ? (altPerId.get(Number(id)) ?? '').trim() : '';
+    const dalla = id ? altNellaLingua(Number(id), (altPerId.get(Number(id)) ?? '').trim(), lang) : '';
     const alt = dalla || fallback;
     if (!alt) return tag;
     const attr = `alt="${escapeAttr(alt)}"`;
@@ -130,12 +152,12 @@ export async function altDelleSchede(ids: number[]): Promise<Map<number, string>
 }
 
 /** Riempie gli alt mancanti o vuoti del contenuto di un articolo. Non lancia mai. */
-export async function aggiungiAltAlContenuto(html: string, titolo: string): Promise<string> {
+export async function aggiungiAltAlContenuto(html: string, titolo: string, lang?: string): Promise<string> {
   if (!html) return html;
   try {
     const ids = idsSenzaAlt(html);
     const altPerId = ids.length > 0 ? await altDelleSchede(ids) : new Map<number, string>();
-    return applicaAlt(html, altPerId, titolo);
+    return applicaAlt(html, altPerId, titolo, lang);
   } catch (err) {
     console.error('wp-alt: alt non applicati:', err);
     return html;

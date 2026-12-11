@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { applicaAlt, idsSenzaAlt } from './wp-alt';
+import { altNellaLingua, applicaAlt, idsSenzaAlt } from './wp-alt';
+import i18nJson from '@/content/blog-alt-i18n.json';
+const i18n = i18nJson as { src: Record<string, string>; alt: Record<string, Record<string, string>> };
 
 const T = 'Titolo "dell\'articolo" & co';
 
@@ -39,5 +41,20 @@ describe('wp-alt', () => {
   it('raccoglie gli id una volta sola', () => {
     const h = '<img class="wp-image-1" alt=""><img class="wp-image-1"><img class="wp-image-2" alt="ok"><img class="wp-image-3">';
     expect(idsSenzaAlt(h)).toEqual([1, 3]);
+  });
+});
+
+describe('altNellaLingua', () => {
+  it('senza lingua restituisce l\'alt della scheda', () => {
+    expect(altNellaLingua(999999999, 'Cantiere')).toBe('Cantiere');
+  });
+  it('scheda sconosciuta: alt della scheda', () => {
+    expect(altNellaLingua(999999999, 'Cantiere', 'de')).toBe('Cantiere');
+  });
+  it('lingua diversa da quella della scheda e nessuna traduzione: vuoto, cosi\' si usa il titolo', () => {
+    const [id, lang] = Object.entries(i18n.src).find(([k]) => !i18n.alt[k])!;
+    const altra = lang === 'de' ? 'fr' : 'de';
+    expect(altNellaLingua(Number(id), 'Testo', altra)).toBe('');
+    expect(altNellaLingua(Number(id), 'Testo', lang)).toBe('Testo');
   });
 });

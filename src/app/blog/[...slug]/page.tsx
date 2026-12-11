@@ -18,7 +18,7 @@ import { detectPostLocale } from '@/lib/blog-locale';
 import { isSuspendedLocale } from '@/lib/i18n/config';
 import { canonicalBlogPath, requestedBlogPath } from '@/lib/blog-canonical';
 import { sanitizeWpHtml } from '@/lib/sanitize-wp';
-import { aggiungiAltAlContenuto } from '@/lib/wp-alt';
+import { aggiungiAltAlContenuto, altNellaLingua } from '@/lib/wp-alt';
 import { tagliaAParola } from '@/lib/taglia-testo';
 import { blogFaqJsonLd, extractBlogFaq } from '@/lib/blog-faq';
 import { aggiornaElencoWebp, wpImmagine } from '@/lib/wp-webp';
@@ -115,7 +115,7 @@ interface WPPost {
   // arrivano in `meta` sulla REST pubblica). E' questa la fonte vera dello snippet.
   yoast_head_json?: { title?: string; description?: string };
   _embedded?: {
-    'wp:featuredmedia'?: Array<{ source_url: string; alt_text?: string; media_details?: { sizes?: Record<string, { source_url: string }> } }>;
+    'wp:featuredmedia'?: Array<{ id?: number; source_url: string; alt_text?: string; media_details?: { sizes?: Record<string, { source_url: string }> } }>;
     'wp:term'?: Array<Array<{ id: number; slug: string; name: string }>>;
   };
 }
@@ -209,7 +209,7 @@ function resolvePostData(post: WPPost, locale: string) {
   const categoryIds = post.categories ?? [];
 
   // Alt della copertina: quello della scheda media di WordPress, altrimenti il titolo.
-  const featuredAlt = (media?.alt_text ?? '').trim() || title;
+  const featuredAlt = (media?.id ? altNellaLingua(media.id, (media?.alt_text ?? '').trim(), locale) : (media?.alt_text ?? '').trim()) || title;
 
   return { title, content: contentWithIds, excerpt, date, modified, featuredImage, featuredAlt, featuredSrcSet, categories, categoryIds, yoastTitle, yoastDesc, readingTime, headings, locale };
 }
@@ -455,7 +455,7 @@ export default async function BlogArticlePage({ params }: Props) {
 
   const { title, content: contentWithIds, excerpt, date, modified, featuredImage, featuredAlt, featuredSrcSet, categories, categoryIds, readingTime, headings } = resolvePostData(post, locale);
   // Alt delle immagini del corpo: dove manca o e' vuoto, quello della scheda media (o il titolo).
-  const contentConAlt = await aggiungiAltAlContenuto(contentWithIds, title);
+  const contentConAlt = await aggiungiAltAlContenuto(contentWithIds, title, locale);
 
   const canonicalUrl = `https://geotapp.com${canonicalPath}`;
 
