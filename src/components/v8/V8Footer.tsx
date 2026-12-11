@@ -103,7 +103,7 @@ export default function V8Footer({ localeFissa }: { localeFissa?: AppLocale } = 
                 <li key={name}>
                   <a href={href} target="_blank" rel="noopener">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={`/v8/dirs/${name.toLowerCase().replace(/[^a-z0-9]/g, '')}.webp`} alt="" width={20} height={20} loading="lazy" />
+                    <img src={`/v8/dirs/${name.toLowerCase().replace(/[^a-z0-9]/g, '')}.webp`} alt="" aria-hidden="true" width={20} height={20} loading="lazy" />
                     {name}
                   </a>
                 </li>

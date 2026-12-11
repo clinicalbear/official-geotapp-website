@@ -489,7 +489,7 @@ function ArticleCard({ article, sectorLabel, index, campaign }: {
       >
         <div className="relative shrink-0 w-[72px] h-[60px] rounded-xl overflow-hidden bg-slate-100">
           {article.image ? (
-            <img src={article.image} alt="" aria-hidden="true"
+            <img src={article.image} alt={article.title} aria-hidden="true"
               className="w-full h-full object-cover group-hover:scale-[1.06] transition-transform duration-500"
               loading={index === 0 ? 'eager' : 'lazy'} decoding="async" />
           ) : (
@@ -568,12 +568,12 @@ function LinksV8({ articles, locale, sectorList }: { articles: Article[]; locale
   const sectorBadgeMap: Record<Sector, string> = { pulizie: t.sectorBadgePulizie, installatori: t.sectorBadgeInstallatori, sicurezza: t.sectorBadgeSicurezza };
   const site = (p: string) => `https://geotapp.com/${langPath}${translatePath(p, L)}`;
 
-  const stampa: { url: string; logo: string; title: string; note: string; src: string }[] = [
-    ...(textLocale === 'de' ? [{ url: GASTGEWERBE_URL, logo: '/press/gastgewerbemagazin.webp', title: 'Zeiterfassung ohne Ortung: Was Gesetz und Datenschutz tatsächlich verlangen', note: 'Unser Beitrag im Gastgewerbe-Magazin', src: 'links_featured_gastgewerbe' }] : []),
-    { url: INSTALLATIE_JOURNAAL_URL, logo: '/press/installatiejournaal.webp', title: 'De werkbon als bewijs, niet als controle', note: INSTALLATIE_JOURNAAL_NOTE[textLocale] ?? INSTALLATIE_JOURNAAL_NOTE.en, src: 'links_featured_installatiejournaal' },
-    { url: COMPUTERWORLD_URL, logo: '/press/computerworld.webp', title: 'Jeres it-systemer ved mere om medarbejderne, end I måske tror', note: COMPUTERWORLD_NOTE[textLocale] ?? COMPUTERWORLD_NOTE.en, src: 'links_featured_computerworld' },
-    { url: BYGTEK_URL, logo: '/press/bygtek.webp', title: 'Debat: Hvad tæller som dokumentation, når det er en anden, der har udført arbejdet?', note: BYGTEK_NOTE[textLocale] ?? BYGTEK_NOTE.en, src: 'links_featured_bygtek' },
-    { url: HR_PORTUGAL_URL, logo: '/press/hrportugal.webp', title: 'O registo do tempo de quem trabalha na rua', note: HR_PORTUGAL_NOTE[textLocale] ?? HR_PORTUGAL_NOTE.en, src: 'links_featured_hrportugal' },
+  const stampa: { url: string; logo: string; outlet: string; title: string; note: string; src: string }[] = [
+    ...(textLocale === 'de' ? [{ url: GASTGEWERBE_URL, logo: '/press/gastgewerbemagazin.webp', outlet: 'Gastgewerbe-Magazin', title: 'Zeiterfassung ohne Ortung: Was Gesetz und Datenschutz tatsächlich verlangen', note: 'Unser Beitrag im Gastgewerbe-Magazin', src: 'links_featured_gastgewerbe' }] : []),
+    { url: INSTALLATIE_JOURNAAL_URL, logo: '/press/installatiejournaal.webp', outlet: 'Installatie Journaal', title: 'De werkbon als bewijs, niet als controle', note: INSTALLATIE_JOURNAAL_NOTE[textLocale] ?? INSTALLATIE_JOURNAAL_NOTE.en, src: 'links_featured_installatiejournaal' },
+    { url: COMPUTERWORLD_URL, logo: '/press/computerworld.webp', outlet: 'Computerworld', title: 'Jeres it-systemer ved mere om medarbejderne, end I måske tror', note: COMPUTERWORLD_NOTE[textLocale] ?? COMPUTERWORLD_NOTE.en, src: 'links_featured_computerworld' },
+    { url: BYGTEK_URL, logo: '/press/bygtek.webp', outlet: 'BygTek', title: 'Debat: Hvad tæller som dokumentation, når det er en anden, der har udført arbejdet?', note: BYGTEK_NOTE[textLocale] ?? BYGTEK_NOTE.en, src: 'links_featured_bygtek' },
+    { url: HR_PORTUGAL_URL, logo: '/press/hrportugal.webp', outlet: 'Human Resources', title: 'O registo do tempo de quem trabalha na rua', note: HR_PORTUGAL_NOTE[textLocale] ?? HR_PORTUGAL_NOTE.en, src: 'links_featured_hrportugal' },
   ];
   const azb = FEATURED[textLocale] || FEATURED.en;
   const arrow = <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" /></svg>;
@@ -618,7 +618,7 @@ function LinksV8({ articles, locale, sectorList }: { articles: Article[]; locale
               <p className="az-kick">{t.blogLabel}</p><h2>{t.blogTitle}</h2>
               {articles.length === 0 ? <p className="az-small">{t.blogEmpty}</p> : articles.map((a) => (
                 <a key={a.id} className="az-art" href={withUtm(a.url, 'ig_links_blog', `article_${a.slug}`)} target="_blank" rel="noopener noreferrer">
-                  <div className="ph">{a.image ? <img src={a.image} alt="" loading="lazy" decoding="async" /> : null}</div>
+                  <div className="ph">{a.image ? <img src={a.image} alt={a.title} aria-hidden="true" loading="lazy" decoding="async" /> : null}</div>
                   <div>
                     <b>{a.title}</b>
                     <small>{a.sector ? `${sectorBadgeMap[a.sector]} · ` : ''}{a.excerpt}</small>
@@ -633,7 +633,7 @@ function LinksV8({ articles, locale, sectorList }: { articles: Article[]; locale
               {stampa.map((p) => (
                 <a key={p.src} className="az-lcard az-lcard--p" href={p.url} target="_blank" rel="noopener noreferrer nofollow"
                   onClick={() => trackEvent('press_click', { cta_source: p.src, cta_locale: locale })}>
-                  <span className="az-lcard__i"><img src={p.logo} alt="" style={{ objectFit: 'contain', padding: 6 }} /></span>
+                  <span className="az-lcard__i"><img src={p.logo} alt={p.outlet} style={{ objectFit: 'contain', padding: 6 }} /></span>
                   <div><b>{p.title}</b><small>{p.note}</small></div>{arrow}
                 </a>
               ))}
@@ -644,7 +644,7 @@ function LinksV8({ articles, locale, sectorList }: { articles: Article[]; locale
               </Link>
               <a className="az-lcard az-lcard--p" href={AZB_URL} target="_blank" rel="noopener noreferrer nofollow"
                 onClick={() => trackEvent('press_click', { cta_source: 'links_featured_azbigmedia', cta_locale: locale })}>
-                <span className="az-lcard__i"><img src="/press/azbigmedia.webp" alt="" style={{ objectFit: 'contain', padding: 6 }} /></span>
+                <span className="az-lcard__i"><img src="/press/azbigmedia.webp" alt="AZ Big Media" style={{ objectFit: 'contain', padding: 6 }} /></span>
                 <div><b>{azb.label}</b><small>{azb.sub}</small></div>{arrow}
               </a>
             </div>

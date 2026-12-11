@@ -56,7 +56,7 @@ export default function PressRassegna({ locale, labels }: { locale: string; labe
 
   const meta = (i: PressItem) => (
     <p className="az-row__k">
-      {i.country && <img src={`/flags/${i.country}.svg`} alt="" width={20} height={14} />}{' '}
+      {i.country && <img src={`/flags/${i.country}.svg`} alt="" aria-hidden="true" width={20} height={14} />}{' '}
       {i.country ? `${regionName(i.country, locale)} · ` : ''}{nativeLanguage(i.locale)}
     </p>
   );
@@ -74,7 +74,7 @@ export default function PressRassegna({ locale, labels }: { locale: string; labe
         <button type="button" className={`az-chip${paese === 'tutte' ? ' is-on' : ''}`} aria-pressed={paese === 'tutte'} onClick={() => setPaese('tutte')}>{az(locale, 'allCountries')}</button>
         {paesi.map((c) => (
           <button key={c} type="button" className={`az-chip${paese === c ? ' is-on' : ''}`} aria-pressed={paese === c} onClick={() => setPaese(c)}>
-            <img src={`/flags/${c}.svg`} alt="" width={18} height={13} />{regionName(c, locale)}
+            <img src={`/flags/${c}.svg`} alt="" aria-hidden="true" width={18} height={13} />{regionName(c, locale)}
           </button>
         ))}
       </div>

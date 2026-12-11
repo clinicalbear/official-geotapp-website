@@ -222,7 +222,7 @@ export default function SelettorePaesiClient({
           rel="noopener noreferrer"
           className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-white/95 border border-slate-200 shadow px-2.5 py-1 text-xs font-bold text-slate-800 hover:shadow-md"
         >
-          <img src="/FaviconGeoTapp.png" alt="" width={16} height={16} className="rounded" />
+          <img src="/FaviconGeoTapp.png" alt="" aria-hidden="true" width={16} height={16} className="rounded" />
           GeoTapp
         </a>
       )}

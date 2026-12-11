@@ -303,6 +303,7 @@ export default function Comments({ postId, locale, comments }: CommentsProps) {
                   <img
                     src={c.avatar}
                     alt=""
+                    aria-hidden="true"
                     width={40}
                     height={40}
                     className="h-10 w-10 rounded-full shrink-0 bg-slate-100"

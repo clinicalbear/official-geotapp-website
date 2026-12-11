@@ -8,6 +8,8 @@ interface ArticleHeroProps {
   title: string;
   excerpt?: string;
   image: string | null;
+  /** Alt della copertina: scheda media di WordPress, altrimenti il titolo. */
+  imageAlt?: string;
   imageSrcSet?: string | null;
   categories: Array<{ slug: string; name: string }>;
   date: string;
@@ -20,7 +22,7 @@ interface ArticleHeroProps {
  * Testata dell'articolo nella veste v8 (prototipo articolo.html: .rd-top, .rd-head,
  * .rd-hero). Server component. Il titolo e' l'H1 della pagina, identico a prima.
  */
-export default function ArticleHero({ title, excerpt, image, imageSrcSet, categories, date, readingTime, locale, blogHref }: ArticleHeroProps) {
+export default function ArticleHero({ title, excerpt, image, imageAlt, imageSrcSet, categories, date, readingTime, locale, blogHref }: ArticleHeroProps) {
   const primaryCategory = categories[0];
   const dict = getDictionary(locale as AppLocale);
   const vars = v8DefaultVars(locale as AppLocale);
@@ -59,7 +61,7 @@ export default function ArticleHero({ title, excerpt, image, imageSrcSet, catego
               src={image}
               srcSet={imageSrcSet ?? undefined}
               sizes={imageSrcSet ? '(max-width: 800px) 100vw, 1100px' : undefined}
-              alt=""
+              alt={imageAlt || title}
               width={1600}
               height={893}
               fetchPriority="high"

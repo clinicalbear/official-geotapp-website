@@ -174,7 +174,7 @@ export default async function AuthorPage({
                   <article key={p.id} className="bl-it bl-card">
                     {cover && (
                       <Link className="bl-ph" href={href} tabIndex={-1} aria-hidden="true">
-                        <img src={cover} alt="" width={768} height={430} loading="lazy" decoding="async" />
+                        <img src={cover} alt={stripHtml(p.title.rendered)} width={768} height={430} loading="lazy" decoding="async" />
                       </Link>
                     )}
                     <div className="bl-bd">

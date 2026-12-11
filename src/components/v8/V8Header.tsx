@@ -85,7 +85,7 @@ export default function V8Header({ localeFissa }: { localeFissa?: AppLocale } = 
     // localizePath dava /it/blog/en/... (404, ~15.000 link nel crawl Ahrefs del 10/12/2026). Si va al blog della lingua.
     <a key={l.code} href={/^\/blog\/.+/.test(pathname) ? `/${l.code}/blog/` : localizePath(pathname, l.code as AppLocale)} lang={l.code} hrefLang={l.code} onClick={() => setLocaleCookie(l.code)} aria-current={l.code === base ? 'true' : undefined}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className="flg" src={`/v8/flags/${l.flag}.svg`} alt="" width={20} height={15} loading="lazy" decoding="async" />
+      <img className="flg" src={`/v8/flags/${l.flag}.svg`} alt="" aria-hidden="true" width={20} height={15} loading="lazy" decoding="async" />
       <span>{l.label}</span>
     </a>
   ));
@@ -105,7 +105,7 @@ export default function V8Header({ localeFissa }: { localeFissa?: AppLocale } = 
                 {products.map((p) => (
                   <a key={p.name} className="mn__it" href={p.href}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={p.icon} alt="" width={40} height={40} loading="lazy" />
+                    <img src={p.icon} alt="" aria-hidden="true" width={40} height={40} loading="lazy" />
                     <span><b>{p.name}</b><small>{p.desc}</small></span>
                   </a>
                 ))}
@@ -125,7 +125,7 @@ export default function V8Header({ localeFissa }: { localeFissa?: AppLocale } = 
             <details className="lg">
               <summary aria-label={ui.languageAria}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img className="flg" src={`/v8/flags/${current.flag}.svg`} alt="" width={20} height={15} />
+                <img className="flg" src={`/v8/flags/${current.flag}.svg`} alt="" aria-hidden="true" width={20} height={15} />
                 <span>{current.short}</span>
               </summary>
               <div className="lg__l">{langLinks}</div>

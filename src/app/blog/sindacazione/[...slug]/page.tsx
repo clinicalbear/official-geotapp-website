@@ -15,6 +15,7 @@ import { notFound } from 'next/navigation';
 import { detectPostLocale } from '@/lib/blog-locale';
 import { canonicalBlogPath } from '@/lib/blog-canonical';
 import { sanitizeWpHtml } from '@/lib/sanitize-wp';
+import { aggiungiAltAlContenuto } from '@/lib/wp-alt';
 import { aggiornaElencoWebp } from '@/lib/wp-webp';
 
 export const dynamic = 'force-dynamic';
@@ -115,7 +116,7 @@ export default async function SyndicationPage({ params }: Props) {
   if (!post) notFound();
 
   const title = stripHtml(post.title.rendered);
-  const html = stripCtaBlocks(sanitizeWpHtml(post.content.rendered));
+  const html = await aggiungiAltAlContenuto(stripCtaBlocks(sanitizeWpHtml(post.content.rendered)), title);
   const canonical = `https://geotapp.com${canonicalBlogPath(post)}`;
 
   return (

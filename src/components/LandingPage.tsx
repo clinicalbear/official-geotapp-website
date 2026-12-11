@@ -114,6 +114,7 @@ export default function LandingPage({ data }: { data: HomepageData }) {
           <Image
             src="/hero-bg.webp"
             alt=""
+            aria-hidden="true"
             fill
             className="object-cover opacity-60 mix-blend-multiply"
             priority

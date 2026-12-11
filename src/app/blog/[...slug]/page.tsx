@@ -18,6 +18,7 @@ import { detectPostLocale } from '@/lib/blog-locale';
 import { isSuspendedLocale } from '@/lib/i18n/config';
 import { canonicalBlogPath, requestedBlogPath } from '@/lib/blog-canonical';
 import { sanitizeWpHtml } from '@/lib/sanitize-wp';
+import { aggiungiAltAlContenuto } from '@/lib/wp-alt';
 import { tagliaAParola } from '@/lib/taglia-testo';
 import { blogFaqJsonLd, extractBlogFaq } from '@/lib/blog-faq';
 import { aggiornaElencoWebp, wpImmagine } from '@/lib/wp-webp';
@@ -114,7 +115,7 @@ interface WPPost {
   // arrivano in `meta` sulla REST pubblica). E' questa la fonte vera dello snippet.
   yoast_head_json?: { title?: string; description?: string };
   _embedded?: {
-    'wp:featuredmedia'?: Array<{ source_url: string; media_details?: { sizes?: Record<string, { source_url: string }> } }>;
+    'wp:featuredmedia'?: Array<{ source_url: string; alt_text?: string; media_details?: { sizes?: Record<string, { source_url: string }> } }>;
     'wp:term'?: Array<Array<{ id: number; slug: string; name: string }>>;
   };
 }
@@ -207,7 +208,10 @@ function resolvePostData(post: WPPost, locale: string) {
   const modified = post.modified;
   const categoryIds = post.categories ?? [];
 
-  return { title, content: contentWithIds, excerpt, date, modified, featuredImage, featuredSrcSet, categories, categoryIds, yoastTitle, yoastDesc, readingTime, headings, locale };
+  // Alt della copertina: quello della scheda media di WordPress, altrimenti il titolo.
+  const featuredAlt = (media?.alt_text ?? '').trim() || title;
+
+  return { title, content: contentWithIds, excerpt, date, modified, featuredImage, featuredAlt, featuredSrcSet, categories, categoryIds, yoastTitle, yoastDesc, readingTime, headings, locale };
 }
 
 function normalizeUrl(link: string, slug: string): string {
@@ -449,7 +453,9 @@ export default async function BlogArticlePage({ params }: Props) {
   }
   const locale = detectPostLocale(post);
 
-  const { title, content: contentWithIds, excerpt, date, modified, featuredImage, featuredSrcSet, categories, categoryIds, readingTime, headings } = resolvePostData(post, locale);
+  const { title, content: contentWithIds, excerpt, date, modified, featuredImage, featuredAlt, featuredSrcSet, categories, categoryIds, readingTime, headings } = resolvePostData(post, locale);
+  // Alt delle immagini del corpo: dove manca o e' vuoto, quello della scheda media (o il titolo).
+  const contentConAlt = await aggiungiAltAlContenuto(contentWithIds, title);
 
   const canonicalUrl = `https://geotapp.com${canonicalPath}`;
 
@@ -528,6 +534,7 @@ export default async function BlogArticlePage({ params }: Props) {
         title={title}
         excerpt={excerpt}
         image={featuredImage}
+        imageAlt={featuredAlt}
         imageSrcSet={featuredSrcSet}
         categories={categories}
         date={date}
@@ -540,7 +547,7 @@ export default async function BlogArticlePage({ params }: Props) {
       <div className="wrap rd-wrap">
         <ArticleSidebar headings={headings} locale={locale} title={title} readingTime={readingTime} />
         <ArticleContent
-          html={inserisciLinkTema(risolviLinkReindirizzati(fontiInElenco(contentWithIds), canonicalPath), canonicalPath)}
+          html={inserisciLinkTema(risolviLinkReindirizzati(fontiInElenco(contentConAlt), canonicalPath), canonicalPath)}
           locale={locale}
           leadMagnet={
             ARTICLE_LEAD_MAGNETS[articleSlug]

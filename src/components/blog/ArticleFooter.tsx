@@ -54,7 +54,7 @@ function Cover({ post, cls = 'mg-fig mg-fig--e' }: { post: RelatedPost; cls?: st
     <figure className={cls}>
       <Link className="mg-ph" href={post.url} tabIndex={-1} aria-hidden="true">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={post.image} alt="" width={post.imageW ?? 768} height={post.imageH ?? 430} loading="lazy" decoding="async" />
+        <img src={post.image} alt={post.title} width={post.imageW ?? 768} height={post.imageH ?? 430} loading="lazy" decoding="async" />
       </Link>
     </figure>
   );

@@ -510,7 +510,7 @@ export default function BlogClient({ locale, posts }: { locale: AppLocale; posts
       <figure className={wrapCls}>
         <Link className={cls} href={p.url} tabIndex={-1} aria-hidden="true">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={p.image} alt="" width={768} height={430} loading="lazy" decoding="async" />
+          <img src={p.image} alt={p.title} width={768} height={430} loading="lazy" decoding="async" />
         </Link>
       </figure>
     ) : null;
@@ -611,7 +611,7 @@ export default function BlogClient({ locale, posts }: { locale: AppLocale; posts
                 {band && (
                   <section className="ov ov--r" aria-label={band.title} data-ov style={{ ['--pd' as string]: '78% 45%', ['--pm' as string]: '24% 50%' }}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img className="ov__img" src={band.image!} alt="" width={768} height={430} loading="lazy" decoding="async" />
+                    <img className="ov__img" src={band.image!} alt={band.title} width={768} height={430} loading="lazy" decoding="async" />
                     <div className="ov__sh" aria-hidden="true" />
                     <div className="ov__tx" data-ovt>
                       <p className="mg-occ mg-occ--l">
@@ -636,7 +636,7 @@ export default function BlogClient({ locale, posts }: { locale: AppLocale; posts
                         {post.image && (
                           <Link className="bl-ph" href={post.url} tabIndex={-1} aria-hidden="true">
                             {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img src={post.image} alt="" width={768} height={430} loading="lazy" decoding="async" />
+                            <img src={post.image} alt={post.title} width={768} height={430} loading="lazy" decoding="async" />
                           </Link>
                         )}
                         <div className="bl-bd">
