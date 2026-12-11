@@ -81,9 +81,9 @@ export default function V8Header({ localeFissa }: { localeFissa?: AppLocale } = 
   const base = locale.split('-')[0];
   const current = V8_LANGS.find((l) => l.code === base) ?? V8_LANGS[1];
   const langLinks = V8_LANGS.map((l) => (
-    // Su un articolo del blog (/blog/<lingua>/...) il percorso non ha equivalente sotto /<lingua>/:
+    // Su un articolo del blog (/blog/<lingua>/... o /blog/AAAA/... per l italiano) il percorso non ha equivalente sotto /<lingua>/:
     // localizePath dava /it/blog/en/... (404, ~15.000 link nel crawl Ahrefs del 10/12/2026). Si va al blog della lingua.
-    <a key={l.code} href={/^\/blog\/[a-z]{2}(-[a-z]{2})?\//.test(pathname) ? `/${l.code}/blog/` : localizePath(pathname, l.code as AppLocale)} lang={l.code} hrefLang={l.code} onClick={() => setLocaleCookie(l.code)} aria-current={l.code === base ? 'true' : undefined}>
+    <a key={l.code} href={/^\/blog\/.+/.test(pathname) ? `/${l.code}/blog/` : localizePath(pathname, l.code as AppLocale)} lang={l.code} hrefLang={l.code} onClick={() => setLocaleCookie(l.code)} aria-current={l.code === base ? 'true' : undefined}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img className="flg" src={`/v8/flags/${l.flag}.svg`} alt="" width={20} height={15} loading="lazy" decoding="async" />
       <span>{l.label}</span>
