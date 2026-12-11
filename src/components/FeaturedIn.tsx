@@ -124,7 +124,7 @@ export default function FeaturedIn({ locale }: { locale: string }) {
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
                     src={item.logo}
-                    alt={copy === 0 ? item.outlet : ''}
+                    alt={item.outlet}
                     width={LOGO_SIZE[item.logo]?.[0]}
                     height={LOGO_SIZE[item.logo]?.[1]}
                     // loading="lazy": senza, React 19 hoista un preload in <head> per ognuno dei
