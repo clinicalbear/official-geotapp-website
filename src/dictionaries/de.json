@@ -496,15 +496,15 @@
       "error_connection": "Verbindungsfehler. Bitte erneut versuchen."
     },
     "promo_fine_2026": {
-      "badge": "Jahresendangebot 2026 · bis 18. Dezember",
-      "banner": "Jahresendangebot 2026: Wer bis zum 18. Dezember 2026 abonniert, erhält in den ersten 12 Monaten bei Solo und Team einen TimeTracker-Platz im Preis inklusive, bei Business fünf, und kann mehr Plätze aktivieren (Solo bis 5, Team bis 15, Business unbegrenzt).",
+      "badge": "Jahresendangebot 2026 · bis 31. Januar",
+      "banner": "Jahresendangebot 2026: Wer bis zum 31. Januar 2027 abonniert, erhält in den ersten 12 Monaten bei Solo und Team einen TimeTracker-Platz im Preis inklusive, bei Business fünf, und kann mehr Plätze aktivieren (Solo bis 5, Team bis 15, Business unbegrenzt).",
       "ceiling": {
         "solo": "Aktivierbare TimeTracker-Plätze: 5, davon 1 im Preis enthalten*",
         "team": "Aktivierbare TimeTracker-Plätze: 15, davon 1 im Preis enthalten*",
         "business": "Aktivierbare TimeTracker-Plätze: unbegrenzt, davon 5 im Preis enthalten*"
       },
-      "footnote": "* Beim Jahresendangebot 2026 (Abschluss bis zum 18. Dezember 2026) sind in den ersten 12 Monaten 1 Platz (Solo und Team) bzw. 5 Plätze (Business) im Preis enthalten, und die Obergrenze gleichzeitig aktiver Plätze ist höher (Solo 5, Team 15). TimeTracker-Plätze über die enthaltenen hinaus werden gesondert erworben. Wird einem Mitarbeiter der Zugang entzogen, ist der Platz sofort wieder frei.",
-      "banner_short": "Jahresendangebot 2026: Bei Abschluss bis zum 18. Dezember 2026 sind TimeTracker-Plätze für 12 Monate inklusive, und Sie können mehr aktivieren."
+      "footnote": "* Beim Jahresendangebot 2026 (Abschluss bis zum 31. Januar 2027) sind in den ersten 12 Monaten 1 Platz (Solo und Team) bzw. 5 Plätze (Business) im Preis enthalten, und die Obergrenze gleichzeitig aktiver Plätze ist höher (Solo 5, Team 15). TimeTracker-Plätze über die enthaltenen hinaus werden gesondert erworben. Wird einem Mitarbeiter der Zugang entzogen, ist der Platz sofort wieder frei.",
+      "banner_short": "Jahresendangebot 2026: Bei Abschluss bis zum 31. Januar 2027 sind TimeTracker-Plätze für 12 Monate inklusive, und Sie können mehr aktivieren."
     },
     "per_year": "/Jahr",
     "title_gradient": "Nutzer im Büro, plus ein Platz für jede Person im Einsatz.",

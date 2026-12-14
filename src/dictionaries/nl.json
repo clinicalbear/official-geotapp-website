@@ -496,15 +496,15 @@
       "error_connection": "Verbindingsfout. Probeer opnieuw."
     },
     "promo_fine_2026": {
-      "badge": "Eindejaarsactie 2026 · tot 18 december",
-      "banner": "Eindejaarsactie 2026: wie zich uiterlijk 18 december 2026 abonneert, krijgt de eerste 12 maanden bij Solo en Team één TimeTracker-plaats inbegrepen in de prijs en bij Business vijf, en kan meer plaatsen activeren: Solo tot 5, Team tot 15, Business onbeperkt.",
+      "badge": "Eindejaarsactie 2026 · tot 31 januari",
+      "banner": "Eindejaarsactie 2026: wie zich uiterlijk 31 januari 2027 abonneert, krijgt de eerste 12 maanden bij Solo en Team één TimeTracker-plaats inbegrepen in de prijs en bij Business vijf, en kan meer plaatsen activeren: Solo tot 5, Team tot 15, Business onbeperkt.",
       "ceiling": {
         "solo": "Activeerbare TimeTracker-plaatsen: 5, waarvan 1 inbegrepen in de prijs*",
         "team": "Activeerbare TimeTracker-plaatsen: 15, waarvan 1 inbegrepen in de prijs*",
         "business": "Activeerbare TimeTracker-plaatsen: onbeperkt, waarvan 5 inbegrepen in de prijs*"
       },
       "footnote": "* Met de eindejaarsactie 2026 zijn de eerste 12 maanden 1 plaats (Solo en Team) of 5 plaatsen (Business) in de prijs inbegrepen en mogen er meer plaatsen tegelijk actief zijn (Solo 5, Team 15). TimeTracker-plaatsen boven de inbegrepen plaatsen worden apart aangeschaft. Trekt u de toegang van een medewerker in, dan komt de plaats direct vrij.",
-      "banner_short": "Eindejaarsactie 2026: neemt u uiterlijk 18 december 2026 een abonnement, dan zijn TimeTracker-plaatsen 12 maanden inbegrepen en kunt u er meer activeren."
+      "banner_short": "Eindejaarsactie 2026: neemt u uiterlijk 31 januari 2027 een abonnement, dan zijn TimeTracker-plaatsen 12 maanden inbegrepen en kunt u er meer activeren."
     },
     "per_year": "/jaar",
     "title_gradient": "Gebruikers op kantoor en een plaats voor elke medewerker in het veld.",

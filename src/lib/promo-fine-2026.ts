@@ -3,7 +3,7 @@
 // mostrare badge e testi. Le due date vanno cambiate insieme.
 export const PROMO_FINE_2026 = {
   startsAt: new Date('2026-10-18T00:00:00+02:00'),
-  endsAt: new Date('2026-12-18T23:59:59+01:00'),
+  endsAt: new Date('2027-01-31T23:59:59+01:00'),
 } as const;
 
 export function promoFine2026Attiva(now: Date = new Date()): boolean {

@@ -496,15 +496,15 @@
       "error_connection": "Errore di connessione. Riprova."
     },
     "promo_fine_2026": {
-      "badge": "Promo fine 2026 · fino al 18 dicembre",
-      "banner": "Promo fine 2026: chi si abbona entro il 18 dicembre 2026, per i primi 12 mesi, ha una postazione TimeTracker compresa nel prezzo di Solo e Team, cinque in Business, e può attivarne di più (Solo fino a 5, Team fino a 15, Business senza limite).",
+      "badge": "Promo fine 2026 · fino al 31 gennaio",
+      "banner": "Promo fine 2026: chi si abbona entro il 31 gennaio 2027, per i primi 12 mesi, ha una postazione TimeTracker compresa nel prezzo di Solo e Team, cinque in Business, e può attivarne di più (Solo fino a 5, Team fino a 15, Business senza limite).",
       "ceiling": {
         "solo": "Postazioni TimeTracker attivabili: 5, di cui 1 compresa nel prezzo*",
         "team": "Postazioni TimeTracker attivabili: 15, di cui 1 compresa nel prezzo*",
         "business": "Postazioni TimeTracker attivabili: illimitate, di cui 5 comprese nel prezzo*"
       },
       "footnote": "* Con la promo fine 2026, per i primi 12 mesi il piano comprende 1 postazione TimeTracker (Solo e Team) o 5 (Business) e alza il numero di postazioni attive insieme (Solo 5, Team 15). Le postazioni oltre quelle comprese si acquistano a parte. Rimuovendo l'accesso a un dipendente il posto si libera subito.",
-      "banner_short": "Promo fine 2026: abbonandoti entro il 18 dicembre 2026 hai postazioni TimeTracker comprese per 12 mesi e puoi attivarne di più."
+      "banner_short": "Promo fine 2026: abbonandoti entro il 31 gennaio 2027 hai postazioni TimeTracker comprese per 12 mesi e puoi attivarne di più."
     },
     "per_year": "/anno",
     "title_gradient": "Utenti d'ufficio e una postazione per ogni operatore.",

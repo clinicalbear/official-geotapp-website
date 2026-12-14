@@ -20,7 +20,7 @@ const promoCatalog: Catalog = {
   },
   officeSeatAnnualEur: 36,
   listCeilings: { SOLO: 2, TEAM: 5, BUSINESS: -1 },
-  promo: { code: 'fine2026', endsAt: '2026-12-18T22:59:59Z', months: 12 },
+  promo: { code: 'fine2026', endsAt: '2027-01-31T22:59:59Z', months: 12 },
 };
 
 // Quello che fa la pagina col codice: il tetto del piano sale dei posti del codice.
