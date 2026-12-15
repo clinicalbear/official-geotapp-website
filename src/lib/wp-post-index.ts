@@ -26,6 +26,7 @@
 // per i soli id scelti, con `include=`.
 
 import { detectPostLocale, toBlogLocale } from '@/lib/blog-locale';
+import { eReindirizzato } from '@/lib/blog-redirect';
 import { mapLimit, resetSharedSWR, sharedSWR } from '@/lib/shared-swr';
 
 const WP = 'https://blog.geotapp.com';
@@ -176,7 +177,10 @@ async function loadPostIndex(cap: number, withContent: boolean): Promise<WpIndex
   }
 
   const seen = new Set<number>();
-  const unique = posts.filter((p) => (seen.has(p.id) ? false : (seen.add(p.id), true)));
+  // Fuori anche i post reindirizzati: restano su WordPress ma non si elencano (15/12/2026).
+  const unique = posts.filter(
+    (p) => !eReindirizzato(blogPostPath(p.link, p.slug)) && (seen.has(p.id) ? false : (seen.add(p.id), true)),
+  );
 
   return unique;
 }

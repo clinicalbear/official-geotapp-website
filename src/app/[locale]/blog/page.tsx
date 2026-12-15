@@ -9,6 +9,7 @@ import BlogClient, { type Post } from './BlogClient';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { detectPostLocale } from '@/lib/blog-locale';
 import { mapLimit, sharedPeek, sharedSWR } from '@/lib/shared-swr';
+import { eReindirizzato } from '@/lib/blog-redirect';
 import { aggiornaElencoWebp, wpImmagine } from '@/lib/wp-webp';
 import { applyRegionalMeta } from '@/content/regional-pages';
 
@@ -169,7 +170,8 @@ async function readingTimes(): Promise<Record<number, number> | null> {
 
 async function buildPostList(all: Awaited<ReturnType<typeof fetchAllPosts>>, locale: string): Promise<Post[]> {
   const catMap = await fetchCategoryMap(locale);
-  const filtered = all.filter((p) => detectPostLocale(p) === locale);
+  // I post uniti ad altri restano pubblicati su WordPress: qui non si elencano (15/12/2026).
+  const filtered = all.filter((p) => detectPostLocale(p) === locale && !eReindirizzato(normalizeUrl(p.link, p.slug)));
   if (filtered.length === 0) return [];
   const mediaIds = [...new Set(filtered.map((p) => p.featured_media).filter((id) => id > 0))];
   const [mediaMap, minutes] = await Promise.all([fetchMediaMap(mediaIds), readingTimes()]);

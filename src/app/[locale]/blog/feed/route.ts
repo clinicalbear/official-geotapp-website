@@ -4,6 +4,7 @@
 
 import { getDictionary } from '@/lib/i18n/dictionaries';
 import type { AppLocale } from '@/lib/i18n/config';
+import { eReindirizzato } from '@/lib/blog-redirect';
 
 const BASE_URL = 'https://geotapp.com';
 const WP_DIRECT = 'https://blog.geotapp.com';
@@ -69,7 +70,8 @@ export async function GET(
 ) {
   const { locale } = await params;
   const b = getDictionary(locale as AppLocale).blog;
-  const posts = await fetchPosts(locale);
+  // Un post reindirizzato resta su WordPress ma non va nel feed (15/12/2026).
+  const posts = (await fetchPosts(locale)).filter((p) => !eReindirizzato(normalizePostUrl(p.link, p.slug)));
 
   const feedUrl = `${BASE_URL}/${locale}/blog/feed/`;
   const blogUrl = `${BASE_URL}/${locale}/blog/`;

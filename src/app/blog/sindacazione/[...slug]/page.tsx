@@ -14,6 +14,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { detectPostLocale } from '@/lib/blog-locale';
 import { canonicalBlogPath } from '@/lib/blog-canonical';
+import { eReindirizzato } from '@/lib/blog-redirect';
 import { sanitizeWpHtml } from '@/lib/sanitize-wp';
 import { aggiungiAltAlContenuto } from '@/lib/wp-alt';
 import { aggiornaElencoWebp } from '@/lib/wp-webp';
@@ -95,7 +96,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const { locale, articleSlug } = parseSlug(slug);
   const post = await fetchPost(articleSlug, locale);
-  if (!post) return { title: 'Not found', robots: { index: false, follow: false } };
+  if (!post || eReindirizzato(canonicalBlogPath(post))) return { title: 'Not found', robots: { index: false, follow: false } };
 
   const title = stripHtml(post.title.rendered);
   const canonical = `https://geotapp.com${canonicalBlogPath(post)}`;
@@ -113,7 +114,7 @@ export default async function SyndicationPage({ params }: Props) {
   const { slug } = await params;
   const { locale: urlLocale, articleSlug } = parseSlug(slug);
   const post = await fetchPost(articleSlug, urlLocale);
-  if (!post) notFound();
+  if (!post || eReindirizzato(canonicalBlogPath(post))) notFound();
 
   const title = stripHtml(post.title.rendered);
   const html = await aggiungiAltAlContenuto(stripCtaBlocks(sanitizeWpHtml(post.content.rendered)), title, detectPostLocale(post));

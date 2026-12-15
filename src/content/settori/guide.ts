@@ -25,18 +25,15 @@ export const GUIDE_SETTORE: Record<string, Partial<Record<SettoreSlug, GuidaSett
     "sicurezza": [
       { titolo: "Software per gestire turni di guardie giurate: cosa serve davvero a un istituto di vigilanza", href: "/blog/2026/05/14/software-gestione-guardie-giurate-turni/" },
       { titolo: "App presenze vigilanza GPS: come provare al cliente che la guardia era davvero al posto", href: "/blog/2026/05/15/app-presenze-vigilanza-gps/" },
-      { titolo: "Sicurezza privata: le contestazioni post-turno sono in aumento", href: "/blog/2026/05/06/sicurezza-privata-contestazioni-post-turno-2025/" },
       { titolo: "Prova intervento guardia giurata: come blindare ogni uscita su allarme (e farsi pagare)", href: "/blog/2026/05/12/prova-intervento-guardia-giurata/" },
     ],
     "installatori": [
       { titolo: "Software gestione interventi tecnici: cosa serve davvero a una PMI di impiantistica", href: "/blog/2026/05/15/software-gestione-interventi-tecnici/" },
       { titolo: "App per installatori e tecnici 2026: la guida completa per scegliere", href: "/blog/2026/05/13/app-installatori-tecnici-2026-guida-completa/" },
       { titolo: "Documenta gli interventi degli installatori senza carta né discussioni", href: "/blog/2026/04/18/documenta-interventi-installatori-app/" },
-      { titolo: "Rapportino installatori a prova di contestazione: foto, GPS e firma", href: "/blog/2026/04/20/come-documentare-interventi-installatori/" },
     ],
     "elettricisti": [
       { titolo: "Rapportino digitale elettricista: come trasformare la bolla d’intervento cartacea in prova compliance-ready", href: "/blog/2026/05/18/rapportino-digitale-elettricista/" },
-      { titolo: "Da Excel al GPS: come un elettricista recupera €12.000/anno", href: "/blog/2026/04/09/elettricista-da-excel-a-timbrature-gps-margine/" },
       { titolo: "App per elettricisti 2026: cosa serve davvero per gestire la squadra", href: "/blog/2026/05/14/app-elettricisti-2026-gestire-squadra/" },
       { titolo: "Time tracking per elettricisti: le ore che spariscono in cantiere", href: "/blog/2026/06/12/time-tracking-elettricisti-ore-cantiere/" },
     ],
@@ -59,7 +56,6 @@ export const GUIDE_SETTORE: Record<string, Partial<Record<SettoreSlug, GuidaSett
     ],
     "installatori": [
       { titolo: "Installer and technician app 2026: complete buying guide", href: "/blog/en/2026/05/13/installer-technician-app-2026-complete-guide/" },
-      { titolo: "How to document installers’ work without using paper (and without arguments with customers)", href: "/blog/en/2026/04/20/how-to-document-installers-work-without-using-paper-and-without-arguments-with-customers/" },
     ],
     "elettricisti": [
       { titolo: "Apps for electricians 2026: what you really need to manage your team", href: "/blog/en/2026/05/14/apps-for-electricians-2026-what-you-really-need-to-manage-your-team/" },
@@ -84,23 +80,17 @@ export const GUIDE_SETTORE: Record<string, Partial<Record<SettoreSlug, GuidaSett
       { titolo: "Auftragswechsel Reinigung: §613a BGB und Anwesenheitsnachweis", href: "/blog/de/2026/08/11/auftragswechsel-reinigung-613a-bgb-anwesenheitsnachweis/" },
       { titolo: "Zeiterfassung in der Gebäudereinigung: Nachweis statt Stundenzettel", href: "/blog/de/2026/06/29/zeiterfassung-gebaeudereinigung-nachweis/" },
       { titolo: "GPS-Ortung von Reinigungskräften: Was du wirklich tun kannst, ohne Bußgelder zu riskieren", href: "/blog/de/2026/05/18/gps-ortung-von-reinigungskraften-was-du-wirklich-tun-kannst-ohne-busgelder-zu-riskieren/" },
-      { titolo: "Software zur Verwaltung von Reinigungskräften: Worauf Sie wirklich achten sollten", href: "/blog/de/2026/05/14/software-zur-verwaltung-von-reinigungskraften-worauf-sie-wirklich-achten-sollten/" },
     ],
     "sicurezza": [
-      { titolo: "Dienstplan-Software für den Sicherheitsdienst: was ein Bewachungsunternehmen wirklich braucht", href: "/blog/de/2026/05/14/dienstplan-software-sicherheitsdienst/" },
       { titolo: "GPS-Ortung von Sicherheitspersonal und DSGVO: So setzen Sie dies um, ohne Sanktionen der Datenschutzbehörde zu riskieren", href: "/blog/de/2026/05/20/gps-ortung-von-sicherheitspersonal-und-dsgvo-so-setzen-sie-dies-um-ohne-sanktionen-der-datenschutzbehorde-zu-riskieren/" },
       { titolo: "GPS-Anwesenheits-App für den Sicherheitsdienst: Wie man dem Kunden nachweisen kann, dass der Wachmann tatsächlich vor Ort war", href: "/blog/de/2026/05/15/gps-anwesenheits-app-fur-den-sicherheitsdienst-wie-man-dem-kunden-nachweisen-kann-dass-der-wachmann-tatsachlich-vor-ort-war/" },
-      { titolo: "Sicherheitsdienst: Streitigkeiten nach Schichtende nehmen rapide zu", href: "/blog/de/2026/05/06/sicherheitsdienst-streitigkeiten-nach-schichtende/" },
     ],
     "installatori": [
       { titolo: "App für Installateure und Techniker 2026: der vollständige Leitfaden", href: "/blog/de/2026/05/13/app-installateure-techniker-2026-leitfaden/" },
-      { titolo: "Dokumentiert die Einsätze der Installateure – ganz ohne Papier und ohne Diskussionen", href: "/blog/de/2026/04/18/dokumentiert-die-einsatze-der-installateure-ganz-ohne-papier-und-ohne-diskussionen/" },
       { titolo: "Waermepumpen 2026: GPS-Dokumentation fuer Installateure", href: "/blog/de/2026/05/07/waermepumpen-boom-2026-installateure-gps-dokumentation/" },
     ],
     "elettricisti": [
-      { titolo: "Von Excel zum GPS: Wie ein Elektriker 12.000 € pro Jahr einsparen kann", href: "/blog/de/2026/04/09/von-excel-zum-gps-wie-ein-elektriker-12-000-e-pro-jahr-einsparen-kann/" },
       { titolo: "Apps für Elektriker 2026: Was man wirklich braucht, um das Team zu leiten", href: "/blog/de/2026/05/14/apps-fur-elektriker-2026-was-man-wirklich-braucht-um-das-team-zu-leiten/" },
-      { titolo: "Digitaler Elektrikerbericht: So wandeln Sie den papierbasierten Arbeitsauftrag in einen Compliance-konformen Nachweis um", href: "/blog/de/2026/05/18/digitaler-elektrikerbericht-so-wandeln-sie-den-papierbasierten-arbeitsauftrag-in-einen-compliance-konformen-nachweis-um/" },
       { titolo: "Zeiterfassung für Elektriker: die Stunden, die auf der Baustelle verschwinden", href: "/blog/de/2026/06/12/zeiterfassung-elektriker-stunden-baustelle/" },
     ],
     "edilizia": [
@@ -118,9 +108,9 @@ export const GUIDE_SETTORE: Record<string, Partial<Record<SettoreSlug, GuidaSett
       { titolo: "Schoonmaak en de Arbeidstijdenwet: urenregistratie CAO-proof", href: "/blog/nl/2026/05/31/urenregistratie-schoonmaak-cao-arbeidstijdenwet-2026/" },
     ],
     "sicurezza": [
-      { titolo: "Tijdregistratie-app voor beveiligers met GPS: zo bewijs je de klant dat de beveiliger echt op locatie was", href: "/blog/nl/2026/05/15/tijdregistratie-app-beveiliging-gps/" },
-      { titolo: "Bewijs interventie beveiliger: elke alarmopvolging dichttimmeren (en betaald krijgen)", href: "/blog/nl/2026/05/12/bewijs-interventie-beveiliger/" },
-      { titolo: "Planning software voor beveiligers: wat een beveiligingsbedrijf echt nodig heeft", href: "/blog/nl/2026/05/14/planning-software-beveiligers/" },
+      { titolo: "GPS-tracking van beveiligers en AVG: zo voer je het in zonder AP-boete of OR-conflict", href: "/blog/nl/2026/05/20/gps-tracking-beveiligers-avg/" },
+      { titolo: "Wintertijd en nachtdienst: wie betaalt het extra uur?", href: "/blog/nl/2026/09/29/wintertijd-nachtdienst-extra-uur/" },
+      { titolo: "Pauze, betaald of niet, en wanneer het geen pauze meer is", href: "/blog/nl/2026/09/15/pauze-arbeidstijdenwet-betaald-onbetaald/" },
     ],
     "installatori": [
       { titolo: "Werkbeheer software technische dienst: wat een mkb-installateur echt nodig heeft", href: "/blog/nl/2026/05/15/werkbeheer-software-technische-dienst/" },
@@ -128,7 +118,6 @@ export const GUIDE_SETTORE: Record<string, Partial<Record<SettoreSlug, GuidaSett
     ],
     "elettricisti": [
       { titolo: "Elektriciens-app 2026: wat je echt nodig hebt om je ploeg te runnen", href: "/blog/nl/2026/05/14/elektriciens-app-2026-ploeg-runnen/" },
-      { titolo: "Digitaal werkrapport elektricien: van papieren werkbon naar audit-klaar bewijs", href: "/blog/nl/2026/05/18/digitaal-werkrapport-elektricien/" },
       { titolo: "Tijdregistratie voor elektriciens: de uren die op de bouwplaats verdwijnen", href: "/blog/nl/2026/06/12/tijdregistratie-elektriciens-uren-bouwplaats/" },
     ],
     "edilizia": [
@@ -142,20 +131,15 @@ export const GUIDE_SETTORE: Record<string, Partial<Record<SettoreSlug, GuidaSett
     "pulizie": [
       { titolo: "Tracking GPS agents de nettoyage : ce que la CNIL autorise vraiment", href: "/blog/fr/2026/05/18/tracking-gps-agents-nettoyage/" },
       { titolo: "Application pointage entreprise nettoyage : le guide honnête", href: "/blog/fr/2026/05/13/application-pointage-entreprise-nettoyage/" },
-      { titolo: "Obligation de preuve du service de nettoyage : le logiciel qui vous fait gagner les marchés publics (au lieu de les laisser à la concurrence)", href: "/blog/fr/2026/05/21/obligation-preuve-service-nettoyage-logiciel/" },
-      { titolo: "Logiciel de gestion des équipes de nettoyage: ce qu’il doit vraiment faire", href: "/blog/fr/2026/05/14/logiciel-gestion-equipes-nettoyage/" },
     ],
     "sicurezza": [
-      { titolo: "Sécurité privée : les contestations post-vacation sont en hausse", href: "/blog/fr/2026/05/06/securite-privee-contestations-post-vacation-hausse/" },
       { titolo: "Quelle application pour vos agents de sécurité? Critères 2026", href: "/blog/fr/2026/05/12/application-agents-securite-2026/" },
-      { titolo: "Logiciel de gestion des agents de sécurité et de planning : ce dont une société de sécurité a vraiment besoin", href: "/blog/fr/2026/05/14/logiciel-gestion-agents-securite-planning/" },
       { titolo: "Tracking GPS des agents de sécurité et RGPD : déployer conforme sans sanction CNIL ni litige CNAPS", href: "/blog/fr/2026/05/20/tracking-gps-agents-securite-rgpd/" },
     ],
     "installatori": [
       { titolo: "Application installateurs et techniciens 2026 : le guide complet", href: "/blog/fr/2026/05/13/application-installateurs-techniciens-2026-guide/" },
     ],
     "elettricisti": [
-      { titolo: "Rapport numérique électricien : transformer le bon d’intervention papier en preuve conforme", href: "/blog/fr/2026/05/18/rapport-numerique-electricien/" },
       { titolo: "Application électriciens 2026 : ce qu’il vous faut vraiment pour l’équipe", href: "/blog/fr/2026/05/14/application-electriciens-2026-equipe/" },
     ],
     "edilizia": [
@@ -171,9 +155,6 @@ export const GUIDE_SETTORE: Record<string, Partial<Record<SettoreSlug, GuidaSett
     ],
     "pulizie": [
       { titolo: "Subrogación de plantilla en limpieza: qué pasa con las horas", href: "/blog/es/2026/08/11/subrogacion-plantilla-limpieza-cambio-contrata/" },
-      { titolo: "Software para empresas de limpieza 2026: qué buscar y qué evitar", href: "/blog/es/2026/05/09/software-empresa-limpieza-2026-guia/" },
-      { titolo: "Cómo reducir las disputas con clientes en empresas de limpieza", href: "/blog/es/2026/05/09/como-reducir-disputas-clientes-empresa-limpieza-2026/" },
-      { titolo: "App de control de empleados para empresa de limpieza España 2026: guía", href: "/blog/es/2026/05/14/app-control-empleados-limpieza-espana-2026-guia/" },
     ],
     "installatori": [
       { titolo: "Cómo justificar cada intervención de tus instaladores con prueba GPS", href: "/blog/es/2026/05/06/app-geolocalizacion-instaladores-2026/" },

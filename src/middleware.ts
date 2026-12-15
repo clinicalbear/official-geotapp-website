@@ -300,10 +300,10 @@ const DEPUBLISHED_BLOG_TEST_PATHS = new Set([
 // I vecchi URL senza prefisso /nl/ erano gia' indicizzati: 301 permanente verso il nuovo URL /nl/.
 const NL_RELANG_REDIRECTS: Record<string, string> = {
   '/blog/2026/05/30/software-schoonmaakbedrijven-avg-gps-2026/': '/blog/nl/2026/05/30/software-schoonmaakbedrijven-avg-gps-2026/',
-  '/blog/2026/05/25/software-voor-schoonmaakbedrijven-2026/': '/blog/nl/2026/05/25/software-voor-schoonmaakbedrijven-2026/',
-  '/blog/2026/05/21/bewijsplicht-schoonmaakdienst-software/': '/blog/nl/2026/05/21/bewijsplicht-schoonmaakdienst-software/',
+  '/blog/2026/05/25/software-voor-schoonmaakbedrijven-2026/': '/blog/nl/2026/04/21/app-voor-schoonmaakbedrijf-wat-controleren/',
+  '/blog/2026/05/21/bewijsplicht-schoonmaakdienst-software/': '/blog/nl/2026/04/21/app-voor-schoonmaakbedrijf-wat-controleren/',
   '/blog/2026/05/18/gps-tracking-schoonmaakpersoneel/': '/blog/nl/2026/05/18/gps-tracking-schoonmaakpersoneel/',
-  '/blog/2026/05/14/personeelsbeheer-software-schoonmaak/': '/blog/nl/2026/05/14/personeelsbeheer-software-schoonmaak/',
+  '/blog/2026/05/14/personeelsbeheer-software-schoonmaak/': '/blog/nl/2026/04/21/app-voor-schoonmaakbedrijf-wat-controleren/',
 };
 
 // Codici PAESE -> codice LINGUA del sito (308 permanente).
