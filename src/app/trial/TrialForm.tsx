@@ -29,6 +29,17 @@ export default function TrialForm({ issue }: { issue: string }) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  // Dopo l'invio il modulo, alto, lascia il posto alla conferma, piu' corta: su
+  // telefono la pagina restava in basso, sul video, e "Controlla la tua email"
+  // finiva sopra lo schermo (collaudo 16/12/2026, S25). Si riporta li' la vista
+  // e il fuoco, cosi' la sente anche chi usa un lettore di schermo.
+  const confermaRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!submitted) return;
+    confermaRef.current?.scrollIntoView({ block: 'start', behavior: 'auto' });
+    confermaRef.current?.focus({ preventScroll: true });
+  }, [submitted]);
+
   const [email, setEmail] = useState('');
   // Honeypot anti-bot: hidden from humans, only bots fill it (server drops the signup).
   const [hp, setHp] = useState('');
@@ -264,7 +275,7 @@ export default function TrialForm({ issue }: { issue: string }) {
           <div className="pp-tr">
             <div>
               {submitted ? (
-                <div className="pp-card pp-form pp-done" role="status">
+                <div ref={confermaRef} tabIndex={-1} className="pp-card pp-form pp-done" role="status" style={{ outline: 'none', scrollMarginTop: 92 }}>
                   <h2>{d.success_title}</h2>
                   <p className="pp-txt">
                     {d.success_desc}<strong>{submittedEmail}</strong>
@@ -444,12 +455,15 @@ export default function TrialForm({ issue }: { issue: string }) {
               {/* Accanto al modulo, non dentro: chi sta gia' scrivendo l'email
                   non va interrotto, ma chi sta ancora decidendo qui vede in due
                   minuti che cosa sta per ricevere. */}
-              <figure className="pp-vid" style={{ marginBottom: 26 }}>
-                <VideoTutorial
-                  locale={locale}
-                  className=""
-                />
-              </figure>
+              {/* Dopo l'invio lo stesso video e' gia' nella conferma: qui sparisce. */}
+              {!submitted && (
+                <figure className="pp-vid" style={{ marginBottom: 26 }}>
+                  <VideoTutorial
+                    locale={locale}
+                    className=""
+                  />
+                </figure>
+              )}
               <p className="pp-ey" data-rv>{d.benefits_title}</p>
               <ul className="pp-items" style={{ ['--c' as string]: 1 }}>
                 {d.benefits.map((item: { title: string; desc: string }, i: number) => (
