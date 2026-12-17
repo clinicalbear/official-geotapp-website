@@ -28,7 +28,7 @@ const FAQ_TITLE: Record<string, string> = {
 
 type Question = { name?: string; acceptedAnswer?: { text?: string } };
 
-export default function FaqFromSchema({ faq, locale }: { faq: unknown; locale: string }) {
+export default function FaqFromSchema({ faq, locale, chiusa }: { faq: unknown; locale: string; chiusa?: boolean }) {
   const main = (faq as { mainEntity?: unknown } | null | undefined)?.mainEntity;
   if (!Array.isArray(main)) return null;
 
@@ -44,5 +44,5 @@ export default function FaqFromSchema({ faq, locale }: { faq: unknown; locale: s
   const base = (locale || 'en').split('-')[0];
   const title = FAQ_TITLE[base] ?? FAQ_TITLE.en;
 
-  return <RisorsaFaq title={title} items={items} />;
+  return <RisorsaFaq title={title} items={items} chiusa={chiusa} />;
 }

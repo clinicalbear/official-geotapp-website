@@ -12,6 +12,8 @@ export interface RisorsaFaqProps {
   folio?: [string, string, string];
   /** false = niente schema FAQPage (la pagina lo emette gia' per conto suo). Default true. */
   schema?: boolean;
+  /** true = domande chiuse, si aprono con un tocco (home). Il testo resta nella pagina. */
+  chiusa?: boolean;
 }
 
 /**
@@ -20,7 +22,7 @@ export interface RisorsaFaqProps {
  * Server component, nessun JS. Le domande restano H3 (citabilita' nei motori AI).
  * Il blocco arriva dal dizionario o dallo schema della pagina; vuoto = niente.
  */
-export default function RisorsaFaq({ title, items, folio, schema = true }: RisorsaFaqProps) {
+export default function RisorsaFaq({ title, items, folio, schema = true, chiusa = false }: RisorsaFaqProps) {
   if (!items || items.length === 0) return null;
 
   const faqSchema = {
@@ -39,10 +41,17 @@ export default function RisorsaFaq({ title, items, folio, schema = true }: Risor
         {folio ? (
           <div className="folio"><span>{folio[0]}</span><span>{folio[1]}</span><span>{folio[2]}</span></div>
         ) : null}
-        <div className="qa">
+        <div className={chiusa ? 'qa qa--chiusa' : 'qa'}>
           <div className="qa__head"><h2 className="h2" data-rv>{title}</h2></div>
           <div className="qa__list">
-            {items.map((it, i) => (
+            {items.map((it, i) => chiusa ? (
+              <div className="qa__i" key={i}>
+                <details>
+                  <summary><h3 className="qa__q">{it.q}</h3></summary>
+                  <div className="qa__a"><p>{it.a}</p></div>
+                </details>
+              </div>
+            ) : (
               <div className="qa__i" data-rv key={i}>
                 <h3 className="qa__q"><b>{String(i + 1).padStart(2, '0')}</b>{it.q}</h3>
                 <div className="qa__a"><b aria-hidden="true" /><p>{it.a}</p></div>

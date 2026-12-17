@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { ePaginaDiCompito } from './pagine-di-compito';
+import { ePaginaDiCompito, ePaginaDiVendita } from './pagine-di-compito';
 
 describe('ePaginaDiCompito', () => {
   it('riconosce il trial con e senza prefisso lingua', () => {
@@ -27,5 +27,18 @@ describe('ePaginaDiCompito', () => {
   it('non si fa ingannare da uno slug di blog che si chiama come una pagina', () => {
     expect(ePaginaDiCompito('/blog/qualcosa/demo/')).toBe(false);
     expect(ePaginaDiCompito('/it/risorse/contact/')).toBe(false);
+  });
+});
+
+describe('ePaginaDiVendita', () => {
+  it('home, prodotti e settori, anche coi nomi tradotti', () => {
+    for (const p of ['/', '/it/', '/en-us/', '/it/products/geotapp-flow/', '/it/settori/pulizie/', '/de/branchen/sicherheit/']) {
+      expect(ePaginaDiVendita(p), p).toBe(true);
+    }
+  });
+  it('non tocca blog e pagine di lettura', () => {
+    for (const p of ['/blog/', '/it/blog/', '/blog/articolo-settori/', '/it/risorse/', '/it/chi-siamo/']) {
+      expect(ePaginaDiVendita(p), p).toBe(false);
+    }
   });
 });
