@@ -18,7 +18,6 @@ export const EUR_PRICES = {
     team: { monthly: 99, annual: 990 },
     business: { monthly: 199, annual: 1990 },
   },
-  bundleDiscount: 0.15,
 } as const;
 
 // ============================================================================
@@ -300,85 +299,6 @@ export function getFlowPlanPrice(
     monthly: convertEurToLocale(eur.monthly, locale),
     annual: convertEurToLocale(eur.annual, locale),
     annualSavings: convertEurToLocale(annualSavingsEur, locale),
-  };
-}
-
-// ============================================================================
-// Bundle (Flow + Tracker) quote (locale-aware)
-// ============================================================================
-
-export interface BundleQuoteArgs {
-  flowPlan: FlowPlanCode;
-  employeeCount: number;
-  billingCycle: 'monthly' | 'yearly';
-  locale: AppLocale | null | undefined;
-}
-
-export interface BundleQuote {
-  flowPlan: FlowPlanCode;
-  employeeCount: number;
-  billingCycle: 'monthly' | 'yearly';
-  eur: {
-    flow: number;
-    tracker: number;
-    subtotal: number;
-    discount: number;
-    total: number;
-  };
-  display: {
-    flow: LocalizedAmount;
-    tracker: LocalizedAmount;
-    subtotal: LocalizedAmount;
-    discount: LocalizedAmount;
-    total: LocalizedAmount;
-  };
-}
-
-export function calculateBundleQuote({
-  flowPlan,
-  employeeCount,
-  billingCycle,
-  locale,
-}: BundleQuoteArgs): BundleQuote {
-  const flowEur =
-    billingCycle === 'monthly'
-      ? EUR_PRICES.flow[flowPlan].monthly
-      : EUR_PRICES.flow[flowPlan].annual;
-
-  const { tier1, tier2, tier1MaxSeats } = EUR_PRICES.tracker;
-  let trackerEur: number;
-  if (billingCycle === 'monthly') {
-    trackerEur = employeeCount * tier2.perSeatMonthly;
-  } else if (employeeCount <= tier1MaxSeats) {
-    trackerEur = employeeCount * tier1.perSeatAnnual;
-  } else {
-    trackerEur =
-      tier1MaxSeats * tier1.perSeatAnnual +
-      (employeeCount - tier1MaxSeats) * tier2.perSeatAnnual;
-  }
-
-  const subtotalEur = flowEur + trackerEur;
-  const discountEur = subtotalEur * EUR_PRICES.bundleDiscount;
-  const totalEur = subtotalEur - discountEur;
-
-  return {
-    flowPlan,
-    employeeCount,
-    billingCycle,
-    eur: {
-      flow: flowEur,
-      tracker: trackerEur,
-      subtotal: subtotalEur,
-      discount: discountEur,
-      total: totalEur,
-    },
-    display: {
-      flow: convertEurToLocale(flowEur, locale),
-      tracker: convertEurToLocale(trackerEur, locale),
-      subtotal: convertEurToLocale(subtotalEur, locale),
-      discount: convertEurToLocale(discountEur, locale),
-      total: convertEurToLocale(totalEur, locale),
-    },
   };
 }
 

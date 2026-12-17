@@ -34,7 +34,6 @@ GeoTapp utilizza **field-level encryption client-side** con chiavi derivate loca
 | fino a 25 | €36 / anno | €3 / mese |
 | da 26 a 150 | €30 / anno | €2,50 / mese |
 
-- **Bundle Flow + TimeTracker:** sconto **15%**.
 - **Pagamento annuale = 2 mensilità in omaggio** rispetto al mensile.
 - **Servizio B2B: identificativo fiscale aziendale obbligatorio. Durata minima 12 mesi** (vedi §10.1).
 
