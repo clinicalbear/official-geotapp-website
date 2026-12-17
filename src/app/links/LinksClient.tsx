@@ -332,6 +332,23 @@ const UI: Record<string, UIStrings> = {
 
 const GASTGEWERBE_URL = 'https://gastgewerbe-magazin.de/zeiterfassung-ohne-ortung-was-gesetz-und-datenschutz-tatsaechlich-verlangen-73774';
 
+// Uscita su INCLEAN, Australia (15/12/2026): articolo di Michele Angelo Petraroli, il titolo resta quello del pezzo, in inglese.
+const INCLEAN_URL = 'https://incleanmag.com.au/what-a-cleaners-day-on-site-should-leave-behind/';
+const INCLEAN_NOTE: Record<string, string> = {
+  it: 'Il nostro articolo su INCLEAN, Australia',
+  en: 'Our article in INCLEAN, Australia',
+  de: 'Unser Beitrag bei INCLEAN, Australien',
+  fr: 'Notre article dans INCLEAN, Australie',
+  es: 'Nuestro artículo en INCLEAN, Australia',
+  pt: 'O nosso artigo na INCLEAN, Austrália',
+  nl: 'Ons artikel in INCLEAN, Australië',
+  da: 'Vores artikel i INCLEAN, Australien',
+  sv: 'Vår artikel i INCLEAN, Australien',
+  nb: 'Vår artikkel i INCLEAN, Australia',
+  el: 'Το άρθρο μας στο INCLEAN, Αυστραλία',
+  ru: 'Наша статья в INCLEAN, Австралия',
+};
+
 // Uscita su Installatie Journaal (10/12/2026): blog di Michele Angelo Petraroli, il titolo resta quello del pezzo, in olandese.
 const INSTALLATIE_JOURNAAL_URL = 'https://www.installatiejournaal.nl/25193/de-werkbon-als-bewijs-niet-als-controle';
 const INSTALLATIE_JOURNAAL_NOTE: Record<string, string> = {
@@ -570,6 +587,7 @@ function LinksV8({ articles, locale, sectorList }: { articles: Article[]; locale
 
   const stampa: { url: string; logo: string; outlet: string; title: string; note: string; src: string }[] = [
     ...(textLocale === 'de' ? [{ url: GASTGEWERBE_URL, logo: '/press/gastgewerbemagazin.webp', outlet: 'Gastgewerbe-Magazin', title: 'Zeiterfassung ohne Ortung: Was Gesetz und Datenschutz tatsächlich verlangen', note: 'Unser Beitrag im Gastgewerbe-Magazin', src: 'links_featured_gastgewerbe' }] : []),
+    { url: INCLEAN_URL, logo: '/press/inclean.webp', outlet: 'INCLEAN', title: 'What a cleaner’s day on-site should leave behind', note: INCLEAN_NOTE[textLocale] ?? INCLEAN_NOTE.en, src: 'links_featured_inclean' },
     { url: INSTALLATIE_JOURNAAL_URL, logo: '/press/installatiejournaal.webp', outlet: 'Installatie Journaal', title: 'De werkbon als bewijs, niet als controle', note: INSTALLATIE_JOURNAAL_NOTE[textLocale] ?? INSTALLATIE_JOURNAAL_NOTE.en, src: 'links_featured_installatiejournaal' },
     { url: COMPUTERWORLD_URL, logo: '/press/computerworld.webp', outlet: 'Computerworld', title: 'Jeres it-systemer ved mere om medarbejderne, end I måske tror', note: COMPUTERWORLD_NOTE[textLocale] ?? COMPUTERWORLD_NOTE.en, src: 'links_featured_computerworld' },
     { url: BYGTEK_URL, logo: '/press/bygtek.webp', outlet: 'BygTek', title: 'Debat: Hvad tæller som dokumentation, når det er en anden, der har udført arbejdet?', note: BYGTEK_NOTE[textLocale] ?? BYGTEK_NOTE.en, src: 'links_featured_bygtek' },

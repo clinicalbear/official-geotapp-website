@@ -61,6 +61,20 @@ export function pressRel(_item: PressItem): string {
 // VUOTI al lancio. Aggiungere una voce = la sezione compare da sola in pagina.
 export const PRESS_RELEASES: PressItem[] = [];
 export const PRESS_COVERAGE: PressItem[] = [
+  // INCLEAN (AU, gruppo ISSA), articolo a firma Michele Angelo Petraroli, online dal 15/12/2026 (editor Tim McDonald).
+  // Link http://geotapp.com/en-au/ nella riga d'autore, nessun rel: DOFOLLOW (letto in Chrome il 16/12/2026).
+  // Provato il clic il 16/12/2026: document.referrer arriva vuoto, quindi il banner non puo' scattare.
+  {
+    date: '2026-12-15',
+    outlet: 'INCLEAN',
+    title: 'What a cleaner’s day on-site should leave behind',
+    url: 'https://incleanmag.com.au/what-a-cleaners-day-on-site-should-leave-behind/',
+    locale: 'en-au',
+    country: 'au',
+    logo: '/press/inclean.webp',
+    referrer: { hosts: ['incleanmag.com.au'], noReferrer: true },
+    follow: true,
+  },
   // Installatie Journaal (NL), blog a firma Michele Angelo Petraroli, online dal 10/12/2026 alle 09:50
   // (article:published_time 08:50Z; hoofdredacteur Marjolein Eilander, testata di VMN media, Zeist). Riga d'autore
   // "oprichter van GeoTapp, software voor urenregistratie en werkbonnen van teams in de buitendienst" senza link:
