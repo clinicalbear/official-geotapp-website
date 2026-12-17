@@ -751,6 +751,23 @@ export async function middleware(req: NextRequest) {
     }
   }
 
+  // 0a3-bis. "prezzi" e' la parola che la gente scrive, ma la pagina italiana si chiama
+  // /it/pricing/: /prezzi e /it/prezzi/ rispondevano 404. Gli altri nomi (preise,
+  // tarifs...) senza la lingua davanti finivano su /it/preise/, anche quello 404.
+  // `priser` resta fuori: vale per tre lingue, la sceglie il paese di chi apre.
+  {
+    const LINGUA_DEL_LISTINO: Record<string, AppLocale> = {
+      prezzi: 'it', preise: 'de', tarieven: 'nl', tarifs: 'fr', precios: 'es', precos: 'pt',
+    };
+    const m = pathname.match(/^\/(?:(it)\/)?([a-z]+)\/?$/);
+    const lingua = m ? LINGUA_DEL_LISTINO[m[2]] : undefined;
+    if (m && lingua && (!m[1] || m[2] === 'prezzi')) {
+      const url = new URL(`/${lingua}${translatePath('/pricing/', lingua)}`, req.url);
+      url.search = req.nextUrl.search;
+      return NextResponse.redirect(url, 308);
+    }
+  }
+
   // 0a4. Doppioni settore ritirati, 301 sulla pagina che sopravvive, in tutti i locale
   // e con gli slug tradotti.
   // - impresa-di-pulizie → pulizie (12/08/2026): stessa chiave "app per impresa di pulizie",
