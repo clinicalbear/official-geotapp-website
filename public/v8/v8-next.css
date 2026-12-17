@@ -50,3 +50,8 @@ body:not(:has(.v8-closing)) .v8-ft .closing__low{border-top:0}
   .qd .gs li{font-size:15px;padding:8px 0}
   .qd .nb{font-size:13.5px}
 }
+
+/* Link sotto il mouse, uguali ovunque (17/12/2026): menu, Accedi e colonne del pie' di pagina.
+   --link-hover sta in globals.css: terracotta su carta, terracotta chiara sul verde. */
+.mn > a:hover,.mn__i > button:hover,.hd .hd__login:hover{color:var(--link-hover)}
+.closing__low.ft .ft-col a:hover{color:var(--link-hover)}

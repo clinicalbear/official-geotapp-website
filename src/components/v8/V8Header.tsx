@@ -96,7 +96,7 @@ export default function V8Header({ localeFissa }: { localeFissa?: AppLocale } = 
         <div className="hd__in hd__w">
           <a className="logo" href={L('/')} aria-label="GeoTapp, home">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/v8/shared/LogoGeoTapp.webp" alt="GeoTapp" width={95} height={30} />
+            <img src="/v8/shared/LogoGeoTapp-sito.webp" alt="GeoTapp" width={95} height={30} />
           </a>
           <nav className="mn" aria-label={ui.navAria}>
             <div className="mn__i">

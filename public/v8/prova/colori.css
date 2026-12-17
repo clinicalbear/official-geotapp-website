@@ -1,0 +1,8 @@
+/* PROVA locale: pannello di confronto. Il nuovo e' il codice vero; qui si rifa' solo l'aspetto di oggi. */
+html[data-prova=oggi] .logo img{content:url(/v8/shared/LogoGeoTapp.webp)}
+html[data-prova=oggi],html[data-prova=oggi] :is(.hero,.night,.dark){--link-hover:#19b5d8}
+html[data-prova=oggi] :is(.mn > a,.mn__i > button):hover{color:var(--ink)}
+html[data-prova=oggi] .closing__low.ft .ft-col a:hover{color:var(--paper)}
+#pv{position:fixed;left:14px;bottom:14px;z-index:9999;display:flex;flex-wrap:wrap;gap:6px;max-width:calc(100vw - 90px);padding:8px;background:#fff;border:1.5px solid #191714;border-radius:14px;font:500 14px/1 Inter,system-ui,sans-serif}
+#pv button{min-height:38px;padding:0 13px;border:1px solid #191714;border-radius:9px;background:#fff;color:#191714;font:inherit;cursor:pointer}
+#pv button[aria-pressed=true]{background:#191714;color:#fff}

@@ -61,7 +61,7 @@ export default function V8Footer({ localeFissa }: { localeFissa?: AppLocale } = 
             <div className="ft-brand">
               <a className="logo" href={L('/')} aria-label="GeoTapp, home">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/v8/shared/LogoGeoTapp.webp" alt="GeoTapp" width={152} height={48} loading="lazy" />
+                <img src="/v8/shared/LogoGeoTapp-sito-scuro.webp" alt="GeoTapp" width={152} height={48} loading="lazy" />
               </a>
               <p>{dict.footer.tagline}</p>
               <ul className="ft-social" aria-label={ui.socialAria}>

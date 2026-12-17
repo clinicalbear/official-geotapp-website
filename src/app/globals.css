@@ -315,19 +315,18 @@ h6,
 }
 
 a {
-  color: #19b5d8;
+  color: #a9442a;
   text-decoration: none;
 }
 
-/* #19B5D8 e' l'azzurro del logo misurato sul file: mediana dei pixel pieni
-   della scritta "GeoTapp" in public/LogoGeoTapp.webp (06/08/2026). Lo stesso
-   valore sta in `brand-blue` di tailwind.config.ts, in --sky del sistema L e
-   in --geo-blue: prima era #19B5D8, vicino ma non quello del marchio.
-   Qui c'era #49e2d6, un turchese verdastro rimasto dal template di partenza:
-   usciva su tutti i link senza una regola propria (loghi directory,
-   "Featured in", fonti in calce) e col marchio non c'entrava niente. */
-a:hover {
-  color: #19b5d8;
+/* Link sotto il mouse (17/12/2026): terracotta della casa su carta, terracotta
+   chiara sui fondi scuri. Prima era l'azzurro del logo, che col sito crema e
+   verde non c'entrava e cambiava colore anche alla scritta dei pulsanti.
+   :where() non aggiunge peso: la regola resta un semplice a:hover. */
+:root { --link-hover: #a9442a; }
+.dark, .night, .ft, .hero, .ihero, .sheet, .pp-hero--trial, .ov, .salta-al-contenuto, .pp-cover { --link-hover: #ee9a80; }
+a:hover:where(:not([class*="btn"], [class*="hd__cta"])) {
+  color: var(--link-hover);
 }
 
 /* jQuery Reveal Animations */
