@@ -31,9 +31,12 @@ import { contaVideo } from '@/lib/video-conteggio';
 export default function VideoTutorial({
   locale,
   className = '',
+  subito = false,
 }: {
   locale: AppLocale | null;
   className?: string;
+  /** true quando il video sta nel primo schermo: la copertina non aspetta. */
+  subito?: boolean;
 }) {
   const video = useRef<HTMLVideoElement>(null);
   const blob = useRef<string | null>(null);
@@ -108,7 +111,7 @@ export default function VideoTutorial({
               width={1120}
               height={630}
               className="h-full w-full object-cover"
-              priority={false}
+              loading={subito ? 'eager' : 'lazy'}
             />
           </button>
         )}

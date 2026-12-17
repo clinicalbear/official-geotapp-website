@@ -1,6 +1,6 @@
 'use client';
 
-import { FormEvent, useState, useEffect, useRef } from 'react';
+import { FormEvent, type ReactNode, useState, useEffect, useRef } from 'react';
 import Script from 'next/script';
 import { usePathname } from 'next/navigation';
 import { getDictionary } from '@/lib/i18n/dictionaries';
@@ -18,7 +18,11 @@ import VideoTutorial from '@/components/VideoTutorial';
 import { V8Folio, ARROW } from '@/components/v8/prodotti/V8Hero';
 import { qaMarks } from '@/components/v8/prodotti/qa-marks';
 
-export default function TrialForm({ issue }: { issue: string }) {
+/**
+ * Testata e modulo insieme: a sinistra il titolo (intro, reso dal server), a destra il modulo;
+ * su telefono il modulo segue subito il titolo, poi il video. "Cosa e' incluso" sta sotto.
+ */
+export default function TrialForm({ issue, kicker, intro }: { issue: string; kicker: ReactNode; intro: ReactNode }) {
   const pathname = usePathname();
   const locale = getLocaleFromPathname(pathname);
   const dict = getDictionary(locale);
@@ -269,11 +273,15 @@ export default function TrialForm({ issue }: { issue: string }) {
 
   return (
     <>
-      <section className="sec pp-sec" id="trial-form">
+      <section className="pp-hero pp-hero--trial" data-hero="">
         <div className="wrap">
-          <V8Folio issue={issue} label={d.form_title} />
-          <div className="pp-tr">
-            <div>
+          <div className="pp-hero__top">
+            <span>{kicker}</span>
+            <span>GeoTapp · {issue}</span>
+          </div>
+          <div className="pp-trial__g">
+            <div className="pp-hero__txt">{intro}</div>
+            <div id="trial-form" className="pp-trial__form">
               {submitted ? (
                 <div ref={confermaRef} tabIndex={-1} className="pp-card pp-form pp-done" role="status" style={{ outline: 'none', scrollMarginTop: 92 }}>
                   <h2>{d.success_title}</h2>
@@ -451,31 +459,33 @@ export default function TrialForm({ issue }: { issue: string }) {
               )}
             </div>
 
-            <div className="pp-what">
-              {/* Accanto al modulo, non dentro: chi sta gia' scrivendo l'email
-                  non va interrotto, ma chi sta ancora decidendo qui vede in due
-                  minuti che cosa sta per ricevere. */}
-              {/* Dopo l'invio lo stesso video e' gia' nella conferma: qui sparisce. */}
-              {!submitted && (
-                <figure className="pp-vid" style={{ marginBottom: 26 }}>
-                  <VideoTutorial
-                    locale={locale}
-                    className=""
-                  />
-                </figure>
-              )}
-              <p className="pp-ey" data-rv>{d.benefits_title}</p>
-              <ul className="pp-items" style={{ ['--c' as string]: 1 }}>
-                {d.benefits.map((item: { title: string; desc: string }, i: number) => (
-                  <li key={i} className="pp-it" data-rv>
-                    <b className="pp-n">{String(i + 1).padStart(2, '0')}</b>
-                    <h3>{item.title}</h3>
-                    <p>{item.desc}</p>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            {/* Accanto al modulo, non dentro: chi sta gia' scrivendo l'email non va
+                interrotto, ma chi sta ancora decidendo qui vede in due minuti che cosa
+                sta per ricevere. Nel documento viene dopo il modulo, cosi' su telefono
+                non lo spinge in basso; su computer la griglia lo mette sotto il titolo.
+                Dopo l'invio lo stesso video e' gia' nella conferma: qui sparisce. */}
+            {!submitted && (
+              <figure className="pp-vid pp-trial__vid">
+                <VideoTutorial locale={locale} className="" subito />
+              </figure>
+            )}
           </div>
+        </div>
+      </section>
+
+      <section className="sec pp-sec">
+        <div className="wrap">
+          <V8Folio issue={issue} label={d.benefits_title} />
+          <p className="pp-trial__plan" data-rv>{d.page_subtitle}</p>
+          <ul className="pp-items" style={{ ['--c' as string]: 3 }}>
+            {d.benefits.map((item: { title: string; desc: string }, i: number) => (
+              <li key={i} className="pp-it" data-rv>
+                <b className="pp-n">{String(i + 1).padStart(2, '0')}</b>
+                <h3>{item.title}</h3>
+                <p>{item.desc}</p>
+              </li>
+            ))}
+          </ul>
 
           <ul className="pp-trust">
             {trust.map((t) => <li key={t}>{t}</li>)}

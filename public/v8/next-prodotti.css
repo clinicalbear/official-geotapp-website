@@ -30,3 +30,30 @@
 .pp-vres--ko{border-color:var(--terra-d)}.pp-vres--ko .pp-vres__t{color:var(--terra-d)}
 .pp-vres dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;font-size:14px}
 .pp-vres dt{color:var(--ink2)}.pp-vres dd{margin:0;font-family:ui-monospace,monospace;overflow-wrap:anywhere}
+
+/* prova (17/12/2026): modulo nella testata, accanto al titolo; su telefono subito sotto */
+.pp-hero--trial{padding-bottom:clamp(36px,6vh,64px)}
+.pp-trial__g{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,3.4vh,34px) clamp(28px,4vw,64px);grid-template-rows:auto 1fr;align-items:start;margin-top:clamp(20px,3.4vh,36px)}
+.pp-trial__g > .pp-hero__txt{grid-column:1;gap:clamp(16px,2.4vh,24px)}
+.pp-trial__vid{grid-column:1;max-width:560px}
+.pp-trial__vid p{color:rgba(238,232,220,.9)!important}
+.pp-hero--trial .pp-h1{font-size:clamp(2.1rem,4.3vw,4.2rem);line-height:1.05}
+.pp-trial__form{grid-column:2;grid-row:1/3;color:var(--ink);min-width:0;scroll-margin-top:calc(var(--hd) + 16px)}
+.pp-trial__form .pp-form{padding:clamp(20px,2.2vw,30px)}
+.pp-trial__form .pp-form h2{font-size:clamp(1.6rem,2.1vw,2rem)}
+.pp-trial__rev{font-size:14.5px;font-weight:500;color:var(--paper);text-underline-offset:4px}
+.pp-trial__plan{font-size:1.08rem;line-height:1.55;color:var(--ink2);max-width:46em;margin-bottom:clamp(26px,4vh,40px)}
+.pp-trial__anchor{scroll-margin-top:var(--hd)}
+@media (max-width:1023px){
+  .pp-trial__g{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:24px}
+  .pp-trial__form{grid-column:1;grid-row:auto}
+  .pp-trial__vid{max-width:none}
+}
+@media (max-width:640px){
+  .pp-hero--trial{padding-top:calc(var(--hd) + 12px)}
+  .pp-trial__g{margin-top:16px;gap:20px}
+  .pp-trial__g > .pp-hero__txt{gap:12px}
+  .pp-hero--trial .pp-h1{font-size:clamp(1.8rem,8.2vw,2.3rem)}
+  .pp-hero--trial .pp-lead{font-size:1.15rem}
+  .pp-hero--trial .pp-sub{font-size:.98rem;line-height:1.5}
+}
