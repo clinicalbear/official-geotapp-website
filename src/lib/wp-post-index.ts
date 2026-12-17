@@ -361,11 +361,20 @@ async function getCategoryList(): Promise<Array<{ id: number; slug: string }> | 
     'wp-categories',
     async () => {
       const out: Array<{ id: number; slug: string }> = [];
+      // Ogni pagina ha la sua copia. Se una manca e non c'e' copia si torna null: un elenco
+      // monco veniva conservato 6 ore e le categorie delle pagine perse risultavano inesistenti.
       for (let page = 1; page <= 5; page++) {
-        const data = await wpJson<Array<{ id: number; slug: string }>>(
-          `/wp-json/wp/v2/categories/?per_page=100&page=${page}&_fields=id,slug`,
+        const data = await sharedPiece(
+          `category-page:${page}`,
+          async () => {
+            const d = await wpJson<Array<{ id: number; slug: string }>>(
+              `/wp-json/wp/v2/categories/?per_page=100&page=${page}&_fields=id,slug`,
+            );
+            return Array.isArray(d) ? d : null;
+          },
+          PAGE_FRESH_MS,
         );
-        if (!Array.isArray(data)) return out.length > 0 ? out : null;
+        if (!data) return null;
         out.push(...data);
         if (data.length < 100) break;
       }

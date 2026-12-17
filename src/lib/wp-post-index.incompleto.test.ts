@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { getPostIndex, resetWpPostIndexCache } from './wp-post-index';
+import { getCategoryIdBySlug, getPostIndex, resetWpPostIndexCache } from './wp-post-index';
 
 // 17/12/2026: una pagina dell'archivio in timeout lasciava in copia un elenco monco.
 const ORA = 60 * 60 * 1000;
@@ -43,5 +43,20 @@ describe('archivio del blog con pagine che cadono', () => {
     await vi.runAllTimersAsync();
     vi.advanceTimersByTime(ORA + 1000);
     expect(await ids()).toEqual([1, 2, 3, 4]);
+  });
+});
+
+describe('categorie del blog con una pagina che cade', () => {
+  it('non conserva un elenco monco: alla richiesta dopo la categoria si trova', async () => {
+    let cade = true;
+    vi.stubGlobal('fetch', vi.fn(async (url: string) => {
+      const page = Number(new URL(url).searchParams.get('page'));
+      if (page === 2 && cade) throw new Error('TimeoutError');
+      const n = page === 1 ? 100 : 1;
+      return new Response(JSON.stringify(Array.from({ length: n }, (_, i) => ({ id: page * 1000 + i, slug: `c${page}-${i}` }))));
+    }));
+    expect(await getCategoryIdBySlug('c2-0')).toBeNull();
+    cade = false;
+    expect(await getCategoryIdBySlug('c2-0')).toBe(2000);
   });
 });
