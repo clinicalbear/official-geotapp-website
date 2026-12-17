@@ -13,6 +13,7 @@ const H1: Partial<Record<SettoreSlug, Record<string, string>>> = {
   edilizia: {
     it: 'App cantiere per edilizia: presenze GPS e gestione squadre',
     pt: 'App para obras: presenças GPS e gestão de equipas',
+    sv: 'Byggarbetsplats-app: närvaro med GPS vid in- och utstämpling',
   },
   manutenzione: { it: 'App manutenzione: gestione squadre e interventi con GPS' },
   sicurezza: {
