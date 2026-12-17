@@ -97,3 +97,15 @@
   .hero.hero--sett { height: auto; min-height: 100svh; }
   .hero--sett .hero__in { height: auto; min-height: 100svh; padding-top: clamp(190px, 34svh, 300px); }
 }
+
+/* Articoli in coda alle pagine di settore (BlogHighlights), come .pp-res delle pagine prodotto. */
+.stx-blog__h { margin-bottom: clamp(28px, 5vh, 48px); }
+.stx-blog__h .h2 { font-size: clamp(2rem, 3.6vw, 3.2rem); margin-top: 18px; }
+.stx-blog__l { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 3vw, 40px); }
+.stx-blog__l a { display: block; border-top: 1px solid var(--ink); padding-top: 16px; text-decoration: none; color: inherit; }
+.stx-blog__l time { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; font-weight: 500; color: var(--terra-d); }
+.stx-blog__l h3 { font-family: var(--serif); font-weight: 400; font-size: 1.4rem; line-height: 1.15; letter-spacing: -.012em; margin: 8px 0; transition: color .25s; }
+.stx-blog__l p { color: var(--ink2); font-size: 15.5px; line-height: 1.55; }
+.stx-blog__l a:hover h3 { color: var(--terra-d); }
+.stx-blog__m { display: inline-flex; align-items: center; min-height: 44px; margin-top: 18px; color: var(--terra-d); font-weight: 500; }
+@media (max-width: 820px) { .stx-blog__l { grid-template-columns: minmax(0, 1fr); gap: 28px; } }

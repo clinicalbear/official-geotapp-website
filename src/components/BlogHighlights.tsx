@@ -90,12 +90,6 @@ const SEE_ALL_LABELS: Record<AppLocale, string> = {
   da: 'Se alle →', sv: 'Se alla →', nb: 'Se alle →', el: 'Δες όλα →', ru: 'Все →',
 };
 
-const READ_MORE_LABELS: Record<AppLocale, string> = {
-  it: 'Leggi →', en: 'Read →', 'en-us': 'Read →', 'en-gb': 'Read →', 'en-au': 'Read →', 'en-ie': 'Read →', 'en-ca': 'Read →', de: 'Lesen →', nl: 'Lezen →',
-  fr: 'Lire →', es: 'Leer →', pt: 'Ler →',
-  da: 'Læs →', sv: 'Läs →', nb: 'Les →', el: 'Διάβασε →', ru: 'Читать →',
-};
-
 interface Props {
   locale: AppLocale;
   /** Assente = ultimi articoli della lingua di qualsiasi categoria. */
@@ -110,43 +104,29 @@ export default async function BlogHighlights({ locale, categoryId, className = '
   const label = SECTION_LABELS[locale] ?? SECTION_LABELS['en'];
   const highlightsTitle = HIGHLIGHTS_TITLE_LABELS[locale] ?? HIGHLIGHTS_TITLE_LABELS['en'];
   const seeAll = SEE_ALL_LABELS[locale] ?? SEE_ALL_LABELS['en'];
-  const readMore = READ_MORE_LABELS[locale] ?? READ_MORE_LABELS['en'];
 
+  // Veste v8 (17/12/2026): stessa coda delle pagine prodotto (V8ProductTail). Prima era
+  // il blocco del sito vecchio, con schede bianche e pulsanti verdi. Stili in next-settori.css.
+  // Niente data-rv: il blocco puo' arrivare dopo l'avvio di main.js e resterebbe invisibile.
   return (
-    <section className={`py-20 border-t border-slate-100 ${className}`}>
-      <div className="max-w-6xl mx-auto px-6">
-        <div className="flex items-center justify-between mb-10">
-          <div>
-            <span className="text-primary font-bold uppercase tracking-widest text-sm block mb-2">{label}</span>
-            <h2 className="text-3xl md:text-4xl font-display font-bold text-slate-900">{highlightsTitle}</h2>
-          </div>
-          <Link
-            href={`/${locale}/blog/`}
-            className="hidden md:flex items-center gap-2 text-slate-500 hover:text-slate-900 font-semibold text-sm transition-colors"
-          >
-            {seeAll}
-          </Link>
+    <section className={`sec stx-blog ${className}`.trim()}>
+      <div className="wrap">
+        <div className="stx-blog__h">
+          <span className="kicker">{label}</span>
+          <h2 className="h2">{highlightsTitle}</h2>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+        <div className="stx-blog__l">
           {posts.map((post) => (
-            <Link
-              key={post.id}
-              href={post.url}
-              className="group flex flex-col rounded-2xl bg-white p-7 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
-            >
-              <p className="text-sm text-slate-400 mb-3 font-medium">
+            <Link key={post.id} href={post.url}>
+              <time dateTime={post.date}>
                 {new Date(post.date).toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric' })}
-              </p>
-              <h3 className="text-lg font-bold text-slate-900 group-hover:text-primary transition-colors line-clamp-2 mb-3 leading-snug">
-                {post.title}
-              </h3>
-              <p className="text-sm text-slate-500 line-clamp-3 mb-5 leading-relaxed flex-grow">{post.excerpt}</p>
-              <span className="text-sm font-bold text-primary flex items-center gap-1 group-hover:gap-2 transition-all">
-                {readMore}
-              </span>
+              </time>
+              <h3>{post.title}</h3>
+              <p>{post.excerpt}</p>
             </Link>
           ))}
         </div>
+        <Link href={`/${locale}/blog/`} className="stx-blog__m">{seeAll}</Link>
       </div>
     </section>
   );
