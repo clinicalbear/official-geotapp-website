@@ -1,3 +1,4 @@
+import { V8Css } from '@/components/v8/V8Js';
 import type { RegionalBlock } from '@/content/regional-pages';
 
 /**
@@ -11,6 +12,7 @@ export default function RegionalNote({ block, variant }: { block: RegionalBlock 
   if (variant === 'v8') {
     return (
       <section className="rs-sec" aria-label={block.title}>
+        <V8Css href="pagine-risorse.css" />
         <div className="wrap">
           <div className="rs-box">
             <h2 className="rs-h2" style={{ fontSize: '1.5rem' }}>{block.title}</h2>

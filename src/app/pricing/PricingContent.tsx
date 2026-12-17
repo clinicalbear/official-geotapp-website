@@ -35,6 +35,7 @@ import {
 import type { AppLocale } from '@/lib/i18n/config';
 import { POSTAZIONI_PIANO } from '@/lib/piano-per-operatori';
 import { v8DefaultVars } from '@/lib/v8/render';
+import { V8Css } from '@/components/v8/V8Js';
 
 interface Product {
   id: string;
@@ -380,6 +381,8 @@ export default function PricingContent({ beforeEnd, promoIniziale = false }: { b
 
   return (
     <div className="v8-pricing">
+      <V8Css href="pagine-prodotti.css" />
+      <V8Css href="next-prodotti.css" />
       <section className="pp-hero" data-hero="">
         <div className="wrap">
           <div className="pp-hero__top">
