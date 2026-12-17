@@ -27,7 +27,7 @@
 
 import { detectPostLocale, toBlogLocale } from '@/lib/blog-locale';
 import { eReindirizzato } from '@/lib/blog-redirect';
-import { mapLimit, resetSharedSWR, sharedSWR } from '@/lib/shared-swr';
+import { mapLimit, resetSharedSWR, sharedPiece, sharedSWR } from '@/lib/shared-swr';
 
 const WP = 'https://blog.geotapp.com';
 const WP_HEADERS = {
@@ -41,6 +41,8 @@ const POST_FIELDS = 'id,slug,title,excerpt,date,link,featured_media,categories,c
 const PER_PAGE = 100;
 const MAX_PAGES = 25;
 const CACHE_TTL_MS = 60 * 60 * 1000;
+/** Una pagina appena scaricata non si richiede: serve a chi riprova dopo un elenco incompleto. */
+const PAGE_FRESH_MS = 30 * 60 * 1000;
 
 /** Riga dell'indice: il minimo per decidere lingua e categoria. */
 export interface WpIndexEntry {
@@ -102,6 +104,14 @@ async function wpJsonWithHeaders<T>(
 // quelle force-dynamic solo i post recenti e non devono pagare 12 subrequest a richiesta.
 const indexCache = new Map<number, { at: number; posts: WpIndexEntry[] }>();
 
+// Elenchi a cui manca almeno una pagina. Si mostrano se non c'e' di meglio, ma non si
+// conservano: fino al 17/12/2026 una pagina in timeout (almeno 100 al giorno nei log del
+// Worker) lasciava nella copia condivisa un archivio senza i post piu' vecchi, e i settori
+// italiani e inglesi restavano con «Nessun articolo disponibile al momento».
+const incompleti = new WeakSet<WpIndexEntry[]>();
+/** Ogni quanto riprovare quando l'elenco in memoria e' incompleto. */
+const RETRY_INCOMPLETE_MS = 60 * 1000;
+
 /** Svuota le cache in memoria. Serve ai test. */
 export function resetWpPostIndexCache(): void {
   indexCache.clear();
@@ -137,10 +147,11 @@ export async function getPostIndex(options: PostIndexOptions = {}): Promise<WpIn
   // Copia condivisa tra isolate (shared-swr.ts): un isolate freddo non ripagina l'archivio.
   const shared = await sharedSWR(`post-index:${cacheKey}`, () => loadPostIndex(cap, withContent), {
     freshMs: CACHE_TTL_MS,
-    keep: (v) => v.length > 0,
+    keep: (v) => v.length > 0 && !incompleti.has(v),
   });
   if (shared && shared.length > 0) {
-    indexCache.set(cacheKey, { at: Date.now(), posts: shared });
+    const at = incompleti.has(shared) ? Date.now() - CACHE_TTL_MS + RETRY_INCOMPLETE_MS : Date.now();
+    indexCache.set(cacheKey, { at, posts: shared });
     return shared;
   }
   return cached?.posts ?? [];
@@ -149,31 +160,47 @@ export async function getPostIndex(options: PostIndexOptions = {}): Promise<WpIn
 async function loadPostIndex(cap: number, withContent: boolean): Promise<WpIndexEntry[] | null> {
   const fields = withContent ? POST_FIELDS : INDEX_FIELDS;
 
-  const first = await wpJsonWithHeaders<WpIndexEntry[]>(
-    `/wp-json/wp/v2/posts/?per_page=${PER_PAGE}&page=1&status=publish&orderby=date&order=desc&_fields=${fields}`,
+  const kind = withContent ? 'c' : 'i';
+  const path = (page: number) =>
+    `/wp-json/wp/v2/posts/?per_page=${PER_PAGE}&page=${page}&status=publish&orderby=date&order=desc&_fields=${fields}`;
+
+  const first = await sharedPiece(
+    `post-page:${kind}:1`,
+    async () => {
+      const res = await wpJsonWithHeaders<WpIndexEntry[]>(path(1));
+      if (!res || !Array.isArray(res.data)) return null;
+      return { posts: res.data, total: parseInt(res.headers.get('x-wp-totalpages') ?? '1', 10) || 1 };
+    },
+    PAGE_FRESH_MS,
   );
   // Su fallimento null: shared-swr tiene la copia vecchia invece di una sezione vuota,
   // che e' esattamente il modo in cui questo bug era passato inosservato.
-  if (!first || !Array.isArray(first.data)) return null;
+  if (!first) return null;
 
-  const totalPages = Math.min(
-    parseInt(first.headers.get('x-wp-totalpages') ?? '1', 10) || 1,
-    cap,
-  );
-
-  const posts: WpIndexEntry[] = [...first.data];
+  const totalPages = Math.min(first.total, cap);
+  const posts: WpIndexEntry[] = [...first.posts];
+  let complete = true;
   if (totalPages > 1) {
     // Tre alla volta: con 12 richieste insieme WordPress ne lasciava cadere alcune in
-    // timeout (log del Worker 24/09/2026) e l'indice restava bucato.
+    // timeout (log del Worker 24/09/2026) e l'indice restava bucato. Ogni pagina ha la sua
+    // copia: se una cade si usa la precedente, e chi riprova scarica solo quelle mancanti.
     const rest = await mapLimit(
       Array.from({ length: totalPages - 1 }, (_, i) => i + 2),
       3,
       (page) =>
-        wpJson<WpIndexEntry[]>(
-          `/wp-json/wp/v2/posts/?per_page=${PER_PAGE}&page=${page}&status=publish&orderby=date&order=desc&_fields=${fields}`,
+        sharedPiece(
+          `post-page:${kind}:${page}`,
+          async () => {
+            const data = await wpJson<WpIndexEntry[]>(path(page));
+            return Array.isArray(data) ? data : null;
+          },
+          PAGE_FRESH_MS,
         ),
     );
-    for (const page of rest) if (Array.isArray(page)) posts.push(...page);
+    for (const page of rest) {
+      if (page) posts.push(...page);
+      else complete = false;
+    }
   }
 
   const seen = new Set<number>();
@@ -182,6 +209,7 @@ async function loadPostIndex(cap: number, withContent: boolean): Promise<WpIndex
     (p) => !eReindirizzato(blogPostPath(p.link, p.slug)) && (seen.has(p.id) ? false : (seen.add(p.id), true)),
   );
 
+  if (!complete) incompleti.add(unique);
   return unique;
 }
 
@@ -333,11 +361,20 @@ async function getCategoryList(): Promise<Array<{ id: number; slug: string }> | 
     'wp-categories',
     async () => {
       const out: Array<{ id: number; slug: string }> = [];
+      // Ogni pagina ha la sua copia. Se una manca e non c'e' copia si torna null: un elenco
+      // monco veniva conservato 6 ore e le categorie delle pagine perse risultavano inesistenti.
       for (let page = 1; page <= 5; page++) {
-        const data = await wpJson<Array<{ id: number; slug: string }>>(
-          `/wp-json/wp/v2/categories/?per_page=100&page=${page}&_fields=id,slug`,
+        const data = await sharedPiece(
+          `category-page:${page}`,
+          async () => {
+            const d = await wpJson<Array<{ id: number; slug: string }>>(
+              `/wp-json/wp/v2/categories/?per_page=100&page=${page}&_fields=id,slug`,
+            );
+            return Array.isArray(d) ? d : null;
+          },
+          PAGE_FRESH_MS,
         );
-        if (!Array.isArray(data)) return out.length > 0 ? out : null;
+        if (!data) return null;
         out.push(...data);
         if (data.length < 100) break;
       }
