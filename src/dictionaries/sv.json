@@ -356,7 +356,7 @@
           {
             "name": "GeoTapp TimeTracker",
             "tagline": "Från och med",
-            "desc": "Närvaro, fältaktivitet och bevis för utfört arbete, på ett ställe. Pris per användare och år.",
+            "desc": "Närvaro, fältaktivitet och bevis för utfört arbete, på ett ställe. Pris per medarbetare och månad.",
             "features": [
               "Inbyggd Android- och iOS-app",
               "Stämpling med plats",

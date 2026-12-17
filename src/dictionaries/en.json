@@ -356,7 +356,7 @@
           {
             "name": "GeoTapp TimeTracker",
             "tagline": "Starting at",
-            "desc": "Attendance, field activity and proof of the work done, in one place. Price per user per year.",
+            "desc": "Attendance, field activity and proof of the work done, in one place. Price per operator per month.",
             "features": [
               "Native Android and iOS app",
               "Clock-in with location",

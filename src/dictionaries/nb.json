@@ -356,7 +356,7 @@
           {
             "name": "GeoTapp TimeTracker",
             "tagline": "Fra",
-            "desc": "Oppmøte, aktivitet i felten og bevis for utført arbeid, samlet på ett sted. Pris per bruker per år.",
+            "desc": "Oppmøte, aktivitet i felten og bevis for utført arbeid, samlet på ett sted. Pris per medarbeider per måned.",
             "features": [
               "Innebygd Android- og iOS-app",
               "Stempling med posisjon",
