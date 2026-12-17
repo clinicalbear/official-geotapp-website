@@ -345,8 +345,8 @@
   },
   "pricing": {
     "badge": "GeoTapp Løsninger",
-    "title": "Vælg det rigtige produkt.",
-    "subtitle": "Praktiske løsninger til virksomheder med feltteknikere og operatører.",
+    "title": "Hver opgave efterlader en rapport,",
+    "subtitle": "Flow til kontoret, TimeTracker til dem i marken, Verifier gratis til din kunde.",
     "vat_note": "Alle priser er ekskl. moms. Abonnementet har en mindste varighed på 12 måneder og kan betales samlet én gang om året eller i månedlige rater. GeoTapp Verifier, værktøjet som dine kunder bruger til at kontrollere rapporterne, er gratis.",
     "categories": {
       "app": {
@@ -374,7 +374,7 @@
           {
             "name": "GeoTapp Flow Business",
             "tagline": "Til strukturerede virksomheder.",
-            "desc": "Til virksomheder med flere sjak, flere opgaver og et kontor, der skal holde sammen på det hele.",
+            "desc": "Til virksomheder med flere sjak og åbne opgaver: ubegrænset antal kontorbrugere og pladser, prioriteret support.",
             "features": [
               "Ubegrænsede teams",
               "API",
@@ -394,7 +394,7 @@
               "Feltregistreringer",
               "Operative rapporter",
               "Integrationer",
-              "TimeTracker-pladser der kan aktiveres: 5 (ikke inkluderet i abonnementet)*"
+              "TimeTracker-pladser der kan aktiveres: 15 (ikke inkluderet i abonnementet)*"
             ]
           },
           {
@@ -406,7 +406,7 @@
               "Opgavestyring",
               "Basisrapporter",
               "Grundlæggende integrationer",
-              "TimeTracker-pladser der kan aktiveres: 2 (ikke inkluderet i abonnementet)*"
+              "TimeTracker-pladser der kan aktiveres: 5 (ikke inkluderet i abonnementet)*"
             ]
           }
         ]
@@ -414,14 +414,14 @@
     },
     "calculator": {
       "title": "Hvad du betaler for dine medarbejdere",
-      "subtitle": "Sæt skyderen på dit antal medarbejdere, og se årsprisen.",
+      "subtitle": "Flyt skyderen, eller skriv antallet af medarbejdere: Du ser årsprisen, prisen pr. medarbejder og hvad du betaler fra det andet år.",
       "active_users": "Medarbejdere",
       "discount_threshold": "rabatgrænse",
       "cost_per_user": "Gennemsnitlig pris pr. bruger",
       "per_month": "/md",
       "standard_rate": "Standardtakst (1–25 til {price})",
       "mixed_rate": "Blandet takst (mængderabat anvendt)",
-      "annual_total": "Årstotal (+moms)",
+      "annual_total": "Årstotal (ekskl. moms)",
       "annual_billing_note": "Faktureres samlet én gang om året",
       "enterprise_plan": "Over 150 pladser",
       "enterprise_desc": "Over 150 pladser aftales prisen: skriv til os, så sender vi et tilbud.",
@@ -434,7 +434,13 @@
       "fit_title": "Med {n} medarbejdere er {plan} nok",
       "fit_title_one": "Med 1 medarbejder er {plan} nok",
       "fit_promo": "Inkluderet i tilbuddet",
-      "fit_total_promo": "I alt første år (ekskl. moms)"
+      "fit_total_promo": "I alt første år (ekskl. moms)",
+      "type_seats": "Skriv antallet af medarbejdere",
+      "per_operator": "Pris pr. medarbejder pr. måned",
+      "second_year": "Fra det andet år (ekskl. moms)",
+      "vs_monthly": "Betaler du månedligt, koster det {monthly} over 12 måneder. Med årlig betaling sparer du {saving}.",
+      "why_team": "Fra 6 medarbejdere skal du bruge Team: 5 kontorbrugere, ubegrænset antal kunder, 20 automatiseringer, API-adgang og driftsrapporter.",
+      "why_business": "Fra 16 medarbejdere skal du bruge Business: ubegrænset antal kontorbrugere, pladser og automatiseringer, avancerede rapporter og prioriteret support."
     },
     "simulator": {
       "section_title": "Beregn dit tilbud",
@@ -464,17 +470,20 @@
     },
     "promo_fine_2026": {
       "badge": "Årsafslutningstilbud 2026 · til 31. januar",
-      "banner": "Årsafslutningstilbud 2026: Abonnerer du senest 31. januar 2027, får du de første 12 måneder én TimeTracker-plads inkluderet i prisen i Solo og Team og fem i Business, og du kan aktivere flere pladser (Solo op til 5, Team op til 15, Business ubegrænset).",
+      "banner": "Årsafslutningstilbud 2026: Abonnerer du senest 31. januar 2027, får du TimeTracker-pladser inkluderet i prisen de første 12 måneder: én i Solo, tre i Team og fem i Business.",
       "ceiling": {
         "solo": "TimeTracker-pladser, der kan aktiveres: 5, heraf 1 inkluderet i prisen*",
-        "team": "TimeTracker-pladser, der kan aktiveres: 15, heraf 1 inkluderet i prisen*",
+        "team": "TimeTracker-pladser, der kan aktiveres: 15, heraf 3 inkluderet i prisen*",
         "business": "TimeTracker-pladser, der kan aktiveres: ubegrænset, heraf 5 inkluderet i prisen*"
       },
-      "footnote": "* Med årsafslutningstilbuddet 2026 er der de første 12 måneder 1 plads (Solo og Team) eller 5 pladser (Business) inkluderet i prisen, og grænsen for samtidigt aktive pladser er højere (Solo 5, Team 15). TimeTracker-pladser ud over de inkluderede købes separat. Fjerner du en medarbejders adgang, bliver pladsen ledig med det samme.",
-      "banner_short": "Årsafslutningstilbud 2026: Tegn abonnement senest den 31. januar 2027, og få TimeTracker-pladser inkluderet i 12 måneder, med mulighed for at aktivere flere."
+      "footnote": "* Med årsafslutningstilbuddet 2026 er der de første 12 måneder 1 plads (Solo), 3 pladser (Team) eller 5 pladser (Business) inkluderet i prisen. Fra 13. måned betales de til listepris; planens maksimale antal pladser ændrer sig ikke (Solo 5, Team 15). TimeTracker-pladser ud over de inkluderede købes separat. Fjerner du en medarbejders adgang, bliver pladsen ledig med det samme.",
+      "banner_short": "Årsafslutningstilbud 2026: Tegn abonnement senest den 31. januar 2027, og få TimeTracker-pladser inkluderet i 12 måneder: 1 i Solo, 3 i Team og 5 i Business.",
+      "plan_badge_one": "1 plads inkluderet i 12 måneder: {amount} mindre",
+      "plan_badge_many": "{n} pladser inkluderet i 12 måneder: {amount} mindre",
+      "renewal_example": "Eksempel: Med Business og 20 medarbejdere betaler du {first} det første år og {next} fra det andet, ekskl. moms."
     },
     "per_year": "/år",
-    "title_gradient": "Brugere på kontoret, plus en plads pr. medarbejder i marken.",
+    "title_gradient": "som din kunde kan tjekke.",
     "or_monthly": "eller",
     "per_month_short": "/måned",
     "price_excl_vat": "ekskl. moms",
@@ -501,7 +510,9 @@
       "support_priority": "Prioriteret",
       "seats_up_to": "op til {n}",
       "seats_included_one": "1 inkluderet i 12 måneder",
-      "seats_included_many": "{n} inkluderet i 12 måneder"
+      "seats_included_many": "{n} inkluderet i 12 måneder",
+      "verify": "Kundens kontrol af rapporten",
+      "verify_free": "Gratis, uden konto"
     },
     "hero_price": "Flow fra {flow}/måned, plus {seat}/måned pr. medarbejder. Ekskl. moms.",
     "addon_title": "Tilføj dine medarbejdere i TimeTracker",
@@ -509,7 +520,9 @@
     "proof_title": "Din kunde kan selv tjekke, at rapporten er uændret",
     "proof_body": "Hver opgave bliver til en rapport med tidspunkter, placering og fotos. Din kunde kan selv tjekke, at den ikke er ændret, gratis og uden konto.",
     "faq_title": "Ofte stillede spørgsmål",
-    "proof_link": "Sådan tjekker din kunde rapporten"
+    "proof_link": "Sådan tjekker din kunde rapporten",
+    "hero_example_first": "Med 20 medarbejdere: {total} det første år, ekskl. moms.",
+    "hero_example_year": "Med 20 medarbejdere: {total} om året, ekskl. moms."
   },
   "contact": {
     "title": "Lad os tale om dit <span class=\"text-primary\">arbejde</span>.",

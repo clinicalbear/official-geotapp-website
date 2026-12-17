@@ -345,8 +345,8 @@
   },
   "pricing": {
     "badge": "Soluciones GeoTapp",
-    "title": "Elige el producto adecuado.",
-    "subtitle": "Soluciones prácticas para empresas con técnicos y operadores de campo.",
+    "title": "Cada intervención deja un informe",
+    "subtitle": "Flow para la oficina, TimeTracker para quien trabaja fuera, Verifier gratis para tu cliente.",
     "vat_note": "Todos los precios excluyen IVA. La suscripción tiene una duración mínima de 12 meses, que se puede pagar en un único pago anual o en cuotas mensuales. GeoTapp Verifier, la herramienta con la que tus clientes verifican los informes, es gratuito.",
     "categories": {
       "app": {
@@ -374,7 +374,7 @@
           {
             "name": "GeoTapp Flow Business",
             "tagline": "Para empresas estructuradas.",
-            "desc": "Para empresas con varios equipos, varios encargos y una oficina que debe mantenerlo todo unido.",
+            "desc": "Para empresas con varios equipos y encargos abiertos: usuarios de oficina y puestos sin límite, soporte prioritario.",
             "features": [
               "Equipos ilimitados",
               "API",
@@ -394,7 +394,7 @@
               "Fichajes en campo",
               "Informes operativos",
               "Integraciones",
-              "Puestos TimeTracker activables: 5 (no incluidos en la suscripción)*"
+              "Puestos TimeTracker activables: 15 (no incluidos en la suscripción)*"
             ]
           },
           {
@@ -406,7 +406,7 @@
               "Gestión de tareas",
               "Informes básicos",
               "Integraciones esenciales",
-              "Puestos TimeTracker activables: 2 (no incluidos en la suscripción)*"
+              "Puestos TimeTracker activables: 5 (no incluidos en la suscripción)*"
             ]
           }
         ]
@@ -414,7 +414,7 @@
     },
     "calculator": {
       "title": "Cuánto pagas por tus operarios",
-      "subtitle": "Mueve el deslizador hasta tu número de operarios y mira el total anual.",
+      "subtitle": "Mueve el deslizador o escribe cuántos operarios tienes: verás el total anual, el coste por operario y lo que pagas a partir del segundo año.",
       "active_users": "Operarios",
       "discount_threshold": "Umbral de descuento",
       "cost_per_user": "Coste medio por usuario",
@@ -434,7 +434,13 @@
       "fit_title": "Con {n} operarios te basta {plan}",
       "fit_title_one": "Con 1 operario te basta {plan}",
       "fit_promo": "Incluidos en la promo",
-      "fit_total_promo": "Total primer año (+IVA)"
+      "fit_total_promo": "Total del primer año (+IVA)",
+      "type_seats": "Escribe el número de operarios",
+      "per_operator": "Coste por operario al mes",
+      "second_year": "A partir del segundo año (+IVA)",
+      "vs_monthly": "En cuotas mensuales pagarías {monthly} en 12 meses: con el pago anual ahorras {saving}.",
+      "why_team": "A partir de 6 operarios necesitas Team: 5 usuarios de oficina, clientes sin límite, 20 automatizaciones, acceso a la API e informes operativos.",
+      "why_business": "A partir de 16 operarios necesitas Business: usuarios de oficina, puestos y automatizaciones sin límite, informes avanzados y soporte prioritario."
     },
     "simulator": {
       "section_title": "Calcula tu presupuesto",
@@ -464,18 +470,21 @@
     },
     "promo_fine_2026": {
       "badge": "Promo de fin de 2026 · hasta el 31 de enero",
-      "banner": "Promo de fin de 2026: si te suscribes hasta el 31 de enero de 2027 inclusive, durante los primeros 12 meses tienes 1 puesto TimeTracker incluido en el precio de Solo y Team y 5 en Business, y puedes activar más puestos: hasta 5 en Solo, 15 en Team e ilimitados en Business.",
+      "banner": "Promo de fin de 2026: si te suscribes hasta el 31 de enero de 2027 inclusive, durante los primeros 12 meses tienes puestos TimeTracker incluidos en el precio: 1 en Solo, 3 en Team y 5 en Business.",
       "ceiling": {
         "solo": "Puestos TimeTracker activables: 5, 1 incluido en el precio*",
-        "team": "Puestos TimeTracker activables: 15, 1 incluido en el precio*",
+        "team": "Puestos TimeTracker activables: 15, 3 incluidos en el precio*",
         "business": "Puestos TimeTracker activables: ilimitados, 5 incluidos en el precio*"
       },
-      "footnote": "* Con la promo de fin de 2026, durante los primeros 12 meses el precio del plan incluye 1 puesto TimeTracker (Solo y Team) o 5 (Business) y los límites de puestos activos a la vez son más altos (Solo 5, Team 15). Los puestos que superan los incluidos se pagan aparte. Al retirar el acceso a un empleado, el puesto queda libre al momento.",
-      "banner_short": "Promo de fin de 2026: si te suscribes hasta el 31 de enero de 2027 inclusive tienes puestos TimeTracker incluidos durante 12 meses y puedes activar más."
+      "footnote": "* Con la promo de fin de 2026, durante los primeros 12 meses el precio del plan incluye 1 puesto TimeTracker (Solo), 3 (Team) o 5 (Business). A partir del mes 13 los incluidos se pagan a precio de tarifa; el número máximo de puestos del plan no cambia (Solo 5, Team 15). Los puestos que superan los incluidos se pagan aparte. Al retirar el acceso a un empleado, el puesto queda libre al momento.",
+      "banner_short": "Promo de fin de 2026: si te suscribes hasta el 31 de enero de 2027 inclusive tienes puestos TimeTracker incluidos durante 12 meses: 1 en Solo, 3 en Team y 5 en Business.",
+      "plan_badge_one": "1 puesto incluido durante 12 meses: {amount} menos",
+      "plan_badge_many": "{n} puestos incluidos durante 12 meses: {amount} menos",
+      "renewal_example": "Ejemplo: con Business y 20 operarios pagas {first} el primer año y {next} a partir del segundo, sin IVA."
     },
     "tracker_footnote": "* Los puestos TimeTracker se compran aparte. El plan Flow determina cuántos pueden estar activos a la vez, no cuántos están incluidos. Al eliminar el acceso de un empleado, el puesto queda libre de inmediato.",
     "per_year": "/año",
-    "title_gradient": "Usuarios de oficina y un puesto por cada operario.",
+    "title_gradient": "que tu cliente puede comprobar.",
     "or_monthly": "o",
     "per_month_short": "/mes",
     "price_excl_vat": "IVA no incluido",
@@ -501,7 +510,9 @@
       "support_priority": "Prioritario",
       "seats_up_to": "hasta {n}",
       "seats_included_one": "1 incluido durante 12 meses",
-      "seats_included_many": "{n} incluidos durante 12 meses"
+      "seats_included_many": "{n} incluidos durante 12 meses",
+      "verify": "Comprobación del informe por el cliente",
+      "verify_free": "Gratis, sin cuenta"
     },
     "hero_price": "Flow desde {flow}/mes, más {seat}/mes por cada operario. IVA no incluido.",
     "addon_title": "Añade a tus operarios con TimeTracker",
@@ -509,7 +520,9 @@
     "proof_title": "Tu cliente puede comprobar que el informe está intacto",
     "proof_body": "Cada intervención se convierte en un informe con las horas, la ubicación y las fotos. Tu cliente puede comprobar por sí mismo que no se ha modificado, gratis y sin registrarse.",
     "faq_title": "Preguntas frecuentes",
-    "proof_link": "Cómo comprueba tu cliente el informe"
+    "proof_link": "Cómo comprueba tu cliente el informe",
+    "hero_example_first": "Con 20 operarios: {total} el primer año, sin IVA.",
+    "hero_example_year": "Con 20 operarios: {total} al año, sin IVA."
   },
   "contact": {
     "title": "Hablemos de tu <span class=\"text-primary\">trabajo</span>.",

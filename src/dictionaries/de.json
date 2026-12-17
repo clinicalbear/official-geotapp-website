@@ -345,8 +345,8 @@
   },
   "pricing": {
     "badge": "GeoTapp Lösungen",
-    "title": "Das richtige Produkt wählen.",
-    "subtitle": "Praxisnahe Lösungen für Unternehmen mit Technikern und Außendienstmitarbeitern.",
+    "title": "Jeder Einsatz hinterlässt einen Bericht,",
+    "subtitle": "Flow für das Büro, TimeTracker für die Mitarbeiter vor Ort, Verifier kostenlos für Ihren Kunden.",
     "vat_note": "Alle Preise zzgl. MwSt. Das Abonnement hat eine Mindestlaufzeit von 12 Monaten, zahlbar jährlich in einer Summe oder in Monatsraten. GeoTapp Verifier, das Werkzeug, mit dem Ihre Kunden die Berichte prüfen, ist kostenlos.",
     "categories": {
       "app": {
@@ -374,7 +374,7 @@
           {
             "name": "GeoTapp Flow Business",
             "tagline": "Für strukturierte Unternehmen.",
-            "desc": "Für Unternehmen mit mehreren Teams, mehreren Aufträgen und einem Büro, das alles zusammenhalten muss.",
+            "desc": "Für Unternehmen mit mehreren Teams und laufenden Aufträgen: unbegrenzt viele Büronutzer und Plätze, Prioritäts-Support.",
             "features": [
               "Unbegrenzte Teams",
               "API",
@@ -394,7 +394,7 @@
               "Feld-Zeiterfassungen",
               "Operative Berichte",
               "Integrationen",
-              "Aktivierbare TimeTracker-Plätze: 5 (nicht im Abonnement enthalten)*"
+              "Aktivierbare TimeTracker-Plätze: 15 (nicht im Abonnement enthalten)*"
             ]
           },
           {
@@ -406,7 +406,7 @@
               "Aufgabenverwaltung",
               "Basisberichte",
               "Grundlegende Integrationen",
-              "Aktivierbare TimeTracker-Plätze: 2 (nicht im Abonnement enthalten)*"
+              "Aktivierbare TimeTracker-Plätze: 5 (nicht im Abonnement enthalten)*"
             ]
           }
         ]
@@ -414,7 +414,7 @@
     },
     "calculator": {
       "title": "Was Sie für Ihre Mitarbeiter zahlen",
-      "subtitle": "Stellen Sie den Regler auf die Zahl Ihrer Mitarbeiter und sehen Sie die Jahressumme.",
+      "subtitle": "Bewegen Sie den Regler oder geben Sie die Zahl Ihrer Mitarbeiter ein: Sie sehen die Jahressumme, die Kosten pro Mitarbeiter und den Preis ab dem zweiten Jahr.",
       "active_users": "Mitarbeiter",
       "discount_threshold": "Rabattschwelle",
       "cost_per_user": "Durchschnittliche Kosten pro Nutzer",
@@ -434,7 +434,13 @@
       "fit_title": "Bei {n} Mitarbeitern reicht {plan}",
       "fit_title_one": "Bei 1 Mitarbeiter reicht {plan}",
       "fit_promo": "Im Angebot enthalten",
-      "fit_total_promo": "Summe im ersten Jahr (zzgl. MwSt.)"
+      "fit_total_promo": "Summe im ersten Jahr (zzgl. MwSt.)",
+      "type_seats": "Zahl der Mitarbeiter eingeben",
+      "per_operator": "Kosten pro Mitarbeiter und Monat",
+      "second_year": "Ab dem zweiten Jahr (zzgl. MwSt.)",
+      "vs_monthly": "In Monatsraten würden Sie in 12 Monaten {monthly} zahlen: Bei jährlicher Zahlung sparen Sie {saving}.",
+      "why_team": "Ab 6 Mitarbeitern brauchen Sie Team: 5 Büronutzer, unbegrenzt viele Kunden, 20 Automatisierungen, API-Zugang und operative Berichte.",
+      "why_business": "Ab 16 Mitarbeitern brauchen Sie Business: unbegrenzt viele Büronutzer, Plätze und Automatisierungen, erweiterte Berichte und Prioritäts-Support."
     },
     "simulator": {
       "section_title": "Berechnen Sie Ihr Angebot",
@@ -464,17 +470,20 @@
     },
     "promo_fine_2026": {
       "badge": "Jahresendangebot 2026 · bis 31. Januar",
-      "banner": "Jahresendangebot 2026: Wer bis zum 31. Januar 2027 abonniert, erhält in den ersten 12 Monaten bei Solo und Team einen TimeTracker-Platz im Preis inklusive, bei Business fünf, und kann mehr Plätze aktivieren (Solo bis 5, Team bis 15, Business unbegrenzt).",
+      "banner": "Jahresendangebot 2026: Wer bis zum 31. Januar 2027 abonniert, hat in den ersten 12 Monaten TimeTracker-Plätze im Preis enthalten: einen bei Solo, drei bei Team, fünf bei Business.",
       "ceiling": {
         "solo": "Aktivierbare TimeTracker-Plätze: 5, davon 1 im Preis enthalten*",
-        "team": "Aktivierbare TimeTracker-Plätze: 15, davon 1 im Preis enthalten*",
+        "team": "Aktivierbare TimeTracker-Plätze: 15, davon 3 im Preis enthalten*",
         "business": "Aktivierbare TimeTracker-Plätze: unbegrenzt, davon 5 im Preis enthalten*"
       },
-      "footnote": "* Beim Jahresendangebot 2026 (Abschluss bis zum 31. Januar 2027) sind in den ersten 12 Monaten 1 Platz (Solo und Team) bzw. 5 Plätze (Business) im Preis enthalten, und die Obergrenze gleichzeitig aktiver Plätze ist höher (Solo 5, Team 15). TimeTracker-Plätze über die enthaltenen hinaus werden gesondert erworben. Wird einem Mitarbeiter der Zugang entzogen, ist der Platz sofort wieder frei.",
-      "banner_short": "Jahresendangebot 2026: Bei Abschluss bis zum 31. Januar 2027 sind TimeTracker-Plätze für 12 Monate inklusive, und Sie können mehr aktivieren."
+      "footnote": "* Beim Jahresendangebot 2026 (Abschluss bis zum 31. Januar 2027) sind in den ersten 12 Monaten 1 Platz (Solo), 3 Plätze (Team) bzw. 5 Plätze (Business) im Preis enthalten. Ab dem 13. Monat werden sie zum Listenpreis berechnet; die Höchstzahl der Plätze im Tarif bleibt gleich (Solo 5, Team 15). TimeTracker-Plätze über die enthaltenen hinaus werden gesondert erworben. Wird einem Mitarbeiter der Zugang entzogen, ist der Platz sofort wieder frei.",
+      "banner_short": "Jahresendangebot 2026: Bei Abschluss bis zum 31. Januar 2027 sind TimeTracker-Plätze für 12 Monate inklusive: 1 bei Solo, 3 bei Team, 5 bei Business.",
+      "plan_badge_one": "1 Platz für 12 Monate inklusive: {amount} weniger",
+      "plan_badge_many": "{n} Plätze für 12 Monate inklusive: {amount} weniger",
+      "renewal_example": "Beispiel: Mit Business und 20 Mitarbeitern zahlen Sie {first} im ersten Jahr und {next} ab dem zweiten, zzgl. MwSt."
     },
     "per_year": "/Jahr",
-    "title_gradient": "Nutzer im Büro, plus ein Platz für jede Person im Einsatz.",
+    "title_gradient": "den Ihr Kunde prüfen kann.",
     "or_monthly": "oder",
     "per_month_short": "/Monat",
     "price_excl_vat": "zzgl. MwSt.",
@@ -501,7 +510,9 @@
       "support_priority": "Prioritär",
       "seats_up_to": "bis zu {n}",
       "seats_included_one": "1 inklusive für 12 Monate",
-      "seats_included_many": "{n} inklusive für 12 Monate"
+      "seats_included_many": "{n} inklusive für 12 Monate",
+      "verify": "Prüfung des Berichts durch den Kunden",
+      "verify_free": "Kostenlos, ohne Konto"
     },
     "hero_price": "Flow ab {flow}/Monat, plus {seat}/Monat pro Mitarbeiter im Außendienst. Zzgl. MwSt.",
     "addon_title": "Mitarbeiter im Außendienst mit TimeTracker hinzufügen",
@@ -509,7 +520,9 @@
     "proof_title": "Ihr Kunde kann prüfen, dass der Bericht unverändert ist",
     "proof_body": "Jeder Einsatz wird zu einem Bericht mit Zeiten, Standort und Fotos. Ihr Kunde kann selbst prüfen, dass der Bericht nicht verändert wurde, kostenlos und ohne Konto.",
     "faq_title": "Häufige Fragen",
-    "proof_link": "So prüft Ihr Kunde den Bericht"
+    "proof_link": "So prüft Ihr Kunde den Bericht",
+    "hero_example_first": "Mit 20 Mitarbeitern: {total} im ersten Jahr, zzgl. MwSt.",
+    "hero_example_year": "Mit 20 Mitarbeitern: {total} im Jahr, zzgl. MwSt."
   },
   "contact": {
     "title": "Sprechen wir über <span class=\"text-primary\">Ihre Arbeit</span>.",
