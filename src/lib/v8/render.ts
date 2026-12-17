@@ -5,6 +5,7 @@
  */
 import type { AppLocale } from '@/lib/i18n/config';
 import { localizePath } from '@/lib/i18n/locale-routing';
+import { immagineRapportino } from '@/lib/immagine-rapportino';
 import { EUR_PRICES, convertEurToLocale, getFlowPlanPrice } from '@/lib/pricing';
 
 export type V8Segment = { html: string } | { slot: string };
@@ -27,6 +28,7 @@ export function v8DefaultVars(locale: AppLocale): Record<string, string> {
   const f = (eur: number) => convertEurToLocale(eur, locale).formatted;
   return {
     issue,
+    rapportino: immagineRapportino(locale),
     priceSolo: getFlowPlanPrice('solo', locale).monthly.formatted,
     priceTeam: getFlowPlanPrice('team', locale).monthly.formatted,
     priceBusiness: getFlowPlanPrice('business', locale).monthly.formatted,

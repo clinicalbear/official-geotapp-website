@@ -1,4 +1,5 @@
 
+import { immagineRapportino } from '@/lib/immagine-rapportino';
 import type { Metadata } from 'next';
 import { buildLocaleAlternates } from '@/lib/i18n/locale-metadata';
 import V8Page from '@/components/v8/V8Page';
@@ -315,7 +316,7 @@ function buildVerifierSoftware(locale: AppLocale) {
     description,
     featureList,
     image: 'https://geotapp.com/logoVerifier.webp',
-    screenshot: ['https://geotapp.com/screenshots/verifier-report.webp'],
+    screenshot: [`https://geotapp.com${immagineRapportino(locale)}`],
     inLanguage: locale,
     offers: {
       '@type': 'Offer',
