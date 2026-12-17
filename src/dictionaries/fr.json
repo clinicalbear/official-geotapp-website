@@ -356,7 +356,7 @@
           {
             "name": "GeoTapp TimeTracker",
             "tagline": "À partir de",
-            "desc": "Présences, activité terrain et preuve du travail effectué, au même endroit. Prix par utilisateur et par an.",
+            "desc": "Présences, activité terrain et preuve du travail effectué, au même endroit. Prix par opérateur et par mois.",
             "features": [
               "Application native Android et iOS",
               "Pointage avec position",

@@ -356,7 +356,7 @@
           {
             "name": "GeoTapp TimeTracker",
             "tagline": "A partire da",
-            "desc": "Presenze, attività sul campo e prova del lavoro svolto, in un unico posto. Prezzo per utente all'anno.",
+            "desc": "Presenze, attività sul campo e prova del lavoro svolto, in un unico posto. Prezzo per operatore al mese.",
             "features": [
               "App nativa Android e iOS",
               "Timbratura con posizione",

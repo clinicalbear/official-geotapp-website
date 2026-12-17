@@ -356,7 +356,7 @@
           {
             "name": "GeoTapp TimeTracker",
             "tagline": "Ab",
-            "desc": "Anwesenheit, Außendiensttätigkeit und Nachweis der geleisteten Arbeit an einem Ort. Preis pro Nutzer und Jahr.",
+            "desc": "Anwesenheit, Außendiensttätigkeit und Nachweis der geleisteten Arbeit an einem Ort. Preis pro Mitarbeiter im Außendienst und Monat.",
             "features": [
               "Native App für Android und iOS",
               "Stempeln mit Standort",

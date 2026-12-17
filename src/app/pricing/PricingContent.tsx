@@ -37,6 +37,13 @@ import { POSTAZIONI_PIANO } from '@/lib/piano-per-operatori';
 import { v8DefaultVars } from '@/lib/v8/render';
 import { V8Css } from '@/components/v8/V8Js';
 
+/** Rapportino di esempio (17/12/2026): generato dal motore vero del documento, ditta dichiarata di esempio. Le varianti en-* usano l'inglese. */
+const LINGUE_RAPPORTINO = ['it', 'en', 'de', 'fr', 'es', 'pt', 'nl', 'da', 'sv', 'nb', 'el'];
+const linguaRapportino = (locale: string) => {
+  const base = locale.split('-')[0];
+  return LINGUE_RAPPORTINO.includes(base) ? base : 'en';
+};
+
 interface Product {
   id: string;
   name: string;
@@ -503,7 +510,7 @@ export default function PricingContent({ beforeEnd, promoIniziale = false }: { b
             <figure className="pp-fig" data-rv>
               <div className="pp-crop">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/verifier-report.webp" alt={p.proof_title} width={1240} height={2909} loading="lazy" />
+                <img src={`/rapportino-esempio/${linguaRapportino(currentLocale)}.webp`} alt={p.proof_title} width={993} height={1475} loading="lazy" />
               </div>
             </figure>
           </div>
