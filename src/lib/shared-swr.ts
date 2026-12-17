@@ -113,6 +113,24 @@ export async function sharedSWR<T>(
   return load(key, loader, keep);
 }
 
+/**
+ * Un pezzo di un dato piu' grande (una pagina dell'archivio del blog). Se la copia e' fresca
+ * la usa; altrimenti chiama il loader e, se fallisce, ripiega sulla copia vecchia.
+ * A differenza di sharedSWR il dato vecchio si usa SOLO quando il nuovo non arriva: chi
+ * compone l'elenco intero vuole i pezzi aggiornati, ma mai un buco (17/12/2026).
+ */
+export async function sharedPiece<T>(
+  key: string,
+  loader: () => Promise<T | null>,
+  freshMs: number,
+): Promise<T | null> {
+  const mem = memory.get(key) as Entry<T> | undefined;
+  const entry = mem ?? (await readShared<T>(key));
+  if (entry && Date.now() - entry.ts < freshMs) return entry.value;
+  const value = await load(key, loader, () => true).catch(() => null);
+  return value ?? entry?.value ?? null;
+}
+
 /** Svuota la memoria locale. Serve ai test. */
 export function resetSharedSWR(): void {
   memory.clear();
