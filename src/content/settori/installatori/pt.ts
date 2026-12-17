@@ -2,7 +2,7 @@ import type { SettoreContent } from '../types';
 
 const content: SettoreContent = {
   meta: {
-    title: 'App para instaladores e canalizadores | GeoTapp - GPS',
+    title: 'App para instaladores: relatórios com GPS e fotos | GeoTapp',
     description: 'Relatórios de intervenção com localização e fotos, provas fotográficas e relatórios onde qualquer alteração é detetável. Experimente o GeoTapp grátis.',
   },
   hero: {

@@ -89,7 +89,7 @@ export const REGIONAL_OVERRIDES: OverrideMap = {
   installatori: {
     'en-gb': {
       meta: {
-        title: 'Job Reports for UK Electricians and Installers | GeoTapp',
+        title: 'Job Reports for UK Installers: GPS and Photos | GeoTapp',
         description:
           'Job reports with position and photos, sealed so any change shows, for UK electricians, plumbers and installers. Try GeoTapp free for 14 days.',
       },
@@ -355,7 +355,7 @@ const SECTOR_TEMPLATES: Record<SettoreSlug, SectorTemplate> = {
   },
   installatori: {
     meta: (r) => ({
-      title: `Job Reports for ${r.adj} Electricians and Installers | GeoTapp`,
+      title: `Job Reports for ${r.adj} Installers: GPS and Photos | GeoTapp`,
       description: `Job reports with position and photos, sealed so any change shows, for ${r.adj} electricians, plumbers and installers. Try GeoTapp free for 14 days.`,
     }),
     hero: (r) => ({
@@ -381,7 +381,7 @@ const SECTOR_TEMPLATES: Record<SettoreSlug, SectorTemplate> = {
   },
   idraulici: {
     meta: (r) => ({
-      title: `Time Tracking for ${r.adj} Plumbers and HVAC Techs | GeoTapp`,
+      title: `Time Tracking for ${r.adj} Plumbers with GPS Clock-ins | GeoTapp`,
       description: `Record plumber and HVAC hours job by job, with position and photo proof at each clock-in, and export them to Excel or CSV for your payroll provider.`,
     }),
     hero: (r) => ({

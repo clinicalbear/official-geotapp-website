@@ -2,7 +2,7 @@ import type { SettoreContent } from '../types';
 
 const content: SettoreContent = {
   meta: {
-    title: 'App per Idraulici e Termoidraulici | GeoTapp Rapportini GPS',
+    title: 'App per idraulici: rapportini con GPS e foto | GeoTapp',
     description: 'App per idraulici e termoidraulici: rapportini con posizione e foto, foto degli impianti e report dove ogni modifica è rilevabile. Da mostrare quando qualcuno contesta. Prova gratis.',
   },
   hero: {

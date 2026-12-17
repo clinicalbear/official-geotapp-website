@@ -8,7 +8,8 @@
 import type { ReactNode } from 'react';
 import Link from 'next/link';
 import V8Page from '@/components/v8/V8Page';
-import type { V8Model } from '@/lib/v8/render';
+import { v8Text, type V8Model } from '@/lib/v8/render';
+import { dividiH1, h1Settore } from '@/content/settori/titolo-pagina';
 import type { AppLocale } from '@/lib/i18n/config';
 import type { SettoreContent, SettoreSlug } from '@/content/settori/types';
 import { sezioneGuide } from '@/content/settori/guide';
@@ -53,9 +54,34 @@ interface Props {
   heroVisual?: ReactNode;
 }
 
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+/**
+ * Testata: H1 = mestiere e servizio, sotto la frase narrativa, poi il sottotitolo del settore
+ * (diverso per mercato nelle varianti inglesi). Il paragrafo che c'era nell'hero parla degli
+ * strumenti e apre la sezione strumenti.
+ */
+export function conTestata(model: V8Model, content: SettoreContent, locale: AppLocale, settore: SettoreSlug): { model: V8Model; lead: string } {
+  const [prima, dopo] = dividiH1(h1Settore(settore, locale, content.meta.title));
+  const h1 = `<h1 class="hero__h hero__h--k"><span class="mask"><span class="ln">${esc(prima)}${dopo ? ` <em>${esc(dopo)}</em>` : ''}</span></span></h1>`
+    + `<p class="hero__story hero__fade">{{t:set003}}</p>`;
+  let lead = '';
+  const segments = model.segments.map((s, i) => {
+    if (i !== 0 || !('html' in s)) return s;
+    const html = s.html
+      .replace(/<h1[^>]*class="hero__h"[^>]*>[\s\S]*?<\/h1>/, () => h1)
+      .replace(/(<p class="hero__sub hero__fade">)\{\{t:(set\d+)\}\}(<\/p>)/, (_, a: string, k: string, b: string) => {
+        lead = v8Text(model, locale, k);
+        return `${a}${esc(content.hero.subtitle)}${b}`;
+      });
+    return { html };
+  });
+  return { model: { ...model, segments }, lead };
+}
+
 function Detail({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <details className="stx-d">
+    <details className="stx-d" open>
       <summary><h3>{title}</h3></summary>
       <div className="stx-d__b">{children}</div>
     </details>
@@ -98,6 +124,7 @@ export default function SettoreV8Page({ model, content, locale, settore, novita,
   const deepenTitle = DEEPEN_LABEL[locale] ?? DEEPEN_LABEL[base] ?? DEEPEN_LABEL.en;
   const otherNames = OTHER_SETTORI[locale] ?? OTHER_SETTORI.en;
   const trialHref = localizePath('/trial', locale);
+  const testata = conTestata(model, content, locale, settore);
 
   const hasProof = !!(content.trust || content.scenario || content.prova_visiva || content.testimonial.fonte);
   const corpoSlot = (
@@ -252,7 +279,8 @@ export default function SettoreV8Page({ model, content, locale, settore, novita,
   return (
     <>
       <JsonLd data={webPageSchema} />
-      {!hasSchemaFaq && <JsonLd data={faqSchema} />}
+      {/* Solo le domande che si leggono in pagina: schema_faq conteneva risposte non visibili. */}
+      <JsonLd data={faqSchema} />
       {hasSchemaFaq && (
         <>
           <JsonLd data={{
@@ -262,13 +290,6 @@ export default function SettoreV8Page({ model, content, locale, settore, novita,
             description: content.meta.description,
             provider: { '@type': 'Organization', name: 'GeoTapp', url: 'https://geotapp.com' },
             url: `https://geotapp.com/${locale}/settori/${settore}/`,
-          }} />
-          <JsonLd data={{
-            '@context': 'https://schema.org',
-            '@type': 'FAQPage',
-            mainEntity: content.schema_faq!.map(({ question, answer }) => ({
-              '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer },
-            })),
           }} />
           <JsonLd data={{
             '@context': 'https://schema.org',
@@ -287,10 +308,15 @@ export default function SettoreV8Page({ model, content, locale, settore, novita,
         </>
       )}
       <V8Page
-        model={model}
+        model={testata.model}
         locale={locale}
         css={['next-settori.css']}
-        slots={{ strumenti: novita ?? null, corpo: corpoSlot, faq: faqSlot, press: <V8PressBar locale={locale} /> }}
+        slots={{ strumenti: (
+          <>
+            {testata.lead && <div className="wrap"><p className="stx-lead" data-rv>{testata.lead}</p></div>}
+            {novita}
+          </>
+        ), corpo: corpoSlot, faq: faqSlot, press: <V8PressBar locale={locale} /> }}
       />
       <TrialClickTracker settore={settore} locale={locale} trialHref={trialHref} />
       <UpdatedOnLine pageKey={pageKey} locale={locale} />

@@ -24,6 +24,7 @@ import { blogFaqJsonLd, extractBlogFaq } from '@/lib/blog-faq';
 import { aggiornaElencoWebp, wpImmagine } from '@/lib/wp-webp';
 import { fontiInElenco } from '@/lib/blog-fonti';
 import { inserisciLinkTema, risolviLinkReindirizzati, slugCorrelati } from '@/lib/blog-temi';
+import { inserisciLinkSettore } from '@/lib/blog-settore';
 import { eReindirizzato } from '@/lib/blog-redirect';
 import { getDictionary } from '@/lib/i18n/dictionaries';
 import { localizePath } from '@/lib/i18n/locale-routing';
@@ -457,6 +458,12 @@ export default async function BlogArticlePage({ params }: Props) {
   // Alt delle immagini del corpo: dove manca o e' vuoto, quello della scheda media (o il titolo).
   const contentConAlt = await aggiungiAltAlContenuto(contentWithIds, title, locale);
 
+  const contenuto = await inserisciLinkSettore(
+    inserisciLinkTema(risolviLinkReindirizzati(fontiInElenco(contentConAlt), canonicalPath), canonicalPath),
+    canonicalPath,
+    locale,
+  );
+
   const canonicalUrl = `https://geotapp.com${canonicalPath}`;
 
   const [{ related: relatedPosts, more: morePosts }, comments] = await Promise.all([
@@ -547,7 +554,7 @@ export default async function BlogArticlePage({ params }: Props) {
       <div className="wrap rd-wrap">
         <ArticleSidebar headings={headings} locale={locale} title={title} readingTime={readingTime} />
         <ArticleContent
-          html={inserisciLinkTema(risolviLinkReindirizzati(fontiInElenco(contentConAlt), canonicalPath), canonicalPath)}
+          html={contenuto}
           locale={locale}
           leadMagnet={
             ARTICLE_LEAD_MAGNETS[articleSlug]

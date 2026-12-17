@@ -2,7 +2,7 @@ import type { SettoreContent } from '../types';
 
 const content: SettoreContent = {
   meta: {
-    title: 'App voor loodgieters en cv-installateurs | GeoTapp',
+    title: 'App voor loodgieters: werkbon met gps en foto\'s | GeoTapp',
     description: 'Werkbonnen met locatie en foto\'s en rapporten waarin elke wijziging zichtbaar is: om te tonen wanneer iemand iets betwist. Probeer het gratis.',
   },
   hero: {

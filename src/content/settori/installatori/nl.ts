@@ -2,7 +2,7 @@ import type { SettoreContent } from '../types';
 
 const content: SettoreContent = {
   meta: {
-    title: 'App voor installateurs en cv-installateurs | GeoTapp',
+    title: 'App voor installateurs: werkbon met gps en foto\'s | GeoTapp',
     description: 'De app voor installateurs en cv-installateurs: werkbonnen met locatie en foto\'s en rapporten waarin elke wijziging zichtbaar is. Probeer het gratis.',
   },
   hero: {

@@ -2,7 +2,7 @@ import type { SettoreContent } from '../types';
 
 const content: SettoreContent = {
   meta: {
-    title: 'GeoTapp for Electricians & Installers - Seal Every Job',
+    title: 'Installer App: Job Reports with GPS and Photos | GeoTapp',
     description: 'GeoTapp is the field service app for electricians, plumbers and installers: job reports with position and photos, sealed so that any change is detectable. Try free for 14 days.',
   },
   hero: {

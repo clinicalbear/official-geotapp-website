@@ -2,7 +2,7 @@ import type { SettoreContent } from '../types';
 
 const content: SettoreContent = {
   meta: {
-    title: 'App för rörmokare och VVS: rapporter med GPS | GeoTapp',
+    title: 'App för rörmokare: rapporter med GPS och foton | GeoTapp',
     description: 'App för rörmokare och VVS-installatörer: arbetsrapporter med position och foto av anläggningarna, där varje ändring kan upptäckas. Prova gratis.',
   },
   hero: {

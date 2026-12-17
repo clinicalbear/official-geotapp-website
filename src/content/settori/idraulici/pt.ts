@@ -2,7 +2,7 @@ import type { SettoreContent } from '../types';
 
 const content: SettoreContent = {
   meta: {
-    title: 'App para canalizadores e técnicos AVAC | GeoTapp',
+    title: 'App para canalizadores: relatórios com GPS e fotos | GeoTapp',
     description: 'Relatórios com posição e fotos das instalações, em que qualquer alteração é detetável. Para mostrar quando alguém contesta. Experimente grátis.',
   },
   hero: {

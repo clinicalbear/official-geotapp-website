@@ -2,7 +2,7 @@ import type { SettoreContent } from '../types';
 
 const content: SettoreContent = {
   meta: {
-    title: 'App per Installatori e Termoidraulici | GeoTapp - Rapportini GPS',
+    title: 'App per installatori: rapportini con GPS e foto | GeoTapp',
     description: 'GeoTapp è l\'app per installatori, idraulici e termoidraulici: rapportini con posizione e foto, prove fotografiche e report dove ogni modifica è rilevabile. Prova gratis.',
   },
   hero: {

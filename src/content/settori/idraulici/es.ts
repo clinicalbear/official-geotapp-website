@@ -2,7 +2,7 @@ import type { SettoreContent } from '../types';
 
 const content: SettoreContent = {
   meta: {
-    title: 'App para fontaneros y calefacción | GeoTapp Partes GPS',
+    title: 'App para fontaneros: partes con GPS y fotos | GeoTapp',
     description: 'Partes con posición y foto para fontaneros y técnicos de calefacción, con informes donde cualquier modificación es detectable. Prueba gratis.',
   },
   hero: {

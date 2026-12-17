@@ -2,7 +2,7 @@ import type { SettoreContent } from '../types';
 
 const content: SettoreContent = {
   meta: {
-    title: 'App para fontaneros y calefactores: partes con GPS y fotos',
+    title: 'App para técnicos de calefacción: partes con GPS y fotos',
     description: 'Partes con GPS al fichar y fotos de cada instalación: las pruebas que mostrar cuando el cliente cuestiona una caldera. Prueba gratis 14 días.',
   },
   hero: {

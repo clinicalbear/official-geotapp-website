@@ -2,7 +2,7 @@ import type { SettoreContent } from '../types';
 
 const content: SettoreContent = {
   meta: {
-    title: 'App para canalizadores e aquecimento: GPS e fotos',
+    title: 'App para técnicos de aquecimento: GPS e fotos | GeoTapp',
     description: 'Relatórios com GPS na picagem e fotos de cada instalação: as provas a mostrar quando o cliente contesta caldeiras e materiais substituídos. 14 dias grátis.',
   },
   hero: {

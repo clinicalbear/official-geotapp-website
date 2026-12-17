@@ -2,7 +2,7 @@ import type { SettoreContent } from '../types';
 
 const content: SettoreContent = {
   meta: {
-    title: 'App für Sanitär- und Heizungsbetriebe | GeoTapp Einsatzberichte mit GPS',
+    title: 'App für Klempner und Sanitärbetriebe: Berichte mit GPS | GeoTapp',
     description: 'App für Sanitär und Heizung: Einsatzberichte mit Position und Fotos, Anlagenfotos und Berichte, in denen jede Änderung erkennbar ist. Zum Vorzeigen, wenn jemand etwas bestreitet. Kostenlos testen.',
   },
   hero: {

@@ -2,7 +2,7 @@ import type { SettoreContent } from '../types';
 
 const content: SettoreContent = {
   meta: {
-    title: 'App pour installateurs et chauffagistes | GeoTapp - Rapports GPS',
+    title: 'App pour installateurs : rapports avec GPS et photos | GeoTapp',
     description: 'Rapports d\'intervention avec position et photos, preuves photographiques et rapports où toute modification est détectable. Essayez GeoTapp gratuitement.',
   },
   hero: {
