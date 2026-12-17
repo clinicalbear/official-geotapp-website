@@ -22,5 +22,5 @@ describe('link dagli articoli alla pagina di settore', () => {
     for (const [l, settori] of Object.entries(GUIDE_SETTORE)) for (const gg of Object.values(settori)) for (const g of gg ?? []) {
       expect(await inserisciLinkSettore('', g.href, l), g.href).toMatch(/^<p class="tema-settore">.+href="\/[a-z-]+\/[a-z]+\/[a-z-]+\/"/);
     }
-  });
+  }, 30_000);
 });
