@@ -345,8 +345,8 @@
   },
   "pricing": {
     "badge": "Solutions GeoTapp",
-    "title": "Choisissez le bon produit.",
-    "subtitle": "Des solutions concrètes pour les entreprises disposant de techniciens et d'opérateurs terrain.",
+    "title": "Chaque intervention laisse un rapport",
+    "subtitle": "Flow pour le bureau, TimeTracker pour les équipes sur le terrain, Verifier gratuit pour votre client.",
     "vat_note": "Tous les prix s'entendent hors TVA. L'abonnement a une durée minimale de 12 mois, payable en une seule fois à l'année ou par mensualités. GeoTapp Verifier, l'outil avec lequel vos clients vérifient les rapports, est gratuit.",
     "categories": {
       "app": {
@@ -374,7 +374,7 @@
           {
             "name": "GeoTapp Flow Business",
             "tagline": "Pour les entreprises structurées.",
-            "desc": "Pour les entreprises avec plusieurs équipes, plusieurs chantiers et un bureau qui doit tout tenir ensemble.",
+            "desc": "Pour les entreprises qui gèrent plusieurs équipes et plusieurs chantiers : utilisateurs au bureau et licences sans limite, assistance prioritaire.",
             "features": [
               "Équipes illimitées",
               "API",
@@ -414,7 +414,7 @@
     },
     "calculator": {
       "title": "Ce que vous payez pour vos opérateurs",
-      "subtitle": "Déplacez le curseur jusqu'à votre nombre d'opérateurs et voyez le total annuel.",
+      "subtitle": "Déplacez le curseur ou saisissez votre nombre d'opérateurs : vous voyez le total annuel, le coût par opérateur et ce que vous payez à partir de la deuxième année.",
       "active_users": "Opérateurs",
       "discount_threshold": "Seuil de remise",
       "cost_per_user": "Coût moyen par utilisateur",
@@ -433,8 +433,14 @@
       "seats_valuetext_one": "1 opérateur",
       "fit_title": "Avec {n} opérateurs, {plan} suffit",
       "fit_title_one": "Avec 1 opérateur, {plan} suffit",
-      "fit_promo": "Inclus dans l'offre",
-      "fit_total_promo": "Total première année (+ TVA)"
+      "fit_promo": "Incluses avec l'offre",
+      "fit_total_promo": "Total première année (+ TVA)",
+      "type_seats": "Saisissez le nombre d'opérateurs",
+      "per_operator": "Coût par opérateur et par mois",
+      "second_year": "À partir de la deuxième année (+ TVA)",
+      "vs_monthly": "En mensualités, vous paieriez {monthly} sur 12 mois : avec le paiement annuel, vous économisez {saving}.",
+      "why_team": "À partir de 6 opérateurs, il faut Team : 5 utilisateurs au bureau, clients sans limite, 20 automatisations, accès API et rapports opérationnels.",
+      "why_business": "À partir de 16 opérateurs, il faut Business : utilisateurs au bureau, licences et automatisations sans limite, rapports avancés et assistance prioritaire."
     },
     "simulator": {
       "section_title": "Calculez votre devis",
@@ -464,18 +470,21 @@
     },
     "promo_fine_2026": {
       "badge": "Offre de fin 2026 · jusqu'au 31 janvier",
-      "banner": "Offre de fin 2026 : en vous abonnant au plus tard le 31 janvier 2027, des licences TimeTracker sont incluses dans le prix pendant les 12 premiers mois : une avec Solo, trois avec Team, cinq avec Business.",
+      "banner": "Offre de fin 2026 : si vous vous abonnez au plus tard le 31 janvier 2027, des licences TimeTracker sont incluses dans le prix pendant les 12 premiers mois : une avec Solo, trois avec Team, cinq avec Business.",
       "ceiling": {
         "solo": "Licences TimeTracker activables : 5, dont 1 incluse dans le prix*",
         "team": "Licences TimeTracker activables : 15, dont 3 incluses dans le prix*",
         "business": "Licences TimeTracker activables : illimitées, dont 5 incluses dans le prix*"
       },
       "footnote": "* Avec l'offre de fin 2026, pendant les 12 premiers mois, la formule inclut 1 licence TimeTracker (Solo), 3 (Team) ou 5 (Business) dans le prix. À partir du 13e mois, elles sont facturées au tarif normal ; le nombre maximal de licences de la formule ne change pas (Solo 5, Team 15). Les licences au-delà de celles incluses s'achètent séparément. Retirer l'accès d'un salarié libère la licence immédiatement.",
-      "banner_short": "Offre fin 2026 : abonnez-vous au plus tard le 31 janvier 2027 et profitez de licences TimeTracker incluses pendant 12 mois : 1 avec Solo, 3 avec Team, 5 avec Business."
+      "banner_short": "Offre de fin 2026 : abonnez-vous au plus tard le 31 janvier 2027 et profitez de licences TimeTracker incluses pendant 12 mois : 1 avec Solo, 3 avec Team, 5 avec Business.",
+      "plan_badge_one": "1 licence incluse pendant 12 mois : {amount} de moins",
+      "plan_badge_many": "{n} licences incluses pendant 12 mois : {amount} de moins",
+      "renewal_example": "Exemple : avec Business et 20 opérateurs, vous payez {first} la première année et {next} à partir de la deuxième, hors TVA."
     },
     "tracker_footnote": "* Les licences TimeTracker s'achètent séparément. Le plan Flow fixe combien peuvent être actives en même temps, pas combien sont incluses. Supprimer l'accès d'un employé libère la place immédiatement.",
     "per_year": "/an",
-    "title_gradient": "Des utilisateurs au bureau, une licence pour chaque opérateur.",
+    "title_gradient": "que votre client peut vérifier.",
     "or_monthly": "ou",
     "per_month_short": "/mois",
     "price_excl_vat": "hors TVA",
@@ -490,7 +499,7 @@
       "automations": "Automatisations",
       "api": "Accès API",
       "reports": "Rapports",
-      "support": "Support",
+      "support": "Assistance",
       "unlimited": "Sans limite",
       "yes": "Oui",
       "no": "Non",
@@ -501,7 +510,9 @@
       "support_priority": "Prioritaire",
       "seats_up_to": "jusqu'à {n}",
       "seats_included_one": "1 incluse pendant 12 mois",
-      "seats_included_many": "{n} incluses pendant 12 mois"
+      "seats_included_many": "{n} incluses pendant 12 mois",
+      "verify": "Vérification du rapport par le client",
+      "verify_free": "Gratuite, sans compte"
     },
     "hero_price": "Flow à partir de {flow}/mois, plus {seat}/mois par opérateur. Hors TVA.",
     "addon_title": "Ajoutez vos opérateurs avec TimeTracker",
@@ -509,7 +520,9 @@
     "proof_title": "Votre client peut vérifier que le rapport est intact",
     "proof_body": "Chaque intervention devient un rapport avec les horaires, la position et les photos. Votre client peut vérifier lui-même que le rapport n'a pas été modifié, gratuitement et sans compte.",
     "faq_title": "Questions fréquentes",
-    "proof_link": "Comment votre client vérifie le rapport"
+    "proof_link": "Comment votre client vérifie le rapport",
+    "hero_example_first": "Avec 20 opérateurs : {total} la première année, hors TVA.",
+    "hero_example_year": "Avec 20 opérateurs : {total} par an, hors TVA."
   },
   "contact": {
     "title": "Parlons de votre <span class=\"text-primary\">travail</span>.",

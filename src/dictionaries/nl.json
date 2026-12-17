@@ -345,8 +345,8 @@
   },
   "pricing": {
     "badge": "GeoTapp Oplossingen",
-    "title": "Kies het juiste product.",
-    "subtitle": "Concrete oplossingen voor bedrijven met monteurs en medewerkers in het veld.",
+    "title": "Elke klus levert een werkbon op",
+    "subtitle": "Flow voor kantoor, TimeTracker voor de medewerkers buiten, Verifier gratis voor uw klant.",
     "vat_note": "Alle prijzen zijn exclusief btw. Het abonnement heeft een minimale looptijd van 12 maanden, te betalen in één jaarlijkse betaling of in maandelijkse termijnen. GeoTapp Verifier, de tool waarmee uw klanten de rapporten controleren, is gratis.",
     "categories": {
       "app": {
@@ -374,7 +374,7 @@
           {
             "name": "GeoTapp Flow Business",
             "tagline": "Voor gestructureerde bedrijven.",
-            "desc": "Voor bedrijven met meerdere ploegen, meerdere opdrachten en een kantoor dat alles bij elkaar moet houden.",
+            "desc": "Voor bedrijven met meerdere ploegen en lopende opdrachten: onbeperkt aantal kantoorgebruikers en plaatsen, ondersteuning met voorrang.",
             "features": [
               "Onbeperkte teams",
               "API",
@@ -414,14 +414,14 @@
     },
     "calculator": {
       "title": "Wat u betaalt voor uw medewerkers",
-      "subtitle": "Zet de schuifregelaar op uw aantal medewerkers en bekijk het jaartotaal.",
+      "subtitle": "Verschuif de regelaar of typ uw aantal medewerkers: u ziet het jaartotaal, de kosten per medewerker en wat u vanaf het tweede jaar betaalt.",
       "active_users": "Medewerkers",
       "discount_threshold": "Kortingsdrempel",
       "cost_per_user": "Gemiddelde kosten per gebruiker",
       "per_month": "/maand",
       "standard_rate": "Standaardtarief (1–25 tegen {price})",
       "mixed_rate": "Gemengd tarief (volumekorting toegepast)",
-      "annual_total": "Jaartotaal (+ btw)",
+      "annual_total": "Jaartotaal (excl. btw)",
       "annual_billing_note": "Jaarlijks in één keer gefactureerd",
       "enterprise_plan": "Meer dan 150 plaatsen",
       "enterprise_desc": "Boven de 150 plaatsen spreken we de prijs af: schrijf ons en we sturen u een offerte.",
@@ -434,7 +434,13 @@
       "fit_title": "Met {n} medewerkers volstaat {plan}",
       "fit_title_one": "Met 1 medewerker volstaat {plan}",
       "fit_promo": "Inbegrepen in de actie",
-      "fit_total_promo": "Totaal eerste jaar (excl. btw)"
+      "fit_total_promo": "Totaal eerste jaar (excl. btw)",
+      "type_seats": "Typ het aantal medewerkers",
+      "per_operator": "Kosten per medewerker per maand",
+      "second_year": "Vanaf het tweede jaar (excl. btw)",
+      "vs_monthly": "Bij betaling per maand zou u in 12 maanden {monthly} betalen: met jaarbetaling bespaart u {saving}.",
+      "why_team": "Vanaf 6 medewerkers hebt u Team nodig: 5 kantoorgebruikers, onbeperkt aantal klanten, 20 automatiseringen, API-toegang en operationele rapporten.",
+      "why_business": "Vanaf 16 medewerkers hebt u Business nodig: onbeperkt aantal kantoorgebruikers, plaatsen en automatiseringen, uitgebreide rapporten en ondersteuning met voorrang."
     },
     "simulator": {
       "section_title": "Bereken uw offerte",
@@ -464,17 +470,20 @@
     },
     "promo_fine_2026": {
       "badge": "Eindejaarsactie 2026 · tot 31 januari",
-      "banner": "Eindejaarsactie 2026: wie zich uiterlijk 31 januari 2027 abonneert, krijgt de eerste 12 maanden TimeTracker-plaatsen inbegrepen in de prijs: één bij Solo, drie bij Team en vijf bij Business.",
+      "banner": "Eindejaarsactie 2026: wie zich uiterlijk 31 januari 2027 abonneert, heeft de eerste 12 maanden TimeTracker-plaatsen in de prijs inbegrepen: één bij Solo, drie bij Team en vijf bij Business.",
       "ceiling": {
         "solo": "Activeerbare TimeTracker-plaatsen: 5, waarvan 1 inbegrepen in de prijs*",
         "team": "Activeerbare TimeTracker-plaatsen: 15, waarvan 3 inbegrepen in de prijs*",
         "business": "Activeerbare TimeTracker-plaatsen: onbeperkt, waarvan 5 inbegrepen in de prijs*"
       },
-      "footnote": "* Met de eindejaarsactie 2026 zijn de eerste 12 maanden 1 plaats (Solo), 3 plaatsen (Team) of 5 plaatsen (Business) in de prijs inbegrepen. Vanaf de 13e maand betaalt u daarvoor de normale prijs; het maximale aantal plaatsen van het abonnement verandert niet (Solo 5, Team 15). TimeTracker-plaatsen boven de inbegrepen plaatsen worden apart aangeschaft. Trekt u de toegang van een medewerker in, dan komt de plaats direct vrij.",
-      "banner_short": "Eindejaarsactie 2026: neemt u uiterlijk 31 januari 2027 een abonnement, dan zijn TimeTracker-plaatsen 12 maanden inbegrepen: 1 bij Solo, 3 bij Team en 5 bij Business."
+      "footnote": "* Met de eindejaarsactie 2026 zijn de eerste 12 maanden 1 plaats (Solo), 3 plaatsen (Team) of 5 plaatsen (Business) in de prijs inbegrepen. Vanaf de 13e maand betaalt u daarvoor het normale tarief; het maximale aantal plaatsen van het abonnement verandert niet (Solo 5, Team 15). Plaatsen boven het inbegrepen aantal koopt u apart. Trekt u de toegang van een medewerker in, dan komt de plaats direct vrij.",
+      "banner_short": "Eindejaarsactie 2026: neemt u uiterlijk 31 januari 2027 een abonnement, dan zijn TimeTracker-plaatsen 12 maanden inbegrepen: 1 bij Solo, 3 bij Team en 5 bij Business.",
+      "plan_badge_one": "1 plaats inbegrepen voor 12 maanden: {amount} minder",
+      "plan_badge_many": "{n} plaatsen inbegrepen voor 12 maanden: {amount} minder",
+      "renewal_example": "Voorbeeld: met Business en 20 medewerkers betaalt u {first} in het eerste jaar en {next} vanaf het tweede, excl. btw."
     },
     "per_year": "/jaar",
-    "title_gradient": "Gebruikers op kantoor en een plaats voor elke medewerker in het veld.",
+    "title_gradient": "die uw klant kan controleren.",
     "or_monthly": "of",
     "per_month_short": "/maand",
     "price_excl_vat": "excl. btw",
@@ -490,7 +499,7 @@
       "automations": "Automatiseringen",
       "api": "API-toegang",
       "reports": "Rapporten",
-      "support": "Support",
+      "support": "Ondersteuning",
       "unlimited": "Onbeperkt",
       "yes": "Ja",
       "no": "Nee",
@@ -501,7 +510,9 @@
       "support_priority": "Prioriteit",
       "seats_up_to": "tot {n}",
       "seats_included_one": "1 inbegrepen voor 12 maanden",
-      "seats_included_many": "{n} inbegrepen voor 12 maanden"
+      "seats_included_many": "{n} inbegrepen voor 12 maanden",
+      "verify": "Controle van de werkbon door de klant",
+      "verify_free": "Gratis, zonder account"
     },
     "hero_price": "Flow vanaf {flow}/maand, plus {seat}/maand per buitendienstmedewerker. Excl. btw.",
     "addon_title": "Voeg uw buitendienstmedewerkers toe met TimeTracker",
@@ -509,7 +520,9 @@
     "proof_title": "Uw klant kan controleren dat de werkbon ongewijzigd is",
     "proof_body": "Elke klus wordt een werkbon met tijden, locatie en foto's. Uw klant kan zelf controleren dat de werkbon niet is gewijzigd, gratis en zonder account.",
     "faq_title": "Veelgestelde vragen",
-    "proof_link": "Zo controleert uw klant de werkbon"
+    "proof_link": "Zo controleert uw klant de werkbon",
+    "hero_example_first": "Met 20 medewerkers: {total} in het eerste jaar, excl. btw.",
+    "hero_example_year": "Met 20 medewerkers: {total} per jaar, excl. btw."
   },
   "contact": {
     "title": "Laten we praten over uw <span class=\"text-primary\">werk</span>.",

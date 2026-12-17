@@ -345,8 +345,8 @@
   },
   "pricing": {
     "badge": "Soluzioni GeoTapp",
-    "title": "Scegli il prodotto giusto.",
-    "subtitle": "Soluzioni concrete per aziende con tecnici e operatori sul campo.",
+    "title": "Ogni intervento lascia un rapportino",
+    "subtitle": "Flow per l'ufficio, TimeTracker per chi lavora fuori, Verifier gratis per il tuo cliente.",
     "vat_note": "Tutti i prezzi sono IVA esclusa. L'abbonamento ha una durata minima di 12 mesi, pagabile in un'unica soluzione annuale o in rate mensili. GeoTapp Verifier, lo strumento con cui i tuoi clienti verificano i report, è gratuito.",
     "categories": {
       "app": {
@@ -374,7 +374,7 @@
           {
             "name": "GeoTapp Flow Business",
             "tagline": "Per aziende strutturate.",
-            "desc": "Per aziende con più squadre, più commesse e un ufficio che deve tenere insieme tutto.",
+            "desc": "Per chi ha più squadre e commesse aperte: utenti d'ufficio e postazioni senza limiti, supporto prioritario.",
             "features": [
               "Squadre illimitate",
               "API",
@@ -414,7 +414,7 @@
     },
     "calculator": {
       "title": "Quanto paghi con i tuoi operatori",
-      "subtitle": "Sposta il cursore sul numero di operatori e vedi il totale annuale.",
+      "subtitle": "Sposta il cursore o scrivi quanti operatori hai: vedi il totale dell'anno, il costo per operatore e cosa paghi dal secondo anno.",
       "active_users": "Operatori",
       "discount_threshold": "soglia sconto",
       "cost_per_user": "Costo medio per utente",
@@ -434,7 +434,13 @@
       "fit_title": "Con {n} operatori ti basta {plan}",
       "fit_title_one": "Con 1 operatore ti basta {plan}",
       "fit_promo": "Comprese con la promo",
-      "fit_total_promo": "Totale primo anno (+IVA)"
+      "fit_total_promo": "Totale primo anno (+IVA)",
+      "type_seats": "Scrivi il numero di operatori",
+      "per_operator": "Costo per operatore al mese",
+      "second_year": "Dal secondo anno (+IVA)",
+      "vs_monthly": "A rate mensili pagheresti {monthly} in 12 mesi: con l'annuale risparmi {saving}.",
+      "why_team": "Da 6 operatori serve Team: 5 utenti d'ufficio, clienti senza limiti, 20 automazioni, accesso API e report operativi.",
+      "why_business": "Da 16 operatori serve Business: utenti d'ufficio, postazioni e automazioni senza limiti, report avanzati e supporto prioritario."
     },
     "simulator": {
       "section_title": "Calcola il tuo preventivo",
@@ -471,10 +477,13 @@
         "business": "Postazioni TimeTracker attivabili: illimitate, di cui 5 comprese nel prezzo*"
       },
       "footnote": "* Con la promo fine 2026, per i primi 12 mesi il piano comprende 1 postazione TimeTracker (Solo), 3 (Team) o 5 (Business). Dal tredicesimo mese quelle comprese si pagano a listino; il numero massimo di postazioni del piano non cambia (Solo 5, Team 15). Le postazioni oltre quelle comprese si acquistano a parte. Rimuovendo l'accesso a un dipendente il posto si libera subito.",
-      "banner_short": "Promo fine 2026: abbonandoti entro il 31 gennaio 2027 hai postazioni TimeTracker comprese per 12 mesi: 1 con Solo, 3 con Team, 5 con Business."
+      "banner_short": "Promo fine 2026: abbonandoti entro il 31 gennaio 2027 hai postazioni TimeTracker comprese per 12 mesi: 1 con Solo, 3 con Team, 5 con Business.",
+      "plan_badge_one": "1 postazione compresa per 12 mesi: {amount} in meno",
+      "plan_badge_many": "{n} postazioni comprese per 12 mesi: {amount} in meno",
+      "renewal_example": "Esempio: con Business e 20 operatori paghi {first} il primo anno e {next} dal secondo, IVA esclusa."
     },
     "per_year": "/anno",
-    "title_gradient": "Utenti d'ufficio e una postazione per ogni operatore.",
+    "title_gradient": "che il tuo cliente può controllare.",
     "or_monthly": "oppure",
     "per_month_short": "/mese",
     "price_excl_vat": "IVA esclusa",
@@ -501,7 +510,9 @@
       "support_priority": "Prioritario",
       "seats_up_to": "fino a {n}",
       "seats_included_one": "1 compresa per 12 mesi",
-      "seats_included_many": "{n} comprese per 12 mesi"
+      "seats_included_many": "{n} comprese per 12 mesi",
+      "verify": "Verifica del rapportino per il cliente",
+      "verify_free": "Gratis, senza account"
     },
     "hero_price": "Flow da {flow}/mese, più {seat}/mese per ogni operatore. IVA esclusa.",
     "addon_title": "Aggiungi gli operatori con TimeTracker",
@@ -509,7 +520,9 @@
     "proof_title": "Il cliente può verificare che il report sia intatto",
     "proof_body": "Ogni intervento diventa un rapportino con orari, posizione e foto. Il cliente può controllare da solo che non sia stato modificato, gratis e senza account.",
     "faq_title": "Domande frequenti",
-    "proof_link": "Come il cliente verifica il report"
+    "proof_link": "Come il cliente verifica il report",
+    "hero_example_first": "Con 20 operatori: {total} il primo anno, IVA esclusa.",
+    "hero_example_year": "Con 20 operatori: {total} all'anno, IVA esclusa."
   },
   "contact": {
     "title": "Parliamo del tuo <span class=\"text-primary\">lavoro</span>.",

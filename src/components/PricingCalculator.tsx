@@ -14,8 +14,9 @@ import {
   getStandardRateMonthly,
   getVolumeRateMonthly,
   getCurrencyForLocale,
+  formatLocalAmount,
 } from '@/lib/pricing';
-import { pianoPerOperatori, type PianoFlow } from '@/lib/piano-per-operatori';
+import { OPERATORI_ESEMPIO, contoAnnuale, pianoPerOperatori, type PianoFlow } from '@/lib/piano-per-operatori';
 import { promoFine2026Attiva } from '@/lib/promo-fine-2026';
 
 // Direzione L: stessa logica di sempre (calculateTrackerQuote, useCart), vestito
@@ -34,7 +35,9 @@ export default function PricingCalculator({
   const dict = getDictionary(locale);
   const pc = dict.pricing.calculator;
 
-  const [employees, setEmployees] = useState(10);
+  const [employees, setEmployees] = useState<number>(OPERATORI_ESEMPIO);
+  // Il campo si puo' svuotare mentre si scrive: il conto resta sull'ultimo numero valido.
+  const [scritto, setScritto] = useState<string | null>(null);
   // Il cursore nativo cambia valore appena il dito tocca, anche se poi sta solo
   // scorrendo la pagina: chi scorreva cambiava il preventivo senza accorgersene.
   const tocco = useRef<{ x: number; y: number; valore: number } | null>(null);
@@ -53,7 +56,14 @@ export default function PricingCalculator({
   const seatsEur = quote?.eur.totalAnnual ?? 0;
   const billableEur = fit.daPagare > 0 ? (calculateTrackerQuote(fit.daPagare, locale)?.eur.totalAnnual ?? 0) : 0;
   const includedEur = seatsEur - billableEur;
-  const totalAnnual = convertEurToLocale(planPrice.annual.eurAmount + billableEur, locale);
+  const conto = contoAnnuale(employees, promo);
+  const totalAnnual = convertEurToLocale(conto.annuale, locale);
+  const secondYear = convertEurToLocale(conto.rinnovo, locale);
+  const monthlyTotal = convertEurToLocale(conto.rateMensili, locale);
+  const perOperator = convertEurToLocale(conto.annuale / employees / 12, locale);
+  // Differenza fra le due cifre che si leggono, cosi' il conto torna in ogni valuta.
+  const saving = formatLocalAmount(monthlyTotal.amount - totalAnnual.amount, getCurrencyForLocale(locale), locale);
+  const perche = fit.piano === 'team' ? pc.why_team : fit.piano === 'business' ? pc.why_business : '';
   const { addItem, toggleCart } = useCart();
 
   const { tier1MaxSeats, tier2MaxSeats } = EUR_PRICES.tracker;
@@ -99,7 +109,26 @@ export default function PricingCalculator({
           {pc.subtitle}
         </p>
         <div className="pp-seats">
-          <span>{employees > tier2MaxSeats ? `${tier2MaxSeats}+` : employees}</span>
+          <input
+            type="text"
+            inputMode="numeric"
+            pattern="[0-9]*"
+            maxLength={4}
+            className="pp-seats__n"
+            aria-label={pc.type_seats}
+            value={scritto ?? (employees > tier2MaxSeats ? `${tier2MaxSeats}+` : String(employees))}
+            onFocus={(e) => e.currentTarget.select()}
+            onChange={(e) => {
+              const cifre = e.target.value.replace(/\D/g, '');
+              setScritto(cifre);
+              const n = parseInt(cifre, 10);
+              if (n >= 1) setEmployees(Math.min(n, tier2MaxSeats + 1));
+            }}
+            onBlur={() => setScritto(null)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter') e.currentTarget.blur();
+            }}
+          />
           <small>{pc.active_users}</small>
         </div>
         <input
@@ -169,6 +198,7 @@ export default function PricingCalculator({
                 .replace('{n}', String(employees))
                 .replace('{plan}', planName)}
             </p>
+            {perche && <p className="pp-why">{perche}</p>}
             <div className="pp-row">
               <span>{planName}</span>
               <b>{planPrice.annual.formatted}</b>
@@ -190,6 +220,20 @@ export default function PricingCalculator({
               <span>{promo ? pc.fit_total_promo : pc.annual_total}</span>
               <b aria-live="polite">{totalAnnual.formatted}</b>
             </div>
+            <div className="pp-row pp-row--op">
+              <span>{pc.per_operator}</span>
+              <b>{perOperator.formatted}</b>
+            </div>
+            {promo && (
+              <div className="pp-row pp-row--y2">
+                <span>{pc.second_year}</span>
+                <b>{secondYear.formatted}</b>
+              </div>
+            )}
+            {/* In danese l'importo finisce gia' col punto ("kr."): niente punto doppio a fine frase. */}
+            <p className="pp-vs">
+              {pc.vs_monthly.replace('{monthly}', monthlyTotal.formatted).replace('{saving}', saving).replace('..', '.')}
+            </p>
             <p className="pp-note">
               {pc.annual_billing_note}. {pc.secure_payment}
             </p>

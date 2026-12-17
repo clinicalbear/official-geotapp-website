@@ -33,7 +33,7 @@ import {
   type LocalizedAmount,
 } from '@/lib/pricing';
 import type { AppLocale } from '@/lib/i18n/config';
-import { POSTAZIONI_PIANO } from '@/lib/piano-per-operatori';
+import { OPERATORI_ESEMPIO, POSTAZIONI_PIANO, contoAnnuale } from '@/lib/piano-per-operatori';
 import { v8DefaultVars } from '@/lib/v8/render';
 import { V8Css } from '@/components/v8/V8Js';
 
@@ -262,7 +262,7 @@ export default function PricingContent({ beforeEnd, promoIniziale = false }: { b
     setPromoOn(promoFine2026Attiva());
   }, []);
   const promoT = promoOn ? (p.promo_fine_2026 as
-    | { badge: string; banner_short: string; footnote: string }
+    | { badge: string; banner_short: string; footnote: string; plan_badge_one: string; plan_badge_many: string; renewal_example: string }
     | undefined) : undefined;
 
   // Il titolo del trial ("14 giorni gratis. Nessuna carta.") si spezza in due
@@ -286,6 +286,20 @@ export default function PricingContent({ beforeEnd, promoIniziale = false }: { b
     const n = POSTAZIONI_PIANO[key].compresePromo;
     return n === 1 ? c.seats_included_one : c.seats_included_many.replace('{n}', String(n));
   };
+
+  /** "3 postazioni comprese per 12 mesi: 108 € in meno": il valore vero, piano per piano. */
+  const badgePiano = (key: keyof typeof PLAN_LIMITS) => {
+    if (!promoT) return undefined;
+    const n = POSTAZIONI_PIANO[key].compresePromo;
+    const amount = convertEurToLocale(n * EUR_PRICES.tracker.tier1.perSeatAnnual, currentLocale).formatted;
+    return (n === 1 ? promoT.plan_badge_one : promoT.plan_badge_many)
+      .replace('{n}', String(n))
+      .replace('{amount}', amount);
+  };
+  // L'esempio nel titolo e quello sul rinnovo escono dallo stesso conto del calcolatore.
+  const esempio = contoAnnuale(OPERATORI_ESEMPIO, Boolean(promoT));
+  const primoAnno = convertEurToLocale(esempio.annuale, currentLocale).formatted;
+  const dalSecondo = convertEurToLocale(esempio.rinnovo, currentLocale).formatted;
 
   // Il calcolatore mette nel carrello anche il piano che ha proposto: uno solo alla volta.
   const aggiungiPianoAlCarrello = (chiave: 'solo' | 'team' | 'business') => {
@@ -320,12 +334,13 @@ export default function PricingContent({ beforeEnd, promoIniziale = false }: { b
       [c.api, l.api ? c.yes : c.no],
       [c.reports, c[l.reports]],
       [c.support, c[l.support]],
+      [c.verify, c.verify_free],
     ];
     const eur = EUR_PRICES.flow[key as FlowPlanCode];
     const monthlyTotal = convertEurToLocale(eur.monthly * 12, currentLocale).formatted;
     return (
       <div key={product.name} className="pp-plan" data-rv>
-        {promoT && <span className="pp-plan__pr">{promoT.badge}</span>}
+        {promoT && <span className="pp-plan__pr">{badgePiano(key)}</span>}
 
         <p className="pp-plan__tag">{taglineSenzaPer(product.tagline)}</p>
         <h3>{product.name}</h3>
@@ -409,7 +424,10 @@ export default function PricingContent({ beforeEnd, promoIniziale = false }: { b
               <p className="pp-lead hero__fade">
                 {String(p.hero_price).replace('{flow}', flowFrom).replace('{seat}', seatMonthly)}
               </p>
-              <p className="pp-sub hero__fade">{dict.pricing.subtitle}</p>
+              <p className="pp-sub hero__fade">
+                {dict.pricing.subtitle}{' '}
+                {(promoT ? p.hero_example_first : p.hero_example_year).replace('{total}', primoAnno)}
+              </p>
               {promoT && <p className="pp-promo hero__fade">{promoT.banner_short}</p>}
               <div className="pp-acts hero__fade">
                 <Link
@@ -448,6 +466,47 @@ export default function PricingContent({ beforeEnd, promoIniziale = false }: { b
           </div>
           <p className="pp-trialnote" data-rv>{dict.trial.page_title}</p>
 
+          {footnote && <p className="pp-note" data-rv>{footnote}</p>}
+          {promoT && (
+            <p className="pp-note" data-rv style={{ marginTop: 10 }}>
+              {promoT.renewal_example.replace('{first}', primoAnno).replace('{next}', dalSecondo)}
+            </p>
+          )}
+          <p className="pp-note" data-rv style={{ marginTop: 10 }}>{dict.pricing.vat_note}</p>
+        </div>
+      </section>
+
+      {/* Subito sotto i piani (17/12/2026): e' cio' che ci distingue da un'app di timbrature. */}
+      <section className="sec pp-sec pp-sec--paper2">
+        <div className="wrap">
+          <div className="folio">
+            <span>GeoTapp &middot; {issue}</span>
+            <span>Verifier</span>
+          </div>
+          <div className="pp-two pp-two--c">
+            <div data-rv>
+              <h2 className="h2" style={{ fontSize: 'clamp(2rem,3.8vw,3.4rem)' }}>{p.proof_title}</h2>
+              <p className="pp-txt" style={{ margin: '18px 0' }}>{p.proof_body}</p>
+              <Link className="btn btn--ink" href={getLink('/products/geotapp-verifier')}>
+                {p.proof_link}
+              </Link>
+            </div>
+            <figure className="pp-fig" data-rv>
+              <div className="pp-crop">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={`/rapportino-esempio/${linguaRapportino(currentLocale)}.webp`} alt={p.proof_title} width={993} height={1475} loading="lazy" />
+              </div>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section className="sec pp-sec">
+        <div className="wrap">
+          <div className="folio">
+            <span>GeoTapp &middot; {issue}</span>
+            <span>{dict.pricing.categories.app.title}</span>
+          </div>
           {/* TimeTracker non e' un quarto piano: si aggiunge a uno dei tre. */}
           {tracker && (
             <div className="pp-addon" data-rv>
@@ -471,8 +530,6 @@ export default function PricingContent({ beforeEnd, promoIniziale = false }: { b
             </div>
           )}
 
-          {footnote && <p className="pp-note" data-rv>{footnote}</p>}
-          <p className="pp-note" data-rv style={{ marginTop: 10 }}>{dict.pricing.vat_note}</p>
           {(dict as any).roi?.pricing_link && (
             <p className="pp-more" data-rv style={{ marginTop: 12 }}>
               <Link href={`/${currentLocale}/roi-calculator/`} className="pp-link">
@@ -490,30 +547,6 @@ export default function PricingContent({ beforeEnd, promoIniziale = false }: { b
             <span>{dict.pricing.categories.app.title}</span>
           </div>
           <PricingCalculator promoIniziale={promoIniziale} aggiungiPiano={aggiungiPianoAlCarrello} />
-        </div>
-      </section>
-
-      <section className="sec pp-sec">
-        <div className="wrap">
-          <div className="folio">
-            <span>GeoTapp &middot; {issue}</span>
-            <span>Verifier</span>
-          </div>
-          <div className="pp-two pp-two--c">
-            <div data-rv>
-              <h2 className="h2" style={{ fontSize: 'clamp(2rem,3.8vw,3.4rem)' }}>{p.proof_title}</h2>
-              <p className="pp-txt" style={{ margin: '18px 0' }}>{p.proof_body}</p>
-              <Link className="btn btn--ink" href={getLink('/products/geotapp-verifier')}>
-                {p.proof_link}
-              </Link>
-            </div>
-            <figure className="pp-fig" data-rv>
-              <div className="pp-crop">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={`/rapportino-esempio/${linguaRapportino(currentLocale)}.webp`} alt={p.proof_title} width={993} height={1475} loading="lazy" />
-              </div>
-            </figure>
-          </div>
         </div>
       </section>
 

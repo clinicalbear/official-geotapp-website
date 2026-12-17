@@ -345,8 +345,8 @@
   },
   "pricing": {
     "badge": "GeoTapp-løsninger",
-    "title": "Velg riktig produkt.",
-    "subtitle": "Praktiske løsninger for bedrifter med feltteknikere og feltoperatører.",
+    "title": "Hvert oppdrag etterlater en rapport",
+    "subtitle": "Flow for kontoret, TimeTracker for dem som jobber ute, Verifier gratis for kunden din.",
     "vat_note": "Alle priser er uten mva. Abonnementet har en minstetid på 12 måneder, som betales enten i én årlig betaling eller i månedlige avdrag. GeoTapp Verifier, verktøyet kundene dine bruker for å kontrollere rapporter, er gratis.",
     "categories": {
       "app": {
@@ -374,7 +374,7 @@
           {
             "name": "GeoTapp Flow Business",
             "tagline": "For strukturerte bedrifter.",
-            "desc": "For bedrifter med flere mannskap, flere oppdrag og et kontor som må holde alt sammen.",
+            "desc": "For bedrifter med flere arbeidslag og pågående oppdrag: ubegrenset antall kontorbrukere og plasser, prioritert støtte.",
             "features": [
               "Ubegrenset antall team",
               "API",
@@ -414,14 +414,14 @@
     },
     "calculator": {
       "title": "Hva du betaler for medarbeiderne dine",
-      "subtitle": "Sett glidebryteren på antall medarbeidere, og se årsprisen.",
+      "subtitle": "Flytt glidebryteren eller skriv inn antall medarbeidere: du ser årsprisen, prisen per medarbeider og hva du betaler fra andre år.",
       "active_users": "Medarbeidere",
       "discount_threshold": "Rabattgrense",
       "cost_per_user": "Gjennomsnittlig kostnad per bruker",
       "per_month": "/md",
       "standard_rate": "Standardpris (1–25 til {price})",
       "mixed_rate": "Blandet tariff (volumerabatt brukt)",
-      "annual_total": "Årstotal (+mva)",
+      "annual_total": "Totalt per år (eks. mva.)",
       "annual_billing_note": "Faktureres én gang i året",
       "enterprise_plan": "Over 150 plasser",
       "enterprise_desc": "Over 150 plasser avtales prisen: skriv til oss, så sender vi et tilbud.",
@@ -434,7 +434,13 @@
       "fit_title": "Med {n} medarbeidere holder {plan}",
       "fit_title_one": "Med 1 medarbeider holder {plan}",
       "fit_promo": "Inkludert i tilbudet",
-      "fit_total_promo": "Totalt første år (eks. mva.)"
+      "fit_total_promo": "Totalt første år (eks. mva.)",
+      "type_seats": "Skriv inn antall medarbeidere",
+      "per_operator": "Pris per medarbeider per måned",
+      "second_year": "Fra andre år (eks. mva.)",
+      "vs_monthly": "Med månedlig betaling ville du betalt {monthly} over 12 måneder. Med årlig betaling sparer du {saving}.",
+      "why_team": "Fra 6 medarbeidere trenger du Team: 5 kontorbrukere, ubegrenset antall kunder, 20 automatiseringer, API-tilgang og driftsrapporter.",
+      "why_business": "Fra 16 medarbeidere trenger du Business: ubegrenset antall kontorbrukere, plasser og automatiseringer, avanserte rapporter og prioritert støtte."
     },
     "simulator": {
       "section_title": "Beregn ditt tilbud",
@@ -463,19 +469,22 @@
       "plus_vat": "+ mva"
     },
     "promo_fine_2026": {
-      "badge": "Årsslutttilbud 2026 · abonner innen 31. januar",
-      "banner": "Årsslutttilbud 2026: Abonnerer du innen 31. januar 2027, er TimeTracker-plasser inkludert i prisen de første 12 månedene: én for Solo, tre for Team og fem for Business.",
+      "badge": "Årsskiftetilbud 2026 · abonner innen 31. januar",
+      "banner": "Årsskiftetilbud 2026: Abonnerer du innen 31. januar 2027, er TimeTracker-plasser inkludert i prisen de første 12 månedene: én for Solo, tre for Team og fem for Business.",
       "ceiling": {
         "solo": "TimeTracker-plasser som kan aktiveres: 5, hvorav 1 inkludert i prisen*",
         "team": "TimeTracker-plasser som kan aktiveres: 15, hvorav 3 inkludert i prisen*",
         "business": "TimeTracker-plasser som kan aktiveres: ubegrenset, hvorav 5 inkludert i prisen*"
       },
-      "footnote": "* Med årsslutttilbudet 2026 er 1 plass (Solo), 3 plasser (Team) eller 5 plasser (Business) inkludert i prisen de første 12 månedene. Fra måned 13 betales de til listepris; det høyeste antallet plasser i planen endres ikke (Solo 5, Team 15). TimeTracker-plasser utover de inkluderte kjøpes separat. Fjerner du en ansatts tilgang, blir plassen ledig med en gang.",
-      "banner_short": "Årsslutttilbud 2026: Tegn abonnement innen 31. januar 2027, så er TimeTracker-plasser inkludert i 12 måneder: 1 for Solo, 3 for Team og 5 for Business."
+      "footnote": "* Med årsskiftetilbudet 2026 er 1 plass (Solo), 3 plasser (Team) eller 5 plasser (Business) inkludert i prisen de første 12 månedene. Fra og med måned 13 betales de til listepris; det høyeste antallet plasser i planen endres ikke (Solo 5, Team 15). TimeTracker-plasser utover de inkluderte kjøpes separat. Fjerner du en ansatts tilgang, blir plassen ledig med en gang.",
+      "banner_short": "Årsskiftetilbud 2026: Tegn abonnement innen 31. januar 2027, så er TimeTracker-plasser inkludert i 12 måneder: 1 for Solo, 3 for Team og 5 for Business.",
+      "plan_badge_one": "1 plass inkludert i 12 måneder: {amount} mindre",
+      "plan_badge_many": "{n} plasser inkludert i 12 måneder: {amount} mindre",
+      "renewal_example": "Eksempel: Med Business og 20 medarbeidere betaler du {first} det første året og {next} fra andre år, eks. mva."
     },
     "tracker_footnote": "* TimeTracker-plasser kjøpes separat. Flow-planen bestemmer hvor mange som kan være aktive samtidig, ikke hvor mange som er inkludert. Å fjerne tilgang for en ansatt frigjør plassen umiddelbart.",
     "per_year": "/år",
-    "title_gradient": "Brukere på kontoret, pluss en plass per ansatt ute.",
+    "title_gradient": "som kunden din kan sjekke.",
     "or_monthly": "eller",
     "per_month_short": "/måned",
     "price_excl_vat": "ekskl. mva",
@@ -501,7 +510,9 @@
       "support_priority": "Prioritert",
       "seats_up_to": "opptil {n}",
       "seats_included_one": "1 inkludert i 12 måneder",
-      "seats_included_many": "{n} inkludert i 12 måneder"
+      "seats_included_many": "{n} inkludert i 12 måneder",
+      "verify": "Kundens kontroll av rapporten",
+      "verify_free": "Gratis, uten konto"
     },
     "hero_price": "Flow fra {flow}/måned, pluss {seat}/måned per medarbeider. Eks. mva.",
     "addon_title": "Legg til medarbeiderne dine i TimeTracker",
@@ -509,7 +520,9 @@
     "proof_title": "Kunden din kan selv sjekke at rapporten er uendret",
     "proof_body": "Hvert oppdrag blir en rapport med tider, posisjon og bilder. Kunden din kan selv sjekke at den ikke er endret, gratis og uten konto.",
     "faq_title": "Vanlige spørsmål",
-    "proof_link": "Slik sjekker kunden din rapporten"
+    "proof_link": "Slik sjekker kunden din rapporten",
+    "hero_example_first": "Med 20 medarbeidere: {total} det første året, eks. mva.",
+    "hero_example_year": "Med 20 medarbeidere: {total} per år, eks. mva."
   },
   "contact": {
     "title": "La oss snakke om <span class=\"text-primary\">arbeidet</span> ditt.",
