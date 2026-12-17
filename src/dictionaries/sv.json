@@ -394,7 +394,7 @@
               "Fältregistreringar",
               "Operativa rapporter",
               "Integrationer",
-              "TimeTracker-platser som kan aktiveras: 5 (ingår inte i abonnemanget)*"
+              "TimeTracker-platser som kan aktiveras: 15 (ingår inte i abonnemanget)*"
             ]
           },
           {
@@ -406,7 +406,7 @@
               "Uppgiftshantering",
               "Grundrapporter",
               "Grundläggande integrationer",
-              "TimeTracker-platser som kan aktiveras: 2 (ingår inte i abonnemanget)*"
+              "TimeTracker-platser som kan aktiveras: 5 (ingår inte i abonnemanget)*"
             ]
           }
         ]
@@ -464,14 +464,14 @@
     },
     "promo_fine_2026": {
       "badge": "Årsslutserbjudande 2026 · till 31 januari",
-      "banner": "Årsslutserbjudande 2026: Tecknar du ett abonnemang senast 31 januari 2027 ingår de första 12 månaderna en TimeTracker-plats i priset för Solo och Team och fem för Business, och du kan aktivera fler platser (Solo upp till 5, Team upp till 15, Business obegränsat).",
+      "banner": "Årsslutserbjudande 2026: Tecknar du ett abonnemang senast 31 januari 2027 ingår TimeTracker-platser i priset de första 12 månaderna: en för Solo, tre för Team och fem för Business.",
       "ceiling": {
         "solo": "TimeTracker-platser som kan aktiveras: 5, varav 1 ingår i priset*",
-        "team": "TimeTracker-platser som kan aktiveras: 15, varav 1 ingår i priset*",
+        "team": "TimeTracker-platser som kan aktiveras: 15, varav 3 ingår i priset*",
         "business": "TimeTracker-platser som kan aktiveras: obegränsat, varav 5 ingår i priset*"
       },
-      "footnote": "* Med årsslutserbjudandet 2026 ingår de första 12 månaderna 1 plats (Solo och Team) eller 5 platser (Business) i priset, och fler platser kan vara aktiva samtidigt (Solo 5, Team 15). TimeTracker-platser utöver de som ingår köps separat. Tar du bort en medarbetares åtkomst blir platsen ledig direkt.",
-      "banner_short": "Årsslutserbjudande 2026: Teckna senast den 31 januari 2027 så ingår TimeTracker-platser i 12 månader, och du kan aktivera fler."
+      "footnote": "* Med årsslutserbjudandet 2026 ingår de första 12 månaderna 1 plats (Solo), 3 platser (Team) eller 5 platser (Business) i priset. Från och med månad 13 betalas de till listpris; planens högsta antal platser ändras inte (Solo 5, Team 15). TimeTracker-platser utöver de som ingår köps separat. Tar du bort en medarbetares åtkomst blir platsen ledig direkt.",
+      "banner_short": "Årsslutserbjudande 2026: Teckna senast den 31 januari 2027 så ingår TimeTracker-platser i 12 månader: 1 för Solo, 3 för Team och 5 för Business."
     },
     "tracker_footnote": "* TimeTracker-platser köps separat. Flow-planen avgör hur många som kan vara aktiva samtidigt, inte hur många som ingår. Att ta bort åtkomst för en medarbetare frigör platsen omedelbart.",
     "per_year": "/år",

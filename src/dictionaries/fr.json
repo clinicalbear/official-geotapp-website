@@ -394,7 +394,7 @@
               "Pointages terrain",
               "Rapports opérationnels",
               "Intégrations",
-              "Licences TimeTracker activables : 5 (non incluses dans l'abonnement)*"
+              "Licences TimeTracker activables : 15 (non incluses dans l'abonnement)*"
             ]
           },
           {
@@ -406,7 +406,7 @@
               "Gestion des tâches",
               "Rapports de base",
               "Intégrations essentielles",
-              "Licences TimeTracker activables : 2 (non incluses dans l'abonnement)*"
+              "Licences TimeTracker activables : 5 (non incluses dans l'abonnement)*"
             ]
           }
         ]
@@ -464,14 +464,14 @@
     },
     "promo_fine_2026": {
       "badge": "Offre de fin 2026 · jusqu'au 31 janvier",
-      "banner": "Offre de fin 2026 : en vous abonnant au plus tard le 31 janvier 2027, pendant les 12 premiers mois, une licence TimeTracker est incluse dans le prix de Solo et de Team, cinq dans celui de Business, et vous pouvez activer plus de licences (Solo jusqu'à 5, Team jusqu'à 15, Business illimités).",
+      "banner": "Offre de fin 2026 : en vous abonnant au plus tard le 31 janvier 2027, des licences TimeTracker sont incluses dans le prix pendant les 12 premiers mois : une avec Solo, trois avec Team, cinq avec Business.",
       "ceiling": {
         "solo": "Licences TimeTracker activables : 5, dont 1 incluse dans le prix*",
-        "team": "Licences TimeTracker activables : 15, dont 1 incluse dans le prix*",
+        "team": "Licences TimeTracker activables : 15, dont 3 incluses dans le prix*",
         "business": "Licences TimeTracker activables : illimitées, dont 5 incluses dans le prix*"
       },
-      "footnote": "* Avec l'offre de fin 2026, pendant les 12 premiers mois, la formule inclut 1 licence TimeTracker (Solo et Team) ou 5 (Business) dans le prix et relève le nombre de licences actives en même temps (Solo 5, Team 15). Les licences au-delà de celles incluses s'achètent séparément. Retirer l'accès d'un salarié libère la licence immédiatement.",
-      "banner_short": "Offre fin 2026 : abonnez-vous au plus tard le 31 janvier 2027 et profitez de licences TimeTracker incluses pendant 12 mois, avec la possibilité d'en activer davantage."
+      "footnote": "* Avec l'offre de fin 2026, pendant les 12 premiers mois, la formule inclut 1 licence TimeTracker (Solo), 3 (Team) ou 5 (Business) dans le prix. À partir du 13e mois, elles sont facturées au tarif normal ; le nombre maximal de licences de la formule ne change pas (Solo 5, Team 15). Les licences au-delà de celles incluses s'achètent séparément. Retirer l'accès d'un salarié libère la licence immédiatement.",
+      "banner_short": "Offre fin 2026 : abonnez-vous au plus tard le 31 janvier 2027 et profitez de licences TimeTracker incluses pendant 12 mois : 1 avec Solo, 3 avec Team, 5 avec Business."
     },
     "tracker_footnote": "* Les licences TimeTracker s'achètent séparément. Le plan Flow fixe combien peuvent être actives en même temps, pas combien sont incluses. Supprimer l'accès d'un employé libère la place immédiatement.",
     "per_year": "/an",

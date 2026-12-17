@@ -5,10 +5,10 @@
  */
 export type PianoFlow = 'solo' | 'team' | 'business';
 
-/** null = senza limite. */
+/** null = senza limite. Dal 17/12/2026 i tetti 5 e 15 sono permanenti: la promo regala postazioni, non alza il tetto. */
 export const POSTAZIONI_PIANO: Record<PianoFlow, { tetto: number | null; tettoPromo: number | null; compresePromo: number }> = {
-  solo: { tetto: 2, tettoPromo: 5, compresePromo: 1 },
-  team: { tetto: 5, tettoPromo: 15, compresePromo: 1 },
+  solo: { tetto: 5, tettoPromo: 5, compresePromo: 1 },
+  team: { tetto: 15, tettoPromo: 15, compresePromo: 3 },
   business: { tetto: null, tettoPromo: null, compresePromo: 5 },
 };
 

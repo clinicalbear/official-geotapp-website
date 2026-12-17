@@ -394,7 +394,7 @@
               "Picagens em campo",
               "Relatórios operacionais",
               "Integrações",
-              "Postos TimeTracker ativáveis: 5 (não incluídos na subscrição)*"
+              "Postos TimeTracker ativáveis: 15 (não incluídos na subscrição)*"
             ]
           },
           {
@@ -406,7 +406,7 @@
               "Gestão de tarefas",
               "Relatórios básicos",
               "Integrações essenciais",
-              "Postos TimeTracker ativáveis: 2 (não incluídos na subscrição)*"
+              "Postos TimeTracker ativáveis: 5 (não incluídos na subscrição)*"
             ]
           }
         ]
@@ -464,14 +464,14 @@
     },
     "promo_fine_2026": {
       "badge": "Promoção de fim de 2026 · até 31 de janeiro",
-      "banner": "Promoção de fim de 2026: quem subscrever até 31 de janeiro de 2027 tem, nos primeiros 12 meses, um posto TimeTracker incluído no preço do Solo e do Team e cinco no Business, e pode ativar mais postos (Solo até 5, Team até 15, Business ilimitados).",
+      "banner": "Promoção de fim de 2026: quem subscrever até 31 de janeiro de 2027 tem postos TimeTracker incluídos no preço nos primeiros 12 meses: um no Solo, três no Team e cinco no Business.",
       "ceiling": {
         "solo": "Postos TimeTracker ativáveis: 5, dos quais 1 incluído no preço*",
-        "team": "Postos TimeTracker ativáveis: 15, dos quais 1 incluído no preço*",
+        "team": "Postos TimeTracker ativáveis: 15, dos quais 3 incluídos no preço*",
         "business": "Postos TimeTracker ativáveis: ilimitados, dos quais 5 incluídos no preço*"
       },
-      "footnote": "* Com a promoção de fim de 2026, nos primeiros 12 meses o plano inclui 1 posto TimeTracker (Solo e Team) ou 5 (Business) e permite ativar mais postos ao mesmo tempo (Solo 5, Team 15). Os postos além dos incluídos compram-se à parte. Ao retirar o acesso a um operador, o posto fica livre de imediato.",
-      "banner_short": "Promoção de fim de 2026: ao subscrever até 31 de janeiro de 2027 tem postos TimeTracker incluídos durante 12 meses e pode ativar mais."
+      "footnote": "* Com a promoção de fim de 2026, nos primeiros 12 meses o plano inclui 1 posto TimeTracker (Solo), 3 (Team) ou 5 (Business). A partir do 13.º mês, os postos incluídos pagam-se ao preço de tabela; o número máximo de postos do plano não muda (Solo 5, Team 15). Os postos além dos incluídos compram-se à parte. Ao retirar o acesso a um operador, o posto fica livre de imediato.",
+      "banner_short": "Promoção de fim de 2026: ao subscrever até 31 de janeiro de 2027 tem postos TimeTracker incluídos durante 12 meses: 1 no Solo, 3 no Team e 5 no Business."
     },
     "tracker_footnote": "* Os postos TimeTracker são adquiridos à parte. O plano Flow define quantos podem estar ativos ao mesmo tempo, não quantos estão incluídos. Ao remover o acesso de um trabalhador, o posto fica livre de imediato.",
     "per_year": "/ano",
