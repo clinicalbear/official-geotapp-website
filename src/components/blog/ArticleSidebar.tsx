@@ -173,13 +173,14 @@ export default function ArticleSidebar({ headings, locale, title = '', readingTi
  * Colonna destra (prototipo: .rd-side con .ad--fl): il prodotto legato alla categoria
  * e il richiamo "dati in Europa". Sono rimandi a pagine nostre, non inserzioni di terzi.
  */
-export function ArticleAside({ locale, categories = [] }: { locale: string; categories?: Array<{ slug: string; name: string }> }) {
+export function ArticleAside({ locale, categories = [], promo }: { locale: string; categories?: Array<{ slug: string; name: string }>; promo?: React.ReactNode }) {
   const labels = SIDEBAR_LABELS[locale] || SIDEBAR_LABELS['en'];
   const euBadge = EU_BADGE[locale] || EU_BADGE['en'];
   const product = detectProduct(categories);
   return (
     <aside className="rd-side" aria-label={bu(locale, 'ad')}>
       <div className="rd-side__in">
+        {promo}
         <Link href={localizePath(product.href, locale as AppLocale)} className="ad ad--fl rd-prod">
           <p className="ad__lab"><span>{bu(locale, 'ad')}</span></p>
           <span className="ad__col">

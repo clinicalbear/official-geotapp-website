@@ -252,3 +252,7 @@
   .bl-rel .mg-campo__r>.mg-pc--e:not(.mg-pc--ov) .bl-meta{margin-top:10px}
   .bl-rel__ix{grid-template-columns:repeat(var(--n,3),minmax(0,1fr))}
 }
+/* Promo in corso accanto all'articolo (PromoArticolo.tsx) */
+.rd-promo.ad--fl{margin-bottom:26px}
+.rd-promo__t{font:400 1.45rem/1.12 var(--serif);letter-spacing:-.01em}
+.rd-promo .ad__s{margin:4px 0 0}

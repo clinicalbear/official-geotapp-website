@@ -6,6 +6,8 @@ import ArticleDisclaimer from '@/components/blog/ArticleDisclaimer';
 import FeaturedIn from '@/components/FeaturedIn';
 import { featuredLabel } from '@/lib/press/labels';
 import ArticleSidebar, { ArticleAside, ArticleAuthor } from '@/components/blog/ArticleSidebar';
+import PromoArticolo from '@/components/blog/PromoArticolo';
+import { promoFine2026Attiva } from '@/lib/promo-fine-2026';
 import BlogTrialTrack from '@/components/blog/BlogTrialTrack';
 import { V8Js } from '@/components/v8/V8Js';
 import ArticleFooter from '@/components/blog/ArticleFooter';
@@ -241,6 +243,26 @@ function autoreBreve(locale: string) {
   } catch {
     return undefined;
   }
+}
+
+const VEDI_PREZZI: Record<string, string> = { it: 'Guarda i prezzi', en: 'See the prices', de: 'Preise ansehen', fr: 'Voir les tarifs', es: 'Ver los precios', pt: 'Ver os preços', nl: 'Bekijk de tarieven', da: 'Se priserne', sv: 'Se priserna', nb: 'Se prisene', el: 'Δες τις τιμές' };
+
+/** La promo in corso accanto all'articolo, coi testi della pagina prezzi nella lingua del post. */
+function promoArticolo(locale: string) {
+  const pulsante = VEDI_PREZZI[locale];
+  if (!pulsante || !promoFine2026Attiva()) return null;
+  const t = getDictionary(locale as AppLocale).pricing?.promo_fine_2026;
+  if (!t) return null;
+  return (
+    <PromoArticolo
+      locale={locale}
+      titolo={t.badge}
+      testo={t.banner_short}
+      pulsante={pulsante}
+      href={localizePath('/pricing/', locale as AppLocale)}
+      attiva
+    />
+  );
 }
 
 interface RelatedPost {
@@ -564,7 +586,7 @@ export default async function BlogArticlePage({ params }: Props) {
           newsletter={<NewsletterInline key="newsletter" locale={locale} />}
           survey={<SurveyInline key="survey" locale={locale} />}
         />
-        <ArticleAside locale={locale} categories={categories} />
+        <ArticleAside locale={locale} categories={categories} promo={promoArticolo(locale)} />
         <ArticleAuthor locale={locale} autore={autoreBreve(locale)} />
       </div>
 
