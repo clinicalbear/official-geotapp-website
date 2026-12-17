@@ -47,3 +47,19 @@ export function ePaginaDiCompito(pathname: string): boolean {
   const segmenti = pathname.split('/').filter(Boolean).slice(0, 2);
   return segmenti.some((s) => NOMI_DI_COMPITO.has(s.toLowerCase()));
 }
+
+/**
+ * Le pagine dove si presenta il prodotto: home, prodotti e settori. Qui il sondaggio
+ * non esce (17/12/2026): copriva la pagina con lo stesso pulsante della prova.
+ * Resta nel blog e nelle altre pagine di lettura. I prezzi sono gia' in PAGINE_DI_COMPITO.
+ */
+const NOMI_DI_VENDITA: ReadonlySet<string> = new Set(
+  ['products', 'settori'].flatMap((nome) => [nome, ...Object.values(SLUG_MAP[nome] ?? {})]),
+);
+
+export function ePaginaDiVendita(pathname: string): boolean {
+  const segmenti = pathname.split('/').filter(Boolean);
+  if (segmenti.length === 0) return true;
+  if (segmenti.length === 1 && /^[a-z]{2}(-[a-z]{2})?$/.test(segmenti[0])) return true;
+  return segmenti.slice(0, 2).some((s) => NOMI_DI_VENDITA.has(s.toLowerCase()));
+}

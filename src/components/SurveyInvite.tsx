@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { trackEvent } from '@/lib/analytics';
-import { ePaginaDiCompito } from '@/lib/pagine-di-compito';
+import { ePaginaDiCompito, ePaginaDiVendita } from '@/lib/pagine-di-compito';
 import { arrivatoDallaStampa } from '@/lib/press/referrer';
 import s from './modali/modali.module.css';
 
@@ -61,7 +61,7 @@ export default function SurveyInvite() {
     if (localStorage.getItem(STORAGE_KEY)) return;
     if (sessionStorage.getItem(VISIT_KEY)) return;
     // Su una pagina di compito non si parte nemmeno.
-    if (ePaginaDiCompito(location.pathname)) return;
+    if (ePaginaDiCompito(location.pathname) || ePaginaDiVendita(location.pathname)) return;
 
     let shown = false;
     const show = () => {
@@ -69,7 +69,7 @@ export default function SurveyInvite() {
       // Ricontrollato qui e non solo all'avvio: il layout di [locale] NON si
       // rimonta quando si naviga dentro la stessa lingua, quindi chi arriva
       // sulla home e poi va al trial avrebbe il timer gia' partito addosso.
-      if (ePaginaDiCompito(location.pathname)) return;
+      if (ePaginaDiCompito(location.pathname) || ePaginaDiVendita(location.pathname)) return;
       // Chi arriva dal link di una testata non riceve il sondaggio in questa visita (decisione
       // del 26/10/2026): ha gia' il banner di benvenuto. Alla visita dopo torna a valere.
       // Controllo qui e non all'avvio: l'effetto del banner puo' scrivere la testata dopo il nostro.

@@ -251,20 +251,24 @@ export default async function LocalePage({ params }: Props) {
       {/* FAQ e blog entrano DENTRO la home come slot server, cosi' seguono
           l'ordine del mockup (letture → domande → ultima inquadratura).
           Lo schema FAQPage resta iniettato da RisorsaFaq dentro lo slot. */}
-      <V8Page
-        model={homeModel as V8Model}
-        locale={locale as AppLocale}
-        slots={{
-          // Le domande sono quelle dello schema FAQPage (gia' tradotte e riviste),
-          // nella veste v8; le varianti inglesi regionali hanno nota e FAQ proprie.
-          faq: faq ? (
-            <>
-              {regional && <RegionalNote block={regionalHomeBlock(locale)} />}
-              <FaqFromSchema faq={faq} locale={locale} />
-            </>
-          ) : null,
-        }}
-      />
+      {/* home-su: next-home.css vale solo qui dentro, anche dopo una navigazione senza ricarica. */}
+      <div className="home-su" style={{ display: 'contents' }}>
+        <V8Page
+          model={homeModel as V8Model}
+          locale={locale as AppLocale}
+          css={['next-home.css']}
+          slots={{
+            // Le domande sono quelle dello schema FAQPage (gia' tradotte e riviste),
+            // nella veste v8; le varianti inglesi regionali hanno nota e FAQ proprie.
+            faq: faq ? (
+              <>
+                {regional && <RegionalNote block={regionalHomeBlock(locale)} />}
+                <FaqFromSchema faq={faq} locale={locale} chiusa />
+              </>
+            ) : null,
+          }}
+        />
+      </div>
     </>
   );
 }
