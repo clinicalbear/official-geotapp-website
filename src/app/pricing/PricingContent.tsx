@@ -1,7 +1,6 @@
 'use client';
 
 import Link from 'next/link';
-import Image from 'next/image';
 import pricingStrings from '@/content/v8/pricing.json';
 import dynamic from 'next/dynamic';
 // Removed framer-motion import on this page: the only usage was a `whileInView`
@@ -447,6 +446,8 @@ export default function PricingContent({ beforeEnd, promoIniziale = false }: { b
             <span>GeoTapp &middot; {issue}</span>
             <span>{flowCategory?.title}</span>
           </div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="pp-ico" src="/v8/prodotti/icona-flow.webp" alt="" aria-hidden="true" width={114} height={56} data-rv />
           {flowCategory && (
             <p className="pp-ey" data-rv>
               {flowCategory.title} &middot; {flowCategory.description}
@@ -479,6 +480,8 @@ export default function PricingContent({ beforeEnd, promoIniziale = false }: { b
           </div>
           <div className="pp-two pp-two--c">
             <div data-rv>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img className="pp-ico" src="/v8/prodotti/icona-verifier.webp" alt="" aria-hidden="true" width={44} height={56} />
               <h2 className="h2" style={{ fontSize: 'clamp(2rem,3.8vw,3.4rem)' }}>{p.proof_title}</h2>
               <p className="pp-txt" style={{ margin: '18px 0' }}>{p.proof_body}</p>
               <Link className="btn btn--ink" href={getLink('/products/geotapp-verifier')}>
@@ -505,7 +508,8 @@ export default function PricingContent({ beforeEnd, promoIniziale = false }: { b
           {tracker && (
             <div className="pp-addon" data-rv>
               <div>
-                <Image src="/logoTT.webp" alt="GeoTapp TimeTracker" width={210} height={81} />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img className="pp-ico" src="/v8/prodotti/icona-timetracker.webp" alt="GeoTapp TimeTracker" width={51} height={56} />
                 <h3>{p.addon_title}</h3>
                 <p>{tracker.desc}</p>
               </div>

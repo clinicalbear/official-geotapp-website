@@ -386,3 +386,8 @@
 .pp-store{display:inline-flex;line-height:0;border-radius:9px}
 .pp-store img{height:52px;width:auto;display:block}
 .pp-store:focus-visible{outline:2px solid var(--terra);outline-offset:3px}
+/* Icone ufficiali dei prodotti (18/12/2026) */
+.pp-hero .pp-ico,.pp-sec .pp-ico{height:56px;width:auto;display:block;max-width:none}
+.pp-sec .pp-ico{margin-bottom:16px}
+.pp-addon img.pp-ico{width:auto;height:56px;margin-bottom:14px}
+@media (max-width:640px){.pp-hero .pp-ico,.pp-sec .pp-ico,.pp-addon img.pp-ico{height:44px}}
