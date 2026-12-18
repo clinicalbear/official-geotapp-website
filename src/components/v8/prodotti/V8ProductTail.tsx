@@ -9,7 +9,7 @@
 import type { AppLocale } from '@/lib/i18n/config';
 import { getDictionary } from '@/lib/i18n/dictionaries';
 import { contentDateFor } from '@/lib/seo/content-dates';
-import { blogPostPath, getPostsInCategory } from '@/lib/wp-post-index';
+import { blogPostPath, filterPosts, getPostIndex, getPostsInCategory, hydratePosts } from '@/lib/wp-post-index';
 import { sharedSWR } from '@/lib/shared-swr';
 import { toBlogLocale } from '@/lib/blog-locale';
 import { renderV8Html, type V8Model } from '@/lib/v8/render';
@@ -36,10 +36,22 @@ function cut(text: string, max: number): string {
 
 type Post = { id: number; title: string; excerpt: string; url: string; date: string };
 
+/**
+ * Gli articoli della categoria nella lingua della pagina; se in quella lingua la categoria
+ * e' vuota, gli ultimi usciti nella stessa lingua. Mai quelli fissi del prototipo: hanno il
+ * titolo tradotto ma portano all'articolo italiano (8 lingue fino al 18/12/2026).
+ */
+async function postiDellaLingua(categoryId: number, lang: string) {
+  const inCategoria = await getPostsInCategory(categoryId, lang, 3);
+  if (inCategoria.length > 0) return inCategoria;
+  const ultimi = filterPosts(await getPostIndex(), [], lang, 3);
+  return hydratePosts(ultimi.map((p) => p.id));
+}
+
 async function posts(locale: AppLocale, categoryId: number): Promise<Post[]> {
   const list = await sharedSWR(
     `v8tail:${locale}:${categoryId}`,
-    async () => (await getPostsInCategory(categoryId, toBlogLocale(locale), 3)).map((p) => ({
+    async () => (await postiDellaLingua(categoryId, toBlogLocale(locale))).map((p) => ({
       id: p.id,
       title: plain(p.title?.rendered ?? ''),
       excerpt: cut(plain(p.excerpt?.rendered ?? ''), 140),
