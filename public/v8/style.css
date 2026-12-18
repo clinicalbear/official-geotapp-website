@@ -1045,5 +1045,7 @@ em{font-style:italic}
 .ft-dirs a:hover img{opacity:1}
 /* telefono: i pulsanti con testi lunghi (de, nl, nordiche) vanno a capo invece di uscire dallo schermo */
 @media (max-width:560px){.btn{white-space:normal;max-width:100%;text-align:center;line-height:1.25;padding-top:12px;padding-bottom:12px}}
-/* Icone ufficiali dei prodotti nella home (18/12/2026) */
-.ap2__list .ap2__ico{height:48px;width:auto;display:block;max-width:none;align-self:flex-start}
+/* Loghi ufficiali dei prodotti nella home (18/12/2026) */
+.ap2__list .ap2__logo{height:56px;width:auto;display:block;max-width:100%;object-fit:contain;object-position:left;align-self:flex-start}
+.ap2__list .ap2__logo:is([src*="logo-timetracker"],[src*="logo-verifier"]){height:76px}
+.ap2__list .ap2__logo[src*="logo-flow"]{margin-top:10px;margin-bottom:10px}

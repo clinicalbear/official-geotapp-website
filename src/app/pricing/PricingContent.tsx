@@ -447,7 +447,7 @@ export default function PricingContent({ beforeEnd, promoIniziale = false }: { b
             <span>{flowCategory?.title}</span>
           </div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="pp-ico" src="/v8/prodotti/icona-flow.webp" alt="" aria-hidden="true" width={114} height={56} data-rv />
+          <img className="pp-logo" src="/v8/prodotti/logo-flow.webp" alt="GeoTapp Flow" width={249} height={64} data-rv />
           {flowCategory && (
             <p className="pp-ey" data-rv>
               {flowCategory.title} &middot; {flowCategory.description}
@@ -481,7 +481,7 @@ export default function PricingContent({ beforeEnd, promoIniziale = false }: { b
           <div className="pp-two pp-two--c">
             <div data-rv>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img className="pp-ico" src="/v8/prodotti/icona-verifier.webp" alt="" aria-hidden="true" width={44} height={56} />
+              <img className="pp-logo" src="/v8/prodotti/logo-verifier.webp" alt="GeoTapp Verifier" width={193} height={64} />
               <h2 className="h2" style={{ fontSize: 'clamp(2rem,3.8vw,3.4rem)' }}>{p.proof_title}</h2>
               <p className="pp-txt" style={{ margin: '18px 0' }}>{p.proof_body}</p>
               <Link className="btn btn--ink" href={getLink('/products/geotapp-verifier')}>
@@ -509,7 +509,7 @@ export default function PricingContent({ beforeEnd, promoIniziale = false }: { b
             <div className="pp-addon" data-rv>
               <div>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img className="pp-ico" src="/v8/prodotti/icona-timetracker.webp" alt="GeoTapp TimeTracker" width={51} height={56} />
+                <img className="pp-logo" src="/v8/prodotti/logo-timetracker.webp" alt="GeoTapp TimeTracker" width={194} height={64} />
                 <h3>{p.addon_title}</h3>
                 <p>{tracker.desc}</p>
               </div>
