@@ -75,6 +75,18 @@ export const PRESS_COVERAGE: PressItem[] = [
     referrer: { hosts: ['incleanmag.com.au'], noReferrer: true },
     follow: true,
   },
+  // C de Comunicación (ES, sezione Logistica), tribuna a firma Michele Angelo Petraroli, online dal 22/12/2026 alle 09:34
+  // (article:published_time 08:34Z; redazione Lorena Carrero). Zero ancore a geotapp.com (letto sul grezzo il 22/12/2026,
+  // solo il tag interno /tags/geotapp), quindi niente `referrer`. Indipendenza della testata da confermare.
+  {
+    date: '2026-12-22',
+    outlet: 'C de Comunicación',
+    title: 'Fichar sin que nadie te siga',
+    url: 'https://logistica.cdecomunicacion.es/sector-logistico/166540/fichar-sin-que-nadie-te-siga',
+    locale: 'es',
+    country: 'es',
+    logo: '/press/cdecomunicacion.webp',
+  },
   // Installatie Journaal (NL), blog a firma Michele Angelo Petraroli, online dal 10/12/2026 alle 09:50
   // (article:published_time 08:50Z; hoofdredacteur Marjolein Eilander, testata di VMN media, Zeist). Riga d'autore
   // "oprichter van GeoTapp, software voor urenregistratie en werkbonnen van teams in de buitendienst" senza link:
