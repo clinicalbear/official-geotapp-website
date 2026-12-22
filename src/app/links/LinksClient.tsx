@@ -349,6 +349,23 @@ const INCLEAN_NOTE: Record<string, string> = {
   ru: 'Наша статья в INCLEAN, Австралия',
 };
 
+// Uscita su C de Comunicación, sezione Logística (22/12/2026): tribuna di Michele Angelo Petraroli, il titolo resta quello del pezzo, in spagnolo.
+const CDECOMUNICACION_URL = 'https://logistica.cdecomunicacion.es/sector-logistico/166540/fichar-sin-que-nadie-te-siga';
+const CDECOMUNICACION_NOTE: Record<string, string> = {
+  it: 'La nostra tribuna su C de Comunicación',
+  en: 'Our opinion piece in C de Comunicación',
+  de: 'Unser Gastbeitrag in C de Comunicación',
+  fr: 'Notre tribune dans C de Comunicación',
+  es: 'Nuestra tribuna de opinión en C de Comunicación',
+  pt: 'O nosso artigo de opinião na C de Comunicación',
+  nl: 'Ons opiniestuk in C de Comunicación',
+  da: 'Vores debatindlæg i C de Comunicación',
+  sv: 'Vår debattartikel i C de Comunicación',
+  nb: 'Vårt debattinnlegg i C de Comunicación',
+  el: 'Το άρθρο γνώμης μας στο C de Comunicación',
+  ru: 'Наша авторская статья в C de Comunicación',
+};
+
 // Uscita su Installatie Journaal (10/12/2026): blog di Michele Angelo Petraroli, il titolo resta quello del pezzo, in olandese.
 const INSTALLATIE_JOURNAAL_URL = 'https://www.installatiejournaal.nl/25193/de-werkbon-als-bewijs-niet-als-controle';
 const INSTALLATIE_JOURNAAL_NOTE: Record<string, string> = {
@@ -587,6 +604,7 @@ function LinksV8({ articles, locale, sectorList }: { articles: Article[]; locale
 
   const stampa: { url: string; logo: string; outlet: string; title: string; note: string; src: string }[] = [
     ...(textLocale === 'de' ? [{ url: GASTGEWERBE_URL, logo: '/press/gastgewerbemagazin.webp', outlet: 'Gastgewerbe-Magazin', title: 'Zeiterfassung ohne Ortung: Was Gesetz und Datenschutz tatsächlich verlangen', note: 'Unser Beitrag im Gastgewerbe-Magazin', src: 'links_featured_gastgewerbe' }] : []),
+    { url: CDECOMUNICACION_URL, logo: '/press/cdecomunicacion.webp', outlet: 'C de Comunicación', title: 'Fichar sin que nadie te siga', note: CDECOMUNICACION_NOTE[textLocale] ?? CDECOMUNICACION_NOTE.en, src: 'links_featured_cdecomunicacion' },
     { url: INCLEAN_URL, logo: '/press/inclean.webp', outlet: 'INCLEAN', title: 'What a cleaner’s day on-site should leave behind', note: INCLEAN_NOTE[textLocale] ?? INCLEAN_NOTE.en, src: 'links_featured_inclean' },
     { url: INSTALLATIE_JOURNAAL_URL, logo: '/press/installatiejournaal.webp', outlet: 'Installatie Journaal', title: 'De werkbon als bewijs, niet als controle', note: INSTALLATIE_JOURNAAL_NOTE[textLocale] ?? INSTALLATIE_JOURNAAL_NOTE.en, src: 'links_featured_installatiejournaal' },
     { url: COMPUTERWORLD_URL, logo: '/press/computerworld.webp', outlet: 'Computerworld', title: 'Jeres it-systemer ved mere om medarbejderne, end I måske tror', note: COMPUTERWORLD_NOTE[textLocale] ?? COMPUTERWORLD_NOTE.en, src: 'links_featured_computerworld' },
