@@ -79,7 +79,7 @@ export const PRESS_COVERAGE: PressItem[] = [
   // (article:published_time 08:34Z; redazione Lorena Carrero). Il 22/12/2026 zero ancore a geotapp.com (solo il tag interno
   // /tags/geotapp); il 23/12/2026 (pagina modificata alle 08:40Z) Lorena Carrero ha aggiunto il link: https://geotapp.com/es/
   // sulla parola «GeoTapp» della riga d'autore, rel="noreferrer noopener" (senza nofollow, quindi dofollow; letto sul grezzo).
-  // `noreferrer` => il banner non puo' scattare. Indipendenza della testata da confermare.
+  // `noreferrer` => il banner non puo' scattare. Edita da Grupo C de Comunicación Interprofesional, S.L. (letto il 23/12/2026).
   {
     date: '2026-12-22',
     outlet: 'C de Comunicación',
