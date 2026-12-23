@@ -76,8 +76,10 @@ export const PRESS_COVERAGE: PressItem[] = [
     follow: true,
   },
   // C de Comunicación (ES, sezione Logistica), tribuna a firma Michele Angelo Petraroli, online dal 22/12/2026 alle 09:34
-  // (article:published_time 08:34Z; redazione Lorena Carrero). Zero ancore a geotapp.com (letto sul grezzo il 22/12/2026,
-  // solo il tag interno /tags/geotapp), quindi niente `referrer`. Indipendenza della testata da confermare.
+  // (article:published_time 08:34Z; redazione Lorena Carrero). Il 22/12/2026 zero ancore a geotapp.com (solo il tag interno
+  // /tags/geotapp); il 23/12/2026 (pagina modificata alle 08:40Z) Lorena Carrero ha aggiunto il link: https://geotapp.com/es/
+  // sulla parola «GeoTapp» della riga d'autore, rel="noreferrer noopener" (senza nofollow, quindi dofollow; letto sul grezzo).
+  // `noreferrer` => il banner non puo' scattare. Indipendenza della testata da confermare.
   {
     date: '2026-12-22',
     outlet: 'C de Comunicación',
@@ -86,6 +88,8 @@ export const PRESS_COVERAGE: PressItem[] = [
     locale: 'es',
     country: 'es',
     logo: '/press/cdecomunicacion.webp',
+    referrer: { hosts: ['logistica.cdecomunicacion.es'], noReferrer: true },
+    follow: true,
   },
   // Installatie Journaal (NL), blog a firma Michele Angelo Petraroli, online dal 10/12/2026 alle 09:50
   // (article:published_time 08:50Z; hoofdredacteur Marjolein Eilander, testata di VMN media, Zeist). Riga d'autore
