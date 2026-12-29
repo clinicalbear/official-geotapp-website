@@ -92,7 +92,7 @@
         },
         {
           "q": "Skal jeg oprette mig eller efterlade min e-mail for at bruge dem?",
-          "a": "De fleste værktøjer virker uden e-mail. Håndbogen og tjeklisten i PDF sendes på e-mail."
+          "a": "Besparelsesberegneren beder om navn og e-mail; håndbogen og tjeklisten i PDF sendes på e-mail. De andre værktøjer virker uden."
         },
         {
           "q": "Kan jeg stole på de juridiske oplysninger her?",
@@ -1153,7 +1153,7 @@
   },
   "roi": {
     "meta_title": "GeoTapp ROI-beregner: se, hvad du sparer på et år",
-    "meta_desc": "Beregn på ét minut, hvad du kan spare med GeoTapp: færre timer med bureaukrati, færre tvister, mindre koordinering pr. telefon. Uden e-mail og konto.",
+    "meta_desc": "Beregn på ét minut, hvad du kan spare med GeoTapp: færre timer med bureaukrati, færre tvister, mindre koordinering pr. telefon. Navn og e-mail er nødvendige for at se resultatet.",
     "hero_title": "Beregn dit ROI med GeoTapp",
     "hero_subtitle": "Indtast dine virksomhedsdata og opdag, hvor meget du kan spare hvert år.",
     "step1_title": "Din virksomhed",
@@ -1200,7 +1200,7 @@
     "per_anno": "/ år",
     "label_operators": "operatører",
     "embed_title": "GeoTapp ROI-beregner",
-    "intro": "Beregneren anslår, hvor meget din virksomhed kan spare hvert år ved at automatisere fremmøde, arbejdsrapporter og dokumentation af arbejdet i marken. Indtast få tal, og på et minut ser du den anslåede årlige besparelse, tilbagebetalingstiden og ROI, uden tilmelding.",
+    "intro": "Beregneren anslår, hvor meget din virksomhed kan spare hvert år ved at automatisere fremmøde, arbejdsrapporter og dokumentation af arbejdet i marken. Indtast få tal, og på et minut ser du den anslåede årlige besparelse, tilbagebetalingstiden og ROI. Navn og e-mail er nødvendige for at se resultatet.",
     "faq_title": "Ofte stillede spørgsmål om ROI-beregningen",
     "pricing_link": "Se hvor meget du kan spare med ROI-beregneren",
     "faq": [
@@ -1210,7 +1210,7 @@
       },
       {
         "q": "Skal jeg registrere mig eller efterlade en e-mail for at se resultatet?",
-        "a": "Nej. Beregningen er øjeblikkelig og gratis: indtast dine tal og se estimatet med det samme. E-mail er valgfri og bruges kun, hvis du vil have den detaljerede oversigt og praktiske guides."
+        "a": "Ja, navn og e-mail er nødvendige: beregningen er gratis og opretter ikke en konto."
       },
       {
         "q": "Hvilke data bygger den anslåede besparelse på?",
@@ -1237,7 +1237,7 @@
     "classic_app": "Standardsystem / klassisk app",
     "roi_badge": "Beregn din ROI",
     "roi_title": "Hvor meget ville du spare med GeoTapp?",
-    "roi_desc": "Indtast størrelsen på dit team, og se på ét minut et estimat af ROI. Uden tilmelding, uden e-mail.",
+    "roi_desc": "Indtast størrelsen på dit team, og se på ét minut et estimat af ROI. Navn og e-mail er nødvendige for at se resultatet.",
     "roi_cta": "Beregn min ROI",
     "mockup_title": "Opgave åben",
     "mockup_gps": "Position ved stempling",

@@ -92,7 +92,7 @@
         },
         {
           "q": "Do I have to sign up or leave my email to use them?",
-          "a": "Most tools work without an email. The manual and the checklist in PDF are sent by email."
+          "a": "The savings calculator asks for name and email; the manual and the checklist in PDF are sent by email. The other tools work without."
         },
         {
           "q": "Can I trust the legal information here?",
@@ -1153,7 +1153,7 @@
   },
   "roi": {
     "meta_title": "GeoTapp ROI Calculator: estimate your yearly savings",
-    "meta_desc": "Estimate in a minute how much you would save with GeoTapp: fewer hours of paperwork, fewer disputes, less coordination by phone. No email, no account.",
+    "meta_desc": "Estimate in a minute how much you would save with GeoTapp: fewer hours of paperwork, fewer disputes, less coordination by phone. Name and email are needed to see the result.",
     "hero_title": "Calculate Your ROI with GeoTapp",
     "hero_subtitle": "Enter your company data and discover how much you can save every year.",
     "step1_title": "Your Company",
@@ -1200,7 +1200,7 @@
     "per_anno": "/ year",
     "label_operators": "operators",
     "embed_title": "GeoTapp ROI Calculator",
-    "intro": "This calculator estimates how much your business can save each year by automating attendance, field reports and proof of work. Enter a few figures and in a minute you see your estimated annual saving, payback time and ROI, with no sign-up.",
+    "intro": "This calculator estimates how much your business can save each year by automating attendance, field reports and proof of work. Enter a few figures and in a minute you see your estimated annual saving, payback time and ROI. Name and email are needed to see the result.",
     "faq_title": "Frequently asked questions about the ROI calculation",
     "pricing_link": "See how much you can save with the ROI calculator",
     "faq": [
@@ -1210,7 +1210,7 @@
       },
       {
         "q": "Do I need to register or leave an email to see the result?",
-        "a": "No. The calculation is instant and free: enter your figures and see the estimate straight away. Email is optional and only used if you want the detailed breakdown and practical guides."
+        "a": "Yes, name and email are needed: the calculation is free and does not create an account."
       },
       {
         "q": "What data is the estimated saving based on?",
@@ -1237,7 +1237,7 @@
     "classic_app": "Generic app / Spreadsheet",
     "roi_badge": "Calculate your ROI",
     "roi_title": "How much would you save with GeoTapp?",
-    "roi_desc": "Enter your team size and see an estimated ROI in a minute. No registration, no email.",
+    "roi_desc": "Enter your team size and see an estimated ROI in a minute. Name and email are needed to see the result.",
     "roi_cta": "Calculate my ROI",
     "mockup_title": "Job open",
     "mockup_gps": "Location at clock-in",

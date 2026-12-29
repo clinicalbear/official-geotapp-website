@@ -92,7 +92,7 @@
         },
         {
           "q": "Moet ik me aanmelden of mijn e-mailadres achterlaten om ze te gebruiken?",
-          "a": "De meeste hulpmiddelen werken zonder e-mailadres. Het handboek en de checklist in PDF krijg je per e-mail."
+          "a": "De besparingscalculator vraagt naam en e-mailadres; het handboek en de checklist in PDF krijg je per e-mail. De andere hulpmiddelen werken zonder."
         },
         {
           "q": "Kan ik de juridische informatie hier vertrouwen?",
@@ -1153,7 +1153,7 @@
   },
   "roi": {
     "meta_title": "GeoTapp ROI-calculator: schat hoeveel u in een jaar bespaart",
-    "meta_desc": "Schat in een minuut hoeveel u zou besparen met GeoTapp: minder uren administratie, minder geschillen, minder mondeling coördineren. Zonder e-mailadres en zonder account.",
+    "meta_desc": "Schat in een minuut hoeveel u zou besparen met GeoTapp: minder uren administratie, minder geschillen, minder mondeling coördineren. Voor het resultaat zijn naam en e-mailadres nodig.",
     "hero_title": "Bereken uw ROI met GeoTapp",
     "hero_subtitle": "Voer uw bedrijfsgegevens in en ontdek hoeveel u jaarlijks kunt besparen.",
     "step1_title": "Uw bedrijf",
@@ -1200,7 +1200,7 @@
     "per_anno": "/ jaar",
     "label_operators": "medewerkers",
     "embed_title": "GeoTapp ROI-Calculator",
-    "intro": "De rekentool schat hoeveel uw bedrijf per jaar kan besparen door aanwezigheid, werkbonnen en bewijs van werk in het veld te automatiseren. Vul een paar gegevens in en zie in een minuut de geschatte jaarlijkse besparing, de terugverdientijd en de ROI, zonder registratie.",
+    "intro": "De rekentool schat hoeveel uw bedrijf per jaar kan besparen door aanwezigheid, werkbonnen en bewijs van werk in het veld te automatiseren. Vul een paar gegevens in en zie in een minuut de geschatte jaarlijkse besparing, de terugverdientijd en de ROI. Voor het resultaat zijn naam en e-mailadres nodig.",
     "faq_title": "Veelgestelde vragen over de ROI-berekening",
     "pricing_link": "Ontdek met de ROI-calculator hoeveel u kunt besparen",
     "faq": [
@@ -1210,7 +1210,7 @@
       },
       {
         "q": "Moet ik me registreren of een e-mail achterlaten om het resultaat te zien?",
-        "a": "Nee. De berekening is direct en gratis: vul uw gegevens in en zie meteen de schatting. Het e-mailadres is optioneel en dient alleen als u het detail en de praktische gidsen wilt ontvangen."
+        "a": "Ja, naam en e-mailadres zijn nodig: de berekening is gratis en maakt geen account aan."
       },
       {
         "q": "Op welke gegevens is de geschatte besparing gebaseerd?",
@@ -1237,7 +1237,7 @@
     "classic_app": "Beheersysteem / klassieke app",
     "roi_badge": "Bereken uw ROI",
     "roi_title": "Hoeveel zou u besparen met GeoTapp?",
-    "roi_desc": "Vul de grootte van uw team in en zie in een minuut een schatting van het ROI. Zonder registratie, zonder e-mailadres.",
+    "roi_desc": "Vul de grootte van uw team in en zie in een minuut een schatting van het ROI. Voor het resultaat zijn naam en e-mailadres nodig.",
     "roi_cta": "Bereken uw ROI",
     "mockup_title": "Klus geopend",
     "mockup_gps": "Locatie bij het registreren",

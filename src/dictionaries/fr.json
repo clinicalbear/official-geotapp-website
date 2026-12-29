@@ -92,7 +92,7 @@
         },
         {
           "q": "Dois-je m'inscrire ou laisser mon e-mail pour les utiliser ?",
-          "a": "La plupart des outils s’utilisent sans e-mail. Le manuel et la check-list en PDF sont envoyés par e-mail."
+          "a": "Le calculateur d’économies demande le nom et l’e-mail ; le manuel et la check-list en PDF sont envoyés par e-mail. Les autres outils s’utilisent sans."
         },
         {
           "q": "Puis-je me fier aux informations juridiques présentes ici ?",
@@ -1153,7 +1153,7 @@
   },
   "roi": {
     "meta_title": "Calculateur ROI GeoTapp : estimez vos économies annuelles",
-    "meta_desc": "Estimez en une minute ce que vous économiseriez avec GeoTapp : moins de paperasse, moins de litiges, moins de coordination orale. Sans e-mail ni compte.",
+    "meta_desc": "Estimez en une minute ce que vous économiseriez avec GeoTapp : moins de paperasse, moins de litiges, moins de coordination orale. Le nom et l’e-mail sont nécessaires pour voir le résultat.",
     "hero_title": "Calculez votre ROI avec GeoTapp",
     "hero_subtitle": "Entrez les données de votre entreprise et découvrez combien vous pouvez économiser chaque année.",
     "step1_title": "Votre entreprise",
@@ -1200,7 +1200,7 @@
     "per_anno": "/ an",
     "label_operators": "opérateurs",
     "embed_title": "Calculateur ROI GeoTapp",
-    "intro": "Ce calculateur estime combien votre entreprise peut économiser chaque année en automatisant les présences, les rapports d'intervention et les preuves de travail. Saisissez quelques chiffres et, en une minute, vous voyez l'économie annuelle estimée, le délai de retour et le ROI, sans inscription.",
+    "intro": "Ce calculateur estime combien votre entreprise peut économiser chaque année en automatisant les présences, les rapports d'intervention et les preuves de travail. Saisissez quelques chiffres et, en une minute, vous voyez l'économie annuelle estimée, le délai de retour et le ROI. Le nom et l’e-mail sont nécessaires pour voir le résultat.",
     "faq_title": "Questions fréquentes sur le calcul du ROI",
     "pricing_link": "Découvrez combien vous pouvez économiser avec le calculateur de ROI",
     "faq": [
@@ -1210,7 +1210,7 @@
       },
       {
         "q": "Dois-je m'inscrire ou laisser un e-mail pour voir le résultat ?",
-        "a": "Non. Le calcul est immédiat et gratuit : saisissez vos chiffres et voyez l'estimation tout de suite. L'e-mail est facultatif et sert uniquement si vous voulez le détail et les guides pratiques."
+        "a": "Oui, le nom et l’e-mail sont nécessaires : le calcul est gratuit et ne crée pas de compte."
       },
       {
         "q": "Sur quelles données repose l'économie estimée ?",
@@ -1237,7 +1237,7 @@
     "classic_app": "Application classique / Tableur",
     "roi_badge": "Calculez votre ROI",
     "roi_title": "Combien économiseriez-vous avec GeoTapp ?",
-    "roi_desc": "Saisissez la taille de votre équipe et voyez une estimation du ROI en une minute. Sans inscription, sans e-mail.",
+    "roi_desc": "Saisissez la taille de votre équipe et voyez une estimation du ROI en une minute. Le nom et l’e-mail sont nécessaires pour voir le résultat.",
     "roi_cta": "Calculer mon ROI",
     "mockup_title": "Intervention ouverte",
     "mockup_gps": "Position au pointage",

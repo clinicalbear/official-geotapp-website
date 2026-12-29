@@ -92,7 +92,7 @@
         },
         {
           "q": "Måste jag registrera mig eller lämna min e-post för att använda dem?",
-          "a": "De flesta verktyg fungerar utan e-post. Handboken och checklistan i PDF skickas via e-post."
+          "a": "Besparingskalkylatorn frågar efter namn och e-post; handboken och checklistan i PDF skickas via e-post. De andra verktygen fungerar utan."
         },
         {
           "q": "Kan jag lita på den juridiska informationen här?",
@@ -1153,7 +1153,7 @@
   },
   "roi": {
     "meta_title": "GeoTapp ROI-kalkylator: uppskatta din årliga besparing",
-    "meta_desc": "Uppskatta på en minut hur mycket du skulle spara med GeoTapp: färre timmar byråkrati, färre tvister, mindre muntlig samordning. Utan e-post och utan konto.",
+    "meta_desc": "Uppskatta på en minut hur mycket du skulle spara med GeoTapp: färre timmar byråkrati, färre tvister, mindre muntlig samordning. Namn och e-post behövs för att se resultatet.",
     "hero_title": "Beräkna din ROI med GeoTapp",
     "hero_subtitle": "Ange dina företagsdata och upptäck hur mycket du kan spara varje år.",
     "step1_title": "Ditt företag",
@@ -1200,7 +1200,7 @@
     "per_anno": "/ år",
     "label_operators": "operatörer",
     "embed_title": "GeoTapp ROI-kalkylator",
-    "intro": "Kalkylatorn uppskattar hur mycket ditt företag kan spara varje år genom att automatisera närvaro, arbetsrapporter och bevis på utfört fältarbete. Ange några uppgifter och se på en minut din uppskattade årliga besparing, återbetalningstid och ROI, utan registrering.",
+    "intro": "Kalkylatorn uppskattar hur mycket ditt företag kan spara varje år genom att automatisera närvaro, arbetsrapporter och bevis på utfört fältarbete. Ange några uppgifter och se på en minut din uppskattade årliga besparing, återbetalningstid och ROI. Namn och e-post behövs för att se resultatet.",
     "faq_title": "Vanliga frågor om ROI-beräkningen",
     "pricing_link": "Se hur mycket du kan spara med ROI-kalkylatorn",
     "faq": [
@@ -1210,7 +1210,7 @@
       },
       {
         "q": "Måste jag registrera mig eller lämna en e-postadress för att se resultatet?",
-        "a": "Nej. Beräkningen är omedelbar och gratis: ange dina siffror och se uppskattningen direkt. E-post är valfritt och används bara om du vill ha den detaljerade uppdelningen och praktiska guider."
+        "a": "Ja, namn och e-post behövs: beräkningen är gratis och skapar inget konto."
       },
       {
         "q": "Vilka uppgifter baseras den uppskattade besparingen på?",
@@ -1237,7 +1237,7 @@
     "classic_app": "Vanlig app / kalkylblad",
     "roi_badge": "Beräkna din ROI",
     "roi_title": "Hur mycket skulle du spara med GeoTapp?",
-    "roi_desc": "Ange storleken på ditt team och se en ROI-uppskattning på en minut. Utan registrering, utan e-post.",
+    "roi_desc": "Ange storleken på ditt team och se en ROI-uppskattning på en minut. Namn och e-post behövs för att se resultatet.",
     "roi_cta": "Beräkna min ROI",
     "mockup_title": "Uppdrag öppet",
     "mockup_gps": "Plats vid stämpling",

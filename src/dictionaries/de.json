@@ -92,7 +92,7 @@
         },
         {
           "q": "Muss ich mich anmelden oder meine E-Mail hinterlassen, um sie zu nutzen?",
-          "a": "Die meisten Werkzeuge funktionieren ohne E-Mail. Handbuch und Checkliste als PDF kommen per E-Mail."
+          "a": "Der Sparrechner fragt nach Name und E-Mail; Handbuch und Checkliste als PDF kommen per E-Mail. Die anderen Werkzeuge funktionieren ohne."
         },
         {
           "q": "Kann ich den rechtlichen Informationen hier vertrauen?",
@@ -1153,7 +1153,7 @@
   },
   "roi": {
     "meta_title": "GeoTapp ROI-Rechner: So viel sparen Sie im Jahr",
-    "meta_desc": "Schätzen Sie in einer Minute, wie viel Sie mit GeoTapp sparen: weniger Verwaltungsstunden, weniger Beanstandungen, weniger mündliche Abstimmung. Ohne E-Mail und ohne Konto.",
+    "meta_desc": "Schätzen Sie in einer Minute, wie viel Sie mit GeoTapp sparen: weniger Verwaltungsstunden, weniger Beanstandungen, weniger mündliche Abstimmung. Für das Ergebnis sind Name und E-Mail nötig.",
     "hero_title": "Berechnen Sie Ihren ROI mit GeoTapp",
     "hero_subtitle": "Geben Sie Ihre Unternehmensdaten ein und entdecken Sie, wie viel Sie jährlich sparen können.",
     "step1_title": "Ihr Unternehmen",
@@ -1200,7 +1200,7 @@
     "per_anno": "/ Jahr",
     "label_operators": "Mitarbeiter",
     "embed_title": "GeoTapp ROI-Rechner",
-    "intro": "Der Rechner schätzt, wie viel Ihr Betrieb jährlich sparen kann, wenn Anwesenheiten, Einsatzberichte und Arbeitsnachweise automatisiert werden. Geben Sie wenige Werte ein, und in einer Minute sehen Sie die geschätzte jährliche Ersparnis, die Amortisationszeit und den ROI, ohne Registrierung.",
+    "intro": "Der Rechner schätzt, wie viel Ihr Betrieb jährlich sparen kann, wenn Anwesenheiten, Einsatzberichte und Arbeitsnachweise automatisiert werden. Geben Sie wenige Werte ein, und in einer Minute sehen Sie die geschätzte jährliche Ersparnis, die Amortisationszeit und den ROI. Für das Ergebnis sind Name und E-Mail nötig.",
     "faq_title": "Häufige Fragen zur ROI-Berechnung",
     "pricing_link": "Berechnen Sie mit dem ROI-Rechner, wie viel Sie sparen können",
     "faq": [
@@ -1210,7 +1210,7 @@
       },
       {
         "q": "Muss ich mich registrieren oder eine E-Mail hinterlassen, um das Ergebnis zu sehen?",
-        "a": "Nein. Die Berechnung ist sofort und kostenlos: Werte eingeben und die Schätzung sofort sehen. Die E-Mail ist optional und wird nur genutzt, wenn Sie die detaillierte Aufschlüsselung und Praxisleitfäden möchten."
+        "a": "Ja, Name und E-Mail sind nötig: Die Berechnung ist kostenlos und legt kein Konto an."
       },
       {
         "q": "Auf welchen Daten beruht die geschätzte Ersparnis?",
@@ -1237,7 +1237,7 @@
     "classic_app": "Standard-App / Tabellenkalkulation",
     "roi_badge": "ROI berechnen",
     "roi_title": "Wie viel würden Sie mit GeoTapp sparen?",
-    "roi_desc": "Geben Sie die Teamgröße ein und sehen Sie in einer Minute eine ROI-Schätzung. Ohne Registrierung, ohne E-Mail.",
+    "roi_desc": "Geben Sie die Teamgröße ein und sehen Sie in einer Minute eine ROI-Schätzung. Für das Ergebnis sind Name und E-Mail nötig.",
     "roi_cta": "Meinen ROI berechnen",
     "mockup_title": "Einsatz offen",
     "mockup_gps": "Standort beim Stempeln",

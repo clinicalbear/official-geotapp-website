@@ -92,7 +92,7 @@
         },
         {
           "q": "Tenho de me registar ou deixar o meu email para os usar?",
-          "a": "A maioria das ferramentas usa-se sem email. O manual e a checklist em PDF são enviados por email."
+          "a": "A calculadora de poupança pede nome e email; o manual e a checklist em PDF são enviados por email. As outras ferramentas usam-se sem."
         },
         {
           "q": "Posso confiar na informação jurídica aqui presente?",
@@ -1153,7 +1153,7 @@
   },
   "roi": {
     "meta_title": "Calculadora ROI GeoTapp: estime quanto poupa num ano",
-    "meta_desc": "Estime num minuto quanto pouparia com o GeoTapp: menos horas de burocracia, menos contestações, menos coordenação por telefone. Sem email e sem conta.",
+    "meta_desc": "Estime num minuto quanto pouparia com o GeoTapp: menos horas de burocracia, menos contestações, menos coordenação por telefone. Para ver o resultado são precisos nome e email.",
     "hero_title": "Calcule o seu ROI com o GeoTapp",
     "hero_subtitle": "Introduza os dados da sua empresa e descubra quanto pode poupar por ano.",
     "step1_title": "A sua empresa",
@@ -1200,7 +1200,7 @@
     "per_anno": "/ ano",
     "label_operators": "operadores",
     "embed_title": "Calculadora ROI GeoTapp",
-    "intro": "A calculadora estima quanto a sua empresa pode poupar por ano ao automatizar presenças, relatórios de trabalho e provas do trabalho no terreno. Introduza alguns dados e em um minuto vê a poupança anual estimada, o tempo de retorno e o ROI, sem registo.",
+    "intro": "A calculadora estima quanto a sua empresa pode poupar por ano ao automatizar presenças, relatórios de trabalho e provas do trabalho no terreno. Introduza alguns dados e em um minuto vê a poupança anual estimada, o tempo de retorno e o ROI. Para ver o resultado são precisos nome e email.",
     "faq_title": "Perguntas frequentes sobre o cálculo do ROI",
     "pricing_link": "Descubra quanto pode poupar com a calculadora de ROI",
     "faq": [
@@ -1210,7 +1210,7 @@
       },
       {
         "q": "Tenho de me registar ou deixar o email para ver o resultado?",
-        "a": "Não. O cálculo é imediato e gratuito: introduza os seus dados e veja logo a estimativa. O email é facultativo e só serve se quiser receber o detalhe e os guias práticos."
+        "a": "Sim, são precisos nome e email: o cálculo é gratuito e não cria conta."
       },
       {
         "q": "Em que dados se baseia a poupança estimada?",
@@ -1237,7 +1237,7 @@
     "classic_app": "Gestão genérica / App clássica",
     "roi_badge": "Calcule o seu ROI",
     "roi_title": "Quanto pouparia com o GeoTapp?",
-    "roi_desc": "Indique a dimensão da sua equipa e veja uma estimativa do ROI num minuto. Sem registo, sem email.",
+    "roi_desc": "Indique a dimensão da sua equipa e veja uma estimativa do ROI num minuto. Para ver o resultado são precisos nome e email.",
     "roi_cta": "Calcular o meu ROI",
     "mockup_title": "Intervenção aberta",
     "mockup_gps": "Posição na picagem",
