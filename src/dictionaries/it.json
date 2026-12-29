@@ -64,7 +64,7 @@
       },
       "sanzioni": {
         "title": "Calcolatore sanzioni GPS",
-        "desc": "Scegli il Paese e scopri quanto rischi a monitorare i lavoratori: la multa più alta davvero inflitta, o il massimo di legge, e gli adempimenti che ti espongono."
+        "desc": "Scegli il Paese e scopri quanto rischi a monitorare i lavoratori: una multa davvero inflitta in un caso reale, o il massimo di legge, e gli adempimenti che ti espongono."
       },
       "osservatorio": {
         "title": "Osservatorio europeo",
@@ -92,7 +92,7 @@
         },
         {
           "q": "Devo registrarmi o lasciare l'email per usarle?",
-          "a": "No. Apri lo strumento e lo usi. Il generatore di informativa lavora dentro il tuo browser e non manda i tuoi dati da nessuna parte; gli altri strumenti non chiedono account. Se vuoi restare aggiornato puoi lasciarci l'email, ma è una tua scelta, non un pedaggio."
+          "a": "La maggior parte degli strumenti si usa senza email. Il manuale e la checklist in PDF invece arrivano per email."
         },
         {
           "q": "Posso fidarmi delle informazioni legali che trovo qui?",
@@ -1230,7 +1230,7 @@
       },
       {
         "q": "Su quali dati si basa il risparmio stimato?",
-        "a": "Solo sui valori che inserisci tu: numero di operatori, siti o cantieri seguiti, ore dedicate all'amministrazione, costo orario e contestazioni tipiche del tuo settore. Più i dati sono realistici, più la stima è vicina al tuo caso."
+        "a": "I numeri di partenza li inserisci tu: operatori, costo orario, contestazioni al mese e ore di amministrazione. Il calcolo aggiunge tre ipotesi nostre: 180 euro per contestazione, 1 ora a settimana di coordinamento per operatore e il 65% delle ore amministrative recuperate. Il costo è il listino: piano Flow annuale più le postazioni TimeTracker."
       },
       {
         "q": "Il risparmio stimato tiene già conto del costo dell'abbonamento?",
@@ -1414,18 +1414,18 @@
   },
   "sanzioniGps": {
     "metaTitle": "Calcolatore sanzioni GPS: quanto rischi a tracciare i lavoratori, Paese per Paese",
-    "metaDesc": "Scegli il Paese e scopri la multa più alta davvero inflitta, o il massimo di legge, per il monitoraggio GPS dei lavoratori e quali adempimenti ti espongono. Dati verificati, 39 Paesi europei.",
+    "metaDesc": "Scegli il Paese e scopri un caso reale di multa, o il massimo di legge, per il monitoraggio GPS dei lavoratori e quali adempimenti ti espongono. 39 Paesi europei.",
     "h1": "Quanto rischi a tracciare i lavoratori?",
-    "intro": "Scegli il Paese, guarda la sanzione più alta (quella davvero inflitta, dove c'è un caso pubblico, altrimenti il massimo previsto dalla legge: la scheda dice quale) e spunta cosa hai già in regola: ti diciamo a quanto sei esposto. Dati verificati alla fonte, 39 Paesi.",
-    "sanzioneMax": "Sanzione massima",
+    "intro": "Scegli il Paese, guarda la cifra di riferimento (una multa davvero inflitta, dove c'è un caso pubblico, altrimenti il massimo previsto dalla legge: la scheda dice quale) e spunta cosa hai già in regola: ti diciamo a quanto sei esposto. Dati verificati alla fonte, 39 Paesi.",
+    "sanzioneMax": "Cifra di riferimento",
     "casoCitato": "Caso reale",
     "fonte": "Vedi la fonte",
     "adempimentiTitolo": "Cosa devi avere in regola (spunta ciò che hai già)",
     "obbligatorio": "Obbligatorio",
     "condizionale": "Dipende",
     "ceLHai": "Ce l'hai?",
-    "espostoUno": "Ti manca {n} adempimento obbligatorio su {tot}: sei esposto fino a",
-    "espostoMulti": "Ti mancano {n} adempimenti obbligatori su {tot}: sei esposto fino a",
+    "espostoUno": "Ti manca {n} adempimento obbligatorio su {tot}. Con il GDPR si arriva fino a 20 milioni o al 4% del fatturato; la cifra di riferimento qui è",
+    "espostoMulti": "Ti mancano {n} adempimenti obbligatori su {tot}. Con il GDPR si arriva fino a 20 milioni o al 4% del fatturato; la cifra di riferimento qui è",
     "inRegola": "Nessun adempimento obbligatorio mancante: sei sulla buona strada.",
     "vediScheda": "Apri la scheda completa: {paese}",
     "faq": {
@@ -1433,11 +1433,11 @@
       "items": [
         {
           "q": "Quanto si rischia davvero se il GPS non è a norma?",
-          "a": "Dipende dal Paese e da cosa hai sbagliato, ma le sanzioni del GDPR non sono simboliche: possono arrivare a una percentuale del fatturato, e in diversi Stati si aggiungono conseguenze sul piano del diritto del lavoro. Scegli il Paese qui sopra e vedi la cifra più alta, con l'indicazione se è una multa davvero inflitta o il massimo di legge."
+          "a": "Dipende dal Paese e da cosa hai sbagliato, ma le sanzioni del GDPR non sono simboliche: possono arrivare a una percentuale del fatturato, e in diversi Stati si aggiungono conseguenze sul piano del diritto del lavoro. Scegli il Paese qui sopra e vedi la cifra di riferimento, con l'indicazione se è una multa davvero inflitta o il massimo di legge."
         },
         {
           "q": "Le multe del GDPR colpiscono davvero le piccole imprese?",
-          "a": "Sì, e l'idea che le autorità guardino solo alle grandi è una delle convinzioni che costano di più. I casi citati nella scheda di ogni Paese comprendono attività di poche persone, sanzionate proprio per il monitoraggio dei dipendenti fatto senza le carte in regola. La dimensione conta sull'importo, non sull'essere o meno nel mirino."
+          "a": "Sì. Le regole valgono anche per chi ha pochi dipendenti: la dimensione conta sull'importo, non sull'essere o meno tenuti a rispettarle."
         },
         {
           "q": "La multa è l'unico rischio?",
@@ -1466,7 +1466,7 @@
     "colPaese": "Paese",
     "colIndice": "Indice di severità",
     "colObblighi": "Adempimenti obbligatori",
-    "colSanzione": "Sanzione massima",
+    "colSanzione": "Cifra di riferimento",
     "scheda": "Scheda",
     "metodologiaTitolo": "Come è calcolato l'indice",
     "metodologia": "L'indice (0-100) misura quanti adempimenti sul monitoraggio dei lavoratori sono obbligatori in quel Paese: punteggio = adempimenti obbligatori + metà di quelli condizionali, sul totale. Più alto = quadro più stringente per chi vuole tracciare. Dati derivati dalle schede-paese verificate alla fonte; misura l'onere di adempimenti, non la «libertà».",

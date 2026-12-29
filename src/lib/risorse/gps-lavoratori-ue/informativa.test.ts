@@ -25,7 +25,7 @@ describe('codeterm section (R3 extension)', () => {
     const cases: Record<string, string> = {
       FR: 'art. L2312-38 Code du travail (CSE)',
       ES: 'art. 64 Estatuto de los Trabajadores',
-      PT: 'comissão de trabalhadores (Código do Trabalho)',
+      PT: 'Código do Trabalho (comissão de trabalhadores)',
       SE: 'MBL (lag 1976:580)',
       NO: 'aml § 9-2',
       DK: 'DA/LO-aftalen om kontrolforanstaltninger',

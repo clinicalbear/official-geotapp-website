@@ -64,7 +64,7 @@
       },
       "sanzioni": {
         "title": "Calculateur d'amendes GPS",
-        "desc": "Choisissez le pays et découvrez ce que vous risquez en surveillant vos salariés : l'amende la plus élevée réellement infligée, ou le plafond légal, et les obligations qui vous exposent."
+        "desc": "Choisissez le pays et découvrez ce que vous risquez en surveillant vos salariés : une amende réellement infligée, ou le plafond légal, et les obligations qui vous exposent."
       },
       "osservatorio": {
         "title": "Observatoire européen",
@@ -92,7 +92,7 @@
         },
         {
           "q": "Dois-je m'inscrire ou laisser mon e-mail pour les utiliser ?",
-          "a": "Non. Vous ouvrez l'outil et vous l'utilisez. Le générateur d'information tourne dans votre navigateur et n'envoie vos données nulle part ; les autres outils ne demandent pas de compte. Si vous voulez rester informé, vous pouvez nous laisser votre e-mail, mais c'est votre choix, pas un péage."
+          "a": "La plupart des outils s’utilisent sans e-mail. Le manuel et la check-list en PDF sont envoyés par e-mail."
         },
         {
           "q": "Puis-je me fier aux informations juridiques présentes ici ?",
@@ -1214,7 +1214,7 @@
       },
       {
         "q": "Sur quelles données repose l'économie estimée ?",
-        "a": "Uniquement sur les valeurs que vous saisissez : nombre d'opérateurs, sites ou chantiers suivis, heures consacrées à l'administration, coût horaire et litiges typiques de votre secteur. Plus vos données sont réalistes, plus l'estimation est proche de votre cas."
+        "a": "Les chiffres de départ, c’est toi qui les saisis : intervenants, coût horaire, contestations par mois et heures d’administration. Le calcul ajoute trois hypothèses de notre part : 180 euros par contestation, 1 heure de coordination par intervenant et par semaine et 65 % des heures administratives récupérées. Le coût est le tarif : formule Flow annuelle plus les postes TimeTracker."
       },
       {
         "q": "Le coût de l'abonnement est-il déjà déduit de l'économie estimée ?",
@@ -1398,18 +1398,18 @@
   },
   "sanzioniGps": {
     "metaTitle": "Amendes GPS : ce que vous risquez, pays par pays",
-    "metaDesc": "Découvrez l'amende la plus élevée réellement infligée, ou le plafond légal, pour la surveillance GPS des salariés. Données vérifiées, 39 pays européens.",
+    "metaDesc": "Choisis un pays et découvre un cas réel d’amende, ou le plafond légal, pour la surveillance GPS des salariés, et les obligations qui t’exposent. 39 pays européens.",
     "h1": "Combien risquez-vous à surveiller vos salariés ?",
-    "intro": "Choisissez le pays, voyez la sanction la plus élevée (celle réellement infligée là où il existe un cas public, sinon le maximum prévu par la loi : la fiche indique laquelle) et cochez ce que vous avez déjà en règle : nous vous disons à quoi vous êtes exposé. Données vérifiées à la source, 39 pays.",
-    "sanzioneMax": "Amende maximale",
+    "intro": "Choisissez le pays, voyez le montant de référence (une amende réellement infligée là où il existe un cas public, sinon le maximum prévu par la loi : la fiche indique laquelle) et cochez ce que vous avez déjà en règle : nous vous disons à quoi vous êtes exposé. Données vérifiées à la source, 39 pays.",
+    "sanzioneMax": "Montant de référence",
     "casoCitato": "Cas réel",
     "fonte": "Voir la source",
     "adempimentiTitolo": "Ce que vous devez avoir (cochez ce que vous avez déjà)",
     "obbligatorio": "Obligatoire",
     "condizionale": "Ça dépend",
     "ceLHai": "Vous l'avez ?",
-    "espostoUno": "Il vous manque {n} obligation sur {tot} : vous êtes exposé jusqu'à",
-    "espostoMulti": "Il vous manque {n} obligations sur {tot} : vous êtes exposé jusqu'à",
+    "espostoUno": "Il te manque {n} obligation sur {tot}. Le RGPD permet jusqu’à 20 millions ou 4 % du chiffre d’affaires ; le montant de référence ici est",
+    "espostoMulti": "Il te manque {n} obligations sur {tot}. Le RGPD permet jusqu’à 20 millions ou 4 % du chiffre d’affaires ; le montant de référence ici est",
     "inRegola": "Aucune obligation manquante : vous êtes sur la bonne voie.",
     "vediScheda": "Ouvrir la fiche complète du pays : {paese}",
     "faq": {
@@ -1417,11 +1417,11 @@
       "items": [
         {
           "q": "Quel est le risque réel si le GPS n'est pas conforme ?",
-          "a": "Cela dépend du pays et de ce qui a été mal fait, mais les amendes RGPD ne sont pas symboliques : elles peuvent atteindre un pourcentage du chiffre d'affaires, et dans plusieurs États s'ajoutent des conséquences en droit du travail. Choisissez le pays ci-dessus et vous verrez le montant le plus élevé, avec l'indication s'il s'agit d'une amende réellement infligée ou du maximum prévu par la loi."
+          "a": "Cela dépend du pays et de ce qui a été mal fait, mais les amendes RGPD ne sont pas symboliques : elles peuvent atteindre un pourcentage du chiffre d'affaires, et dans plusieurs États s'ajoutent des conséquences en droit du travail. Choisissez le pays ci-dessus et vous verrez le montant de référence, avec l'indication s'il s'agit d'une amende réellement infligée ou du maximum prévu par la loi."
         },
         {
           "q": "Les amendes RGPD touchent-elles vraiment les petites entreprises ?",
-          "a": "Oui, et l'idée que les autorités ne s'en prennent qu'aux gros est l'une des croyances qui coûtent le plus cher. Les cas listés sur chaque fiche pays incluent des structures de quelques personnes, sanctionnées justement pour avoir surveillé leur personnel sans avoir les documents en règle. La taille influe sur le montant, pas sur le fait d'être dans le viseur."
+          "a": "Oui. Les règles valent aussi pour les entreprises de quelques personnes : la taille joue sur le montant, pas sur l’obligation de les respecter."
         },
         {
           "q": "L'amende est-elle le seul risque ?",
@@ -1450,7 +1450,7 @@
     "colPaese": "Pays",
     "colIndice": "Indice de sévérité",
     "colObblighi": "Obligations",
-    "colSanzione": "Amende maximale",
+    "colSanzione": "Montant de référence",
     "scheda": "Fiche",
     "metodologiaTitolo": "Comment l'indice est calculé",
     "metodologia": "L'indice (0-100) mesure combien d'obligations de surveillance des salariés sont obligatoires dans le pays : score = obligations obligatoires + moitié des conditionnelles, sur le total. Plus élevé = cadre plus strict pour qui veut surveiller. Données issues des fiches-pays vérifiées à la source ; il mesure la charge de conformité, pas la « liberté ».",

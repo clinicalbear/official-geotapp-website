@@ -64,7 +64,7 @@
       },
       "sanzioni": {
         "title": "GPS-Bußgeldrechner",
-        "desc": "Wählen Sie ein Land und sehen Sie, was Mitarbeiterüberwachung Sie kosten kann: das höchste tatsächlich verhängte Bußgeld oder das gesetzliche Maximum, und die Pflichten, die Sie angreifbar machen."
+        "desc": "Wählen Sie ein Land und sehen Sie, was Mitarbeiterüberwachung Sie kosten kann: ein tatsächlich verhängtes Bußgeld oder das gesetzliche Maximum, und die Pflichten, die Sie angreifbar machen."
       },
       "osservatorio": {
         "title": "Europäische Beobachtungsstelle",
@@ -92,7 +92,7 @@
         },
         {
           "q": "Muss ich mich anmelden oder meine E-Mail hinterlassen, um sie zu nutzen?",
-          "a": "Nein. Sie öffnen das Werkzeug und nutzen es. Der Generator für die Datenschutzinformation läuft in Ihrem Browser und sendet Ihre Daten nirgendwohin; die anderen Werkzeuge verlangen kein Konto. Wenn Sie auf dem Laufenden bleiben möchten, können Sie uns Ihre E-Mail hinterlassen, aber das ist Ihre Entscheidung, keine Gebühr."
+          "a": "Die meisten Werkzeuge funktionieren ohne E-Mail. Handbuch und Checkliste als PDF kommen per E-Mail."
         },
         {
           "q": "Kann ich den rechtlichen Informationen hier vertrauen?",
@@ -1214,7 +1214,7 @@
       },
       {
         "q": "Auf welchen Daten beruht die geschätzte Ersparnis?",
-        "a": "Nur auf den Werten, die Sie eingeben: Anzahl der Mitarbeiter, betreute Standorte oder Baustellen, Verwaltungsstunden, Stundenkosten und die für Ihre Branche typischen Streitfälle. Je realistischer die Eingaben, desto näher ist die Schätzung an Ihrem Fall."
+        "a": "Die Ausgangszahlen geben Sie ein: Mitarbeiter, Stundensatz, Reklamationen pro Monat und Verwaltungsstunden. Die Rechnung ergänzt drei eigene Annahmen: 180 Euro pro Reklamation, 1 Stunde Koordination je Mitarbeiter und Woche und 65 % der Verwaltungsstunden als Ersparnis. Die Kosten sind der Listenpreis: Flow-Jahrestarif plus TimeTracker-Plätze."
       },
       {
         "q": "Sind die Abokosten in der geschätzten Ersparnis schon berücksichtigt?",
@@ -1398,18 +1398,18 @@
   },
   "sanzioniGps": {
     "metaTitle": "GPS-Bußgeldrechner: wie viel Sie bei Mitarbeiterüberwachung riskieren, Land für Land",
-    "metaDesc": "Wählen Sie ein Land und sehen Sie das höchste tatsächlich verhängte Bußgeld oder das gesetzliche Maximum für die GPS-Überwachung von Mitarbeitenden und welche Pflichten Sie angreifbar machen. An der Quelle geprüfte Daten, 39 europäische Länder.",
+    "metaDesc": "Wählen Sie ein Land und sehen Sie einen echten Bußgeldfall oder das gesetzliche Maximum für die GPS-Überwachung von Mitarbeitenden und welche Pflichten Sie angreifbar machen. 39 europäische Länder.",
     "h1": "Wie viel riskieren Sie bei der Überwachung Ihrer Mitarbeiter?",
-    "intro": "Wählen Sie das Land, sehen Sie das höchste Bußgeld (das tatsächlich verhängte, wo es einen öffentlichen Fall gibt, sonst das gesetzliche Maximum: Die Länderseite sagt, welches) und haken Sie ab, was Sie schon geregelt haben: Wir sagen Ihnen, wie hoch Ihr Risiko ist. An der Quelle geprüfte Daten, 39 Länder.",
-    "sanzioneMax": "Höchstbußgeld",
+    "intro": "Wählen Sie das Land, sehen Sie den Vergleichsbetrag (ein tatsächlich verhängtes Bußgeld, wo es einen öffentlichen Fall gibt, sonst das gesetzliche Maximum: Die Länderseite sagt, welches) und haken Sie ab, was Sie schon geregelt haben: Wir sagen Ihnen, wie hoch Ihr Risiko ist. An der Quelle geprüfte Daten, 39 Länder.",
+    "sanzioneMax": "Vergleichsbetrag",
     "casoCitato": "Realer Fall",
     "fonte": "Quelle ansehen",
     "adempimentiTitolo": "Was Sie haben müssen (ankreuzen, was schon da ist)",
     "obbligatorio": "Pflicht",
     "condizionale": "Kommt darauf an",
     "ceLHai": "Haben Sie das?",
-    "espostoUno": "Ihnen fehlt {n} Pflicht von {tot}: Sie riskieren bis zu",
-    "espostoMulti": "Ihnen fehlen {n} Pflichten von {tot}: Sie riskieren bis zu",
+    "espostoUno": "Ihnen fehlt {n} Pflicht von {tot}. Nach der DSGVO sind bis zu 20 Millionen oder 4 % des Umsatzes möglich; der Vergleichsbetrag hier ist",
+    "espostoMulti": "Ihnen fehlen {n} Pflichten von {tot}. Nach der DSGVO sind bis zu 20 Millionen oder 4 % des Umsatzes möglich; der Vergleichsbetrag hier ist",
     "inRegola": "Keine Pflicht fehlt: Sie sind auf dem richtigen Weg.",
     "vediScheda": "Vollständige Länderseite öffnen: {paese}",
     "faq": {
@@ -1417,11 +1417,11 @@
       "items": [
         {
           "q": "Welches Risiko besteht wirklich, wenn GPS nicht rechtskonform ist?",
-          "a": "Das hängt vom Land ab und davon, was schiefgelaufen ist, doch DSGVO-Bußgelder sind nicht symbolisch: Sie können einen Prozentsatz des Umsatzes erreichen, und in mehreren Staaten kommen arbeitsrechtliche Folgen hinzu. Wählen Sie oben das Land, dann sehen Sie die höchste Summe, mit dem Hinweis, ob es ein tatsächlich verhängtes Bußgeld oder das gesetzliche Maximum ist."
+          "a": "Das hängt vom Land ab und davon, was schiefgelaufen ist, doch DSGVO-Bußgelder sind nicht symbolisch: Sie können einen Prozentsatz des Umsatzes erreichen, und in mehreren Staaten kommen arbeitsrechtliche Folgen hinzu. Wählen Sie oben das Land, dann sehen Sie den Vergleichsbetrag, mit dem Hinweis, ob es ein tatsächlich verhängtes Bußgeld oder das gesetzliche Maximum ist."
         },
         {
           "q": "Treffen DSGVO-Bußgelder wirklich kleine Unternehmen?",
-          "a": "Ja, und die Vorstellung, dass die Aufsichtsbehörden nur die Großen verfolgen, ist einer der Glaubenssätze, die am teuersten zu stehen kommen. Die auf jedem Länderblatt aufgeführten Fälle umfassen auch Betriebe mit einer Handvoll Menschen, bestraft genau dafür, dass sie ihr Personal ohne ordentliche Unterlagen überwacht haben. Die Größe beeinflusst die Höhe, nicht die Frage, ob Sie in der Schusslinie stehen."
+          "a": "Ja. Die Regeln gelten auch für Betriebe mit wenigen Mitarbeitenden: Die Größe beeinflusst die Höhe, nicht die Frage, ob Sie sie einhalten müssen."
         },
         {
           "q": "Ist das Bußgeld das einzige Risiko?",
@@ -1450,7 +1450,7 @@
     "colPaese": "Land",
     "colIndice": "Strenge-Index",
     "colObblighi": "Pflichten",
-    "colSanzione": "Höchstbußgeld",
+    "colSanzione": "Vergleichsbetrag",
     "scheda": "Seite",
     "metodologiaTitolo": "Wie der Index berechnet wird",
     "metodologia": "Der Index (0-100) misst, wie viele Pflichten zur Überwachung von Mitarbeitenden in dem Land verbindlich sind: Punktzahl = verbindliche Pflichten + die Hälfte der bedingten, im Verhältnis zur Gesamtzahl. Höher = strengerer Rahmen für alle, die Ortung einsetzen wollen. Die Daten stammen aus den an der Quelle geprüften Länderseiten; gemessen wird der Aufwand an Pflichten, nicht die „Freiheit“.",

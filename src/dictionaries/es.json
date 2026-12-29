@@ -64,7 +64,7 @@
       },
       "sanzioni": {
         "title": "Calculadora de sanciones GPS",
-        "desc": "Elige el país y descubre cuánto te arriesgas al monitorizar a los trabajadores: la multa más alta realmente impuesta, o el máximo legal, y las obligaciones que te exponen."
+        "desc": "Elige el país y descubre cuánto te arriesgas al monitorizar a los trabajadores: una multa realmente impuesta, o el máximo legal, y las obligaciones que te exponen."
       },
       "osservatorio": {
         "title": "Registro europeo",
@@ -92,7 +92,7 @@
         },
         {
           "q": "¿Tengo que registrarme o dejar mi correo para usarlos?",
-          "a": "No. Abres la herramienta y la usas. El generador de información de privacidad funciona dentro de tu navegador y no envía tus datos a ninguna parte; las demás herramientas no piden cuenta. Si quieres mantenerte al día puedes dejarnos tu correo, pero es decisión tuya, no un peaje."
+          "a": "La mayoría de las herramientas se usan sin correo. El manual y la lista en PDF se envían por correo."
         },
         {
           "q": "¿Puedo fiarme de la información legal de aquí?",
@@ -1214,7 +1214,7 @@
       },
       {
         "q": "¿En qué datos se basa el ahorro estimado?",
-        "a": "Solo en los valores que introduces tú: número de operarios, centros u obras gestionadas, horas dedicadas a administración, coste por hora y las reclamaciones típicas de tu sector. Cuanto más realistas sean los datos, más se acerca la estimación a tu caso."
+        "a": "Los números de partida los pones tú: operarios, coste por hora, reclamaciones al mes y horas de administración. El cálculo añade tres supuestos nuestros: 180 euros por reclamación, 1 hora semanal de coordinación por operario y el 65 % de las horas administrativas recuperadas. El coste es el de tarifa: plan Flow anual más las plazas de TimeTracker."
       },
       {
         "q": "¿El ahorro estimado ya descuenta el coste de la suscripción?",
@@ -1401,18 +1401,18 @@
   },
   "sanzioniGps": {
     "metaTitle": "Calculadora de sanciones GPS: cuánto arriesgas, país por país",
-    "metaDesc": "Elige el país y descubre la multa más alta realmente impuesta, o el máximo legal, por el control GPS de trabajadores. Datos verificados, 39 países.",
+    "metaDesc": "Elige el país y descubre un caso real de multa, o el máximo legal, por el control GPS de trabajadores y qué obligaciones te exponen. 39 países.",
     "h1": "¿Cuánto te arriesgas al monitorizar a tus trabajadores?",
-    "intro": "Elige el país, mira la sanción más alta (la realmente impuesta, cuando hay un caso público; si no, el máximo previsto por la ley: la ficha indica cuál) y marca lo que ya tienes en regla: te decimos a cuánto estás expuesto. Datos verificados en la fuente, 39 países.",
-    "sanzioneMax": "Sanción máxima",
+    "intro": "Elige el país, mira la cifra de referencia (una multa realmente impuesta, cuando hay un caso público; si no, el máximo previsto por la ley: la ficha indica cuál) y marca lo que ya tienes en regla: te decimos a cuánto estás expuesto. Datos verificados en la fuente, 39 países.",
+    "sanzioneMax": "Cifra de referencia",
     "casoCitato": "Caso real",
     "fonte": "Ver la fuente",
     "adempimentiTitolo": "Qué tienes que tener en regla (marca lo que ya tienes)",
     "obbligatorio": "Obligatorio",
     "condizionale": "Depende",
     "ceLHai": "¿Lo tienes?",
-    "espostoUno": "Te falta {n} obligación de {tot}: estás expuesto hasta",
-    "espostoMulti": "Te faltan {n} obligaciones de {tot}: estás expuesto hasta",
+    "espostoUno": "Te falta {n} obligación de {tot}. El RGPD permite hasta 20 millones o el 4 % de la facturación; la cifra de referencia aquí es",
+    "espostoMulti": "Te faltan {n} obligaciones de {tot}. El RGPD permite hasta 20 millones o el 4 % de la facturación; la cifra de referencia aquí es",
     "inRegola": "No falta ninguna obligación: vas por buen camino.",
     "vediScheda": "Abrir la ficha completa del país: {paese}",
     "faq": {
@@ -1420,11 +1420,11 @@
       "items": [
         {
           "q": "¿Cuál es el riesgo real si el GPS no cumple las normas?",
-          "a": "Depende del país y de lo que hayas hecho mal, pero las sanciones del RGPD no son simbólicas: pueden llegar a un porcentaje de la facturación, y en varios Estados se suman consecuencias en el ámbito laboral. Elige el país arriba y verás la cifra más alta, con la indicación de si es una multa realmente impuesta o el máximo legal."
+          "a": "Depende del país y de lo que hayas hecho mal, pero las sanciones del RGPD no son simbólicas: pueden llegar a un porcentaje de la facturación, y en varios Estados se suman consecuencias en el ámbito laboral. Elige el país arriba y verás la cifra de referencia, con la indicación de si es una multa realmente impuesta o el máximo legal."
         },
         {
           "q": "¿Las multas del RGPD afectan de verdad a las pequeñas empresas?",
-          "a": "Sí, y la idea de que los reguladores solo van a por los grandes es una de las creencias que más cara sale. Los casos recogidos en cada ficha de país incluyen negocios de un puñado de personas, multados precisamente por monitorizar a su plantilla sin tener los papeles en regla. El tamaño influye en el importe, no en si estás o no en la línea de tiro."
+          "a": "Sí. Las normas valen también para negocios con pocos empleados: el tamaño influye en el importe, no en la obligación de cumplirlas."
         },
         {
           "q": "¿La multa es el único riesgo?",
@@ -1453,7 +1453,7 @@
     "colPaese": "País",
     "colIndice": "Índice de severidad",
     "colObblighi": "Obligaciones",
-    "colSanzione": "Sanción máxima",
+    "colSanzione": "Cifra de referencia",
     "scheda": "Ficha",
     "metodologiaTitolo": "Cómo se calcula el índice",
     "metodologia": "El índice (0-100) mide cuántas obligaciones sobre la monitorización de los trabajadores son obligatorias en ese país: puntuación = obligaciones obligatorias + la mitad de las condicionales, sobre el total. Más alto = marco más estricto para quien quiera rastrear. Datos derivados de las fichas de país verificadas en la fuente; mide la carga de obligaciones, no la «libertad».",

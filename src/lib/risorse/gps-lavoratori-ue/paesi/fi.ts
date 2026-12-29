@@ -38,7 +38,7 @@ const FONTE_GARANTE_SEGNALAZIONE = {
 const FONTE_GARANTE_SANZIONE = {
   titolo:
     'Garante finlandese, sanzione per dati di localizzazione usati per la rilevazione orario (2021)',
-  url: 'https://tietosuoja.fi/en/-/administrative-fine-imposed-on-higher-education-institution-for-data-protection-violations-connected-to-processing-of-location-data-recorded-as-part-of-working-hours-monitoring',
+  url: 'https://finlex.fi/fi/viranomaiset/tsv/2021/20210943',
 };
 const FONTE_GDPR = {
   titolo: 'Regolamento UE 2016/679 (GDPR)',

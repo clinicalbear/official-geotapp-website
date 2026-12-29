@@ -64,7 +64,7 @@
       },
       "sanzioni": {
         "title": "GPS-bødeberegner",
-        "desc": "Vælg et land, og se, hvor meget du risikerer ved at overvåge medarbejdere: den højeste bøde, der faktisk er givet, eller lovens maksimum, og de forpligtelser, der udsætter dig."
+        "desc": "Vælg et land, og se, hvor meget du risikerer ved at overvåge medarbejdere: en bøde, der faktisk er givet, eller lovens maksimum, og de forpligtelser, der udsætter dig."
       },
       "osservatorio": {
         "title": "Europæisk register",
@@ -92,7 +92,7 @@
         },
         {
           "q": "Skal jeg oprette mig eller efterlade min e-mail for at bruge dem?",
-          "a": "Nej. Du åbner værktøjet og bruger det. Generatoren til privatlivsmeddelelser kører inde i din browser og sender dine data ingen steder; de andre værktøjer beder ikke om en konto. Vil du holde dig opdateret, kan du efterlade os din e-mail, men det er dit valg, ikke en afgift."
+          "a": "De fleste værktøjer virker uden e-mail. Håndbogen og tjeklisten i PDF sendes på e-mail."
         },
         {
           "q": "Kan jeg stole på de juridiske oplysninger her?",
@@ -1214,7 +1214,7 @@
       },
       {
         "q": "Hvilke data bygger den anslåede besparelse på?",
-        "a": "Kun på de værdier, du indtaster: antal medarbejdere, arbejdssteder eller byggepladser, timer brugt på administration, timepris og de tvister, der er typiske for din branche. Jo mere realistiske data, jo tættere er estimatet på din situation."
+        "a": "Udgangstallene indtaster du selv: medarbejdere, timepris, indsigelser pr. måned og administrationstimer. Beregningen lægger tre antagelser fra os til: 180 euro pr. indsigelse, 1 times koordinering pr. medarbejder om ugen og 65 % af administrationstimerne sparet. Omkostningen er listeprisen: årligt Flow-abonnement plus TimeTracker-pladser."
       },
       {
         "q": "Er abonnementsprisen allerede trukket fra den anslåede besparelse?",
@@ -1398,18 +1398,18 @@
   },
   "sanzioniGps": {
     "metaTitle": "GPS-bødeberegner: hvad risikerer du, land for land",
-    "metaDesc": "Vælg et land og se den højeste bøde, der faktisk er givet, eller lovens maksimum, for GPS-overvågning af medarbejdere. Kontrollerede data, 39 europæiske lande.",
+    "metaDesc": "Vælg et land og se en konkret bødesag, eller lovens maksimum, for GPS-overvågning af medarbejdere og hvilke krav der gør dig udsat. 39 europæiske lande.",
     "h1": "Hvor meget risikerer du ved at spore dine medarbejdere?",
-    "intro": "Vælg et land, se den højeste sanktion (den, der faktisk er givet, hvor der findes en offentlig sag, ellers lovens maksimum: skemaet siger, hvilken) og afkryds, hvad du allerede har i orden: vi fortæller dig, hvor udsat du er. Data kontrolleret ved kilden, 39 lande.",
-    "sanzioneMax": "Maksimal bøde",
+    "intro": "Vælg et land, se referencebeløbet (en bøde, der faktisk er givet, hvor der findes en offentlig sag, ellers lovens maksimum: skemaet siger, hvilken) og afkryds, hvad du allerede har i orden: vi fortæller dig, hvor udsat du er. Data kontrolleret ved kilden, 39 lande.",
+    "sanzioneMax": "Referencebeløb",
     "casoCitato": "Reel sag",
     "fonte": "Se kilden",
     "adempimentiTitolo": "Hvad du skal have på plads (afkryds hvad du allerede har)",
     "obbligatorio": "Påkrævet",
     "condizionale": "Det afhænger",
     "ceLHai": "Har du det?",
-    "espostoUno": "Du mangler {n} påkrævet forpligtelse ud af {tot}: du er udsat for op til",
-    "espostoMulti": "Du mangler {n} påkrævede forpligtelser ud af {tot}: du er udsat for op til",
+    "espostoUno": "Du mangler {n} krav ud af {tot}. Efter GDPR kan bøden nå 20 millioner eller 4 % af omsætningen; referencebeløbet her er",
+    "espostoMulti": "Du mangler {n} krav ud af {tot}. Efter GDPR kan bøden nå 20 millioner eller 4 % af omsætningen; referencebeløbet her er",
     "inRegola": "Ingen påkrævet forpligtelse mangler: du er på rette vej.",
     "vediScheda": "Åbn den fulde landeside: {paese}",
     "faq": {
@@ -1417,11 +1417,11 @@
       "items": [
         {
           "q": "Hvad er den reelle risiko, hvis GPS ikke følger reglerne?",
-          "a": "Det afhænger af landet og af, hvad der gik galt, men GDPR-bøder er ikke symbolske: de kan nå op på en procentdel af omsætningen, og i flere lande kommer der konsekvenser efter arbejdsretten oveni. Vælg landet ovenfor, og se det højeste tal, med en angivelse af, om det er en bøde, der faktisk er givet, eller lovens maksimum."
+          "a": "Det afhænger af landet og af, hvad der gik galt, men GDPR-bøder er ikke symbolske: de kan nå op på en procentdel af omsætningen, og i flere lande kommer der konsekvenser efter arbejdsretten oveni. Vælg landet ovenfor, og se referencebeløbet, med en angivelse af, om det er en bøde, der faktisk er givet, eller lovens maksimum."
         },
         {
           "q": "Rammer GDPR-bøder virkelig små virksomheder?",
-          "a": "Ja, og forestillingen om, at tilsynsmyndighederne kun går efter de store spillere, er en af de antagelser, der koster mest. Sagerne, der er listet på hvert landeark, omfatter virksomheder på en håndfuld personer, der blev bødestraffet netop for at overvåge medarbejdere uden papirerne i orden. Størrelsen påvirker beløbet, ikke om du er i skudlinjen."
+          "a": "Ja. Reglerne gælder også for virksomheder med få ansatte: størrelsen påvirker beløbet, ikke om du skal overholde dem."
         },
         {
           "q": "Er bøden den eneste risiko?",
@@ -1450,7 +1450,7 @@
     "colPaese": "Land",
     "colIndice": "Strenghedsindeks",
     "colObblighi": "Pligter",
-    "colSanzione": "Maksimal bøde",
+    "colSanzione": "Referencebeløb",
     "scheda": "Side",
     "metodologiaTitolo": "Sådan beregnes indekset",
     "metodologia": "Indekset (0-100) måler, hvor mange pligter om medarbejderovervågning der er obligatoriske i landet: score = pligter + halvdelen af de betingede, divideret med totalen. Højere = strengere ramme for den, der vil spore. Data afledt af de kildeverificerede landesider; det måler efterlevelsesbyrden, ikke 'frihed'.",

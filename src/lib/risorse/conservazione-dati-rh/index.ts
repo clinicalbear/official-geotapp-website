@@ -55,20 +55,20 @@ export interface CdContenuto {
  */
 export const STATUTORY_DOCUMENTI: Record<string, { anni: number; ref: string }> = {
   IT: { anni: 10, ref: 'art. 2220 c.c.' },
-  DE: { anni: 10, ref: '§ 257 HGB / § 147 AO' },
+  DE: { anni: 8, ref: '§ 257 HGB / § 147 AO (Buchungsbelege: 8; sonstige Unterlagen: 6)' },
   AT: { anni: 7, ref: '§ 212 UGB' },
   FR: { anni: 10, ref: 'art. L123-22 Code de commerce (bulletins de paie : 5 ans)' },
   ES: { anni: 6, ref: 'art. 30 Código de Comercio' },
   NL: { anni: 7, ref: 'art. 52 AWR' },
   BE: { anni: 7, ref: 'art. III.86 Code de droit économique' },
   PT: { anni: 10, ref: 'art. 40 Código Comercial' },
-  IE: { anni: 6, ref: 'Companies Act 2014, s. 286' },
-  GB: { anni: 6, ref: 'Companies Act 2006, s. 388' },
+  IE: { anni: 6, ref: 'Companies Act 2014, s. 285' },
+  GB: { anni: 6, ref: 'Finance Act 1998, Sch. 18, para 21 (PAYE: 3 years)' },
   SE: { anni: 7, ref: 'bokföringslagen 7 kap.' },
   DK: { anni: 5, ref: 'bogføringsloven § 12' },
   NO: { anni: 5, ref: 'bokføringsloven § 13' },
-  FI: { anni: 10, ref: 'kirjanpitolaki 2:10' },
-  PL: { anni: 5, ref: 'Ordynacja podatkowa art. 86' },
+  FI: { anni: 6, ref: 'kirjanpitolaki 2:10 (tositteet)' },
+  PL: { anni: 10, ref: 'Kodeks pracy art. 94 pkt 9b' },
   LU: { anni: 10, ref: 'art. 16 Code de commerce' },
   CH: { anni: 10, ref: 'Art. 958f OR' },
 };
@@ -122,7 +122,7 @@ const CONTENUTI: Record<CdLocale, CdContenuto> = {
     perPaeseNota: 'Fissato dalla legge contabile/fiscale nazionale',
     tipi: [
       { id: 'presenze', nome: 'Presenze e timbrature', durata: 'Durata del rapporto + termini di prescrizione retributiva (spesso fino a 5 anni)', nota: 'Provano ore lavorate e retribuzioni dovute: la durata segue la prescrizione del tuo Paese.' },
-      { id: 'geolocalizzazione', nome: 'Dati di geolocalizzazione', durata: 'Il più breve possibile (indicativo: 12 mesi); meglio solo il dato della timbratura, non la traccia continua', nota: 'È il dato più sensibile: conserva il minimo indispensabile e cancella appena non serve più alla finalità.' },
+      { id: 'geolocalizzazione', nome: 'Dati di geolocalizzazione', durata: 'Il più breve possibile. Alcune autorità indicano poco: 2 mesi in Francia, 1 in Grecia. Meglio solo il punto della timbratura, non la traccia continua', nota: 'È il dato più sensibile: conserva il minimo indispensabile e cancella appena non serve più alla finalità.' },
       { id: 'foto', nome: 'Foto di intervento / prova del lavoro', durata: 'Per il tempo necessario a contestazioni o garanzia (indicativo: 12-24 mesi o durata del contratto col cliente)', nota: 'Tienile finché servono come prova del lavoro svolto, poi cancellale o anonimizzale.' },
       { id: 'comunicazioni', nome: 'Comunicazioni di servizio (chat, messaggi)', durata: 'Indicativo: 6-12 mesi', nota: 'Evita di conservare conversazioni oltre il tempo utile all\'organizzazione del lavoro.' },
       { id: 'valutazioni', nome: 'Valutazioni e note disciplinari', durata: 'Durata del rapporto + termini di impugnazione', nota: 'Conservale solo se collegate a procedimenti o obblighi; cancella quelle non più rilevanti.' },
@@ -156,7 +156,7 @@ const CONTENUTI: Record<CdLocale, CdContenuto> = {
     perPaeseNota: 'Set by national accounting/tax law',
     tipi: [
       { id: 'presenze', nome: 'Attendance and clock-ins', durata: 'Length of employment + wage limitation periods (often up to 5 years)', nota: 'They prove hours worked and pay owed: the period follows your country\'s limitation rules.' },
-      { id: 'geolocalizzazione', nome: 'Geolocation data', durata: 'As short as possible (indicative: 12 months); ideally just the clock-in point, not the continuous track', nota: 'It\'s the most sensitive data: keep the bare minimum and delete as soon as it no longer serves the purpose.' },
+      { id: 'geolocalizzazione', nome: 'Geolocation data', durata: 'As short as possible. Some authorities set it low: 2 months in France, 1 in Greece. Ideally just the clock-in point, not the continuous track', nota: 'It\'s the most sensitive data: keep the bare minimum and delete as soon as it no longer serves the purpose.' },
       { id: 'foto', nome: 'Job photos / proof of work', durata: 'For as long as needed for disputes or warranty (indicative: 12-24 months or the client contract term)', nota: 'Keep them while they serve as proof of the work done, then delete or anonymise them.' },
       { id: 'comunicazioni', nome: 'Operational communications (chat, messages)', durata: 'Indicative: 6-12 months', nota: 'Avoid keeping conversations beyond the time useful for organising the work.' },
       { id: 'valutazioni', nome: 'Assessments and disciplinary notes', durata: 'Length of employment + appeal periods', nota: 'Keep them only if tied to proceedings or obligations; delete those no longer relevant.' },
@@ -190,7 +190,7 @@ const CONTENUTI: Record<CdLocale, CdContenuto> = {
     perPaeseNota: 'Durch das nationale Buchhaltungs-/Steuerrecht festgelegt',
     tipi: [
       { id: 'presenze', nome: 'Anwesenheit und Stempelungen', durata: 'Dauer des Arbeitsverhältnisses + Verjährungsfristen für Lohnansprüche (oft bis zu 5 Jahre)', nota: 'Sie belegen geleistete Stunden und geschuldeten Lohn: die Frist folgt den Verjährungsregeln Ihres Landes.' },
-      { id: 'geolocalizzazione', nome: 'Standortdaten', durata: 'So kurz wie möglich (Richtwert: 12 Monate); am besten nur der Stempelpunkt, nicht die laufende Spur', nota: 'Es ist das sensibelste Datum: bewahren Sie das Nötigste auf und löschen Sie, sobald es dem Zweck nicht mehr dient.' },
+      { id: 'geolocalizzazione', nome: 'Standortdaten', durata: 'So kurz wie möglich. Manche Behörden setzen enge Grenzen: 2 Monate in Frankreich, 1 in Griechenland. Am besten nur der Stempelpunkt, nicht die laufende Spur', nota: 'Es ist das sensibelste Datum: bewahren Sie das Nötigste auf und löschen Sie, sobald es dem Zweck nicht mehr dient.' },
       { id: 'foto', nome: 'Einsatzfotos / Arbeitsnachweis', durata: 'So lange wie für Streitfälle oder Gewährleistung nötig (Richtwert: 12-24 Monate oder Laufzeit des Kundenvertrags)', nota: 'Behalten Sie sie, solange sie als Nachweis der geleisteten Arbeit dienen, dann löschen oder anonymisieren Sie sie.' },
       { id: 'comunicazioni', nome: 'Dienstliche Kommunikation (Chat, Nachrichten)', durata: 'Richtwert: 6-12 Monate', nota: 'Vermeiden Sie es, Gespräche über die für die Arbeitsorganisation nützliche Zeit hinaus aufzubewahren.' },
       { id: 'valutazioni', nome: 'Bewertungen und Abmahnungen', durata: 'Dauer des Arbeitsverhältnisses + Anfechtungsfristen', nota: 'Bewahren Sie sie nur auf, wenn sie an Verfahren oder Pflichten gebunden sind; löschen Sie nicht mehr relevante.' },
@@ -224,7 +224,7 @@ const CONTENUTI: Record<CdLocale, CdContenuto> = {
     perPaeseNota: 'Fixé par la loi comptable/fiscale nationale',
     tipi: [
       { id: 'presenze', nome: 'Présences et pointages', durata: 'Durée du contrat + délais de prescription des salaires (souvent jusqu’à 5 ans)', nota: 'Ils prouvent les heures travaillées et les salaires dus : la durée suit les règles de prescription de votre pays.' },
-      { id: 'geolocalizzazione', nome: 'Données de géolocalisation', durata: 'La plus courte possible (indicatif : 12 mois) ; de préférence seulement le point de pointage, pas la trace continue', nota: 'C’est la donnée la plus sensible : conservez le strict minimum et supprimez dès qu’elle ne sert plus à la finalité.' },
+      { id: 'geolocalizzazione', nome: 'Données de géolocalisation', durata: 'La plus courte possible. Certaines autorités fixent des durées brèves : 2 mois en France, 1 en Grèce. De préférence seulement le point de pointage, pas la trace continue', nota: 'C’est la donnée la plus sensible : conservez le strict minimum et supprimez dès qu’elle ne sert plus à la finalité.' },
       { id: 'foto', nome: 'Photos d’intervention / preuve du travail', durata: 'Le temps nécessaire aux litiges ou à la garantie (indicatif : 12-24 mois ou durée du contrat client)', nota: 'Gardez-les tant qu’elles servent de preuve du travail effectué, puis supprimez-les ou anonymisez-les.' },
       { id: 'comunicazioni', nome: 'Communications de service (chat, messages)', durata: 'Indicatif : 6-12 mois', nota: 'Évitez de conserver les conversations au-delà du temps utile à l’organisation du travail.' },
       { id: 'valutazioni', nome: 'Évaluations et notes disciplinaires', durata: 'Durée du contrat + délais de recours', nota: 'Ne les conservez que si elles sont liées à des procédures ou obligations ; supprimez celles qui ne sont plus pertinentes.' },
@@ -258,7 +258,7 @@ const CONTENUTI: Record<CdLocale, CdContenuto> = {
     perPaeseNota: 'Fijado por la ley contable/fiscal nacional',
     tipi: [
       { id: 'presenze', nome: 'Fichajes y registros de jornada', durata: 'Duración de la relación + plazos de prescripción salarial (a menudo hasta 5 años)', nota: 'Prueban las horas trabajadas y el salario debido: el plazo sigue las reglas de prescripción de tu país.' },
-      { id: 'geolocalizzazione', nome: 'Datos de geolocalización', durata: 'Lo más corto posible (indicativo: 12 meses); mejor solo el punto de fichaje, no el rastreo continuo', nota: 'Es el dato más sensible: conserva lo mínimo imprescindible y elimina en cuanto deje de servir a la finalidad.' },
+      { id: 'geolocalizzazione', nome: 'Datos de geolocalización', durata: 'Lo más corto posible. Algunas autoridades fijan plazos breves: 2 meses en Francia, 1 en Grecia. Mejor solo el punto de fichaje, no el rastreo continuo', nota: 'Es el dato más sensible: conserva lo mínimo imprescindible y elimina en cuanto deje de servir a la finalidad.' },
       { id: 'foto', nome: 'Fotos de intervención / prueba del trabajo', durata: 'El tiempo necesario para reclamaciones o garantía (indicativo: 12-24 meses o duración del contrato con el cliente)', nota: 'Consérvalas mientras sirvan de prueba del trabajo realizado, luego elimínalas o anonimízalas.' },
       { id: 'comunicazioni', nome: 'Comunicaciones de servicio (chat, mensajes)', durata: 'Indicativo: 6-12 meses', nota: 'Evita conservar conversaciones más allá del tiempo útil para organizar el trabajo.' },
       { id: 'valutazioni', nome: 'Evaluaciones y notas disciplinarias', durata: 'Duración de la relación + plazos de impugnación', nota: 'Consérvalas solo si están ligadas a procedimientos u obligaciones; elimina las que ya no sean relevantes.' },
@@ -292,7 +292,7 @@ const CONTENUTI: Record<CdLocale, CdContenuto> = {
     perPaeseNota: 'Vastgesteld door de nationale boekhoud-/belastingwet',
     tipi: [
       { id: 'presenze', nome: 'Aanwezigheid en klokregistraties', durata: 'Duur van het dienstverband + verjaringstermijnen voor loonvorderingen (vaak tot 5 jaar)', nota: 'Ze bewijzen gewerkte uren en verschuldigd loon: de termijn volgt de verjaringsregels van uw land.' },
-      { id: 'geolocalizzazione', nome: 'Geolocatiegegevens', durata: 'Zo kort mogelijk (indicatief: 12 maanden); liefst alleen het klokpunt, niet het doorlopende spoor', nota: 'Het is het gevoeligste gegeven: bewaar het strikt noodzakelijke en verwijder zodra het het doel niet meer dient.' },
+      { id: 'geolocalizzazione', nome: 'Geolocatiegegevens', durata: 'Zo kort mogelijk. Sommige toezichthouders houden het kort: 2 maanden in Frankrijk, 1 in Griekenland. Liefst alleen het klokpunt, niet het doorlopende spoor', nota: 'Het is het gevoeligste gegeven: bewaar het strikt noodzakelijke en verwijder zodra het het doel niet meer dient.' },
       { id: 'foto', nome: 'Interventiefoto\'s / bewijs van werk', durata: 'Zolang nodig voor geschillen of garantie (indicatief: 12-24 maanden of de duur van het klantcontract)', nota: 'Bewaar ze zolang ze als bewijs van het verrichte werk dienen, verwijder of anonimiseer ze daarna.' },
       { id: 'comunicazioni', nome: 'Dienstcommunicatie (chat, berichten)', durata: 'Indicatief: 6-12 maanden', nota: 'Bewaar gesprekken niet langer dan nuttig is voor de organisatie van het werk.' },
       { id: 'valutazioni', nome: 'Beoordelingen en disciplinaire aantekeningen', durata: 'Duur van het dienstverband + bezwaartermijnen', nota: 'Bewaar ze alleen als ze gekoppeld zijn aan procedures of verplichtingen; verwijder wat niet meer relevant is.' },
@@ -326,7 +326,7 @@ const CONTENUTI: Record<CdLocale, CdContenuto> = {
     perPaeseNota: 'Fixado pela lei contabilística/fiscal nacional',
     tipi: [
       { id: 'presenze', nome: 'Picagens e registos de assiduidade', durata: 'Duração da relação + prazos de prescrição salarial (muitas vezes até 5 anos)', nota: 'Provam horas trabalhadas e salários devidos: o prazo segue as regras de prescrição do seu país.' },
-      { id: 'geolocalizzazione', nome: 'Dados de geolocalização', durata: 'O mais curto possível (indicativo: 12 meses); de preferência só o ponto da picagem, não o rasto contínuo', nota: 'É o dado mais sensível: conserve o mínimo indispensável e elimine assim que deixar de servir a finalidade.' },
+      { id: 'geolocalizzazione', nome: 'Dados de geolocalização', durata: 'O mais curto possível. Algumas autoridades fixam prazos curtos: 2 meses em França, 1 na Grécia. De preferência só o ponto da picagem, não o rasto contínuo', nota: 'É o dado mais sensível: conserve o mínimo indispensável e elimine assim que deixar de servir a finalidade.' },
       { id: 'foto', nome: 'Fotografias de intervenção / prova do trabalho', durata: 'O tempo necessário a litígios ou garantia (indicativo: 12-24 meses ou duração do contrato com o cliente)', nota: 'Guarde-as enquanto servirem de prova do trabalho realizado, depois elimine-as ou anonimize-as.' },
       { id: 'comunicazioni', nome: 'Comunicações de serviço (chat, mensagens)', durata: 'Indicativo: 6-12 meses', nota: 'Evite conservar conversas além do tempo útil à organização do trabalho.' },
       { id: 'valutazioni', nome: 'Avaliações e notas disciplinares', durata: 'Duração da relação + prazos de impugnação', nota: 'Conserve-as só se ligadas a procedimentos ou obrigações; elimine as que já não sejam relevantes.' },
@@ -360,7 +360,7 @@ const CONTENUTI: Record<CdLocale, CdContenuto> = {
     perPaeseNota: 'Fastsat af national regnskabs-/skattelovgivning',
     tipi: [
       { id: 'presenze', nome: 'Fremmøde og stemplinger', durata: 'Ansættelsens varighed + forældelsesfrister for lønkrav (ofte op til 5 år)', nota: 'De dokumenterer arbejdstimer og skyldig løn: perioden følger dit lands forældelsesregler.' },
-      { id: 'geolocalizzazione', nome: 'Geolokaliseringsdata', durata: 'Så kort som muligt (vejledende: 12 måneder); helst kun stemplingspunktet, ikke det løbende spor', nota: 'Det er det mest følsomme datum: opbevar det strengt nødvendige og slet, så snart det ikke længere tjener formålet.' },
+      { id: 'geolocalizzazione', nome: 'Geolokaliseringsdata', durata: 'Så kort som muligt. Nogle myndigheder sætter korte frister: 2 måneder i Frankrig, 1 i Grækenland. Helst kun stemplingspunktet, ikke det løbende spor', nota: 'Det er det mest følsomme datum: opbevar det strengt nødvendige og slet, så snart det ikke længere tjener formålet.' },
       { id: 'foto', nome: 'Opgavefotos / arbejdsbevis', durata: 'Så længe det er nødvendigt for tvister eller garanti (vejledende: 12-24 måneder eller kundekontraktens varighed)', nota: 'Behold dem, så længe de tjener som bevis for det udførte arbejde, slet eller anonymiser dem derefter.' },
       { id: 'comunicazioni', nome: 'Arbejdsrelateret kommunikation (chat, beskeder)', durata: 'Vejledende: 6-12 måneder', nota: 'Undgå at opbevare samtaler ud over den tid, der er nyttig for arbejdets organisering.' },
       { id: 'valutazioni', nome: 'Vurderinger og advarsler', durata: 'Ansættelsens varighed + ankefrister', nota: 'Behold dem kun, hvis de er knyttet til sager eller forpligtelser; slet dem, der ikke længere er relevante.' },
@@ -394,7 +394,7 @@ const CONTENUTI: Record<CdLocale, CdContenuto> = {
     perPaeseNota: 'Fastställt av nationell bokförings-/skattelag',
     tipi: [
       { id: 'presenze', nome: 'Närvaro och instämplingar', durata: 'Anställningens längd + preskriptionstider för lönefordringar (ofta upp till 5 år)', nota: 'De bevisar arbetade timmar och skyldig lön: tiden följer ditt lands preskriptionsregler.' },
-      { id: 'geolocalizzazione', nome: 'Geolokaliseringsdata', durata: 'Så kort som möjligt (vägledande: 12 månader); helst bara instämplingspunkten, inte det löpande spåret', nota: 'Det är den känsligaste uppgiften: spara det strikt nödvändiga och radera så snart de inte längre tjänar ändamålet.' },
+      { id: 'geolocalizzazione', nome: 'Geolokaliseringsdata', durata: 'Så kort som möjligt. Vissa myndigheter sätter korta gränser: 2 månader i Frankrike, 1 i Grekland. Helst bara instämplingspunkten, inte det löpande spåret', nota: 'Det är den känsligaste uppgiften: spara det strikt nödvändiga och radera så snart de inte längre tjänar ändamålet.' },
       { id: 'foto', nome: 'Uppdragsfoton / arbetsbevis', durata: 'Så länge det behövs för tvister eller garanti (vägledande: 12-24 månader eller kundavtalets längd)', nota: 'Behåll dem så länge de tjänar som bevis på utfört arbete, radera eller anonymisera dem sedan.' },
       { id: 'comunicazioni', nome: 'Arbetsrelaterad kommunikation (chatt, meddelanden)', durata: 'Vägledande: 6-12 månader', nota: 'Undvik att spara samtal längre än vad som är användbart för att organisera arbetet.' },
       { id: 'valutazioni', nome: 'Bedömningar och disciplinära noteringar', durata: 'Anställningens längd + överklagandefrister', nota: 'Behåll dem bara om de är kopplade till förfaranden eller skyldigheter; radera de som inte längre är relevanta.' },
@@ -428,7 +428,7 @@ const CONTENUTI: Record<CdLocale, CdContenuto> = {
     perPaeseNota: 'Fastsatt av nasjonal regnskaps-/skattelov',
     tipi: [
       { id: 'presenze', nome: 'Oppmøte og stemplinger', durata: 'Ansettelsens varighet + foreldelsesfrister for lønnskrav (ofte opptil 5 år)', nota: 'De dokumenterer arbeidstimer og skyldig lønn: perioden følger landets foreldelsesregler.' },
-      { id: 'geolocalizzazione', nome: 'Geolokaliseringsdata', durata: 'Så kort som mulig (veiledende: 12 måneder); helst bare posisjonen ved stempling, ikke et løpende spor', nota: 'Det er den mest sensitive opplysningen: oppbevar det strengt nødvendige og slett så snart den ikke lenger tjener formålet.' },
+      { id: 'geolocalizzazione', nome: 'Geolokaliseringsdata', durata: 'Så kort som mulig. Noen myndigheter setter korte frister: 2 måneder i Frankrike, 1 i Hellas. Helst bare posisjonen ved stempling, ikke et løpende spor', nota: 'Det er den mest sensitive opplysningen: oppbevar det strengt nødvendige og slett så snart den ikke lenger tjener formålet.' },
       { id: 'foto', nome: 'Oppdragsbilder / arbeidsbevis', durata: 'Så lenge det er nødvendig for tvister eller garanti (veiledende: 12-24 måneder eller kundekontraktens varighet)', nota: 'Behold dem så lenge de tjener som bevis på utført arbeid, slett eller anonymiser dem deretter.' },
       { id: 'comunicazioni', nome: 'Arbeidsrelatert kommunikasjon (chat, meldinger)', durata: 'Veiledende: 6-12 måneder', nota: 'Unngå å oppbevare samtaler ut over tiden som er nyttig for organiseringen av arbeidet.' },
       { id: 'valutazioni', nome: 'Vurderinger og advarsler', durata: 'Ansettelsens varighet + ankefrister', nota: 'Behold dem bare hvis de er knyttet til saker eller plikter; slett dem som ikke lenger er relevante.' },
@@ -462,7 +462,7 @@ const CONTENUTI: Record<CdLocale, CdContenuto> = {
     perPaeseNota: 'Καθορίζεται από την εθνική λογιστική/φορολογική νομοθεσία',
     tipi: [
       { id: 'presenze', nome: 'Παρουσίες και καταγραφές ωρών', durata: 'Διάρκεια της σχέσης + προθεσμίες παραγραφής των αποδοχών (συχνά έως 5 έτη)', nota: 'Αποδεικνύουν τις ώρες που εργάστηκαν και τις οφειλόμενες αποδοχές: η διάρκεια ακολουθεί την παραγραφή της χώρας σου.' },
-      { id: 'geolocalizzazione', nome: 'Δεδομένα γεωεντοπισμού', durata: 'Όσο το δυνατόν συντομότερα (ενδεικτικά: 12 μήνες)· προτιμότερο μόνο το σημείο της καταγραφής, όχι το συνεχές ίχνος', nota: 'Είναι το πιο ευαίσθητο δεδομένο: κράτα το απολύτως αναγκαίο και διέγραψέ το μόλις παύει να εξυπηρετεί τον σκοπό.' },
+      { id: 'geolocalizzazione', nome: 'Δεδομένα γεωεντοπισμού', durata: 'Όσο το δυνατόν συντομότερα. Ορισμένες αρχές θέτουν σύντομα όρια: 2 μήνες στη Γαλλία, 1 στην Ελλάδα. Προτιμότερο μόνο το σημείο της καταγραφής, όχι το συνεχές ίχνος', nota: 'Είναι το πιο ευαίσθητο δεδομένο: κράτα το απολύτως αναγκαίο και διέγραψέ το μόλις παύει να εξυπηρετεί τον σκοπό.' },
       { id: 'foto', nome: 'Φωτογραφίες παρέμβασης / απόδειξη εργασίας', durata: 'Για τον χρόνο που χρειάζεται για αμφισβητήσεις ή εγγύηση (ενδεικτικά: 12-24 μήνες ή η διάρκεια της σύμβασης με τον πελάτη)', nota: 'Κράτα τες όσο χρειάζονται ως απόδειξη της εργασίας που έγινε, και μετά διέγραψέ τες ή ανωνυμοποίησέ τες.' },
       { id: 'comunicazioni', nome: 'Υπηρεσιακές επικοινωνίες (συνομιλίες, μηνύματα)', durata: 'Ενδεικτικά: 6-12 μήνες', nota: 'Απόφυγε να διατηρείς συνομιλίες πέρα από τον χρόνο που χρειάζεται για την οργάνωση της εργασίας.' },
       { id: 'valutazioni', nome: 'Αξιολογήσεις και πειθαρχικές σημειώσεις', durata: 'Διάρκεια της σχέσης + προθεσμίες προσβολής', nota: 'Κράτα τες μόνο αν συνδέονται με διαδικασίες ή υποχρεώσεις· διέγραψε όσες δεν έχουν πλέον σημασία.' },
@@ -496,7 +496,7 @@ const CONTENUTI: Record<CdLocale, CdContenuto> = {
     perPaeseNota: 'Установлено национальным бухгалтерским/налоговым законом',
     tipi: [
       { id: 'presenze', nome: 'Учёт времени и отметки', durata: 'Срок трудовых отношений + сроки давности по зарплатным требованиям (часто до 5 лет)', nota: 'Они доказывают отработанные часы и причитающуюся оплату: срок следует правилам давности вашей страны.' },
-      { id: 'geolocalizzazione', nome: 'Данные геолокации', durata: 'Как можно короче (ориентировочно: 12 месяцев); лучше только точку отметки, а не непрерывный трек', nota: 'Это самые чувствительные данные: храните строго необходимое и удаляйте, как только они перестают служить цели.' },
+      { id: 'geolocalizzazione', nome: 'Данные геолокации', durata: 'Как можно короче. Некоторые органы устанавливают малые сроки: 2 месяца во Франции, 1 в Греции. Лучше только точку отметки, а не непрерывный трек', nota: 'Это самые чувствительные данные: храните строго необходимое и удаляйте, как только они перестают служить цели.' },
       { id: 'foto', nome: 'Фото работ / доказательство выполнения', durata: 'На время, необходимое для споров или гарантии (ориентировочно: 12-24 месяца или срок договора с клиентом)', nota: 'Храните их, пока они служат доказательством выполненной работы, затем удаляйте или обезличивайте.' },
       { id: 'comunicazioni', nome: 'Служебные коммуникации (чат, сообщения)', durata: 'Ориентировочно: 6-12 месяцев', nota: 'Не храните переписку дольше, чем это полезно для организации работы.' },
       { id: 'valutazioni', nome: 'Оценки и дисциплинарные записи', durata: 'Срок трудовых отношений + сроки обжалования', nota: 'Храните их, только если они связаны с разбирательствами или обязанностями; удаляйте утратившие актуальность.' },

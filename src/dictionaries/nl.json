@@ -64,7 +64,7 @@
       },
       "sanzioni": {
         "title": "GPS-boetecalculator",
-        "desc": "Kies een land en zie hoeveel u riskeert als u werknemers monitort: de hoogste boete die echt is opgelegd of het wettelijk maximum, en de verplichtingen die u blootstellen."
+        "desc": "Kies een land en zie hoeveel u riskeert als u werknemers monitort: een boete die echt is opgelegd of het wettelijk maximum, en de verplichtingen die u blootstellen."
       },
       "osservatorio": {
         "title": "Europees observatorium",
@@ -92,7 +92,7 @@
         },
         {
           "q": "Moet ik me aanmelden of mijn e-mailadres achterlaten om ze te gebruiken?",
-          "a": "Nee. U opent de tool en gebruikt hem. De generator voor de privacyverklaring werkt in uw browser en stuurt uw gegevens nergens naartoe; de andere tools vragen geen account. Wilt u op de hoogte blijven, dan kunt u uw e-mailadres achterlaten, maar dat is uw keuze, geen toegangsprijs."
+          "a": "De meeste hulpmiddelen werken zonder e-mailadres. Het handboek en de checklist in PDF krijg je per e-mail."
         },
         {
           "q": "Kan ik de juridische informatie hier vertrouwen?",
@@ -1214,7 +1214,7 @@
       },
       {
         "q": "Op welke gegevens is de geschatte besparing gebaseerd?",
-        "a": "Alleen op de waarden die u zelf invult: aantal medewerkers, bezochte locaties of bouwplaatsen, uren besteed aan administratie, uurkosten en de geschillen die typisch zijn voor uw sector. Hoe realistischer de gegevens, hoe dichter de schatting bij uw situatie ligt."
+        "a": "De startgetallen vul je zelf in: medewerkers, uurkosten, geschillen per maand en administratie-uren. De berekening voegt drie eigen aannames toe: 180 euro per geschil, 1 uur coördinatie per medewerker per week en 65% van de administratie-uren terug. De kosten zijn de lijstprijs: jaarabonnement Flow plus TimeTracker-plaatsen."
       },
       {
         "q": "Zijn de abonnementskosten al verrekend in de geschatte besparing?",
@@ -1398,18 +1398,18 @@
   },
   "sanzioniGps": {
     "metaTitle": "GPS-boetecalculator: hoeveel u riskeert met het volgen van werknemers, land voor land",
-    "metaDesc": "Kies het land en zie de hoogste boete die echt is opgelegd, of het wettelijk maximum, voor gps-monitoring van werknemers en welke verplichtingen u blootstellen. Gecontroleerde gegevens, 39 Europese landen.",
+    "metaDesc": "Kies het land en zie een echte boetezaak, of het wettelijk maximum, voor gps-monitoring van werknemers en welke verplichtingen u blootstellen. 39 Europese landen.",
     "h1": "Hoeveel riskeert u met het volgen van werknemers?",
-    "intro": "Kies het land, bekijk de hoogste sanctie (die echt is opgelegd, waar er een openbare zaak is, anders het wettelijk maximum: de pagina zegt welke) en vink aan wat u al op orde hebt: wij vertellen hoe groot uw blootstelling is. Gegevens bij de bron gecontroleerd, 39 landen.",
-    "sanzioneMax": "Hoogste boete",
+    "intro": "Kies het land, bekijk het referentiebedrag (een boete die echt is opgelegd, waar er een openbare zaak is, anders het wettelijk maximum: de pagina zegt welke) en vink aan wat u al op orde hebt: wij vertellen hoe groot uw blootstelling is. Gegevens bij de bron gecontroleerd, 39 landen.",
+    "sanzioneMax": "Referentiebedrag",
     "casoCitato": "Echte zaak",
     "fonte": "Bekijk de bron",
     "adempimentiTitolo": "Wat u op orde moet hebben (vink aan wat u al hebt)",
     "obbligatorio": "Verplicht",
     "condizionale": "Hangt ervan af",
     "ceLHai": "Hebt u dit?",
-    "espostoUno": "U mist {n} verplichting van de {tot} verplichte: u loopt een risico tot",
-    "espostoMulti": "U mist {n} van de {tot} verplichte verplichtingen: u loopt een risico tot",
+    "espostoUno": "Je mist {n} verplichting van {tot}. Onder de AVG kan het oplopen tot 20 miljoen of 4% van de omzet; het referentiebedrag hier is",
+    "espostoMulti": "Je mist {n} verplichtingen van {tot}. Onder de AVG kan het oplopen tot 20 miljoen of 4% van de omzet; het referentiebedrag hier is",
     "inRegola": "Geen verplichte verplichting ontbreekt: u bent goed op weg.",
     "vediScheda": "Open de volledige pagina: {paese}",
     "faq": {
@@ -1417,11 +1417,11 @@
       "items": [
         {
           "q": "Wat riskeer ik echt als de gps niet in orde is?",
-          "a": "Dat hangt af van het land en van wat u fout hebt gedaan, maar de boetes van de AVG zijn niet symbolisch: ze kunnen oplopen tot een percentage van de omzet, en in verschillende staten komen er gevolgen op het gebied van het arbeidsrecht bij. Kies hierboven het land en zie het hoogste bedrag, met de aanduiding of het een echt opgelegde boete is of het wettelijk maximum."
+          "a": "Dat hangt af van het land en van wat u fout hebt gedaan, maar de boetes van de AVG zijn niet symbolisch: ze kunnen oplopen tot een percentage van de omzet, en in verschillende staten komen er gevolgen op het gebied van het arbeidsrecht bij. Kies hierboven het land en zie het referentiebedrag, met de aanduiding of het een echt opgelegde boete is of het wettelijk maximum."
         },
         {
           "q": "Treffen de boetes van de AVG echt ook kleine bedrijven?",
-          "a": "Ja, en het idee dat de toezichthouders alleen naar de grote bedrijven kijken, is een van de overtuigingen die het meest kosten. De zaken die op de pagina van elk land worden genoemd, omvatten bedrijven van een paar personen, beboet juist voor het monitoren van werknemers zonder dat de papieren in orde waren. De omvang bepaalt het bedrag, niet of u al dan niet in het vizier komt."
+          "a": "Ja. De regels gelden ook voor bedrijven met weinig werknemers: de omvang bepaalt het bedrag, niet of u ze moet naleven."
         },
         {
           "q": "Is de boete het enige risico?",
@@ -1450,7 +1450,7 @@
     "colPaese": "Land",
     "colIndice": "Strengheidsindex",
     "colObblighi": "Verplichte verplichtingen",
-    "colSanzione": "Hoogste boete",
+    "colSanzione": "Referentiebedrag",
     "scheda": "Pagina",
     "metodologiaTitolo": "Hoe de index wordt berekend",
     "metodologia": "De index (0-100) meet hoeveel verplichtingen rond het monitoren van werknemers in dat land verplicht zijn: score = verplichte verplichtingen + de helft van de voorwaardelijke, gedeeld door het totaal. Hoger = strenger kader voor wie wil volgen. Gegevens afgeleid van de bij de bron gecontroleerde landpagina's; het meet de last van de verplichtingen, niet de «vrijheid».",

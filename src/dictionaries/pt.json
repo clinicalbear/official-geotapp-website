@@ -64,7 +64,7 @@
       },
       "sanzioni": {
         "title": "Calculadora de sanções GPS",
-        "desc": "Escolha o país e descubra quanto arrisca ao monitorizar trabalhadores: a multa mais alta realmente aplicada, ou o máximo legal, e as obrigações que o expõem."
+        "desc": "Escolha o país e descubra quanto arrisca ao monitorizar trabalhadores: uma multa realmente aplicada, ou o máximo legal, e as obrigações que o expõem."
       },
       "osservatorio": {
         "title": "Observatório europeu",
@@ -92,7 +92,7 @@
         },
         {
           "q": "Tenho de me registar ou deixar o meu email para os usar?",
-          "a": "Não. Abra a ferramenta e use-a. O gerador de informação de privacidade funciona dentro do seu navegador e não envia os seus dados para lado nenhum; as outras ferramentas não pedem conta. Se quiser manter-se a par, pode deixar-nos o seu e-mail, mas isso é uma escolha sua, não uma portagem."
+          "a": "A maioria das ferramentas usa-se sem email. O manual e a checklist em PDF são enviados por email."
         },
         {
           "q": "Posso confiar na informação jurídica aqui presente?",
@@ -1214,7 +1214,7 @@
       },
       {
         "q": "Em que dados se baseia a poupança estimada?",
-        "a": "Apenas nos valores que introduzir: número de operadores, locais ou obras acompanhados, horas dedicadas à administração, custo horário e as contestações típicas do seu setor. Quanto mais realistas forem os dados, mais próxima do seu caso fica a estimativa."
+        "a": "Os números de partida és tu que os inseres: operadores, custo por hora, reclamações por mês e horas de administração. O cálculo junta três pressupostos nossos: 180 euros por reclamação, 1 hora semanal de coordenação por operador e 65 % das horas administrativas recuperadas. O custo é o de tabela: plano Flow anual mais os lugares TimeTracker."
       },
       {
         "q": "A poupança estimada já desconta o custo da subscrição?",
@@ -1297,18 +1297,18 @@
   },
   "sanzioniGps": {
     "metaTitle": "Calculadora de sanções GPS: quanto arrisca, país a país",
-    "metaDesc": "Escolha o país e veja a coima mais alta realmente aplicada, ou o máximo legal, na monitorização GPS de trabalhadores. Dados verificados, 39 países europeus.",
+    "metaDesc": "Escolha o país e veja um caso real de coima, ou o máximo legal, na monitorização GPS de trabalhadores e que obrigações o expõem. 39 países europeus.",
     "h1": "Quanto arrisca ao monitorizar os trabalhadores?",
-    "intro": "Escolha o país, veja a sanção mais alta (a realmente aplicada, quando há um caso público; caso contrário, o máximo previsto na lei: a ficha indica qual) e assinale o que já tem em ordem: dizemos-lhe a quanto está exposto. Dados verificados na fonte, 39 países.",
-    "sanzioneMax": "Sanção máxima",
+    "intro": "Escolha o país, veja o valor de referência (uma coima realmente aplicada, quando há um caso público; caso contrário, o máximo previsto na lei: a ficha indica qual) e assinale o que já tem em ordem: dizemos-lhe a quanto está exposto. Dados verificados na fonte, 39 países.",
+    "sanzioneMax": "Valor de referência",
     "casoCitato": "Caso real",
     "fonte": "Ver a fonte",
     "adempimentiTitolo": "O que tem de ter em ordem (assinale o que já tem)",
     "obbligatorio": "Obrigatório",
     "condizionale": "Depende",
     "ceLHai": "Já tem?",
-    "espostoUno": "Falta-lhe {n} obrigação obrigatória em {tot}: está exposto até",
-    "espostoMulti": "Faltam-lhe {n} obrigações obrigatórias em {tot}: está exposto até",
+    "espostoUno": "Falta-te {n} obrigação de {tot}. O RGPD permite até 20 milhões ou 4 % do volume de negócios; o valor de referência aqui é",
+    "espostoMulti": "Faltam-te {n} obrigações de {tot}. O RGPD permite até 20 milhões ou 4 % do volume de negócios; o valor de referência aqui é",
     "inRegola": "Nenhuma obrigação obrigatória em falta: está no bom caminho.",
     "vediScheda": "Abrir a ficha completa do país: {paese}",
     "faq": {
@@ -1316,11 +1316,11 @@
       "items": [
         {
           "q": "Qual é o risco real se o GPS não estiver em conformidade?",
-          "a": "Depende do país e do que correu mal, mas as coimas do RGPD não são simbólicas: podem chegar a uma percentagem do volume de negócios, e em vários Estados há ainda consequências no plano do direito do trabalho. Escolha o país acima e veja o valor mais alto, com a indicação de se é uma coima realmente aplicada ou o máximo legal."
+          "a": "Depende do país e do que correu mal, mas as coimas do RGPD não são simbólicas: podem chegar a uma percentagem do volume de negócios, e em vários Estados há ainda consequências no plano do direito do trabalho. Escolha o país acima e veja o valor de referência, com a indicação de se é uma coima realmente aplicada ou o máximo legal."
         },
         {
           "q": "As coimas do RGPD atingem mesmo as pequenas empresas?",
-          "a": "Sim, e a ideia de que as autoridades só vão atrás dos grandes é uma das crenças que mais caro custa. Os casos citados na ficha de cada país incluem negócios de meia dúzia de pessoas, multados precisamente por monitorizarem o pessoal sem a documentação em ordem. A dimensão influencia o montante, não o facto de estar ou não na linha de fogo."
+          "a": "Sim. As regras aplicam-se também a negócios com poucos empregados: a dimensão influencia o montante, não a obrigação de as cumprir."
         },
         {
           "q": "A coima é o único risco?",
@@ -1349,7 +1349,7 @@
     "colPaese": "País",
     "colIndice": "Índice de severidade",
     "colObblighi": "Obrigações obrigatórias",
-    "colSanzione": "Sanção máxima",
+    "colSanzione": "Valor de referência",
     "scheda": "Ficha",
     "metodologiaTitolo": "Como é calculado o índice",
     "metodologia": "O índice (0-100) mede quantas obrigações sobre a monitorização de trabalhadores são obrigatórias nesse país: pontuação = obrigações obrigatórias + metade das condicionais, sobre o total. Mais alto = quadro mais rígido para quem quer rastrear. Dados derivados das fichas de país verificadas na fonte; mede a carga de obrigações, não a «liberdade».",

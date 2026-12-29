@@ -64,7 +64,7 @@
       },
       "sanzioni": {
         "title": "GPS penalty calculator",
-        "desc": "Pick a country and find out how much you risk monitoring workers: the highest fine actually imposed, or the legal maximum, and the obligations that expose you."
+        "desc": "Pick a country and find out how much you risk monitoring workers: a fine actually imposed, or the legal maximum, and the obligations that expose you."
       },
       "osservatorio": {
         "title": "European observatory",
@@ -92,7 +92,7 @@
         },
         {
           "q": "Do I have to sign up or leave my email to use them?",
-          "a": "No. You open the tool and use it. The privacy-notice generator runs inside your browser and sends your data nowhere; the other tools don't ask for an account. If you want to stay updated you can leave us your email, but that's your call, not a toll."
+          "a": "Most tools work without an email. The manual and the checklist in PDF are sent by email."
         },
         {
           "q": "Can I trust the legal information here?",
@@ -1214,7 +1214,7 @@
       },
       {
         "q": "What data is the estimated saving based on?",
-        "a": "Only the values you enter: number of operators, sites or job sites managed, hours spent on admin, hourly cost and the disputes typical of your sector. The more realistic your inputs, the closer the estimate is to your situation."
+        "a": "You enter the starting numbers: workers, hourly cost, disputes per month and admin hours. The calculation adds three assumptions of ours: 180 euros per dispute, 1 hour of coordination per worker per week and 65% of admin hours recovered. The cost is our list price: annual Flow plan plus TimeTracker seats."
       },
       {
         "q": "Does the estimated saving already include the cost of the subscription?",
@@ -1398,18 +1398,18 @@
   },
   "sanzioniGps": {
     "metaTitle": "GPS penalty calculator: how much you risk monitoring workers, country by country",
-    "metaDesc": "Pick a country and see the highest fine actually issued, or the legal maximum, for GPS worker monitoring and which obligations expose you. Verified data, 39 European countries.",
+    "metaDesc": "Pick a country and see a real fine case, or the legal maximum, for GPS worker monitoring and which obligations expose you. 39 European countries.",
     "h1": "How much do you risk tracking your workers?",
-    "intro": "Pick a country, see the highest fine (the one actually issued where there is a public case, otherwise the maximum set by law: the sheet says which) and tick what you already have in place: we tell you how exposed you are. Source-verified data, 39 countries.",
-    "sanzioneMax": "Maximum fine",
+    "intro": "Pick a country, see the reference figure (a fine actually issued where there is a public case, otherwise the maximum set by law: the sheet says which) and tick what you already have in place: we tell you how exposed you are. Source-verified data, 39 countries.",
+    "sanzioneMax": "Reference figure",
     "casoCitato": "Real case",
     "fonte": "See the source",
     "adempimentiTitolo": "What you need in place (tick what you already have)",
     "obbligatorio": "Required",
     "condizionale": "It depends",
     "ceLHai": "Got it?",
-    "espostoUno": "You're missing {n} required obligation out of {tot}: you're exposed up to",
-    "espostoMulti": "You're missing {n} required obligations out of {tot}: you're exposed up to",
+    "espostoUno": "You are missing {n} required obligation out of {tot}. Under the GDPR fines go up to 20 million or 4% of turnover; the reference figure here is",
+    "espostoMulti": "You are missing {n} required obligations out of {tot}. Under the GDPR fines go up to 20 million or 4% of turnover; the reference figure here is",
     "inRegola": "No required obligation missing: you're on the right track.",
     "vediScheda": "Open the full country page: {paese}",
     "faq": {
@@ -1417,11 +1417,11 @@
       "items": [
         {
           "q": "What's the real risk if GPS isn't compliant?",
-          "a": "It depends on the country and on what went wrong, but GDPR fines aren't symbolic: they can reach a percentage of turnover, and in several states there are labour-law consequences on top. Pick the country above and you will see the highest figure, and whether it is a fine actually issued or the legal maximum."
+          "a": "It depends on the country and on what went wrong, but GDPR fines aren't symbolic: they can reach a percentage of turnover, and in several states there are labour-law consequences on top. Pick the country above and you will see the reference figure, and whether it is a fine actually issued or the legal maximum."
         },
         {
           "q": "Do GDPR fines really hit small businesses?",
-          "a": "Yes, and the idea that regulators only go after the big players is one of the beliefs that costs the most. The cases listed on each country sheet include outfits of a handful of people, fined precisely for monitoring staff without the paperwork in order. Size affects the amount, not whether you're in the firing line."
+          "a": "Yes. The rules also apply to businesses with only a few employees: size affects the amount, not whether you have to comply."
         },
         {
           "q": "Is the fine the only risk?",
@@ -1450,7 +1450,7 @@
     "colPaese": "Country",
     "colIndice": "Severity index",
     "colObblighi": "Required obligations",
-    "colSanzione": "Maximum fine",
+    "colSanzione": "Reference figure",
     "scheda": "Page",
     "metodologiaTitolo": "How the index is calculated",
     "metodologia": "The index (0-100) measures how many worker-monitoring obligations are mandatory in that country: score = required obligations + half of the conditional ones, over the total. Higher = stricter framework for anyone wanting to track. Data derived from the source-verified country pages; it ranks compliance burden, not 'freedom'.",
