@@ -189,6 +189,13 @@ interface Props {
  * on-the-fly via [buildFacsimilePrintHtml] → funziona per tutti i Paesi e tutte
  * le lingue, senza file statici né contenuto legale inventato.
  */
+// Svizzera e Regno Unito non sono sotto l'art. 13 del GDPR.
+function legge(testo: string, iso: string) {
+  const nome = iso === 'CH' ? 'art. 19 LPD' : iso === 'GB' ? 'art. 13 UK GDPR' : null;
+  if (!nome) return testo;
+  return testo.replace(/άρθρο 13 του ΓΚΠΔ|GDPR Art\. 13|GDPR art\. 13|(?:ст\. |[Aa]rt\.? )13(?: i| du| del| der| da| do| van de| AVG)?(?: RGPD| GDPR| DSGVO| AVG)/, nome);
+}
+
 export default function InformativaFacsimile({ locale, countryName, authority, countryISO }: Props) {
   const inf = infLocale(locale);
   const t = COPY[inf] ?? COPY.en;
@@ -240,7 +247,7 @@ export default function InformativaFacsimile({ locale, countryName, authority, c
   return (
     <div className="rs-box">
       <p className="t">{t.title.replace('{paese}', countryName)}</p>
-      <p className="desc">{t.desc}</p>
+      <p className="desc">{legge(t.desc, countryISO)}</p>
 
       {/* Download GRATUITO, nessun cancello email. */}
       <div className="rs-acts">
