@@ -256,6 +256,7 @@ export default function RoiMini({ dict, locale }: Props) {
         >
           {t.email_cta}
         </button>
+        <p className="text-xs text-text-secondary text-center">{t.email_note}</p>
         {status === 'ok' && <p className="text-sm text-green-700 text-center">{t.email_ok}</p>}
         {status === 'err' && <p className="text-sm text-red-600 text-center">{t.email_err}</p>}
         </form>

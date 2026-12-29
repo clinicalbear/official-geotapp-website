@@ -195,7 +195,9 @@ export async function POST(req: NextRequest) {
   // nome vuoto e nessun settore esplicito. Default settore a 'altro' e nome a ''
   // per non rompere il flusso del form completo (che continua a inviarli).
   const settore = VALID_SECTORS.has(body.settore) ? body.settore : 'altro';
-  const nome = String(body.nome ?? '').slice(0, 120);
+  // Il mini calcolatore non chiede il nome: senza un ripiego l'email uscirebbe
+  // con l'oggetto ", i tuoi numeri".
+  const nome = String(body.nome || email?.split('@')[0] || '').slice(0, 120);
   // Origine del lead per distinguere homepage mini-calcolatore ('mini') dal form
   // completo ('full'). Plumbato in email + notifica CRM.
   const source = body.source || 'full';
@@ -234,7 +236,7 @@ export async function POST(req: NextRequest) {
       operatori,
     },
     source,
-    body.subscribe_newsletter !== false,
+    body.subscribe_newsletter === true,
   );
 
   return NextResponse.json({ ok: true, roi });

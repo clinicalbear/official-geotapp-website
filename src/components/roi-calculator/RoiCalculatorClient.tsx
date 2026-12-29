@@ -235,7 +235,7 @@ export default function RoiCalculatorClient({ dict, locale, trialUrl, embed = fa
   // Default ON: legittimo interesse, la newsletter copre il servizio appena
   // richiesto (consigli per realizzare il ROI calcolato). L'utente può
   // disattivare in 1 click sotto al form.
-  const [subscribeNewsletter, setSubscribeNewsletter] = useState(true);
+  const [subscribeNewsletter, setSubscribeNewsletter] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
   // Notify parent iframe of height changes for embed mode
