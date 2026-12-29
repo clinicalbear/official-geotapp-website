@@ -292,8 +292,8 @@ export const TESTI_RU: Readonly<Record<string, string>> = {
     "NAIH, штраф Auchan (мониторинг сотрудников)",
   "NAIH (Garante ungherese), pagina ufficiale":
     "NAIH (орган по защите данных Венгрии), официальная страница",
-  "Legge sulla protezione dei dati (ZZLD), testo consolidato sul sito del CPDP (art. 25д e 25и; ultima modifica ДВ 70/2024)":
-    "Закон о защите персональных данных (ZZLD), консолидированный текст на сайте CPDP (ст. 25д и 25и; последние изменения ДВ 70/2024)",
+  "Legge sulla protezione dei dati (ZZLD), testo consolidato sul sito del CPDP (art. 25д e 25и; ultima modifica ДВ 69/2026)":
+    "Закон о защите персональных данных (ZZLD), консолидированный текст на сайте CPDP (ст. 25д и 25и; последние изменения ДВ 69/2026)",
   "CPDP (Garante bulgaro), guida sulla privacy sul luogo di lavoro (2014, anteriore al GDPR), par. 3.5.2 sistemi GPS":
     "CPDP (орган по защите данных Болгарии), руководство по защите частной жизни на рабочем месте (2014 г., до GDPR), п. 3.5.2 системы GPS",
   "CPDP, lista dei trattamenti che richiedono una DPIA (art. 35.4)":
@@ -556,4 +556,10 @@ export const TESTI_RU: Readonly<Record<string, string>> = {
     "VDAI, список решений за 2026 год (штрафы, предписания и другое)",
   "EDPB, linee guida 05/2020 sul consenso ai sensi del regolamento 2016/679, par. 21 (squilibrio di potere nel rapporto di lavoro)":
     "EDPB, Руководящие принципы 05/2020 о согласии согласно Регламенту 2016/679, п. 21 (дисбаланс сил в трудовых отношениях)",
+  "Garante Privacy, Provvedimento del 13 novembre 2024 (Foodinho, gruppo Glovo, doc-web 10074601)":
+    "Garante Privacy, решение от 13 ноября 2024 г. (Foodinho, группа Glovo, doc-web 10074601)",
+  "CNPDCP, modifiche alla normativa sui dati personali: la legge n. 175/2021 abolisce l'obbligo di notifica":
+    "CNPDCP, изменения в законодательстве о персональных данных: закон № 175/2021 отменяет обязанность уведомления",
+  "Legge sulla cooperazione nelle imprese (yhteistoimintalaki 1333/2021), testo consolidato in finlandese (Finlex)":
+    "Закон о сотрудничестве на предприятиях (yhteistoimintalaki 1333/2021), консолидированный текст на финском языке (Finlex)",
 };

@@ -37,7 +37,7 @@ const de: DossierCopy = {
     {
       heading: 'Die Einordnung in den deutschen Rechtsrahmen',
       paragraphs: [
-        'In Deutschland richtet sich die Verarbeitung von Beschäftigtendaten nach der DSGVO und dem Bundesdatenschutzgesetz, insbesondere § 26 BDSG: Daten von Beschäftigten dürfen verarbeitet werden, soweit dies für die Durchführung des Beschäftigungsverhältnisses erforderlich ist, und stets unter Wahrung der Verhältnismäßigkeit. Die Erfassung von Standortdaten greift in das Persönlichkeitsrecht ein und ist deshalb auf das tatsächlich Erforderliche zu begrenzen.',
+        'In Deutschland richtet sich die Verarbeitung von Beschäftigtendaten nach der DSGVO, insbesondere Art. 6, und ergänzend nach dem Bundesdatenschutzgesetz. § 26 Abs. 1 BDSG hat nach dem Urteil des BAG vom 8. Mai 2025 (8 AZR 209/21) unangewendet zu bleiben. Die Verarbeitung muss erforderlich und verhältnismäßig sein. Die Erfassung von Standortdaten greift in das Persönlichkeitsrecht ein und ist deshalb auf das tatsächlich Erforderliche zu begrenzen.',
         'Hinzu kommt die Mitbestimmung des Betriebsrats: Nach dem Betriebsverfassungsgesetz unterliegt die Einführung und Anwendung technischer Einrichtungen, die geeignet sind, das Verhalten oder die Leistung der Beschäftigten zu überwachen, der Mitbestimmung; in der Praxis wird dies in einer Betriebsvereinbarung geregelt. Wo ein Betriebsrat besteht, ist er zu beteiligen. Auch das Arbeitszeitgesetz bleibt zu beachten, etwa bei der Aufzeichnung von Arbeits- und Ruhezeiten.',
         'GeoTapp ordnet sich in diesen Rahmen als Werkzeug ein, das die Einhaltung erleichtert, nicht als Abkürzung, die sie umgeht. Verantwortlicher im Sinne der DSGVO bleibt das Unternehmen mit seinen Pflichten: GeoTapp liefert ein Werkzeug, das so gestaltet ist, dass es innerhalb der Regeln bleibt, sowie die Ressourcen, um sie anzuwenden. Für die übrigen europäischen Länder fasst die EU-Karte zur GPS-Erfassung von Beschäftigten neununddreißig von Hand geprüfte Länderprofile zusammen, jeweils mit Pflichten, zuständiger Behörde und Sanktionen des betreffenden Landes.',
       ],
@@ -76,7 +76,7 @@ const de: DossierCopy = {
   sourcesTitle: 'Quellen und Verweise',
   sources: [
     'Verordnung (EU) 2016/679 (DSGVO), insbesondere Art. 5, 6, 12–14, 25.',
-    'Bundesdatenschutzgesetz (BDSG), insbesondere § 26 zur Datenverarbeitung im Beschäftigungsverhältnis.',
+    'Bundesdatenschutzgesetz (BDSG), § 26 Abs. 4 zu Kollektivvereinbarungen.',
     'Betriebsverfassungsgesetz, insbesondere die Mitbestimmung bei technischen Überwachungseinrichtungen; Arbeitszeitgesetz.',
     'In Beratung befindliche EU-Texte: Richtlinie zur Plattformarbeit; Bestimmungen zum algorithmischen Management; auf die Arbeitswelt angewandtes Recht zur künstlichen Intelligenz.',
   ],

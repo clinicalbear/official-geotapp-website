@@ -13697,7 +13697,7 @@ function verifyArtifact(artifact) {
 
 // src/cli.ts
 var program2 = new Command();
-program2.name("geotapp-report-verify").description("Offline integrity verifier for GeoTapp exported reports").version("0.1.0").argument("<path>", "Path to report ZIP file or extracted folder").option("--json", "Output machine-readable JSON result").option("--verbose", "Show per-event and per-photo detail").action(async (inputPath, opts) => {
+program2.name("geotapp-report-verify").description("Offline integrity verifier for GeoTapp exported reports").version("0.4.1").argument("<path>", "Path to report ZIP file or extracted folder").option("--json", "Output machine-readable JSON result").option("--verbose", "Show per-event and per-photo detail").action(async (inputPath, opts) => {
   const resolved = import_node_path2.default.resolve(inputPath);
   let artifact;
   try {

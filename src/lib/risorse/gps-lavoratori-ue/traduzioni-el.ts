@@ -291,8 +291,8 @@ export const TESTI_EL: Readonly<Record<string, string>> = {
     "NAIH, πρόστιμο Auchan (παρακολούθηση των εργαζομένων)",
   "NAIH (Garante ungherese), pagina ufficiale":
     "NAIH (ουγγρική αρχή προστασίας δεδομένων), επίσημη σελίδα",
-  "Legge sulla protezione dei dati (ZZLD), testo consolidato sul sito del CPDP (art. 25д e 25и; ultima modifica ДВ 70/2024)":
-    "Νόμος για την προστασία των δεδομένων (ZZLD), κωδικοποιημένο κείμενο στον ιστότοπο της CPDP (άρθρα 25д και 25и· τελευταία τροποποίηση ДВ 70/2024)",
+  "Legge sulla protezione dei dati (ZZLD), testo consolidato sul sito del CPDP (art. 25д e 25и; ultima modifica ДВ 69/2026)":
+    "Νόμος για την προστασία των δεδομένων (ZZLD), κωδικοποιημένο κείμενο στον ιστότοπο της CPDP (άρθρα 25д και 25и· τελευταία τροποποίηση ДВ 69/2026)",
   "CPDP (Garante bulgaro), guida sulla privacy sul luogo di lavoro (2014, anteriore al GDPR), par. 3.5.2 sistemi GPS":
     "CPDP (βουλγαρική αρχή προστασίας δεδομένων), οδηγός για την ιδιωτικότητα στον χώρο εργασίας (2014, πριν από τον ΓΚΠΔ), παρ. 3.5.2 συστήματα GPS",
   "CPDP, lista dei trattamenti che richiedono una DPIA (art. 35.4)":
@@ -555,4 +555,10 @@ export const TESTI_EL: Readonly<Record<string, string>> = {
     "VDAI, κατάλογος των αποφάσεων του 2026 (πρόστιμα, εντολές και άλλα)",
   "EDPB, linee guida 05/2020 sul consenso ai sensi del regolamento 2016/679, par. 21 (squilibrio di potere nel rapporto di lavoro)":
     "EDPB, κατευθυντήριες γραμμές 05/2020 για τη συγκατάθεση βάσει του κανονισμού 2016/679, παρ. 21 (ανισορροπία ισχύος στην εργασιακή σχέση)",
+  "Garante Privacy, Provvedimento del 13 novembre 2024 (Foodinho, gruppo Glovo, doc-web 10074601)":
+    "Garante Privacy, απόφαση της 13ης Νοεμβρίου 2024 (Foodinho, όμιλος Glovo, doc-web 10074601)",
+  "CNPDCP, modifiche alla normativa sui dati personali: la legge n. 175/2021 abolisce l'obbligo di notifica":
+    "CNPDCP, τροποποιήσεις των κανόνων για τα προσωπικά δεδομένα: ο νόμος αρ. 175/2021 καταργεί την υποχρέωση γνωστοποίησης",
+  "Legge sulla cooperazione nelle imprese (yhteistoimintalaki 1333/2021), testo consolidato in finlandese (Finlex)":
+    "Νόμος για τη συνεργασία στις επιχειρήσεις (yhteistoimintalaki 1333/2021), κωδικοποιημένο κείμενο στα φινλανδικά (Finlex)",
 };

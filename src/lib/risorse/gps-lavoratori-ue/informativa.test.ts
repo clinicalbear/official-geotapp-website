@@ -28,7 +28,9 @@ describe('codeterm section (R3 extension)', () => {
       PT: 'Código do Trabalho (comissão de trabalhadores)',
       SE: 'MBL (lag 1976:580)',
       NO: 'aml § 9-2',
-      DK: 'DA/LO-aftalen om kontrolforanstaltninger',
+      // 29/12/2026: il testo DK in informativa.ts nomina l'accordo nella lingua
+      // della pagina (qui inglese), non piu' col titolo danese.
+      DK: 'DA/LO agreement on control measures',
       FI: 'yhteistoimintalaki (1333/2021)',
       DE: '§ 87 Abs. 1 Nr. 6 BetrVG',
       AT: '§ 96 Abs. 1 Z 3 ArbVG',

@@ -291,8 +291,8 @@ export const TESTI_DA: Readonly<Record<string, string>> = {
     "NAIH, bøde til Auchan (overvågning af medarbejdere)",
   "NAIH (Garante ungherese), pagina ufficiale":
     "NAIH (den ungarske tilsynsmyndighed for databeskyttelse), officiel side",
-  "Legge sulla protezione dei dati (ZZLD), testo consolidato sul sito del CPDP (art. 25д e 25и; ultima modifica ДВ 70/2024)":
-    "Lov om beskyttelse af personoplysninger (ZZLD), konsolideret tekst på CPDP's websted (art. 25д og 25и; senest ændret ДВ 70/2024)",
+  "Legge sulla protezione dei dati (ZZLD), testo consolidato sul sito del CPDP (art. 25д e 25и; ultima modifica ДВ 69/2026)":
+    "Lov om beskyttelse af personoplysninger (ZZLD), konsolideret tekst på CPDP's websted (art. 25д og 25и; senest ændret ДВ 69/2026)",
   "CPDP (Garante bulgaro), guida sulla privacy sul luogo di lavoro (2014, anteriore al GDPR), par. 3.5.2 sistemi GPS":
     "CPDP (den bulgarske tilsynsmyndighed for databeskyttelse), vejledning om privatlivets fred på arbejdspladsen (2014, før GDPR), pkt. 3.5.2 GPS-systemer",
   "CPDP, lista dei trattamenti che richiedono una DPIA (art. 35.4)":
@@ -555,4 +555,10 @@ export const TESTI_DA: Readonly<Record<string, string>> = {
     "VDAI, liste over afgørelserne fra 2026 (bøder, påbud og andet)",
   "EDPB, linee guida 05/2020 sul consenso ai sensi del regolamento 2016/679, par. 21 (squilibrio di potere nel rapporto di lavoro)":
     "EDPB, retningslinjer 05/2020 om samtykke i henhold til forordning 2016/679, punkt 21 (magtubalance i ansættelsesforholdet)",
+  "Garante Privacy, Provvedimento del 13 novembre 2024 (Foodinho, gruppo Glovo, doc-web 10074601)":
+    "Garante Privacy, afgørelse af 13. november 2024 (Foodinho, Glovo-koncernen, doc-web 10074601)",
+  "CNPDCP, modifiche alla normativa sui dati personali: la legge n. 175/2021 abolisce l'obbligo di notifica":
+    "CNPDCP, ændringer af reglerne om personoplysninger: lov nr. 175/2021 afskaffer anmeldelsespligten",
+  "Legge sulla cooperazione nelle imprese (yhteistoimintalaki 1333/2021), testo consolidato in finlandese (Finlex)":
+    "Lov om samarbejde i virksomheder (yhteistoimintalaki 1333/2021), konsolideret tekst på finsk (Finlex)",
 };

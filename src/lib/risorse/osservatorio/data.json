@@ -1,6 +1,92 @@
 {
- "aggiornato": "2026-10-16",
+ "aggiornato": "2026-12-29",
  "voci": [
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "PS-00029-2026 - RESOLUCIÓN DE PROCEDIMIENTO SANCIONADOR",
+   "published_at": "2026-12-16",
+   "source_url": "https://www.aepd.es/documento/ps-00029-2026.pdf",
+   "topics": [
+    "presenze_orario"
+   ],
+   "amount_eur": null,
+   "doc_number": "PS-00029-2026",
+   "lang": "es"
+  },
+  {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
+   "title": "Provvedimento del 25 novembre 2026 [10326033] - Sicuritalia S.p.A.",
+   "published_at": "2026-11-25",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10326033",
+   "topics": [
+    "geolocalizzazione",
+    "controllo_a_distanza"
+   ],
+   "amount_eur": 2055000,
+   "doc_number": "837/2026",
+   "lang": "it"
+  },
+  {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
+   "title": "Provvedimento del 25 novembre 2026 [10328602]",
+   "published_at": "2026-11-25",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10328602",
+   "topics": [
+    "email_dipendenti"
+   ],
+   "amount_eur": 27000,
+   "doc_number": "913/2026",
+   "lang": "it"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "PS-00111-2025 - RESOLUCIÓN DE PROCEDIMIENTO SANCIONADOR",
+   "published_at": "2026-11-17",
+   "source_url": "https://www.aepd.es/documento/ps-00111-2025.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "PS-00111-2025",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "PS-00372-2025",
+   "published_at": "2026-10-27",
+   "source_url": "https://www.aepd.es/documento/ps-00372-2025.pdf",
+   "topics": [
+    "presenze_orario"
+   ],
+   "amount_eur": null,
+   "doc_number": "PS-00372-2025",
+   "lang": "es"
+  },
+  {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
+   "title": "Provvedimento del 20 ottobre 2026 [10313657]",
+   "published_at": "2026-10-20",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10313657",
+   "topics": [
+    "controllo_a_distanza",
+    "email_dipendenti"
+   ],
+   "amount_eur": 25500,
+   "doc_number": "796/2026",
+   "lang": "it"
+  },
   {
    "country": "ES",
    "authority": "Agencia Española de Protección de Datos",
@@ -47,6 +133,21 @@
    "country": "IT",
    "authority": "Garante per la protezione dei dati personali",
    "framework": "gdpr",
+   "title": "Provvedimento del 3 settembre 2026 [10312491]",
+   "published_at": "2026-09-03",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10312491",
+   "topics": [
+    "presenze_orario",
+    "controllo_a_distanza"
+   ],
+   "amount_eur": 2700,
+   "doc_number": "621/2026",
+   "lang": "it"
+  },
+  {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
    "title": "Provvedimento del 6 agosto 2026 [10297306]",
    "published_at": "2026-08-06",
    "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10297306",
@@ -69,6 +170,20 @@
    ],
    "amount_eur": 225000,
    "doc_number": "583/2026",
+   "lang": "it"
+  },
+  {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
+   "title": "Provvedimento del 6 agosto 2026 [10301625]",
+   "published_at": "2026-08-06",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10301625",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": 2000,
+   "doc_number": "10301625",
    "lang": "it"
   },
   {
@@ -203,6 +318,20 @@
    "country": "IT",
    "authority": "Garante per la protezione dei dati personali",
    "framework": "gdpr",
+   "title": "Provvedimento dell'11 giugno 2026 [10302007]",
+   "published_at": "2026-06-11",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10302007",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": 1200,
+   "doc_number": "10302007",
+   "lang": "it"
+  },
+  {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
    "title": "Provvedimento del 28 maggio 2026 [10259916]",
    "published_at": "2026-05-28",
    "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10259916",
@@ -255,6 +384,20 @@
    "amount_eur": null,
    "doc_number": "AI-00003-2025",
    "lang": "es"
+  },
+  {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
+   "title": "Provvedimento del 14 maggio 2026 [10321768]",
+   "published_at": "2026-05-14",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10321768",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": 3000,
+   "doc_number": "357/2026",
+   "lang": "it"
   },
   {
    "country": "BE",
@@ -411,6 +554,48 @@
    "lang": "it"
   },
   {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
+   "title": "Provvedimento del 17 aprile 2026 [10251701]",
+   "published_at": "2026-04-17",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10251701",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": 2000,
+   "doc_number": "283/2026",
+   "lang": "it"
+  },
+  {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
+   "title": "Provvedimento del 17 aprile 2026 [10250607]",
+   "published_at": "2026-04-17",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10250607",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": 2000,
+   "doc_number": "281/2026",
+   "lang": "it"
+  },
+  {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
+   "title": "Provvedimento del 17 aprile 2026 [10293872]",
+   "published_at": "2026-04-17",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10293872",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": 1000,
+   "doc_number": "282/2026",
+   "lang": "it"
+  },
+  {
    "country": "ES",
    "authority": "Agencia Española de Protección de Datos",
    "framework": "gdpr",
@@ -424,6 +609,48 @@
    "amount_eur": null,
    "doc_number": "PS-00026-2025",
    "lang": "es"
+  },
+  {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
+   "title": "Provvedimento del 26 marzo 2026 [10246294 ]",
+   "published_at": "2026-03-26",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10246294",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": 1000,
+   "doc_number": "217/2026",
+   "lang": "it"
+  },
+  {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
+   "title": "Provvedimento del 26 marzo 2026 [10246082]",
+   "published_at": "2026-03-26",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10246082",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": 2000,
+   "doc_number": "210/2026",
+   "lang": "it"
+  },
+  {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
+   "title": "Provvedimento del 26 marzo 2026 [10246060]",
+   "published_at": "2026-03-26",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10246060",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": 2000,
+   "doc_number": "209/2026",
+   "lang": "it"
   },
   {
    "country": "ES",
@@ -640,6 +867,20 @@
    "lang": "it"
   },
   {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
+   "title": "Provvedimento del 12 febbraio 2026 [10225084]",
+   "published_at": "2026-02-12",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10225084",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": 2000,
+   "doc_number": "83/2026",
+   "lang": "it"
+  },
+  {
    "country": "ES",
    "authority": "Agencia Española de Protección de Datos",
    "framework": "gdpr",
@@ -835,6 +1076,20 @@
    ],
    "amount_eur": 40000,
    "doc_number": "754/2025",
+   "lang": "it"
+  },
+  {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
+   "title": "Provvedimento del 18 dicembre 2025 [10211799]",
+   "published_at": "2025-12-18",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10211799",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": 2000,
+   "doc_number": "757/2025",
    "lang": "it"
   },
   {
@@ -1037,6 +1292,20 @@
    "country": "ES",
    "authority": "Agencia Española de Protección de Datos",
    "framework": "gdpr",
+   "title": "AI-00380-2024 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2025-10-27",
+   "source_url": "https://www.aepd.es/documento/ai-00380-2024.pdf",
+   "topics": [
+    "presenze_orario"
+   ],
+   "amount_eur": null,
+   "doc_number": "AI-00380-2024",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
    "title": "AI-00213-2024 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
    "published_at": "2025-10-25",
    "source_url": "https://www.aepd.es/documento/ai-00213-2024.pdf",
@@ -1061,6 +1330,34 @@
    "amount_eur": null,
    "doc_number": "AI-00203-2024",
    "lang": "es"
+  },
+  {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
+   "title": "Provvedimento del 23 ottobre 2025 [10200460]",
+   "published_at": "2025-10-23",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10200460",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": 4000,
+   "doc_number": "650/2025",
+   "lang": "it"
+  },
+  {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
+   "title": "Provvedimento del 23 ottobre 2025 [10196164]",
+   "published_at": "2025-10-23",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10196164",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": 15000,
+   "doc_number": "628/2025",
+   "lang": "it"
   },
   {
    "country": "AT",
@@ -1179,6 +1476,34 @@
    "lang": "fr"
   },
   {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
+   "title": "Provvedimento dell'11 settembre 2025 [10183236]",
+   "published_at": "2025-09-11",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10183236",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": 6000,
+   "doc_number": "10183236",
+   "lang": "it"
+  },
+  {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
+   "title": "Provvedimento dell'11 settembre 2025 [10183820]",
+   "published_at": "2025-09-11",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10183820",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": 8000,
+   "doc_number": "10183820",
+   "lang": "it"
+  },
+  {
    "country": "AT",
    "authority": "Datenschutzbehörde",
    "framework": "gdpr",
@@ -1249,6 +1574,20 @@
    "lang": "es"
   },
   {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
+   "title": "Provvedimento del 4 agosto 2025 [10174466]",
+   "published_at": "2025-08-04",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10174466",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "457/2025",
+   "lang": "it"
+  },
+  {
    "country": "ES",
    "authority": "Agencia Española de Protección de Datos",
    "framework": "gdpr",
@@ -1288,6 +1627,48 @@
    ],
    "amount_eur": 8000,
    "doc_number": "427/2025",
+   "lang": "it"
+  },
+  {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
+   "title": "Provvedimento del 17 luglio 2025 [10175293]",
+   "published_at": "2025-07-17",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10175293",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "430/2025",
+   "lang": "it"
+  },
+  {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
+   "title": "Provvedimento del 17 luglio 2025 [10182597]",
+   "published_at": "2025-07-17",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10182597",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "434/2025",
+   "lang": "it"
+  },
+  {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
+   "title": "Provvedimento del 10 luglio 2025 [10162731]",
+   "published_at": "2025-07-10",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10162731",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": 10000,
+   "doc_number": "410/2025",
    "lang": "it"
   },
   {
@@ -1346,6 +1727,34 @@
    "amount_eur": null,
    "doc_number": "2024-0.490.294",
    "lang": "de"
+  },
+  {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
+   "title": "Provvedimento del 4 giugno 2025 [10164273]",
+   "published_at": "2025-06-04",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10164273",
+   "topics": [
+    "presenze_orario"
+   ],
+   "amount_eur": 15000,
+   "doc_number": "324/2025",
+   "lang": "it"
+  },
+  {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
+   "title": "Provvedimento del 4 giugno 2025 [10167242]",
+   "published_at": "2025-06-04",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10167242",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": 2000,
+   "doc_number": "331/2025",
+   "lang": "it"
   },
   {
    "country": "ES",
@@ -1518,6 +1927,20 @@
    "lang": "it"
   },
   {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
+   "title": "Provvedimento del 27 marzo 2025 [10196838]",
+   "published_at": "2025-03-27",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10196838",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "173/2025",
+   "lang": "it"
+  },
+  {
    "country": "BE",
    "authority": "Autorité de protection des données",
    "framework": "gdpr",
@@ -1649,6 +2072,20 @@
    "country": "IT",
    "authority": "Garante per la protezione dei dati personali",
    "framework": "gdpr",
+   "title": "Provvedimento del 30 gennaio 2025 [10111962]",
+   "published_at": "2025-01-30",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10111962",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": 1000,
+   "doc_number": "38/2025",
+   "lang": "it"
+  },
+  {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
    "title": "Provvedimento del 16 gennaio 2025 [10110927] - Sicurnet Liguria S.r.l.",
    "published_at": "2025-01-16",
    "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10110927",
@@ -1747,6 +2184,20 @@
    "amount_eur": 40000,
    "doc_number": "SAN-2024-021",
    "lang": "fr"
+  },
+  {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
+   "title": "Provvedimento del 19 dicembre 2024 [10109794]",
+   "published_at": "2024-12-19",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10109794",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": 5000,
+   "doc_number": "835/2024",
+   "lang": "it"
   },
   {
    "country": "ES",
@@ -2004,6 +2455,20 @@
    "lang": "es"
   },
   {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
+   "title": "Provvedimento del 17 luglio 2024 [10070348]",
+   "published_at": "2024-07-17",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10070348",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": 5000,
+   "doc_number": "467/2024",
+   "lang": "it"
+  },
+  {
    "country": "DK",
    "authority": "Datatilsynet (Danmark)",
    "framework": "gdpr",
@@ -2079,6 +2544,20 @@
    "country": "IT",
    "authority": "Garante per la protezione dei dati personali",
    "framework": "gdpr",
+   "title": "Provvedimento del 20 giugno 2024",
+   "published_at": "2024-06-20",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10049031",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": 5000,
+   "doc_number": "382/2024",
+   "lang": "it"
+  },
+  {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
    "title": "Provvedimento del 6 giugno 2024 [10029500]",
    "published_at": "2024-06-06",
    "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10029500",
@@ -2105,6 +2584,20 @@
    "lang": "es"
   },
   {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
+   "title": "Provvedimento del 23 maggio 2024 [10043191]",
+   "published_at": "2024-05-23",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10043191",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": 1000,
+   "doc_number": "308/2024",
+   "lang": "it"
+  },
+  {
    "country": "ES",
    "authority": "Agencia Española de Protección de Datos",
    "framework": "gdpr",
@@ -2117,6 +2610,63 @@
    "amount_eur": null,
    "doc_number": "AI-00349-2023",
    "lang": "es"
+  },
+  {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
+   "title": "Provvedimento del 9 maggio 2024 [10043025]",
+   "published_at": "2024-05-09",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10043025",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": 3000,
+   "doc_number": "10043025",
+   "lang": "it"
+  },
+  {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
+   "title": "Provvedimento del 24 aprile 2024 [10019506]",
+   "published_at": "2024-04-24",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10019506",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": 5000,
+   "doc_number": "244/2024",
+   "lang": "it"
+  },
+  {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
+   "title": "Provvedimento dell'11 aprile 2024 [10013356]",
+   "published_at": "2024-04-11",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10013356",
+   "topics": [
+    "controllo_a_distanza",
+    "presenze_orario"
+   ],
+   "amount_eur": 3000,
+   "doc_number": "10013356",
+   "lang": "it"
+  },
+  {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
+   "title": "Provvedimento dell'11 aprile 2024 [10063622]",
+   "published_at": "2024-04-11",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10063622",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": 1000,
+   "doc_number": "10063622",
+   "lang": "it"
   },
   {
    "country": "ES",
@@ -2145,6 +2695,20 @@
    "amount_eur": 2400,
    "doc_number": "PS-00620-2022",
    "lang": "es"
+  },
+  {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
+   "title": "Provvedimento del 7 marzo 2024 [10007486]",
+   "published_at": "2024-03-07",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10007486",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": 2000,
+   "doc_number": "139/2024",
+   "lang": "it"
   },
   {
    "country": "UK",
@@ -2332,6 +2896,34 @@
    "lang": "it"
   },
   {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
+   "title": "Provvedimento del 30 novembre 2023 [9971417]",
+   "published_at": "2023-11-30",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/9971417",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": 3000,
+   "doc_number": "560/2023",
+   "lang": "it"
+  },
+  {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
+   "title": "Provvedimento del 16 novembre 2023 [9963486]",
+   "published_at": "2023-11-16",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/9963486",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": 50000,
+   "doc_number": "578/2023",
+   "lang": "it"
+  },
+  {
    "country": "ES",
    "authority": "Agencia Española de Protección de Datos",
    "framework": "gdpr",
@@ -2430,6 +3022,48 @@
    "lang": "it"
   },
   {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "PS-00565-2022 - RESOLUCIÓN DE PROCEDIMIENTO SANCIONADOR",
+   "published_at": "2023-09-05",
+   "source_url": "https://www.aepd.es/documento/ps-00565-2022.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "PS-00565-2022",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "PS-00544-2022 - RESOLUCIÓN DE PROCEDIMIENTO SANCIONADOR",
+   "published_at": "2023-08-08",
+   "source_url": "https://www.aepd.es/documento/ps-00544-2022.pdf",
+   "topics": [
+    "presenze_orario"
+   ],
+   "amount_eur": null,
+   "doc_number": "PS-00544-2022",
+   "lang": "es"
+  },
+  {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
+   "title": "Provvedimento del 18 luglio 2023 [9931319]",
+   "published_at": "2023-07-18",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/9931319",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": 1000,
+   "doc_number": "317/2023",
+   "lang": "it"
+  },
+  {
    "country": "IT",
    "authority": "Garante per la protezione dei dati personali",
    "framework": "gdpr",
@@ -2485,6 +3119,20 @@
    "amount_eur": null,
    "doc_number": "",
    "lang": "fr"
+  },
+  {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
+   "title": "Provvedimento dell'8 giugno 2023 [9917900] - Mirva s.r.l.",
+   "published_at": "2023-06-08",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/9917900",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": 5000,
+   "doc_number": "9917900",
+   "lang": "it"
   },
   {
    "country": "IT",
@@ -2614,6 +3262,34 @@
    "amount_eur": 5000,
    "doc_number": "PS-00389-2022",
    "lang": "es"
+  },
+  {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
+   "title": "Ordinanza ingiunzione nei confronti di Deca s.r.l. - 9 marzo 2023 [9874604]",
+   "published_at": "2023-03-09",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/9874604",
+   "topics": [
+    "presenze_orario"
+   ],
+   "amount_eur": 1600,
+   "doc_number": "66/2023",
+   "lang": "it"
+  },
+  {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
+   "title": "Ordinanza ingiunzione - 9 marzo 2023 [9872646]",
+   "published_at": "2023-03-09",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/9872646",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": 3000,
+   "doc_number": "69/2023",
+   "lang": "it"
   },
   {
    "country": "ES",
@@ -2759,6 +3435,20 @@
    "lang": "it"
   },
   {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
+   "title": "Ordinanza ingiunzione nei confronti di Comune di Borgia - 15 dicembre... - Comune di Borgia",
+   "published_at": "2022-12-15",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/9852800",
+   "topics": [
+    "presenze_orario"
+   ],
+   "amount_eur": 5000,
+   "doc_number": "423/2022",
+   "lang": "it"
+  },
+  {
    "country": "ES",
    "authority": "Agencia Española de Protección de Datos",
    "framework": "gdpr",
@@ -2771,6 +3461,34 @@
    "amount_eur": null,
    "doc_number": "REPOSICION-AI-00357-2022",
    "lang": "es"
+  },
+  {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
+   "title": "Ordinanza ingiunzione - 1° dicembre 2022 [9838976]",
+   "published_at": "2022-12-01",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/9838976",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": 3000,
+   "doc_number": "408/2022",
+   "lang": "it"
+  },
+  {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
+   "title": "Ordinanza ingiunzione - 1° dicembre 2022 [9838992]",
+   "published_at": "2022-12-01",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/9838992",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": 6000,
+   "doc_number": "407/2022",
+   "lang": "it"
   },
   {
    "country": "ES",
@@ -2985,6 +3703,48 @@
    "lang": "es"
   },
   {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
+   "title": "Ordinanza ingiunzione nei confronti di impresa individuale “Zito Auto di...",
+   "published_at": "2022-05-12",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/9782434",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": 3000,
+   "doc_number": "178/2022",
+   "lang": "it"
+  },
+  {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
+   "title": "Ordinanza ingiunzione - 12 maggio 2022 [9788970]",
+   "published_at": "2022-05-12",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/9788970",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": 20000,
+   "doc_number": "177/2022",
+   "lang": "it"
+  },
+  {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
+   "title": "Ordinanza ingiunzione nei confronti di Rebirth s.r.l. - 7 aprile 2022...",
+   "published_at": "2022-04-07",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/9768440",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": 15000,
+   "doc_number": "121/2022",
+   "lang": "it"
+  },
+  {
    "country": "BE",
    "authority": "Autorité de protection des données",
    "framework": "gdpr",
@@ -3039,20 +3799,6 @@
    "amount_eur": null,
    "doc_number": "",
    "lang": "fr"
-  },
-  {
-   "country": "IT",
-   "authority": "Garante per la protezione dei dati personali",
-   "framework": "gdpr",
-   "title": "Ordinanza ingiunzione nei confronti di Deca s.r.l. - 9 marzo 2023 [9874604]",
-   "published_at": "2023-03-09",
-   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/9874604",
-   "topics": [
-    "presenze_orario"
-   ],
-   "amount_eur": 1600,
-   "doc_number": "66/2023",
-   "lang": "it"
   },
   {
    "country": "AT",
@@ -3593,6 +4339,20 @@
    "amount_eur": null,
    "doc_number": "REPOSICION-PS-00145-2020",
    "lang": "es"
+  },
+  {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
+   "title": "Ordinanza ingiunzione nei confronti di Università degli Studi di Napoli...",
+   "published_at": "2021-03-11",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/9582791",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": 10000,
+   "doc_number": "9582791",
+   "lang": "it"
   },
   {
    "country": "ES",
@@ -4581,6 +5341,35 @@
    "lang": "es"
   },
   {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
+   "title": "Ordinanza ingiunzione nei confronti di Faiella Nicola s.r.l. - 14 giugno 2018...",
+   "published_at": "2018-06-14",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/9038522",
+   "topics": [
+    "geolocalizzazione",
+    "controllo_a_distanza"
+   ],
+   "amount_eur": 112000,
+   "doc_number": "383/2018",
+   "lang": "it"
+  },
+  {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
+   "title": "Ordinanza ingiunzione nei confronti di Osimo Servizi s.p.a. - 14 giugno...",
+   "published_at": "2018-06-14",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/9038550",
+   "topics": [
+    "presenze_orario"
+   ],
+   "amount_eur": 8000,
+   "doc_number": "385/2018",
+   "lang": "it"
+  },
+  {
    "country": "ES",
    "authority": "Agencia Española de Protección de Datos",
    "framework": "gdpr",
@@ -4919,6 +5708,20 @@
    "lang": "es"
   },
   {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
+   "title": "Ordinanza ingiunzione nei confronti di Priolo Servizi S.c.p.A. - 1° marzo...",
+   "published_at": "2018-03-01",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/8998661",
+   "topics": [
+    "presenze_orario"
+   ],
+   "amount_eur": 52000,
+   "doc_number": "129/2018",
+   "lang": "it"
+  },
+  {
    "country": "ES",
    "authority": "Agencia Española de Protección de Datos",
    "framework": "gdpr",
@@ -4931,6 +5734,20 @@
    "amount_eur": null,
    "doc_number": "REPOSICION-E-02237-2017",
    "lang": "es"
+  },
+  {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
+   "title": "Ordinanza ingiunzione nei confronti di FAMAS S.R.L. - 22 febbraio 2018...",
+   "published_at": "2018-02-22",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/8995033",
+   "topics": [
+    "presenze_orario"
+   ],
+   "amount_eur": 30000,
+   "doc_number": "106/2018",
+   "lang": "it"
   },
   {
    "country": "ES",
@@ -5100,6 +5917,21 @@
    "amount_eur": null,
    "doc_number": "E-03984-2017",
    "lang": "es"
+  },
+  {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
+   "title": "Ordinanza ingiunzione nei confronti di Consorzio di Polizia locale Valle...",
+   "published_at": "2017-11-09",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/7840522",
+   "topics": [
+    "controllo_a_distanza",
+    "geolocalizzazione"
+   ],
+   "amount_eur": 10400,
+   "doc_number": "466/2017",
+   "lang": "it"
   },
   {
    "country": "AT",
@@ -5469,6 +6301,20 @@
    "lang": "es"
   },
   {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
+   "title": "Verifica preliminare. Conservazione fino a 30 giorni delle immagini...",
+   "published_at": "2017-04-20",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/6393088",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "198/2017",
+   "lang": "it"
+  },
+  {
    "country": "ES",
    "authority": "Agencia Española de Protección de Datos",
    "framework": "gdpr",
@@ -5596,6 +6442,34 @@
    "lang": "es"
   },
   {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
+   "title": "Verifica preliminare. Installazione di apparecchiature di rilevazione...",
+   "published_at": "2017-02-16",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/6164054",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "62/2017",
+   "lang": "it"
+  },
+  {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
+   "title": "Verifica preliminare. Sistema di controllo accessi biometrico facciale - 16...",
+   "published_at": "2017-02-16",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/6136705",
+   "topics": [
+    "presenze_orario"
+   ],
+   "amount_eur": null,
+   "doc_number": "60/2017",
+   "lang": "it"
+  },
+  {
    "country": "ES",
    "authority": "Agencia Española de Protección de Datos",
    "framework": "gdpr",
@@ -5664,6 +6538,20 @@
    "amount_eur": null,
    "doc_number": "E-03225-2016",
    "lang": "es"
+  },
+  {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
+   "title": "Verifica preliminare. Sistema di videosorveglianza c.d. intelligente presso...",
+   "published_at": "2016-11-10",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/5796716",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "475/2016",
+   "lang": "it"
   },
   {
    "country": "ES",
@@ -5807,6 +6695,20 @@
    "lang": "it"
   },
   {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
+   "title": "Verifica preliminare. Allungamento dei tempi di conservazione delle immagini...",
+   "published_at": "2016-09-15",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/5558317",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "359/2016",
+   "lang": "it"
+  },
+  {
    "country": "ES",
    "authority": "Agencia Española de Protección de Datos",
    "framework": "gdpr",
@@ -5833,6 +6735,20 @@
    "amount_eur": null,
    "doc_number": "E-07601-2015",
    "lang": "es"
+  },
+  {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
+   "title": "Sistema di videosorveglianza c.d. \"intelligente\" basato su motion...",
+   "published_at": "2016-07-06",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/5411269",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "292/2016",
+   "lang": "it"
   },
   {
    "country": "ES",
@@ -5880,6 +6796,34 @@
    "country": "ES",
    "authority": "Agencia Española de Protección de Datos",
    "framework": "gdpr",
+   "title": "E-05218-2015 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2016-06-06",
+   "source_url": "https://www.aepd.es/documento/e-05218-2015.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-05218-2015",
+   "lang": "es"
+  },
+  {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
+   "title": "Ordinanza di ingiunzione nei confronti di Liceo Scientifico di Stato G....",
+   "published_at": "2016-06-01",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/5423319",
+   "topics": [
+    "presenze_orario"
+   ],
+   "amount_eur": 10400,
+   "doc_number": "245/2016",
+   "lang": "it"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
    "title": "TD-00316-2016",
    "published_at": "2016-05-25",
    "source_url": "https://www.aepd.es/documento/td-00316-2016.pdf",
@@ -5888,6 +6832,20 @@
    ],
    "amount_eur": null,
    "doc_number": "TD-00316-2016",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "A-00424-2015 - RESOLUCIÓN: R/00997/2016",
+   "published_at": "2016-05-20",
+   "source_url": "https://www.aepd.es/documento/a-00424-2015.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "A-00424-2015",
    "lang": "es"
   },
   {
@@ -5917,6 +6875,34 @@
    ],
    "amount_eur": null,
    "doc_number": "A-00156-2016",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "A-00033-2016 - RESOLUCIÓN: R/00795/2016",
+   "published_at": "2016-04-25",
+   "source_url": "https://www.aepd.es/documento/a-00033-2016.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "A-00033-2016",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "PS-00486-2015 - RESOLUCIÓN: R/00427/2016",
+   "published_at": "2016-04-12",
+   "source_url": "https://www.aepd.es/documento/ps-00486-2015.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "PS-00486-2015",
    "lang": "es"
   },
   {
@@ -6007,6 +6993,62 @@
    "country": "ES",
    "authority": "Agencia Española de Protección de Datos",
    "framework": "gdpr",
+   "title": "E-03942-2015 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2016-03-02",
+   "source_url": "https://www.aepd.es/documento/e-03942-2015.pdf",
+   "topics": [
+    "presenze_orario"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-03942-2015",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "REPOSICION-E-03076-2015",
+   "published_at": "2016-02-25",
+   "source_url": "https://www.aepd.es/documento/reposicion-e-03076-2015.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "REPOSICION-E-03076-2015",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "A-00327-2015 - RESOLUCIÓN: R/00215/2016",
+   "published_at": "2016-02-25",
+   "source_url": "https://www.aepd.es/documento/a-00327-2015.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "A-00327-2015",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-03783-2015 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2016-02-15",
+   "source_url": "https://www.aepd.es/documento/e-03783-2015.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-03783-2015",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
    "title": "E-03038-2015 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
    "published_at": "2016-02-09",
    "source_url": "https://www.aepd.es/documento/e-03038-2015.pdf",
@@ -6037,6 +7079,20 @@
    "country": "ES",
    "authority": "Agencia Española de Protección de Datos",
    "framework": "gdpr",
+   "title": "E-02667-2015 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2016-02-01",
+   "source_url": "https://www.aepd.es/documento/e-02667-2015.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-02667-2015",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
    "title": "E-03863-2015 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
    "published_at": "2016-01-27",
    "source_url": "https://www.aepd.es/documento/e-03863-2015.pdf",
@@ -6045,6 +7101,231 @@
    ],
    "amount_eur": null,
    "doc_number": "E-03863-2015",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "AAPP-00043-2015 - RESOLUCIÓN: R/03318/2015",
+   "published_at": "2016-01-26",
+   "source_url": "https://www.aepd.es/documento/aapp-00043-2015.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "AAPP-00043-2015",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-03063-2015 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2016-01-22",
+   "source_url": "https://www.aepd.es/documento/e-03063-2015.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-03063-2015",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-03866-2015 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2016-01-21",
+   "source_url": "https://www.aepd.es/documento/e-03866-2015.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-03866-2015",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-04865-2015 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2016-01-21",
+   "source_url": "https://www.aepd.es/documento/e-04865-2015.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-04865-2015",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-03777-2015 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2016-01-21",
+   "source_url": "https://www.aepd.es/documento/e-03777-2015.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-03777-2015",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-03076-2015 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2016-01-21",
+   "source_url": "https://www.aepd.es/documento/e-03076-2015.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-03076-2015",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-01372-2015 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2016-01-14",
+   "source_url": "https://www.aepd.es/documento/e-01372-2015.pdf",
+   "topics": [
+    "controllo_a_distanza",
+    "presenze_orario"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-01372-2015",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-01190-2015 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2015-12-23",
+   "source_url": "https://www.aepd.es/documento/e-01190-2015.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-01190-2015",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "REPOSICION-E-00394-2015",
+   "published_at": "2015-12-16",
+   "source_url": "https://www.aepd.es/documento/reposicion-e-00394-2015.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "REPOSICION-E-00394-2015",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "PS-00384-2015 - RESOLUCIÓN: R/02781/2015",
+   "published_at": "2015-12-15",
+   "source_url": "https://www.aepd.es/documento/ps-00384-2015.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "PS-00384-2015",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-01175-2015 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2015-12-14",
+   "source_url": "https://www.aepd.es/documento/e-01175-2015.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-01175-2015",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-00818-2015 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2015-12-09",
+   "source_url": "https://www.aepd.es/documento/e-00818-2015.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-00818-2015",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "AAPP-00033-2015 - RESOLUCIÓN: R/02913/2015",
+   "published_at": "2015-12-09",
+   "source_url": "https://www.aepd.es/documento/aapp-00033-2015.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "AAPP-00033-2015",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "AAPP-00032-2015 - RESOLUCIÓN: R/02619/2015",
+   "published_at": "2015-12-04",
+   "source_url": "https://www.aepd.es/documento/aapp-00032-2015.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "AAPP-00032-2015",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "PS-00529-2014 - RESOLUCIÓN: R/00112/2015",
+   "published_at": "2015-11-25",
+   "source_url": "https://www.aepd.es/documento/ps-00529-2014.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": 40001,
+   "doc_number": "PS-00529-2014",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-00899-2015 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2015-11-17",
+   "source_url": "https://www.aepd.es/documento/e-00899-2015.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-00899-2015",
    "lang": "es"
   },
   {
@@ -6079,6 +7360,20 @@
    "country": "IT",
    "authority": "Garante per la protezione dei dati personali",
    "framework": "gdpr",
+   "title": "Rilevazione delle presenze dei dipendenti di un Comune tramite un sistema...",
+   "published_at": "2015-10-22",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/4430740",
+   "topics": [
+    "presenze_orario"
+   ],
+   "amount_eur": null,
+   "doc_number": "552/2015",
+   "lang": "it"
+  },
+  {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
    "title": "Trattamento effettuato sulle e-mail di dipendenti ed ex dipendenti - 30...",
    "published_at": "2015-07-30",
    "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/4298277",
@@ -6102,6 +7397,20 @@
    "amount_eur": null,
    "doc_number": "455/2015",
    "lang": "it"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "AAPP-00049-2014 - RESOLUCIÓN: R/00707/2015",
+   "published_at": "2015-07-23",
+   "source_url": "https://www.aepd.es/documento/aapp-00049-2014.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "AAPP-00049-2014",
+   "lang": "es"
   },
   {
    "country": "ES",
@@ -6150,6 +7459,48 @@
    "country": "IT",
    "authority": "Garante per la protezione dei dati personali",
    "framework": "gdpr",
+   "title": "Verifica preliminare. Tempi di conservazione delle immagini registrate...",
+   "published_at": "2015-07-02",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/4241123",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "395/2015",
+   "lang": "it"
+  },
+  {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
+   "title": "Ordinanza di ingiunzione nei confronti di San Bartolo s.r.l. - 25 giugno...",
+   "published_at": "2015-06-25",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/4261166",
+   "topics": [
+    "presenze_orario"
+   ],
+   "amount_eur": 24000,
+   "doc_number": "381/2015",
+   "lang": "it"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-04221-2014 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2015-06-18",
+   "source_url": "https://www.aepd.es/documento/e-04221-2014.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-04221-2014",
+   "lang": "es"
+  },
+  {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
    "title": "Provvedimento del 18 giugno 2015 [4218589]",
    "published_at": "2015-06-18",
    "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/4218589",
@@ -6159,6 +7510,161 @@
    "amount_eur": null,
    "doc_number": "370/2015",
    "lang": "it"
+  },
+  {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
+   "title": "Trattamenti di dati biometrici dei dipendenti. Verifica preliminare - 18...",
+   "published_at": "2015-06-18",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/4173465",
+   "topics": [
+    "presenze_orario"
+   ],
+   "amount_eur": null,
+   "doc_number": "361/2015",
+   "lang": "it"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "PS-00270-2014 - RESOLUCIÓN: R/02248/2014",
+   "published_at": "2015-06-09",
+   "source_url": "https://www.aepd.es/documento/ps-00270-2014.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": 12000,
+   "doc_number": "PS-00270-2014",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-04623-2014 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2015-06-05",
+   "source_url": "https://www.aepd.es/documento/e-04623-2014.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-04623-2014",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-03807-2014 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2015-05-29",
+   "source_url": "https://www.aepd.es/documento/e-03807-2014.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-03807-2014",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-03579-2014 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2015-05-07",
+   "source_url": "https://www.aepd.es/documento/e-03579-2014.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-03579-2014",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-02493-2014 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2015-04-28",
+   "source_url": "https://www.aepd.es/documento/e-02493-2014.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-02493-2014",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-04462-2014 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2015-04-22",
+   "source_url": "https://www.aepd.es/documento/e-04462-2014.pdf",
+   "topics": [
+    "controllo_a_distanza",
+    "presenze_orario"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-04462-2014",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "AAPP-00002-2015 - RESOLUCIÓN: R/00690/2015",
+   "published_at": "2015-04-20",
+   "source_url": "https://www.aepd.es/documento/aapp-00002-2015.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "AAPP-00002-2015",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "A-00040-2015 - RESOLUCIÓN: R/00468/2015",
+   "published_at": "2015-03-26",
+   "source_url": "https://www.aepd.es/documento/a-00040-2015.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "A-00040-2015",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-02476-2014 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2015-03-23",
+   "source_url": "https://www.aepd.es/documento/e-02476-2014.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-02476-2014",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "A-00238-2014 - RESOLUCIÓN: R/00236/2015",
+   "published_at": "2015-03-20",
+   "source_url": "https://www.aepd.es/documento/a-00238-2014.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "A-00238-2014",
+   "lang": "es"
   },
   {
    "country": "FR",
@@ -6178,6 +7684,90 @@
    "country": "ES",
    "authority": "Agencia Española de Protección de Datos",
    "framework": "gdpr",
+   "title": "E-06678-2014 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2015-03-18",
+   "source_url": "https://www.aepd.es/documento/e-06678-2014.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-06678-2014",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-02059-2014 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2015-03-05",
+   "source_url": "https://www.aepd.es/documento/e-02059-2014.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-02059-2014",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-00963-2014 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2015-03-05",
+   "source_url": "https://www.aepd.es/documento/e-00963-2014.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-00963-2014",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-02994-2014 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2015-03-02",
+   "source_url": "https://www.aepd.es/documento/e-02994-2014.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-02994-2014",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-02323-2014 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2015-03-02",
+   "source_url": "https://www.aepd.es/documento/e-02323-2014.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-02323-2014",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-02331-2014 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2015-02-23",
+   "source_url": "https://www.aepd.es/documento/e-02331-2014.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-02331-2014",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
    "title": "E-01757-2014 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
    "published_at": "2015-02-17",
    "source_url": "https://www.aepd.es/documento/e-01757-2014.pdf",
@@ -6186,6 +7776,20 @@
    ],
    "amount_eur": null,
    "doc_number": "E-01757-2014",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "AAPP-00048-2014 - RESOLUCIÓN: R/00014/2015",
+   "published_at": "2015-02-05",
+   "source_url": "https://www.aepd.es/documento/aapp-00048-2014.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "AAPP-00048-2014",
    "lang": "es"
   },
   {
@@ -6201,6 +7805,91 @@
    "amount_eur": null,
    "doc_number": "65/2015",
    "lang": "it"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-02100-2014 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2015-02-02",
+   "source_url": "https://www.aepd.es/documento/e-02100-2014.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-02100-2014",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-02285-2014 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2015-01-22",
+   "source_url": "https://www.aepd.es/documento/e-02285-2014.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-02285-2014",
+   "lang": "es"
+  },
+  {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
+   "title": "Polizia locale: sistemi di videosorveglianza all'interno delle auto e...",
+   "published_at": "2015-01-08",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/3723437",
+   "topics": [
+    "controllo_a_distanza",
+    "geolocalizzazione"
+   ],
+   "amount_eur": null,
+   "doc_number": "3723437",
+   "lang": "it"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-00486-2014 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2014-12-15",
+   "source_url": "https://www.aepd.es/documento/e-00486-2014.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-00486-2014",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-04223-2014 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2014-12-12",
+   "source_url": "https://www.aepd.es/documento/e-04223-2014.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-04223-2014",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "A-00263-2014 - RESOLUCIÓN: R/02561/2014",
+   "published_at": "2014-12-09",
+   "source_url": "https://www.aepd.es/documento/a-00263-2014.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "A-00263-2014",
+   "lang": "es"
   },
   {
    "country": "IT",
@@ -6234,6 +7923,34 @@
    "country": "ES",
    "authority": "Agencia Española de Protección de Datos",
    "framework": "gdpr",
+   "title": "E-03357-2014 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2014-11-25",
+   "source_url": "https://www.aepd.es/documento/e-03357-2014.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-03357-2014",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-00488-2014 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2014-11-24",
+   "source_url": "https://www.aepd.es/documento/e-00488-2014.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-00488-2014",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
    "title": "AAPP-00018-2014 - RESOLUCIÓN: R/01605/2014",
    "published_at": "2014-11-13",
    "source_url": "https://www.aepd.es/documento/aapp-00018-2014.pdf",
@@ -6243,6 +7960,34 @@
    ],
    "amount_eur": null,
    "doc_number": "AAPP-00018-2014",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-00347-2014 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2014-11-05",
+   "source_url": "https://www.aepd.es/documento/e-00347-2014.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-00347-2014",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-00111-2014 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2014-11-05",
+   "source_url": "https://www.aepd.es/documento/e-00111-2014.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-00111-2014",
    "lang": "es"
   },
   {
@@ -6258,6 +8003,20 @@
    "amount_eur": null,
    "doc_number": "2014-426",
    "lang": "fr"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "AAPP-00022-2014 - RESOLUCIÓN: R/01851/2014",
+   "published_at": "2014-10-20",
+   "source_url": "https://www.aepd.es/documento/aapp-00022-2014.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "AAPP-00022-2014",
+   "lang": "es"
   },
   {
    "country": "ES",
@@ -6318,6 +8077,48 @@
    "lang": "es"
   },
   {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-07568-2013 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2014-09-24",
+   "source_url": "https://www.aepd.es/documento/e-07568-2013.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-07568-2013",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "A-00095-2014 - RESOLUCIÓN: R/01630/2014",
+   "published_at": "2014-09-22",
+   "source_url": "https://www.aepd.es/documento/a-00095-2014.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "A-00095-2014",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "A-00064-2014 - RESOLUCIÓN: R/01661/2014",
+   "published_at": "2014-09-22",
+   "source_url": "https://www.aepd.es/documento/a-00064-2014.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "A-00064-2014",
+   "lang": "es"
+  },
+  {
    "country": "IT",
    "authority": "Garante per la protezione dei dati personali",
    "framework": "gdpr",
@@ -6349,6 +8150,48 @@
    "country": "ES",
    "authority": "Agencia Española de Protección de Datos",
    "framework": "gdpr",
+   "title": "E-06692-2013 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2014-09-11",
+   "source_url": "https://www.aepd.es/documento/e-06692-2013.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-06692-2013",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-06677-2013 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2014-09-11",
+   "source_url": "https://www.aepd.es/documento/e-06677-2013.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-06677-2013",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-06499-2013 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2014-09-10",
+   "source_url": "https://www.aepd.es/documento/e-06499-2013.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-06499-2013",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
    "title": "PS-00558-2013 - RESOLUCIÓN: R/01208/2014",
    "published_at": "2014-09-04",
    "source_url": "https://www.aepd.es/documento/ps-00558-2013.pdf",
@@ -6358,6 +8201,20 @@
    ],
    "amount_eur": 20000,
    "doc_number": "PS-00558-2013",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "REPOSICION-E-04975-2013",
+   "published_at": "2014-07-21",
+   "source_url": "https://www.aepd.es/documento/reposicion-e-04975-2013.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "REPOSICION-E-04975-2013",
    "lang": "es"
   },
   {
@@ -6373,6 +8230,20 @@
    "amount_eur": null,
    "doc_number": "2014-307",
    "lang": "fr"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-05247-2013 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2014-07-10",
+   "source_url": "https://www.aepd.es/documento/e-05247-2013.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-05247-2013",
+   "lang": "es"
   },
   {
    "country": "IT",
@@ -6392,6 +8263,20 @@
    "country": "IT",
    "authority": "Garante per la protezione dei dati personali",
    "framework": "gdpr",
+   "title": "Provvedimento del 10 luglio 2014 [3372293]",
+   "published_at": "2014-07-10",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/3372293",
+   "topics": [
+    "presenze_orario"
+   ],
+   "amount_eur": null,
+   "doc_number": "365/2014",
+   "lang": "it"
+  },
+  {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
    "title": "Trattamento di dati personali sensibili di un dipendente attraverso il...",
    "published_at": "2014-06-12",
    "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/3318492",
@@ -6402,6 +8287,104 @@
    "amount_eur": null,
    "doc_number": "298/2014",
    "lang": "it"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-06647-2013 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2014-06-10",
+   "source_url": "https://www.aepd.es/documento/e-06647-2013.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-06647-2013",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-04975-2013 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2014-06-02",
+   "source_url": "https://www.aepd.es/documento/e-04975-2013.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-04975-2013",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-06984-2013 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2014-06-02",
+   "source_url": "https://www.aepd.es/documento/e-06984-2013.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-06984-2013",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-06104-2013 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2014-05-30",
+   "source_url": "https://www.aepd.es/documento/e-06104-2013.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-06104-2013",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-03608-2013 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2014-05-26",
+   "source_url": "https://www.aepd.es/documento/e-03608-2013.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-03608-2013",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-04977-2013 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2014-05-16",
+   "source_url": "https://www.aepd.es/documento/e-04977-2013.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-04977-2013",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "REPOSICION-PS-00533-2013",
+   "published_at": "2014-05-12",
+   "source_url": "https://www.aepd.es/documento/reposicion-ps-00533-2013.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "REPOSICION-PS-00533-2013",
+   "lang": "es"
   },
   {
    "country": "IT",
@@ -6416,6 +8399,133 @@
    "amount_eur": null,
    "doc_number": "3250490",
    "lang": "it"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "A-00210-2013 - RESOLUCIÓN: R/00372/2014",
+   "published_at": "2014-04-03",
+   "source_url": "https://www.aepd.es/documento/a-00210-2013.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "A-00210-2013",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "PS-00533-2013 - RESOLUCIÓN: R/00139/2014",
+   "published_at": "2014-04-02",
+   "source_url": "https://www.aepd.es/documento/ps-00533-2013.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "PS-00533-2013",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "REPOSICION-E-03868-2013",
+   "published_at": "2014-04-01",
+   "source_url": "https://www.aepd.es/documento/reposicion-e-03868-2013.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "REPOSICION-E-03868-2013",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-03414-2013 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2014-03-14",
+   "source_url": "https://www.aepd.es/documento/e-03414-2013.pdf",
+   "topics": [
+    "controllo_a_distanza",
+    "presenze_orario"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-03414-2013",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "A-00171-2013 - RESOLUCIÓN: R/02871/2013",
+   "published_at": "2014-02-18",
+   "source_url": "https://www.aepd.es/documento/a-00171-2013.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "A-00171-2013",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-01582-2013 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2014-01-31",
+   "source_url": "https://www.aepd.es/documento/e-01582-2013.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-01582-2013",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "REPOSICION-E-07974-2012",
+   "published_at": "2014-01-21",
+   "source_url": "https://www.aepd.es/documento/reposicion-e-07974-2012.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "REPOSICION-E-07974-2012",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-01604-2013 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2014-01-17",
+   "source_url": "https://www.aepd.es/documento/e-01604-2013.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-01604-2013",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-01134-2013 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2014-01-16",
+   "source_url": "https://www.aepd.es/documento/e-01134-2013.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-01134-2013",
+   "lang": "es"
   },
   {
    "country": "FR",
@@ -6475,6 +8585,62 @@
    "lang": "fr"
   },
   {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-01556-2013 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2013-12-02",
+   "source_url": "https://www.aepd.es/documento/e-01556-2013.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-01556-2013",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "A-00193-2013 - RESOLUCIÓN: R/02479/2013",
+   "published_at": "2013-11-28",
+   "source_url": "https://www.aepd.es/documento/a-00193-2013.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "A-00193-2013",
+   "lang": "es"
+  },
+  {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
+   "title": "Provvedimento del 28 novembre 2013 [2951732]",
+   "published_at": "2013-11-28",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/2951732",
+   "topics": [
+    "presenze_orario"
+   ],
+   "amount_eur": null,
+   "doc_number": "543/2013",
+   "lang": "it"
+  },
+  {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
+   "title": "Ordinanza di ingiunzione nei confronti di Axa società cooperativa a...",
+   "published_at": "2013-11-28",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/2996788",
+   "topics": [
+    "presenze_orario"
+   ],
+   "amount_eur": 46000,
+   "doc_number": "534/2013",
+   "lang": "it"
+  },
+  {
    "country": "FR",
    "authority": "Commission nationale de l'informatique et des libertés",
    "framework": "gdpr",
@@ -6522,6 +8688,34 @@
    "country": "ES",
    "authority": "Agencia Española de Protección de Datos",
    "framework": "gdpr",
+   "title": "E-07076-2012 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2013-11-12",
+   "source_url": "https://www.aepd.es/documento/e-07076-2012.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-07076-2012",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-01606-2013 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2013-11-11",
+   "source_url": "https://www.aepd.es/documento/e-01606-2013.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-01606-2013",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
    "title": "E-03459-2013 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
    "published_at": "2013-10-30",
    "source_url": "https://www.aepd.es/documento/e-03459-2013.pdf",
@@ -6530,6 +8724,20 @@
    ],
    "amount_eur": null,
    "doc_number": "E-03459-2013",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "A-00153-2013 - RESOLUCIÓN: R/01768/2013",
+   "published_at": "2013-10-30",
+   "source_url": "https://www.aepd.es/documento/a-00153-2013.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "A-00153-2013",
    "lang": "es"
   },
   {
@@ -6561,6 +8769,20 @@
    "lang": "it"
   },
   {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "PS-00229-2013 - RESOLUCIÓN: R/02388/2013",
+   "published_at": "2013-10-24",
+   "source_url": "https://www.aepd.es/documento/ps-00229-2013.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": 1300,
+   "doc_number": "PS-00229-2013",
+   "lang": "es"
+  },
+  {
    "country": "FR",
    "authority": "Commission nationale de l'informatique et des libertés",
    "framework": "gdpr",
@@ -6589,6 +8811,62 @@
    "lang": "fr"
   },
   {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "PS-00190-2013 - RESOLUCIÓN: R/02332/2013",
+   "published_at": "2013-10-21",
+   "source_url": "https://www.aepd.es/documento/ps-00190-2013.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "PS-00190-2013",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-07995-2012 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2013-10-18",
+   "source_url": "https://www.aepd.es/documento/e-07995-2012.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-07995-2012",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-07789-2012 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2013-10-10",
+   "source_url": "https://www.aepd.es/documento/e-07789-2012.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-07789-2012",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-01396-2013 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2013-09-30",
+   "source_url": "https://www.aepd.es/documento/e-01396-2013.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-01396-2013",
+   "lang": "es"
+  },
+  {
    "country": "IT",
    "authority": "Garante per la protezione dei dati personali",
    "framework": "gdpr",
@@ -6606,6 +8884,20 @@
    "country": "IT",
    "authority": "Garante per la protezione dei dati personali",
    "framework": "gdpr",
+   "title": "Sistemi di videosorveglianza installati presso esercizi commerciali e...",
+   "published_at": "2013-09-12",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/2691507",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "397/2013",
+   "lang": "it"
+  },
+  {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
    "title": "Impianto di videosorveglianza installato presso un supermercato e tutela...",
    "published_at": "2013-09-05",
    "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/2683203",
@@ -6614,6 +8906,34 @@
    ],
    "amount_eur": null,
    "doc_number": "2683203",
+   "lang": "it"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "A-00131-2013 - RESOLUCIÓN: R/01820/2013",
+   "published_at": "2013-09-03",
+   "source_url": "https://www.aepd.es/documento/a-00131-2013.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "A-00131-2013",
+   "lang": "es"
+  },
+  {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
+   "title": "Sistema biometrico di rilevazione delle presenze dei dipendenti in una...",
+   "published_at": "2013-08-01",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/2578547",
+   "topics": [
+    "presenze_orario"
+   ],
+   "amount_eur": null,
+   "doc_number": "384/2013",
    "lang": "it"
   },
   {
@@ -6645,6 +8965,20 @@
    "lang": "fr"
   },
   {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-07116-2012 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2013-07-15",
+   "source_url": "https://www.aepd.es/documento/e-07116-2012.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-07116-2012",
+   "lang": "es"
+  },
+  {
    "country": "FR",
    "authority": "Commission nationale de l'informatique et des libertés",
    "framework": "gdpr",
@@ -6657,6 +8991,20 @@
    "amount_eur": null,
    "doc_number": "2013-029",
    "lang": "fr"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-07218-2012 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2013-07-10",
+   "source_url": "https://www.aepd.es/documento/e-07218-2012.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-07218-2012",
+   "lang": "es"
   },
   {
    "country": "IT",
@@ -6699,6 +9047,20 @@
    "amount_eur": null,
    "doc_number": "278/2013",
    "lang": "it"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "PS-00630-2012 - RESOLUCIÓN: R/01123/2013",
+   "published_at": "2013-05-31",
+   "source_url": "https://www.aepd.es/documento/ps-00630-2012.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": 40001,
+   "doc_number": "PS-00630-2012",
+   "lang": "es"
   },
   {
    "country": "FR",
@@ -6744,6 +9106,63 @@
    "lang": "it"
   },
   {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "REPOSICION-A-00274-2012B",
+   "published_at": "2013-05-27",
+   "source_url": "https://www.aepd.es/documento/reposicion-a-00274-2012b.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "REPOSICION-A-00274-2012B",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "A-00053-2013 - RESOLUCIÓN: R/01022/2013",
+   "published_at": "2013-05-22",
+   "source_url": "https://www.aepd.es/documento/a-00053-2013.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "A-00053-2013",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-04031-2012 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2013-05-22",
+   "source_url": "https://www.aepd.es/documento/e-04031-2012.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-04031-2012",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-04936-2012 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2013-05-16",
+   "source_url": "https://www.aepd.es/documento/e-04936-2012.pdf",
+   "topics": [
+    "controllo_a_distanza",
+    "email_dipendenti"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-04936-2012",
+   "lang": "es"
+  },
+  {
    "country": "IT",
    "authority": "Garante per la protezione dei dati personali",
    "framework": "gdpr",
@@ -6761,6 +9180,20 @@
    "country": "ES",
    "authority": "Agencia Española de Protección de Datos",
    "framework": "gdpr",
+   "title": "E-03979-2012 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2013-04-29",
+   "source_url": "https://www.aepd.es/documento/e-03979-2012.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-03979-2012",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
    "title": "A-00049-2013 - RESOLUCIÓN: R/00750/2013",
    "published_at": "2013-04-26",
    "source_url": "https://www.aepd.es/documento/a-00049-2013.pdf",
@@ -6769,6 +9202,48 @@
    ],
    "amount_eur": null,
    "doc_number": "A-00049-2013",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "A-00032-2013 - RESOLUCIÓN: R/00685/2013",
+   "published_at": "2013-04-24",
+   "source_url": "https://www.aepd.es/documento/a-00032-2013.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "A-00032-2013",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-04038-2012 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2013-04-19",
+   "source_url": "https://www.aepd.es/documento/e-04038-2012.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-04038-2012",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "AAPP-00025-2012 - RESOLUCIÓN: R/00344/2013",
+   "published_at": "2013-04-04",
+   "source_url": "https://www.aepd.es/documento/aapp-00025-2012.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "AAPP-00025-2012",
    "lang": "es"
   },
   {
@@ -6800,6 +9275,49 @@
    "lang": "it"
   },
   {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-04495-2012 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2013-04-01",
+   "source_url": "https://www.aepd.es/documento/e-04495-2012.pdf",
+   "topics": [
+    "geolocalizzazione",
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-04495-2012",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "A-00274-2012 - RESOLUCIÓN: R/00576/2013",
+   "published_at": "2013-03-22",
+   "source_url": "https://www.aepd.es/documento/a-00274-2012.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "A-00274-2012",
+   "lang": "es"
+  },
+  {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
+   "title": "Conservazione delle immagini registrate dalle videocamere di sorveglianza...",
+   "published_at": "2013-03-21",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/2448362",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "142/2013",
+   "lang": "it"
+  },
+  {
    "country": "IT",
    "authority": "Garante per la protezione dei dati personali",
    "framework": "gdpr",
@@ -6813,6 +9331,76 @@
    "amount_eur": null,
    "doc_number": "103/2013",
    "lang": "it"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "A-00244-2012 - RESOLUCIÓN: R/00375/2013",
+   "published_at": "2013-03-04",
+   "source_url": "https://www.aepd.es/documento/a-00244-2012.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "A-00244-2012",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-02689-2012 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2013-02-18",
+   "source_url": "https://www.aepd.es/documento/e-02689-2012.pdf",
+   "topics": [
+    "geolocalizzazione"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-02689-2012",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-02954-2012 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2013-02-14",
+   "source_url": "https://www.aepd.es/documento/e-02954-2012.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-02954-2012",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-05339-2011 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2013-02-05",
+   "source_url": "https://www.aepd.es/documento/e-05339-2011.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-05339-2011",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-02153-2012 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2013-02-01",
+   "source_url": "https://www.aepd.es/documento/e-02153-2012.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-02153-2012",
+   "lang": "es"
   },
   {
    "country": "IT",
@@ -6832,6 +9420,20 @@
    "country": "ES",
    "authority": "Agencia Española de Protección de Datos",
    "framework": "gdpr",
+   "title": "E-03300-2012 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2013-01-28",
+   "source_url": "https://www.aepd.es/documento/e-03300-2012.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-03300-2012",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
    "title": "REPOSICION-E-01395-2012",
    "published_at": "2013-01-24",
    "source_url": "https://www.aepd.es/documento/reposicion-e-01395-2012.pdf",
@@ -6840,6 +9442,34 @@
    ],
    "amount_eur": null,
    "doc_number": "REPOSICION-E-01395-2012",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-01472-2012 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2013-01-21",
+   "source_url": "https://www.aepd.es/documento/e-01472-2012.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-01472-2012",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-02847-2012 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2013-01-18",
+   "source_url": "https://www.aepd.es/documento/e-02847-2012.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-02847-2012",
    "lang": "es"
   },
   {
@@ -6857,6 +9487,34 @@
    "lang": "it"
   },
   {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-01488-2012 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2013-01-11",
+   "source_url": "https://www.aepd.es/documento/e-01488-2012.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-01488-2012",
+   "lang": "es"
+  },
+  {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
+   "title": "Sistema di rilevazione di dati biometrici dei lavoratori basato sulla...",
+   "published_at": "2013-01-10",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/2354574",
+   "topics": [
+    "presenze_orario"
+   ],
+   "amount_eur": null,
+   "doc_number": "4/2013",
+   "lang": "it"
+  },
+  {
    "country": "FR",
    "authority": "Commission nationale de l'informatique et des libertés",
    "framework": "gdpr",
@@ -6869,6 +9527,48 @@
    "amount_eur": null,
    "doc_number": "2012-475",
    "lang": "fr"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-01315-2012 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2012-12-11",
+   "source_url": "https://www.aepd.es/documento/e-01315-2012.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-01315-2012",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "AAPP-00023-2012 - RESOLUCIÓN: R/02765/2012",
+   "published_at": "2012-12-03",
+   "source_url": "https://www.aepd.es/documento/aapp-00023-2012.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "AAPP-00023-2012",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-01185-2012 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2012-11-26",
+   "source_url": "https://www.aepd.es/documento/e-01185-2012.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-01185-2012",
+   "lang": "es"
   },
   {
    "country": "AT",
@@ -6888,15 +9588,43 @@
    "country": "ES",
    "authority": "Agencia Española de Protección de Datos",
    "framework": "gdpr",
-   "title": "E-01969-2011 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
-   "published_at": "2012-09-14",
-   "source_url": "https://www.aepd.es/documento/e-01969-2011.pdf",
+   "title": "E-01395-2012 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2012-11-22",
+   "source_url": "https://www.aepd.es/documento/e-01395-2012.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-01395-2012",
+   "lang": "es"
+  },
+  {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
+   "title": "Ordinanza di ingiunzione nei confronti di Casa di cura privata...",
+   "published_at": "2012-09-20",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/2260785",
+   "topics": [
+    "presenze_orario"
+   ],
+   "amount_eur": 50000,
+   "doc_number": "250/2012",
+   "lang": "it"
+  },
+  {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
+   "title": "Trattamento dei dati biometrici riferiti ai lavoratori presso un cantiere...",
+   "published_at": "2012-09-13",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/1927456",
    "topics": [
     "presenze_orario"
    ],
    "amount_eur": null,
-   "doc_number": "E-01969-2011",
-   "lang": "es"
+   "doc_number": "243/2012",
+   "lang": "it"
   },
   {
    "country": "ES",
@@ -6913,6 +9641,34 @@
    "lang": "es"
   },
   {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "REPOSICION-E-01975-2012",
+   "published_at": "2012-08-01",
+   "source_url": "https://www.aepd.es/documento/reposicion-e-01975-2012.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "REPOSICION-E-01975-2012",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-04840-2011 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2012-07-09",
+   "source_url": "https://www.aepd.es/documento/e-04840-2011.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-04840-2011",
+   "lang": "es"
+  },
+  {
    "country": "FR",
    "authority": "Commission nationale de l'informatique et des libertés",
    "framework": "gdpr",
@@ -6925,6 +9681,202 @@
    "amount_eur": null,
    "doc_number": "2012-213",
    "lang": "fr"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-03999-2011 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2012-05-31",
+   "source_url": "https://www.aepd.es/documento/e-03999-2011.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-03999-2011",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "A-00101-2012 - RESOLUCIÓN: R/01222/2012",
+   "published_at": "2012-05-23",
+   "source_url": "https://www.aepd.es/documento/a-00101-2012.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "A-00101-2012",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "A-00082-2012 - RESOLUCIÓN: R/01322/2012",
+   "published_at": "2012-05-23",
+   "source_url": "https://www.aepd.es/documento/a-00082-2012.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "A-00082-2012",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-01969-2011 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2012-05-17",
+   "source_url": "https://www.aepd.es/documento/e-01969-2011.pdf",
+   "topics": [
+    "presenze_orario"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-01969-2011",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "PS-00516-2011 - RESOLUCIÓN: R/01081/2012",
+   "published_at": "2012-04-30",
+   "source_url": "https://www.aepd.es/documento/ps-00516-2011.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": 20000,
+   "doc_number": "PS-00516-2011",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-03237-2011 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2012-04-25",
+   "source_url": "https://www.aepd.es/documento/e-03237-2011.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-03237-2011",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-01975-2012 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2012-04-19",
+   "source_url": "https://www.aepd.es/documento/e-01975-2012.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-01975-2012",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-02691-2011 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2012-04-12",
+   "source_url": "https://www.aepd.es/documento/e-02691-2011.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-02691-2011",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-03437-2011 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2012-03-28",
+   "source_url": "https://www.aepd.es/documento/e-03437-2011.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-03437-2011",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-03396-2011 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2012-03-26",
+   "source_url": "https://www.aepd.es/documento/e-03396-2011.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-03396-2011",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-02711-2011 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2012-03-05",
+   "source_url": "https://www.aepd.es/documento/e-02711-2011.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-02711-2011",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-02242-2011 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2012-02-29",
+   "source_url": "https://www.aepd.es/documento/e-02242-2011.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-02242-2011",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "A-00029-2012 - RESOLUCIÓN: R/00335/2012",
+   "published_at": "2012-02-22",
+   "source_url": "https://www.aepd.es/documento/a-00029-2012.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "A-00029-2012",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-01902-2011 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2012-01-25",
+   "source_url": "https://www.aepd.es/documento/e-01902-2011.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-01902-2011",
+   "lang": "es"
   },
   {
    "country": "FR",
@@ -6955,6 +9907,20 @@
    "lang": "it"
   },
   {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "PS-00354-2011 - RESOLUCIÓN: R/02764/2011",
+   "published_at": "2011-12-26",
+   "source_url": "https://www.aepd.es/documento/ps-00354-2011.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": 1500,
+   "doc_number": "PS-00354-2011",
+   "lang": "es"
+  },
+  {
    "country": "FR",
    "authority": "Commission nationale de l'informatique et des libertés",
    "framework": "gdpr",
@@ -6967,6 +9933,34 @@
    "amount_eur": null,
    "doc_number": "2011-036",
    "lang": "fr"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "A-00326-2011 - RESOLUCIÓN: R/02822/2011",
+   "published_at": "2011-12-13",
+   "source_url": "https://www.aepd.es/documento/a-00326-2011.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "A-00326-2011",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-01471-2011 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2011-11-11",
+   "source_url": "https://www.aepd.es/documento/e-01471-2011.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-01471-2011",
+   "lang": "es"
   },
   {
    "country": "IT",
@@ -7000,6 +9994,133 @@
    "country": "ES",
    "authority": "Agencia Española de Protección de Datos",
    "framework": "gdpr",
+   "title": "REPOSICION-E-00419-2011",
+   "published_at": "2011-10-25",
+   "source_url": "https://www.aepd.es/documento/reposicion-e-00419-2011.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "REPOSICION-E-00419-2011",
+   "lang": "es"
+  },
+  {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
+   "title": "Divieto di trattamento dei dati biometrici dei dipendenti per finalità di...",
+   "published_at": "2011-10-20",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/1851657",
+   "topics": [
+    "presenze_orario"
+   ],
+   "amount_eur": null,
+   "doc_number": "393/2011",
+   "lang": "it"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-01190-2011 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2011-09-05",
+   "source_url": "https://www.aepd.es/documento/e-01190-2011.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-01190-2011",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-00670-2011 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2011-08-23",
+   "source_url": "https://www.aepd.es/documento/e-00670-2011.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-00670-2011",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-00419-2011 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2011-08-22",
+   "source_url": "https://www.aepd.es/documento/e-00419-2011.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-00419-2011",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-04287-2010 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2011-08-22",
+   "source_url": "https://www.aepd.es/documento/e-04287-2010.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-04287-2010",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "PS-00111-2011",
+   "published_at": "2011-07-15",
+   "source_url": "https://www.aepd.es/documento/ps-00111-2011.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": 2500,
+   "doc_number": "PS-00111-2011",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-03826-2010 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2011-06-16",
+   "source_url": "https://www.aepd.es/documento/e-03826-2010.pdf",
+   "topics": [
+    "controllo_a_distanza",
+    "presenze_orario"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-03826-2010",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "PS-00078-2011 - RESOLUCIÓN: R/01240/2011",
+   "published_at": "2011-06-14",
+   "source_url": "https://www.aepd.es/documento/ps-00078-2011.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "PS-00078-2011",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
    "title": "PS-00617-2010 - RESOLUCIÓN: R/01236/2011",
    "published_at": "2011-06-02",
    "source_url": "https://www.aepd.es/documento/ps-00617-2010.pdf",
@@ -7014,14 +10135,533 @@
    "country": "ES",
    "authority": "Agencia Española de Protección de Datos",
    "framework": "gdpr",
+   "title": "E-00447-2011 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2011-05-26",
+   "source_url": "https://www.aepd.es/documento/e-00447-2011.pdf",
+   "topics": [
+    "controllo_a_distanza",
+    "presenze_orario"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-00447-2011",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-02956-2010 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2011-05-17",
+   "source_url": "https://www.aepd.es/documento/e-02956-2010.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-02956-2010",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-02958-2010 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2011-05-17",
+   "source_url": "https://www.aepd.es/documento/e-02958-2010.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-02958-2010",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-03160-2010 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2011-05-09",
+   "source_url": "https://www.aepd.es/documento/e-03160-2010.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-03160-2010",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-02321-2010 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2011-05-05",
+   "source_url": "https://www.aepd.es/documento/e-02321-2010.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-02321-2010",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "PS-00616-2010 - RESOLUCIÓN: R/00726/2011",
+   "published_at": "2011-04-04",
+   "source_url": "https://www.aepd.es/documento/ps-00616-2010.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "PS-00616-2010",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "PS-00677-2010 - RESOLUCIÓN: R/00630/2011",
+   "published_at": "2011-04-01",
+   "source_url": "https://www.aepd.es/documento/ps-00677-2010.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": 2000,
+   "doc_number": "PS-00677-2010",
+   "lang": "es"
+  },
+  {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
+   "title": "Trattamento sproporzionato di dati biometrici dei dipendenti per finalità...",
+   "published_at": "2011-03-10",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/1807683",
+   "topics": [
+    "presenze_orario"
+   ],
+   "amount_eur": null,
+   "doc_number": "100/2011",
+   "lang": "it"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-02317-2010 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2011-03-07",
+   "source_url": "https://www.aepd.es/documento/e-02317-2010.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-02317-2010",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-02330-2010 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2011-02-23",
+   "source_url": "https://www.aepd.es/documento/e-02330-2010.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-02330-2010",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-02340-2010 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2011-01-24",
+   "source_url": "https://www.aepd.es/documento/e-02340-2010.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-02340-2010",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-03096-2010 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2011-01-18",
+   "source_url": "https://www.aepd.es/documento/e-03096-2010.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-03096-2010",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "REPOSICION-E-00739-2010",
+   "published_at": "2010-12-16",
+   "source_url": "https://www.aepd.es/documento/reposicion-e-00739-2010.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "REPOSICION-E-00739-2010",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "PS-00485-2010 - RESOLUCIÓN: R/02478/2010",
+   "published_at": "2010-12-14",
+   "source_url": "https://www.aepd.es/documento/ps-00485-2010.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": 1500,
+   "doc_number": "PS-00485-2010",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-01738-2010 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2010-12-14",
+   "source_url": "https://www.aepd.es/documento/e-01738-2010.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-01738-2010",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-01053-2010 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2010-12-09",
+   "source_url": "https://www.aepd.es/documento/e-01053-2010.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-01053-2010",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-00886-2010 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2010-11-30",
+   "source_url": "https://www.aepd.es/documento/e-00886-2010.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-00886-2010",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "PS-00411-2010 - RESOLUCIÓN: R/02369/2010",
+   "published_at": "2010-11-22",
+   "source_url": "https://www.aepd.es/documento/ps-00411-2010.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": 2500,
+   "doc_number": "PS-00411-2010",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-00848-2010 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2010-11-19",
+   "source_url": "https://www.aepd.es/documento/e-00848-2010.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-00848-2010",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "REPOSICION-PS-00391-2010B",
+   "published_at": "2010-11-19",
+   "source_url": "https://www.aepd.es/documento/reposicion-ps-00391-2010b.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "REPOSICION-PS-00391-2010B",
+   "lang": "es"
+  },
+  {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
+   "title": "Trasporto: impronte digitali solo in casi particolari - 17 novembre 2010...",
+   "published_at": "2010-11-17",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/1779745",
+   "topics": [
+    "presenze_orario"
+   ],
+   "amount_eur": null,
+   "doc_number": "1779745",
+   "lang": "it"
+  },
+  {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
+   "title": "Trasporto: impronte digitali solo in casi particolari - 17 novembre 2010...",
+   "published_at": "2010-11-17",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/1779758",
+   "topics": [
+    "presenze_orario"
+   ],
+   "amount_eur": null,
+   "doc_number": "1779758",
+   "lang": "it"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-00739-2010 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2010-10-25",
+   "source_url": "https://www.aepd.es/documento/e-00739-2010.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-00739-2010",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-01052-2010 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2010-10-25",
+   "source_url": "https://www.aepd.es/documento/e-01052-2010.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-01052-2010",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "PS-00391-2010 - RESOLUCIÓN: R/02101/2010",
+   "published_at": "2010-10-25",
+   "source_url": "https://www.aepd.es/documento/ps-00391-2010.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": 3300,
+   "doc_number": "PS-00391-2010",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-00516-2010 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2010-09-20",
+   "source_url": "https://www.aepd.es/documento/e-00516-2010.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-00516-2010",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-01513-2010 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2010-09-09",
+   "source_url": "https://www.aepd.es/documento/e-01513-2010.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-01513-2010",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "AAPP-00024-2010 - RESOLUCIÓN: R/01372/2010",
+   "published_at": "2010-09-03",
+   "source_url": "https://www.aepd.es/documento/aapp-00024-2010.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "AAPP-00024-2010",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-02947-2009 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2010-09-01",
+   "source_url": "https://www.aepd.es/documento/e-02947-2009.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-02947-2009",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "REPOSICION-PS-00059-2010",
+   "published_at": "2010-09-01",
+   "source_url": "https://www.aepd.es/documento/reposicion-ps-00059-2010.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": 2000,
+   "doc_number": "REPOSICION-PS-00059-2010",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "REPOSICION-PS-00031-2010",
+   "published_at": "2010-07-30",
+   "source_url": "https://www.aepd.es/documento/reposicion-ps-00031-2010.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": 2800,
+   "doc_number": "REPOSICION-PS-00031-2010",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-03597-2009 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2010-07-16",
+   "source_url": "https://www.aepd.es/documento/e-03597-2009.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-03597-2009",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
    "title": "AAPP-00102-2009 - RESOLUCIÓN: R/01000/2010",
-   "published_at": "2010-11-05",
+   "published_at": "2010-06-23",
    "source_url": "https://www.aepd.es/documento/aapp-00102-2009.pdf",
    "topics": [
     "controllo_a_distanza"
    ],
    "amount_eur": null,
    "doc_number": "AAPP-00102-2009",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-03857-2009 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2010-06-18",
+   "source_url": "https://www.aepd.es/documento/e-03857-2009.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-03857-2009",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-02949-2009 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2010-05-28",
+   "source_url": "https://www.aepd.es/documento/e-02949-2009.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-02949-2009",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-02853-2009 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2010-05-18",
+   "source_url": "https://www.aepd.es/documento/e-02853-2009.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-02853-2009",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "REPOSICION-E-00853-2009",
+   "published_at": "2010-05-05",
+   "source_url": "https://www.aepd.es/documento/reposicion-e-00853-2009.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "REPOSICION-E-00853-2009",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "REPOSICION-PS-00546-2009",
+   "published_at": "2010-05-04",
+   "source_url": "https://www.aepd.es/documento/reposicion-ps-00546-2009.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "REPOSICION-PS-00546-2009",
    "lang": "es"
   },
   {
@@ -7039,6 +10679,247 @@
    "lang": "fr"
   },
   {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "PS-00609-2009 - RESOLUCIÓN: R/00870/2010",
+   "published_at": "2010-04-14",
+   "source_url": "https://www.aepd.es/documento/ps-00609-2009.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": 2000,
+   "doc_number": "PS-00609-2009",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-01538-2009 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2010-04-06",
+   "source_url": "https://www.aepd.es/documento/e-01538-2009.pdf",
+   "topics": [
+    "controllo_a_distanza",
+    "presenze_orario"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-01538-2009",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "AAPP-00082-2009 - RESOLUCIÓN: R/00528/2010",
+   "published_at": "2010-03-24",
+   "source_url": "https://www.aepd.es/documento/aapp-00082-2009.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "AAPP-00082-2009",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "AAPP-00090-2009 - RESOLUCIÓN: R/00593/2010",
+   "published_at": "2010-03-12",
+   "source_url": "https://www.aepd.es/documento/aapp-00090-2009.pdf",
+   "topics": [
+    "controllo_a_distanza",
+    "presenze_orario"
+   ],
+   "amount_eur": null,
+   "doc_number": "AAPP-00090-2009",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-00853-2009 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2010-03-03",
+   "source_url": "https://www.aepd.es/documento/e-00853-2009.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-00853-2009",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "PS-00546-2009 - RESOLUCIÓN: R/00357/2010",
+   "published_at": "2010-03-01",
+   "source_url": "https://www.aepd.es/documento/ps-00546-2009.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "PS-00546-2009",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-01371-2009 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2010-02-24",
+   "source_url": "https://www.aepd.es/documento/e-01371-2009.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-01371-2009",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-03399-2009 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2010-02-22",
+   "source_url": "https://www.aepd.es/documento/e-03399-2009.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-03399-2009",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-01008-2009 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2010-02-08",
+   "source_url": "https://www.aepd.es/documento/e-01008-2009.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-01008-2009",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "PS-00633-2009 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2010-01-28",
+   "source_url": "https://www.aepd.es/documento/ps-00633-2009.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "PS-00633-2009",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "E-00887-2009 - RESOLUCIÓN DE ARCHIVO DE ACTUACIONES",
+   "published_at": "2010-01-27",
+   "source_url": "https://www.aepd.es/documento/e-00887-2009.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "E-00887-2009",
+   "lang": "es"
+  },
+  {
+   "country": "ES",
+   "authority": "Agencia Española de Protección de Datos",
+   "framework": "gdpr",
+   "title": "REPOSICION-PS-00381-2009",
+   "published_at": "2010-01-18",
+   "source_url": "https://www.aepd.es/documento/reposicion-ps-00381-2009.pdf",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": 90101,
+   "doc_number": "REPOSICION-PS-00381-2009",
+   "lang": "es"
+  },
+  {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
+   "title": "Nuove tecnologie e aree a rischio - 10 dicembre 2009 [1689698]",
+   "published_at": "2009-12-10",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/1689698",
+   "topics": [
+    "presenze_orario"
+   ],
+   "amount_eur": null,
+   "doc_number": "1689698",
+   "lang": "it"
+  },
+  {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
+   "title": "Divieto all'uso di dati biometrici per rilevare la presenza sul luogo di...",
+   "published_at": "2009-10-29",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/1682066",
+   "topics": [
+    "presenze_orario",
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "1682066",
+   "lang": "it"
+  },
+  {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
+   "title": "Imprese: vietato l'uso della biometria per la rilevazione delle presenze e...",
+   "published_at": "2009-10-15",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/1664257",
+   "topics": [
+    "presenze_orario"
+   ],
+   "amount_eur": null,
+   "doc_number": "1664257",
+   "lang": "it"
+  },
+  {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
+   "title": "Vigilanza più \"vigilata\" negli aeroporti - 17 settembre 2009 [1655708]",
+   "published_at": "2009-09-17",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/1655708",
+   "topics": [
+    "presenze_orario"
+   ],
+   "amount_eur": null,
+   "doc_number": "1655708",
+   "lang": "it"
+  },
+  {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
+   "title": "Biometria e rilevamento della presenza del personale aeroportuale - 12...",
+   "published_at": "2009-06-12",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/1635731",
+   "topics": [
+    "presenze_orario"
+   ],
+   "amount_eur": null,
+   "doc_number": "1635731",
+   "lang": "it"
+  },
+  {
    "country": "FR",
    "authority": "Commission nationale de l'informatique et des libertés",
    "framework": "gdpr",
@@ -7051,6 +10932,34 @@
    "amount_eur": null,
    "doc_number": "2009-201",
    "lang": "fr"
+  },
+  {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
+   "title": "Trattamento di dati biometrici per finalità di autenticazione di accesso...",
+   "published_at": "2009-04-08",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/1610018",
+   "topics": [
+    "presenze_orario"
+   ],
+   "amount_eur": null,
+   "doc_number": "1610018",
+   "lang": "it"
+  },
+  {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
+   "title": "Dati biometrici: vietati per la rilevazione dell'orario di lavoro - 2...",
+   "published_at": "2008-10-02",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/1571502",
+   "topics": [
+    "presenze_orario"
+   ],
+   "amount_eur": null,
+   "doc_number": "1571502",
+   "lang": "it"
   },
   {
    "country": "AT",
@@ -7071,6 +10980,20 @@
    "country": "IT",
    "authority": "Garante per la protezione dei dati personali",
    "framework": "gdpr",
+   "title": "Uso di dati biometrici nelle operazioni di trasfusione - 19 giugno 2008...",
+   "published_at": "2008-06-19",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/1532480",
+   "topics": [
+    "presenze_orario"
+   ],
+   "amount_eur": null,
+   "doc_number": "1532480",
+   "lang": "it"
+  },
+  {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
    "title": "Provvedimento del 15 aprile 2008 [1514277]",
    "published_at": "2008-04-15",
    "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/1514277",
@@ -7079,6 +11002,90 @@
    ],
    "amount_eur": null,
    "doc_number": "1514277",
+   "lang": "it"
+  },
+  {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
+   "title": "Più sicurezza in ospedale con le impronte digitali - 15 aprile 2008 [1523435]",
+   "published_at": "2008-04-15",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/1523435",
+   "topics": [
+    "presenze_orario"
+   ],
+   "amount_eur": null,
+   "doc_number": "1523435",
+   "lang": "it"
+  },
+  {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
+   "title": "Trattamento dei dati biometrici di dipendenti per incrementare la...",
+   "published_at": "2008-02-15",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/1497675",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "1497675",
+   "lang": "it"
+  },
+  {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
+   "title": "Rilevazioni biometriche per l'accesso alla sala operativa di una...",
+   "published_at": "2007-11-08",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/1461908",
+   "topics": [
+    "controllo_a_distanza"
+   ],
+   "amount_eur": null,
+   "doc_number": "1461908",
+   "lang": "it"
+  },
+  {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
+   "title": "Verifica preliminare: trattamento dei dati biometrici per l'accesso ad un...",
+   "published_at": "2007-02-01",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/1381983",
+   "topics": [
+    "presenze_orario"
+   ],
+   "amount_eur": null,
+   "doc_number": "1381983",
+   "lang": "it"
+  },
+  {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
+   "title": "Biometria per sicurezza merci e controllo delle presenze presso...",
+   "published_at": "2006-07-26",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/1318582",
+   "topics": [
+    "presenze_orario"
+   ],
+   "amount_eur": null,
+   "doc_number": "1318582",
+   "lang": "it"
+  },
+  {
+   "country": "IT",
+   "authority": "Garante per la protezione dei dati personali",
+   "framework": "gdpr",
+   "title": "Trattamento di dati biometrici per la verifica della presenza dei...",
+   "published_at": "2006-06-15",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/1306530",
+   "topics": [
+    "presenze_orario"
+   ],
+   "amount_eur": null,
+   "doc_number": "1306530",
    "lang": "it"
   },
   {
@@ -7135,20 +11142,6 @@
    ],
    "amount_eur": null,
    "doc_number": "42106",
-   "lang": "it"
-  },
-  {
-   "country": "IT",
-   "authority": "Garante per la protezione dei dati personali",
-   "framework": "gdpr",
-   "title": "Provvedimento del 4 giugno 2025 [10164273]",
-   "published_at": "2025-06-04",
-   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10164273",
-   "topics": [
-    "presenze_orario"
-   ],
-   "amount_eur": 15000,
-   "doc_number": "324/2025",
    "lang": "it"
   }
  ]

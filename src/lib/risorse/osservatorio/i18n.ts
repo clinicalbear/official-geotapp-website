@@ -40,7 +40,7 @@ export interface OsservatorioStrings {
 const it: OsservatorioStrings = {
   kicker: 'Risorse',
   h1: 'Osservatorio europeo dei provvedimenti sul controllo dei lavoratori',
-  lede: 'Le autorità per la protezione dei dati decidono ogni settimana su geolocalizzazione, videosorveglianza e rilevazione delle presenze, e quelle decisioni stanno sparse su ventisei siti ufficiali in nove lingue. Qui sono in una tabella sola, ognuna con il collegamento al documento originale.',
+  lede: 'Le autorità per la protezione dei dati decidono ogni settimana su geolocalizzazione, videosorveglianza e rilevazione delle presenze, e quelle decisioni stanno sparse su molti siti ufficiali e in lingue diverse. Qui sono in una tabella sola, ognuna con il collegamento al documento originale. Se una sanzione è stata ridotta in appello, la tabella riporta la cifra ridotta.',
   conteggio: (v, p, d) => `${v} provvedimenti da ${p} paesi. Dati aggiornati al ${d}.`,
   quadroNota: 'Le decisioni britanniche nascono sotto un quadro normativo diverso dal Regolamento europeo (lo UK GDPR), ed è indicato riga per riga.',
   filtroTitolo: 'Filtra per paese',
@@ -65,7 +65,7 @@ const it: OsservatorioStrings = {
 const en: OsservatorioStrings = {
   kicker: 'Resources',
   h1: 'European register of rulings on monitoring at work',
-  lede: 'Data protection authorities decide on location tracking, camera surveillance and attendance records every week, and those decisions sit on twenty-six official sites in nine languages. Here they are in one table, each with a link to the original document.',
+  lede: 'Data protection authorities decide on location tracking, camera surveillance and attendance records every week, and those decisions sit on many official sites in different languages. Here they are in one table, each with a link to the original document. Where a fine was reduced on appeal, the table shows the reduced figure.',
   conteggio: (v, p, d) => `${v} rulings from ${p} countries. Data updated ${d}.`,
   quadroNota: 'UK decisions come from a different legal framework than the EU Regulation (the UK GDPR), and that is marked on every row.',
   filtroTitolo: 'Filter by country',
@@ -90,7 +90,7 @@ const en: OsservatorioStrings = {
 const de: OsservatorioStrings = {
   kicker: 'Ressourcen',
   h1: 'Europäisches Register der Entscheidungen zur Überwachung am Arbeitsplatz',
-  lede: 'Die Datenschutzbehörden entscheiden wöchentlich über Standortdaten, Videoüberwachung und Zeiterfassung, und diese Entscheidungen liegen auf sechsundzwanzig amtlichen Webseiten in neun Sprachen. Hier stehen sie in einer einzigen Tabelle, jede mit dem Link zum Originaldokument.',
+  lede: 'Die Datenschutzbehörden entscheiden wöchentlich über Standortdaten, Videoüberwachung und Zeiterfassung, und diese Entscheidungen liegen auf vielen amtlichen Webseiten in verschiedenen Sprachen. Hier stehen sie in einer einzigen Tabelle, jede mit dem Link zum Originaldokument. Wurde ein Bußgeld im Rechtsmittel herabgesetzt, steht hier der herabgesetzte Betrag.',
   conteggio: (v, p, d) => `${v} Entscheidungen aus ${p} Ländern. Daten vom ${d}.`,
   quadroNota: 'Britische Entscheidungen beruhen auf einem anderen Rechtsrahmen als die EU-Verordnung (dem UK GDPR), und das ist in jeder Zeile vermerkt.',
   filtroTitolo: 'Nach Land filtern',
@@ -115,7 +115,7 @@ const de: OsservatorioStrings = {
 const fr: OsservatorioStrings = {
   kicker: 'Ressources',
   h1: 'Registre européen des décisions sur le contrôle des travailleurs',
-  lede: 'Les autorités de protection des données statuent chaque semaine sur la géolocalisation, la vidéosurveillance et le relevé des présences, et ces décisions sont éparpillées sur vingt-six sites officiels, en neuf langues. Les voici réunies dans un seul tableau, chacune avec le lien vers le document d’origine.',
+  lede: 'Les autorités de protection des données statuent chaque semaine sur la géolocalisation, la vidéosurveillance et le relevé des présences, et ces décisions sont éparpillées sur de nombreux sites officiels, en plusieurs langues. Les voici réunies dans un seul tableau, chacune avec le lien vers le document d’origine. Lorsqu’une amende a été réduite en appel, le tableau indique le montant réduit.',
   conteggio: (v, p, d) => `${v} décisions issues de ${p} pays. Données à jour au ${d}.`,
   quadroNota: 'Les décisions britanniques relèvent d’un cadre juridique différent du règlement européen (l’UK GDPR), ce qui est indiqué ligne par ligne.',
   filtroTitolo: 'Filtrer par pays',
@@ -140,7 +140,7 @@ const fr: OsservatorioStrings = {
 const es: OsservatorioStrings = {
   kicker: 'Recursos',
   h1: 'Registro europeo de resoluciones sobre el control de los trabajadores',
-  lede: 'Las autoridades de protección de datos resuelven cada semana sobre geolocalización, videovigilancia y registro de la jornada, y esas resoluciones están repartidas en veintiséis sitios oficiales en nueve idiomas. Aquí están reunidas en una sola tabla, cada una con el enlace al documento original.',
+  lede: 'Las autoridades de protección de datos resuelven cada semana sobre geolocalización, videovigilancia y registro de la jornada, y esas resoluciones están repartidas en muchos sitios oficiales y en distintos idiomas. Aquí están reunidas en una sola tabla, cada una con el enlace al documento original. Si una multa se redujo en apelación, la tabla muestra la cifra reducida.',
   conteggio: (v, p, d) => `${v} resoluciones de ${p} países. Datos actualizados a ${d}.`,
   quadroNota: 'Las resoluciones británicas nacen de un marco legal distinto del Reglamento europeo (el UK GDPR), y se indica en cada fila.',
   filtroTitolo: 'Filtrar por país',
@@ -165,7 +165,7 @@ const es: OsservatorioStrings = {
 const pt: OsservatorioStrings = {
   kicker: 'Recursos',
   h1: 'Registo europeu das decisões sobre o controlo dos trabalhadores',
-  lede: 'As autoridades de proteção de dados decidem todas as semanas sobre geolocalização, videovigilância e registo de assiduidade, e essas decisões estão espalhadas por vinte e seis sítios oficiais em nove línguas. Aqui estão reunidas numa só tabela, cada uma com a ligação ao documento original.',
+  lede: 'As autoridades de proteção de dados decidem todas as semanas sobre geolocalização, videovigilância e registo de assiduidade, e essas decisões estão espalhadas por muitos sítios oficiais e em várias línguas. Aqui estão reunidas numa só tabela, cada uma com a ligação ao documento original. Quando uma coima foi reduzida em recurso, a tabela mostra o valor reduzido.',
   conteggio: (v, p, d) => `${v} decisões de ${p} países. Dados atualizados a ${d}.`,
   quadroNota: 'As decisões britânicas nascem de um quadro legal diferente do Regulamento europeu (o UK GDPR), e isso é indicado linha a linha.',
   filtroTitolo: 'Filtrar por país',
@@ -190,7 +190,7 @@ const pt: OsservatorioStrings = {
 const nl: OsservatorioStrings = {
   kicker: 'Bronnen',
   h1: 'Europees register van besluiten over het toezicht op werknemers',
-  lede: 'Toezichthouders beslissen elke week over locatiegegevens, cameratoezicht en urenregistratie, en die besluiten staan verspreid over zesentwintig officiële sites in negen talen. Hier staan ze in een tabel, elk met de link naar het oorspronkelijke document.',
+  lede: 'Toezichthouders beslissen elke week over locatiegegevens, cameratoezicht en urenregistratie, en die besluiten staan verspreid over veel officiële sites en in verschillende talen. Hier staan ze in een tabel, elk met de link naar het oorspronkelijke document. Is een boete in hoger beroep verlaagd, dan toont de tabel het verlaagde bedrag.',
   conteggio: (v, p, d) => `${v} besluiten uit ${p} landen. Gegevens bijgewerkt op ${d}.`,
   quadroNota: 'Britse besluiten komen uit een ander wettelijk kader dan de Europese verordening (de UK GDPR), en dat staat per regel vermeld.',
   filtroTitolo: 'Filter op land',
@@ -215,7 +215,7 @@ const nl: OsservatorioStrings = {
 const sv: OsservatorioStrings = {
   kicker: 'Resurser',
   h1: 'Europeiskt register över beslut om kontroll av anställda',
-  lede: 'Dataskyddsmyndigheterna fattar varje vecka beslut om geolokalisering, kameraövervakning och registrering av arbetstid, och besluten ligger utspridda på tjugosex officiella webbplatser på nio språk. Här finns de samlade i en enda tabell, var och en med länk till originaldokumentet.',
+  lede: 'Dataskyddsmyndigheterna fattar varje vecka beslut om geolokalisering, kameraövervakning och registrering av arbetstid, och besluten ligger utspridda på många officiella webbplatser och på olika språk. Här finns de samlade i en enda tabell, var och en med länk till originaldokumentet. Har en sanktionsavgift sänkts efter överklagande visar tabellen det lägre beloppet.',
   conteggio: (v, p, d) => `${v} beslut från ${p} länder. Uppgifterna uppdaterade ${d}.`,
   quadroNota: 'De brittiska besluten vilar på ett annat regelverk än EU-förordningen (UK GDPR), och det anges rad för rad.',
   filtroTitolo: 'Filtrera efter land',
@@ -240,7 +240,7 @@ const sv: OsservatorioStrings = {
 const da: OsservatorioStrings = {
   kicker: 'Ressourcer',
   h1: 'Europæisk register over afgørelser om kontrol af medarbejdere',
-  lede: 'Databeskyttelsesmyndighederne træffer hver uge afgørelser om geolokalisering, videoovervågning og registrering af arbejdstid, og de afgørelser ligger spredt på seksogtyve officielle hjemmesider på ni sprog. Her er de samlet i én tabel, hver med link til det oprindelige dokument.',
+  lede: 'Databeskyttelsesmyndighederne træffer hver uge afgørelser om geolokalisering, videoovervågning og registrering af arbejdstid, og de afgørelser ligger spredt på mange officielle hjemmesider og på forskellige sprog. Her er de samlet i én tabel, hver med link til det oprindelige dokument. Er en bøde nedsat efter appel, viser tabellen det nedsatte beløb.',
   conteggio: (v, p, d) => `${v} afgørelser fra ${p} lande. Data opdateret ${d}.`,
   quadroNota: 'De britiske afgørelser bygger på en anden retlig ramme end EU-forordningen (UK GDPR), og det er angivet række for række.',
   filtroTitolo: 'Filtrer efter land',
@@ -265,7 +265,7 @@ const da: OsservatorioStrings = {
 const nb: OsservatorioStrings = {
   kicker: 'Ressurser',
   h1: 'Europeisk register over vedtak om kontroll av ansatte',
-  lede: 'Datatilsynene fatter hver uke vedtak om geolokalisering, videoovervåking og registrering av arbeidstid, og vedtakene ligger spredt på tjueseks offisielle nettsteder på ni språk. Her er de samlet i én tabell, hvert med lenke til originaldokumentet.',
+  lede: 'Datatilsynene fatter hver uke vedtak om geolokalisering, videoovervåking og registrering av arbeidstid, og vedtakene ligger spredt på mange offisielle nettsteder og på ulike språk. Her er de samlet i én tabell, hvert med lenke til originaldokumentet. Er en bot redusert etter klage, viser tabellen det reduserte beløpet.',
   conteggio: (v, p, d) => `${v} vedtak fra ${p} land. Data oppdatert ${d}.`,
   quadroNota: 'De britiske og sveitsiske vedtakene bygger på et annet regelverk enn EU-forordningen, og det er oppgitt rad for rad.',
   filtroTitolo: 'Filtrer etter land',
@@ -290,7 +290,7 @@ const nb: OsservatorioStrings = {
 const el: OsservatorioStrings = {
   kicker: 'Πόροι',
   h1: 'Ευρωπαϊκό παρατηρητήριο των αποφάσεων για τον έλεγχο των εργαζομένων',
-  lede: 'Οι αρχές προστασίας δεδομένων αποφασίζουν κάθε εβδομάδα για τον γεωεντοπισμό, τη βιντεοεπιτήρηση και την καταγραφή παρουσίας, και οι αποφάσεις αυτές είναι διάσπαρτες σε είκοσι έξι επίσημους ιστότοπους σε εννέα γλώσσες. Εδώ βρίσκονται σε έναν μόνο πίνακα, η καθεμία με σύνδεσμο προς το πρωτότυπο έγγραφο.',
+  lede: 'Οι αρχές προστασίας δεδομένων αποφασίζουν κάθε εβδομάδα για τον γεωεντοπισμό, τη βιντεοεπιτήρηση και την καταγραφή παρουσίας, και οι αποφάσεις αυτές είναι διάσπαρτες σε πολλούς επίσημους ιστότοπους και σε διάφορες γλώσσες. Εδώ βρίσκονται σε έναν μόνο πίνακα, η καθεμία με σύνδεσμο προς το πρωτότυπο έγγραφο. Όταν ένα πρόστιμο μειώθηκε σε δεύτερο βαθμό, ο πίνακας δείχνει το μειωμένο ποσό.',
   conteggio: (v, p, d) => `${v} αποφάσεις από ${p} χώρες. Δεδομένα ενημερωμένα έως ${d}.`,
   quadroNota: 'Οι βρετανικές αποφάσεις εκδίδονται υπό διαφορετικό κανονιστικό πλαίσιο από τον ευρωπαϊκό κανονισμό (το UK GDPR), και αυτό σημειώνεται σε κάθε γραμμή.',
   filtroTitolo: 'Φιλτράρισμα ανά χώρα',
@@ -315,7 +315,7 @@ const el: OsservatorioStrings = {
 const ru: OsservatorioStrings = {
   kicker: 'Ресурсы',
   h1: 'Европейский реестр решений о контроле на работе',
-  lede: 'Надзорные органы по защите данных каждую неделю выносят решения о геолокации, видеонаблюдении и учёте рабочего времени, и эти решения разбросаны по двадцати шести официальным сайтам на девяти языках. Здесь они собраны в одну таблицу, и у каждого — ссылка на оригинальный документ.',
+  lede: 'Надзорные органы по защите данных каждую неделю выносят решения о геолокации, видеонаблюдении и учёте рабочего времени, и эти решения разбросаны по множеству официальных сайтов на разных языках. Здесь они собраны в одну таблицу, и у каждого — ссылка на оригинальный документ. Если штраф снижен по апелляции, в таблице указана сниженная сумма.',
   conteggio: (v, p, d) => `${v} решений из ${p} стран. Обновлено ${d}.`,
   quadroNota: 'Решения Великобритании и Швейцарии относятся к иной правовой системе, что указано в каждой строке.',
   filtroTitolo: 'Фильтр по стране',

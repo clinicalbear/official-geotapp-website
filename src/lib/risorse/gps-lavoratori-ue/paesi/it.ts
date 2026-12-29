@@ -54,6 +54,11 @@ const FONTE_GDPR = {
   url: 'https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32016R0679',
 };
 
+const FONTE_PROVV_FOODINHO = {
+  titolo: 'Garante Privacy, Provvedimento del 13 novembre 2024 (Foodinho, gruppo Glovo, doc-web 10074601)',
+  url: 'https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10074601',
+};
+
 export const italia: SchedaPaese = {
   codiceISO: 'IT',
   slugCanonico: 'italia',
@@ -516,39 +521,40 @@ export const italia: SchedaPaese = {
 
   sanzioneMax: {
     importo: {
-      it: '120.000 €',
-      en: 'EUR 120,000',
-      de: '120.000 EUR',
-      fr: '120 000 EUR',
-      es: '120.000 €',
-      pt: "120.000 €",
-      da: '120.000 €',
-      sv: '120 000 €',
-      nb: '120 000 €',
-      nl: '120.000 EUR',
-      ru: "120 000 €",
-      el: '120.000 €',
+      it: '5.000.000 €',
+      en: 'EUR 5,000,000',
+      de: '5.000.000 EUR',
+      fr: '5 000 000 EUR',
+      es: '5.000.000 €',
+      pt: "5.000.000 €",
+      da: '5.000.000 €',
+      sv: '5 000 000 €',
+      nb: '5 000 000 €',
+      nl: '5.000.000 EUR',
+      ru: "5 000 000 €",
+      el: '5.000.000 €',
     },
     casoCitato: {
-      it: 'Garante Privacy, Provvedimento n. 755 del 18 dicembre 2025 (Pioneer Hi-Bred Italia Sementi, doc-web 10213711), reso noto con la newsletter del 29 gennaio 2026: 5 dipendenti, dispositivi telematici sui veicoli con punteggio sullo stile di guida calcolato anche sui viaggi privati. Il Garante ha accertato che non erano trattati dati di geolocalizzazione, perché il contratto con il fornitore non prevede quel servizio: è un caso affine, non di GPS (telematica sullo stile di guida, cioè un controllo dei lavoratori a distanza). Sanzione di 120.000 euro per gli artt. 5, 6, 13, 28 e 88 GDPR e 2-quaterdecies, 113 e 114 del Codice, per l’assenza delle garanzie dell’art. 4 dello Statuto.',
-      en: 'Garante Privacy, decision no. 755 of 18 December 2025 (Pioneer Hi-Bred Italia Sementi, doc-web 10213711), made public with the newsletter of 29 January 2026: 5 employees, telematics devices on vehicles with a driving-style score calculated on private trips as well. The Garante established that no geolocation data was processed, because the contract with the supplier does not include that service: it is a related case, not a GPS one (driving-style telematics, that is, remote monitoring of workers). Fine of EUR 120,000 under Articles 5, 6, 13, 28 and 88 GDPR and Articles 2-quaterdecies, 113 and 114 of the Code, for the absence of the Article 4 Workers Statute safeguards.',
-      de: 'Garante Privacy, Bescheid Nr. 755 vom 18. Dezember 2025 (Pioneer Hi-Bred Italia Sementi, doc-web 10213711), bekannt gemacht mit dem Newsletter vom 29. Januar 2026: 5 Beschäftigte, Telematikgeräte in den Fahrzeugen mit einem Fahrstil-Score, der auch Privatfahrten einbezog. Die Garante stellte fest, dass keine Geolokalisierungsdaten verarbeitet wurden, weil der Vertrag mit dem Anbieter diesen Dienst nicht vorsieht: es ist ein verwandter Fall, kein GPS-Fall (Fahrstil-Telematik, also eine Fernüberwachung der Beschäftigten). Geldbuße von 120.000 Euro nach Artikel 5, 6, 13, 28 und 88 DSGVO sowie Artikel 2-quaterdecies, 113 und 114 des Kodex, wegen fehlender Garantien nach Artikel 4 des Arbeitnehmerstatuts.',
-      fr: 'Garante Privacy, décision n° 755 du 18 décembre 2025 (Pioneer Hi-Bred Italia Sementi, doc-web 10213711), rendue publique par la newsletter du 29 janvier 2026 : 5 salariés, dispositifs télématiques sur les véhicules avec un score de conduite calculé aussi sur les trajets privés. Le Garante a constaté qu’aucune donnée de géolocalisation n’était traitée, parce que le contrat avec le fournisseur ne prévoit pas ce service : c’est un cas voisin, pas un cas de GPS (télématique de style de conduite, donc un contrôle à distance des travailleurs). Sanction de 120 000 euros au titre des articles 5, 6, 13, 28 et 88 RGPD et 2-quaterdecies, 113 et 114 du Code, pour l’absence des garanties de l’article 4 du Statut.',
-      es: 'Garante Privacy, resolución n.º 755 de 18 de diciembre de 2025 (Pioneer Hi-Bred Italia Sementi, doc-web 10213711), difundida con el boletín de 29 de enero de 2026: 5 empleados, dispositivos telemáticos en los vehículos con una puntuación de conducción calculada también sobre los viajes privados. El Garante comprobó que no se trataban datos de geolocalización, porque el contrato con el proveedor no prevé ese servicio: es un caso afín, no de GPS (telemática de estilo de conducción, es decir, un control a distancia de los trabajadores). Sanción de 120.000 euros por los artículos 5, 6, 13, 28 y 88 RGPD y 2-quaterdecies, 113 y 114 del Código, por la falta de las garantías del artículo 4 del Estatuto.',
-      pt: "Garante da Privacidade, Decisão n.º 755 de 18 de dezembro de 2025 (Pioneer Hi-Bred Italia Sementi, doc-web 10213711), divulgada na newsletter de 29 de janeiro de 2026: 5 trabalhadores, dispositivos telemáticos nos veículos com pontuação do estilo de condução calculada também sobre as viagens privadas. A Garante apurou que não eram tratados dados de geolocalização, porque o contrato com o fornecedor não prevê esse serviço: é um caso afim, não de GPS (telemática sobre o estilo de condução, ou seja, um controlo dos trabalhadores à distância). Sanção de 120.000 euros pelos arts. 5.º, 6.º, 13.º, 28.º e 88.º do RGPD e 2-quaterdecies, 113.º e 114.º do Código, pela ausência das garantias do art. 4 do Estatuto.",
-      da: 'Garante Privacy, afgørelse nr. 755 af 18. december 2025 (Pioneer Hi-Bred Italia Sementi, doc-web 10213711), offentliggjort med nyhedsbrevet af 29. januar 2026: 5 medarbejdere, telematikenheder i køretøjer med en score for kørestil, der også blev beregnet på private ture. Garante fastslog, at der ikke blev behandlet geolokaliseringsdata, fordi kontrakten med leverandøren ikke omfatter den tjeneste: det er en beslægtet sag, ikke en GPS-sag (telematik om kørestil, altså en fjernkontrol af medarbejdere). Sanktion på 120.000 euro for art. 5, 6, 13, 28 og 88 i GDPR og art. 2-quaterdecies, 113 og 114 i persondatakodeksen (Codice), fordi garantierne i art. 4 i arbejdstagerstatutten manglede.',
-      sv: 'Garante Privacy, beslut nr 755 av den 18 december 2025 (Pioneer Hi-Bred Italia Sementi, doc-web 10213711), offentliggjort med nyhetsbrevet av den 29 januari 2026: 5 anställda, telematikenheter i fordon med en körstilspoäng som även beräknades på privata resor. Garante konstaterade att inga geolokaliseringsuppgifter behandlades, eftersom avtalet med leverantören inte omfattar den tjänsten: det är ett närliggande fall, inte ett GPS-fall (telematik om körstil, det vill säga övervakning av arbetstagarna på distans). Sanktion på 120 000 euro enligt art. 5, 6, 13, 28 och 88 GDPR samt art. 2-quaterdecies, 113 och 114 i personuppgiftslagen (Codice), för att skyddsåtgärderna i art. 4 i arbetstagarstadgan saknades.',
-      nb: 'Garante Privacy, vedtak nr. 755 av 18. desember 2025 (Pioneer Hi-Bred Italia Sementi, doc-web 10213711), offentliggjort med nyhetsbrevet av 29. januar 2026: 5 ansatte, telematikkenheter i kjøretøy med en poengsum for kjørestil som også ble beregnet på private turer. Garante fastslo at det ikke ble behandlet geolokaliseringsdata, fordi kontrakten med leverandøren ikke omfatter den tjenesten: det er en beslektet sak, ikke en GPS-sak (telematikk om kjørestil, altså en fjernkontroll av arbeidstakere). Sanksjon på 120 000 euro for art. 5, 6, 13, 28 og 88 i GDPR og art. 2-quaterdecies, 113 og 114 i personvernkodeksen (Codice), fordi garantiene i art. 4 i arbeidstakerstatutten manglet.',
-      nl: 'Garante Privacy, besluit nr. 755 van 18 december 2025 (Pioneer Hi-Bred Italia Sementi, doc-web 10213711), bekendgemaakt met de nieuwsbrief van 29 januari 2026: 5 werknemers, telematica-apparatuur in de voertuigen met een rijstijlscore die ook privéritten meetelde. De Garante stelde vast dat er geen geolocatiegegevens werden verwerkt, omdat het contract met de leverancier die dienst niet omvat: het is een verwant geval, geen GPS-zaak (rijstijltelematica, dus toezicht op afstand op werknemers). Boete van 120.000 euro op grond van artikelen 5, 6, 13, 28 en 88 AVG en 2-quaterdecies, 113 en 114 van het Wetboek, wegens het ontbreken van de waarborgen van artikel 4 van het Werknemersstatuut.',
-      ru: "Garante Privacy, решение № 755 от 18 декабря 2025 г. (Pioneer Hi-Bred Italia Sementi, doc-web 10213711), обнародовано в рассылке от 29 января 2026 г.: 5 работников, телематические устройства на транспортных средствах с оценкой стиля вождения, рассчитываемой в том числе по частным поездкам. Garante установил, что данные геолокализации не обрабатывались, так как договор с поставщиком такой услуги не предусматривает: это смежный случай, а не случай GPS (телематика стиля вождения, то есть дистанционный контроль работников). Штраф 120 000 евро за нарушение ст. 5, 6, 13, 28 и 88 GDPR и ст. 2-quaterdecies, 113 и 114 Кодекса, из-за отсутствия гарантий по ст. 4 Статута.",
-      el: 'Garante Privacy, Απόφαση αρ. 755 της 18ης Δεκεμβρίου 2025 (Pioneer Hi-Bred Italia Sementi, doc-web 10213711), που έγινε γνωστή με το ενημερωτικό δελτίο της 29ης Ιανουαρίου 2026: 5 εργαζόμενοι, τηλεματικές συσκευές σε οχήματα με βαθμολογία στυλ οδήγησης που υπολογιζόταν και στα ιδιωτικά ταξίδια. Η Garante διαπίστωσε ότι δεν γίνονταν επεξεργασία δεδομένων γεωγραφικού εντοπισμού, επειδή η σύμβαση με τον πάροχο δεν προβλέπει την υπηρεσία αυτή: πρόκειται για συγγενή υπόθεση, όχι GPS (τηλεματική στυλ οδήγησης, δηλαδή εξ αποστάσεως έλεγχος των εργαζομένων). Κύρωση 120.000 ευρώ για τα άρθρα 5, 6, 13, 28 και 88 ΓΚΠΔ και 2-quaterdecies, 113 και 114 του Κώδικα, λόγω έλλειψης των εγγυήσεων του άρθρου 4 του Statuto.',
+      it: 'Garante Privacy, provvedimento del 13 novembre 2024 (Foodinho, gruppo Glovo, doc-web 10074601): oltre 35mila rider; fra le violazioni, la geolocalizzazione anche fuori dall\'orario di lavoro e l\'invio della posizione a terzi. La sanzione di 5 milioni di euro copre l\'insieme delle violazioni (anche gestione algoritmica e dati biometrici), non il solo GPS.',
+      en: 'Garante Privacy, decision of 13 November 2024 (Foodinho, Glovo group, doc-web 10074601): more than 35,000 riders; among the infringements, geolocation even outside working hours and the sending of the position to third parties. The EUR 5 million fine covers all the infringements together (including algorithmic management and biometric data), not the GPS alone.',
+      de: 'Garante Privacy, Bescheid vom 13. November 2024 (Foodinho, Glovo-Gruppe, doc-web 10074601): mehr als 35.000 Rider; zu den Verstößen gehören die Geolokalisierung auch außerhalb der Arbeitszeit und die Übermittlung des Standorts an Dritte. Die Geldbuße von 5 Millionen Euro deckt alle Verstöße zusammen ab (auch algorithmisches Management und biometrische Daten), nicht nur das GPS.',
+      fr: 'Garante Privacy, décision du 13 novembre 2024 (Foodinho, groupe Glovo, doc-web 10074601) : plus de 35 000 livreurs ; parmi les violations, la géolocalisation même en dehors des heures de travail et l\'envoi de la position à des tiers. L\'amende de 5 millions d\'euros couvre l\'ensemble des violations (y compris la gestion algorithmique et les données biométriques), et non le seul GPS.',
+      es: 'Garante Privacy, resolución de 13 de noviembre de 2024 (Foodinho, grupo Glovo, doc-web 10074601): más de 35.000 repartidores; entre las infracciones, la geolocalización incluso fuera del horario de trabajo y el envío de la posición a terceros. La multa de 5 millones de euros cubre el conjunto de las infracciones (también la gestión algorítmica y los datos biométricos), no solo el GPS.',
+      pt: "Garante da Privacidade, decisão de 13 de novembro de 2024 (Foodinho, grupo Glovo, doc-web 10074601): mais de 35 mil estafetas; entre as infrações, a geolocalização mesmo fora do horário de trabalho e o envio da posição a terceiros. A coima de 5 milhões de euros abrange o conjunto das infrações (incluindo a gestão algorítmica e os dados biométricos), e não apenas o GPS.",
+      da: 'Garante Privacy, afgørelse af 13. november 2024 (Foodinho, Glovo-koncernen, doc-web 10074601): over 35.000 bude; blandt overtrædelserne er geolokalisering også uden for arbejdstiden og videresendelse af positionen til tredjeparter. Bøden på 5 millioner euro dækker alle overtrædelserne under ét (også algoritmisk ledelse og biometriske data), ikke kun GPS\'en.',
+      sv: 'Garante Privacy, beslut av den 13 november 2024 (Foodinho, Glovo-koncernen, doc-web 10074601): över 35 000 bud; bland överträdelserna finns geolokalisering även utanför arbetstid och överföring av positionen till tredje part. Sanktionsavgiften på 5 miljoner euro omfattar alla överträdelserna tillsammans (även algoritmisk arbetsledning och biometriska uppgifter), inte enbart GPS.',
+      nb: 'Garante Privacy, vedtak av 13. november 2024 (Foodinho, Glovo-konsernet, doc-web 10074601): over 35 000 bud; blant overtredelsene er geolokalisering også utenfor arbeidstiden og videresending av posisjonen til tredjeparter. Boten på 5 millioner euro dekker alle overtredelsene samlet (også algoritmisk ledelse og biometriske data), ikke bare GPS-en.',
+      nl: 'Garante Privacy, besluit van 13 november 2024 (Foodinho, Glovo-groep, doc-web 10074601): meer dan 35.000 riders; onder de overtredingen vallen geolocatie ook buiten werktijd en het doorsturen van de positie aan derden. De boete van 5 miljoen euro geldt voor alle overtredingen samen (ook algoritmisch management en biometrische gegevens), niet alleen voor de gps.',
+      ru: "Garante Privacy, решение от 13 ноября 2024 г. (Foodinho, группа Glovo, doc-web 10074601): более 35 тысяч курьеров; среди нарушений — геолокация в том числе вне рабочего времени и передача местоположения третьим лицам. Штраф в 5 миллионов евро охватывает всю совокупность нарушений (включая алгоритмическое управление и биометрические данные), а не только GPS.",
+      el: 'Garante Privacy, απόφαση της 13ης Νοεμβρίου 2024 (Foodinho, όμιλος Glovo, doc-web 10074601): πάνω από 35.000 διανομείς· μεταξύ των παραβάσεων, ο γεωεντοπισμός και εκτός ωραρίου εργασίας και η αποστολή της θέσης σε τρίτους. Το πρόστιμο των 5 εκατομμυρίων ευρώ καλύπτει το σύνολο των παραβάσεων (και την αλγοριθμική διαχείριση και τα βιομετρικά δεδομένα), όχι μόνο το GPS.',
     },
     urlFonte:
-      'https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10213711',
-    tipoImporto: 'caso-affine',
+      'https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10074601',
+    tipoImporto: 'caso-gps',
   },
 
   fonti: [
+    FONTE_PROVV_FOODINHO,
     FONTE_PROVV_AUTOTRASPORTI,
     FONTE_PROVV_PIONEER,
     FONTE_PROVV_ATS_LIGURIA,

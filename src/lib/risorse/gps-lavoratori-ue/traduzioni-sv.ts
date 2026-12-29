@@ -291,8 +291,8 @@ export const TESTI_SV: Readonly<Record<string, string>> = {
     "NAIH, sanktionsavgift mot Auchan (övervakning av anställda)",
   "NAIH (Garante ungherese), pagina ufficiale":
     "NAIH (Ungerns tillsynsmyndighet för dataskydd), officiell sida",
-  "Legge sulla protezione dei dati (ZZLD), testo consolidato sul sito del CPDP (art. 25д e 25и; ultima modifica ДВ 70/2024)":
-    "Lag om skydd av personuppgifter (ZZLD), konsoliderad text på CPDP:s webbplats (art. 25д och 25и; senast ändrad ДВ 70/2024)",
+  "Legge sulla protezione dei dati (ZZLD), testo consolidato sul sito del CPDP (art. 25д e 25и; ultima modifica ДВ 69/2026)":
+    "Lag om skydd av personuppgifter (ZZLD), konsoliderad text på CPDP:s webbplats (art. 25д och 25и; senast ändrad ДВ 69/2026)",
   "CPDP (Garante bulgaro), guida sulla privacy sul luogo di lavoro (2014, anteriore al GDPR), par. 3.5.2 sistemi GPS":
     "CPDP (Bulgariens tillsynsmyndighet för dataskydd), vägledning om integritet på arbetsplatsen (2014, före GDPR), pkt 3.5.2 GPS-system",
   "CPDP, lista dei trattamenti che richiedono una DPIA (art. 35.4)":
@@ -555,4 +555,10 @@ export const TESTI_SV: Readonly<Record<string, string>> = {
     "VDAI, förteckning över besluten från 2026 (sanktionsavgifter, förelägganden och annat)",
   "EDPB, linee guida 05/2020 sul consenso ai sensi del regolamento 2016/679, par. 21 (squilibrio di potere nel rapporto di lavoro)":
     "EDPB, riktlinjer 05/2020 om samtycke enligt förordning 2016/679, punkt 21 (maktobalans i anställningsförhållandet)",
+  "Garante Privacy, Provvedimento del 13 novembre 2024 (Foodinho, gruppo Glovo, doc-web 10074601)":
+    "Garante Privacy, beslut av den 13 november 2024 (Foodinho, Glovo-koncernen, doc-web 10074601)",
+  "CNPDCP, modifiche alla normativa sui dati personali: la legge n. 175/2021 abolisce l'obbligo di notifica":
+    "CNPDCP, ändringar av reglerna om personuppgifter: lag nr 175/2021 avskaffar anmälningsskyldigheten",
+  "Legge sulla cooperazione nelle imprese (yhteistoimintalaki 1333/2021), testo consolidato in finlandese (Finlex)":
+    "Lagen om samarbete inom företag (yhteistoimintalaki 1333/2021), konsoliderad text på finska (Finlex)",
 };

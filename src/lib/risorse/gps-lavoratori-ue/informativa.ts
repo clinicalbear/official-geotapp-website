@@ -293,15 +293,29 @@ const CODETERM_OVERRIDE: Record<string, Partial<Record<InfLocale, string>>> = {
     el: 'Η εισαγωγή και η χρήση αυτού του συστήματος υπόκεινται στη συναπόφαση του εργοστασιακού συμβουλίου (Betriebsrat) κατά το § 87 Abs. 1 Nr. 6 BetrVG. Κρίσιμη είναι μόνο η αντικειμενική καταλληλότητα του συστήματος για τον έλεγχο της συμπεριφοράς και της απόδοσης, όχι ο σκοπός που επιδιώκεται: περιλαμβάνεται και η μεμονωμένη καταγραφή κατά την έναρξη και τη λήξη της εργασίας. Όπου υπάρχει Betriebsrat, πριν από την ενεργοποίηση του συστήματος πρέπει να συναφθεί Betriebsvereinbarung (επιχειρησιακή συμφωνία): χωρίς αυτήν το σύστημα δεν μπορεί να χρησιμοποιηθεί. Όπου δεν υπάρχει Betriebsrat, η συναπόφαση δεν ισχύει, αλλά δεν παύουν οι λοιπές υποχρεώσεις περί προστασίας δεδομένων.',
     ru: 'Внедрение и использование этой системы подлежат соучастию производственного совета (Betriebsrat) согласно § 87 Abs. 1 Nr. 6 BetrVG. Решающей является исключительно объективная пригодность системы для контроля поведения и результативности, а не преследуемая цель: сюда относится и разовая фиксация при отметке прихода и ухода. При наличии производственного совета до активации системы должно быть заключено производственное соглашение (Betriebsvereinbarung); без него система не может применяться. При отсутствии производственного совета соучастие отпадает, но остальные обязанности по защите данных сохраняются.',
   },
+  DK: {
+ "it": "Dove si applica l’accordo DA/LO sulle misure di controllo, il datore di lavoro può introdurle in forza del potere direttivo, se giustificate da ragioni operative e proporzionate. I lavoratori vanno avvisati almeno 6 settimane prima, salvo che il preavviso vanifichi lo scopo o lo impediscano esigenze operative inderogabili. Se il contratto collettivo ha regole proprie, valgono quelle.",
+ "en": "Where the DA/LO agreement on control measures applies, the employer may introduce measures under its managerial prerogative, provided they are objectively justified by operational reasons and proportionate. Employees must be informed at least 6 weeks beforehand, unless this would defeat the purpose or compelling operational reasons prevent it. Where a collective agreement has its own rules, those apply.",
+ "de": "Soweit die DA/LO-Vereinbarung über Kontrollmaßnahmen gilt, kann der Arbeitgeber Maßnahmen kraft seines Direktionsrechts einführen, wenn sie betrieblich sachlich begründet und verhältnismäßig sind. Die Beschäftigten sind mindestens 6 Wochen vorher zu unterrichten, es sei denn, dies würde den Zweck vereiteln oder zwingende betriebliche Gründe stehen entgegen. Enthält ein Tarifvertrag eigene Regeln, gelten diese.",
+ "fr": "Lorsque l’accord DA/LO sur les mesures de contrôle s’applique, l’employeur peut les mettre en place en vertu de son pouvoir de direction, si elles sont justifiées par des raisons opérationnelles et proportionnées. Les salariés doivent être informés au moins 6 semaines à l’avance, sauf si cela compromet le but recherché ou si des raisons opérationnelles impérieuses s’y opposent. Si une convention collective a ses propres règles, elles s’appliquent.",
+ "es": "Cuando se aplica el acuerdo DA/LO sobre medidas de control, el empleador puede introducirlas en virtud de su poder de dirección, si están justificadas por razones operativas y son proporcionadas. Hay que informar a los trabajadores al menos 6 semanas antes, salvo que ello frustre la finalidad o lo impidan razones operativas imperiosas. Si un convenio colectivo tiene reglas propias, rigen estas.",
+ "nl": "Waar de DA/LO-overeenkomst over controlemaatregelen geldt, kan de werkgever die invoeren op grond van zijn gezagsrecht, mits ze om bedrijfsredenen gerechtvaardigd en evenredig zijn. Werknemers moeten ten minste 6 weken vooraf worden ingelicht, tenzij dit het doel zou ondermijnen of dwingende bedrijfsredenen zich ertegen verzetten. Heeft een cao eigen regels, dan gelden die.",
+ "pt": "Quando se aplica o acordo DA/LO sobre medidas de controlo, o empregador pode introduzi-las ao abrigo do seu poder de direção, desde que justificadas por razões operacionais e proporcionais. Os trabalhadores devem ser informados com pelo menos 6 semanas de antecedência, salvo se isso frustrar o objetivo ou razões operacionais imperiosas o impedirem. Se uma convenção coletiva tiver regras próprias, aplicam-se essas.",
+ "da": "Hvor DA/LO-aftalen om kontrolforanstaltninger gælder, kan arbejdsgiveren i medfør af ledelsesretten iværksætte kontrolforanstaltninger, der er sagligt begrundede i driftsmæssige årsager og proportionale. Medarbejderne skal underrettes senest 6 uger inden iværksættelsen, medmindre formålet derved forspildes, eller tvingende driftsmæssige grunde er til hinder. Har en kollektiv overenskomst egne regler, gælder de.",
+ "sv": "När DA/LO-avtalet om kontrollåtgärder gäller får arbetsgivaren införa åtgärder med stöd av arbetsledningsrätten, om de är sakligt motiverade av driftsskäl och proportionerliga. De anställda ska informeras minst 6 veckor i förväg, om inte syftet då går förlorat eller tvingande driftsskäl hindrar det. Har ett kollektivavtal egna regler gäller de.",
+ "nb": "Der DA/LO-avtalen om kontrolltiltak gjelder, kan arbeidsgiveren iverksette tiltak i kraft av styringsretten, når de er saklig begrunnet i driften og forholdsmessige. De ansatte skal varsles minst 6 uker før iverksettelsen, med mindre formålet da forspilles eller tvingende driftsmessige grunner er til hinder. Har en tariffavtale egne regler, gjelder de.",
+ "el": "Όπου εφαρμόζεται η συμφωνία DA/LO για τα μέτρα ελέγχου, ο εργοδότης μπορεί να τα εισαγάγει με βάση το διευθυντικό του δικαίωμα, εφόσον δικαιολογούνται από λειτουργικούς λόγους και είναι αναλογικά. Οι εργαζόμενοι ενημερώνονται τουλάχιστον 6 εβδομάδες νωρίτερα, εκτός αν έτσι ματαιώνεται ο σκοπός ή το εμποδίζουν επιτακτικοί λειτουργικοί λόγοι. Αν μια συλλογική σύμβαση έχει δικούς της κανόνες, ισχύουν εκείνοι.",
+ "ru": "Если применяется соглашение DA/LO о мерах контроля, работодатель может вводить их в силу права на руководство, если они обоснованы производственными причинами и соразмерны. Работников нужно уведомить не менее чем за 6 недель, если только это не лишает меру смысла или этому не препятствуют настоятельные производственные причины. Если в коллективном договоре есть свои правила, действуют они."
+},
 };
 
 // ── Base giuridica (sezione 2) ──
 // Default pan-UE (il generico legittimo interesse / esecuzione del contratto) +
 // override per-Paese dove la base corretta differisce. Per la Germania, dopo
 // CGUE C-34/21 e su indicazione del revisore legale DE, la base è la
-// Betriebsvereinbarung (Art. 88 Abs. 1 DSGVO + § 26 Abs. 4 BDSG) dove esiste un
-// Betriebsrat; altrimenti Art. 6 Abs. 1 lit. b + § 26 Abs. 1 BDSG, in via
-// integrativa lit. f; mai il consenso (non liberamente prestabile nel rapporto
+// Betriebsvereinbarung (Art. 88 DSGVO + § 26 Abs. 4 BDSG) solo come complemento;
+// la base è Art. 6 Abs. 1 lit. b, in via integrativa lit. f. Il § 26 Abs. 1 NON si
+// cita: BAG 8.5.2025, 8 AZR 209/21; mai il consenso (non liberamente prestabile nel rapporto
 // di lavoro). Il testo è localizzato per lingua UI; i riferimenti normativi DE
 // restano in forma di legge tedesca, come per la sezione 9 (cogestione).
 const BASEGIURIDICA_DEFAULT: Record<InfLocale, string> = {
@@ -320,19 +334,33 @@ const BASEGIURIDICA_DEFAULT: Record<InfLocale, string> = {
 };
 
 const LEGALBASIS_OVERRIDE: Record<string, Partial<Record<InfLocale, string>>> = {
+  CH: {
+ "it": "I dati sono trattati solo in quanto necessari all’esecuzione del contratto di lavoro (art. 328b CO), nel rispetto dei principi dell’art. 6 LPD. Il sistema non è destinato a sorvegliare il comportamento dei lavoratori (art. 26 OLL 3).",
+ "en": "Data is processed only as far as necessary to perform the employment contract (Art. 328b CO), in line with the principles of Art. 6 FADP. The system is not intended to monitor employee behaviour (Art. 26 of Ordinance 3 to the Employment Act).",
+ "de": "Die Daten werden nur bearbeitet, soweit dies zur Durchführung des Arbeitsvertrags erforderlich ist (Art. 328b OR), unter Beachtung der Grundsätze von Art. 6 DSG. Das System dient nicht der Überwachung des Verhaltens der Arbeitnehmenden (Art. 26 ArGV 3).",
+ "fr": "Les données ne sont traitées que dans la mesure nécessaire à l’exécution du contrat de travail (art. 328b CO), dans le respect des principes de l’art. 6 LPD. Le système n’est pas destiné à surveiller le comportement des travailleurs (art. 26 OLT 3).",
+ "es": "Los datos solo se tratan en la medida necesaria para ejecutar el contrato de trabajo (art. 328b CO), respetando los principios del art. 6 LPD. El sistema no está destinado a vigilar el comportamiento de los trabajadores (art. 26 OLT 3).",
+ "nl": "De gegevens worden alleen verwerkt voor zover nodig voor de uitvoering van de arbeidsovereenkomst (art. 328b CO), met inachtneming van de beginselen van art. 6 FADP. Het systeem is niet bedoeld om het gedrag van werknemers te controleren (art. 26 OLT 3).",
+ "pt": "Os dados só são tratados na medida necessária à execução do contrato de trabalho (art. 328b CO), no respeito dos princípios do art. 6.º FADP. O sistema não se destina a vigiar o comportamento dos trabalhadores (art. 26 OLT 3).",
+ "da": "Oplysningerne behandles kun, i det omfang det er nødvendigt for at opfylde ansættelseskontrakten (art. 328b CO), i overensstemmelse med principperne i art. 6 FADP. Systemet er ikke beregnet til at overvåge medarbejdernes adfærd (art. 26 OLT 3).",
+ "sv": "Uppgifterna behandlas bara i den utsträckning det behövs för att fullgöra anställningsavtalet (art. 328b CO), i enlighet med principerna i art. 6 FADP. Systemet är inte avsett att övervaka de anställdas beteende (art. 26 OLT 3).",
+ "nb": "Opplysningene behandles bare så langt det er nødvendig for å oppfylle arbeidsavtalen (art. 328b CO), i samsvar med prinsippene i art. 6 FADP. Systemet er ikke ment for å overvåke de ansattes atferd (art. 26 OLT 3).",
+ "el": "Τα δεδομένα υφίστανται επεξεργασία μόνο στον βαθμό που είναι αναγκαία για την εκτέλεση της σύμβασης εργασίας (άρθρο 328b CO), σύμφωνα με τις αρχές του άρθρου 6 FADP. Το σύστημα δεν προορίζεται για την παρακολούθηση της συμπεριφοράς των εργαζομένων (άρθρο 26 OLT 3).",
+ "ru": "Данные обрабатываются только в объёме, необходимом для исполнения трудового договора (ст. 328b CO), с соблюдением принципов ст. 6 FADP. Система не предназначена для наблюдения за поведением работников (ст. 26 OLT 3)."
+},
   DE: {
-    it: 'La base giuridica, dove esiste un Betriebsrat (consiglio aziendale), è la Betriebsvereinbarung come accordo collettivo ai sensi dell’art. 88, par. 1, GDPR in combinato disposto con il § 26, comma 4, BDSG. In assenza di Betriebsrat, il trattamento avviene per l’esecuzione del rapporto di lavoro ai sensi dell’art. 6, par. 1, lett. b, GDPR e del § 26, comma 1, BDSG, in via integrativa per la tutela del legittimo interesse a un riscontro della corretta esecuzione della prestazione (art. 6, par. 1, lett. f, GDPR). Non ci si fonda sul consenso, poiché nel rapporto di lavoro di regola non può essere prestato liberamente.',
-    en: 'The legal basis, where a works council (Betriebsrat) exists, is the works agreement (Betriebsvereinbarung) as a collective agreement within the meaning of Art. 88(1) GDPR in conjunction with section 26(4) BDSG. Where no works council exists, processing is carried out to perform the employment relationship under Art. 6(1)(b) GDPR and section 26(1) BDSG, supplemented by the protection of the legitimate interest in evidence of proper performance of the work (Art. 6(1)(f) GDPR). Consent is not relied upon, since in an employment relationship it generally cannot be given freely.',
-    de: 'Rechtsgrundlage ist, soweit ein Betriebsrat besteht, die Betriebsvereinbarung als Kollektivvereinbarung im Sinne von Art. 88 Abs. 1 DSGVO in Verbindung mit § 26 Abs. 4 BDSG. Besteht kein Betriebsrat, erfolgt die Verarbeitung zur Durchführung des Beschäftigungsverhältnisses nach Art. 6 Abs. 1 lit. b DSGVO, § 26 Abs. 1 BDSG, ergänzend zur Wahrung berechtigter Interessen an einem Nachweis ordnungsgemäßer Leistungserbringung (Art. 6 Abs. 1 lit. f DSGVO). Auf eine Einwilligung wird nicht abgestellt, da diese im Arbeitsverhältnis regelmäßig nicht freiwillig erteilt werden kann.',
-    fr: 'La base légale, lorsqu’un conseil d’établissement (Betriebsrat) existe, est l’accord d’entreprise (Betriebsvereinbarung) en tant que convention collective au sens de l’art. 88, par. 1, RGPD combiné au § 26, al. 4, BDSG. En l’absence de conseil d’établissement, le traitement est effectué pour l’exécution de la relation de travail au titre de l’art. 6, par. 1, point b) du RGPD et du § 26, al. 1, BDSG, complété par la sauvegarde de l’intérêt légitime à disposer d’une preuve de la bonne exécution du travail (art. 6, par. 1, point f) du RGPD). Le consentement n’est pas retenu, car dans la relation de travail il ne peut, en règle générale, pas être donné librement.',
-    es: 'La base jurídica, cuando existe un comité de empresa (Betriebsrat), es el convenio de empresa (Betriebsvereinbarung) como acuerdo colectivo en el sentido del art. 88, apdo. 1, RGPD en relación con el § 26, apdo. 4, BDSG. Si no existe comité de empresa, el tratamiento se realiza para la ejecución de la relación laboral conforme al art. 6, apdo. 1, letra b, RGPD y al § 26, apdo. 1, BDSG, de forma complementaria para salvaguardar el interés legítimo en acreditar la correcta ejecución del trabajo (art. 6, apdo. 1, letra f, RGPD). No se recurre al consentimiento, ya que en la relación laboral por lo general no puede prestarse libremente.',
-    nl: 'De rechtsgrond is, voor zover er een ondernemingsraad (Betriebsrat) bestaat, de ondernemingsovereenkomst (Betriebsvereinbarung) als collectieve overeenkomst in de zin van art. 88, lid 1, AVG juncto § 26, lid 4, BDSG. Bestaat er geen ondernemingsraad, dan vindt de verwerking plaats voor de uitvoering van de arbeidsrelatie op grond van art. 6, lid 1, onder b, AVG en § 26, lid 1, BDSG, aanvullend ter behartiging van het gerechtvaardigd belang bij een bewijs van een behoorlijke uitvoering van het werk (art. 6, lid 1, onder f, AVG). Er wordt geen beroep gedaan op toestemming, omdat die in een arbeidsrelatie doorgaans niet vrij kan worden gegeven.',
-    pt: 'O fundamento jurídico, quando existe uma comissão de trabalhadores (Betriebsrat), é o acordo de empresa (Betriebsvereinbarung) enquanto acordo coletivo na aceção do art. 88.º, n.º 1, do RGPD em conjugação com o § 26, n.º 4, da BDSG. Não existindo comissão de trabalhadores, o tratamento é efetuado para a execução da relação de trabalho ao abrigo do art. 6.º, n.º 1, alínea b), do RGPD e do § 26, n.º 1, da BDSG, complementarmente para salvaguardar o interesse legítimo na prova da correta execução do trabalho (art. 6.º, n.º 1, alínea f), do RGPD). Não se recorre ao consentimento, pois na relação de trabalho, em regra, não pode ser dado livremente.',
-    da: 'Retsgrundlaget er, hvor der findes et samarbejdsudvalg (Betriebsrat), virksomhedsaftalen (Betriebsvereinbarung) som kollektiv aftale i henhold til artikel 88, stk. 1, i databeskyttelsesforordningen sammenholdt med § 26, stk. 4, BDSG. Findes der intet samarbejdsudvalg, sker behandlingen med henblik på opfyldelse af ansættelsesforholdet i henhold til artikel 6, stk. 1, litra b, og § 26, stk. 1, BDSG, supplerende for at varetage den legitime interesse i dokumentation for korrekt udført arbejde (artikel 6, stk. 1, litra f). Der støttes ikke på samtykke, da det i et ansættelsesforhold som regel ikke kan gives frivilligt.',
-    sv: 'Den rättsliga grunden är, där ett företagsråd (Betriebsrat) finns, företagsavtalet (Betriebsvereinbarung) som kollektivavtal i den mening som avses i artikel 88.1 i dataskyddsförordningen jämförd med § 26.4 BDSG. Om det inte finns något företagsråd sker behandlingen för att fullgöra anställningsförhållandet enligt artikel 6.1 b och § 26.1 BDSG, kompletterande för att tillvarata det berättigade intresset av bevis på korrekt utfört arbete (artikel 6.1 f). Samtycke åberopas inte, eftersom det i ett anställningsförhållande i regel inte kan lämnas frivilligt.',
-    nb: 'Det rettslige grunnlaget er, der det finnes et arbeidsmiljøutvalg (Betriebsrat), virksomhetsavtalen (Betriebsvereinbarung) som tariffavtale i henhold til artikkel 88 nr. 1 i personvernforordningen sammenholdt med § 26 nr. 4 BDSG. Finnes det ikke noe slikt utvalg, skjer behandlingen for å oppfylle arbeidsforholdet etter artikkel 6 nr. 1 bokstav b og § 26 nr. 1 BDSG, supplerende for å ivareta den berettigede interessen i dokumentasjon av korrekt utført arbeid (artikkel 6 nr. 1 bokstav f). Det bygges ikke på samtykke, ettersom det i et arbeidsforhold som regel ikke kan gis frivillig.',
-    el: 'Η νομική βάση, όπου υπάρχει Betriebsrat (εργοστασιακό συμβούλιο), είναι η Betriebsvereinbarung ως συλλογική συμφωνία κατά το άρθρο 88 παρ. 1 ΓΚΠΔ σε συνδυασμό με το § 26 παρ. 4 BDSG. Όπου δεν υπάρχει Betriebsrat, η επεξεργασία γίνεται για την εκτέλεση της εργασιακής σχέσης κατά το άρθρο 6 παρ. 1 στοιχ. β ΓΚΠΔ και το § 26 παρ. 1 BDSG, συμπληρωματικά για την προστασία του έννομου συμφέροντος στην απόδειξη της ορθής εκτέλεσης της εργασίας (άρθρο 6 παρ. 1 στοιχ. στ ΓΚΠΔ). Δεν στηριζόμαστε στη συγκατάθεση, επειδή στην εργασιακή σχέση, κατά κανόνα, δεν μπορεί να δοθεί ελεύθερα.',
-    ru: 'Правовым основанием, при наличии производственного совета (Betriebsrat), является производственное соглашение (Betriebsvereinbarung) как коллективное соглашение по смыслу ст. 88(1) GDPR во взаимосвязи с § 26(4) BDSG. При отсутствии производственного совета обработка осуществляется для исполнения трудовых отношений на основании ст. 6(1)(b) GDPR и § 26(1) BDSG, дополнительно для защиты законного интереса в подтверждении надлежащего выполнения работы (ст. 6(1)(f) GDPR). Согласие не используется в качестве основания, поскольку в трудовых отношениях оно, как правило, не может быть дано свободно.',
+    it: "La base giuridica è l’esecuzione del rapporto di lavoro (art. 6, par. 1, lett. b, GDPR) e, in via integrativa, il legittimo interesse a un riscontro della corretta esecuzione della prestazione (lett. f). L’eventuale Betriebsvereinbarung (art. 88 GDPR, § 26, c. 4, BDSG) deve rispettare anche gli artt. 5, 6, par. 1, e 9 GDPR. Non ci si fonda sul consenso, poiché nel rapporto di lavoro di regola non può essere prestato liberamente.",
+    en: "The legal basis is performance of the employment relationship (Art. 6(1)(b) GDPR), supplemented by the legitimate interest in evidence of proper performance of the work (Art. 6(1)(f)). Any works agreement (Betriebsvereinbarung, Art. 88 GDPR, section 26(4) BDSG) must also comply with Arts. 5, 6(1) and 9 GDPR. Consent is not relied upon, since in an employment relationship it generally cannot be given freely.",
+    de: "Rechtsgrundlage ist die Durchführung des Beschäftigungsverhältnisses (Art. 6 Abs. 1 lit. b DSGVO), ergänzend die Wahrung berechtigter Interessen an einem Nachweis ordnungsgemäßer Leistungserbringung (Art. 6 Abs. 1 lit. f DSGVO). Soweit eine Betriebsvereinbarung besteht (Art. 88 DSGVO, § 26 Abs. 4 BDSG), muss sie auch Art. 5, Art. 6 Abs. 1 und Art. 9 DSGVO einhalten. Auf eine Einwilligung wird nicht abgestellt, da diese im Arbeitsverhältnis regelmäßig nicht freiwillig erteilt werden kann.",
+    fr: "La base légale est l’exécution de la relation de travail (art. 6, par. 1, point b) du RGPD), complétée par l’intérêt légitime à disposer d’une preuve de la bonne exécution du travail (point f). Un éventuel accord d’entreprise (Betriebsvereinbarung, art. 88 RGPD, § 26, al. 4, BDSG) doit aussi respecter les art. 5, 6, par. 1, et 9 du RGPD. Le consentement n’est pas retenu, car dans la relation de travail il ne peut, en règle générale, pas être donné librement.",
+    es: "La base jurídica es la ejecución de la relación laboral (art. 6, apdo. 1, letra b, RGPD) y, de forma complementaria, el interés legítimo en acreditar la correcta ejecución del trabajo (letra f). El posible convenio de empresa (Betriebsvereinbarung, art. 88 RGPD, § 26, apdo. 4, BDSG) debe respetar también los arts. 5, 6, apdo. 1, y 9 RGPD. No se recurre al consentimiento, ya que en la relación laboral por lo general no puede prestarse libremente.",
+    nl: "De rechtsgrond is de uitvoering van de arbeidsrelatie (art. 6, lid 1, onder b, AVG), aangevuld met het gerechtvaardigd belang bij een bewijs van behoorlijke uitvoering van het werk (onder f). Een eventuele ondernemingsovereenkomst (Betriebsvereinbarung, art. 88 AVG, § 26, lid 4, BDSG) moet ook voldoen aan de art. 5, 6, lid 1, en 9 AVG. Er wordt geen beroep gedaan op toestemming, omdat die in een arbeidsrelatie doorgaans niet vrij kan worden gegeven.",
+    pt: "O fundamento jurídico é a execução da relação de trabalho (art. 6.º, n.º 1, alínea b), do RGPD) e, complementarmente, o interesse legítimo na prova da correta execução do trabalho (alínea f)). Um eventual acordo de empresa (Betriebsvereinbarung, art. 88.º do RGPD, § 26, n.º 4, BDSG) deve respeitar também os arts. 5.º, 6.º, n.º 1, e 9.º do RGPD. Não se recorre ao consentimento, pois na relação de trabalho, em regra, não pode ser dado livremente.",
+    da: "Retsgrundlaget er opfyldelse af ansættelsesforholdet (artikel 6, stk. 1, litra b, i GDPR), suppleret af den legitime interesse i dokumentation for korrekt udført arbejde (litra f). En eventuel virksomhedsaftale (Betriebsvereinbarung, artikel 88 i GDPR, § 26, stk. 4, BDSG) skal også overholde artikel 5, artikel 6, stk. 1, og artikel 9. Der støttes ikke på samtykke, da det i et ansættelsesforhold som regel ikke kan gives frivilligt.",
+    sv: "Den rättsliga grunden är fullgörandet av anställningsförhållandet (artikel 6.1 b i GDPR), kompletterad av det berättigade intresset av bevis på korrekt utfört arbete (artikel 6.1 f). Ett eventuellt företagsavtal (Betriebsvereinbarung, artikel 88 i GDPR, § 26.4 BDSG) måste också följa artiklarna 5, 6.1 och 9. Samtycke åberopas inte, eftersom det i ett anställningsförhållande i regel inte kan lämnas frivilligt.",
+    nb: "Det rettslige grunnlaget er oppfyllelse av arbeidsforholdet (artikkel 6 nr. 1 bokstav b i GDPR), supplert av den berettigede interessen i dokumentasjon av korrekt utført arbeid (bokstav f). En eventuell virksomhetsavtale (Betriebsvereinbarung, artikkel 88 i GDPR, § 26 nr. 4 BDSG) må også overholde artikkel 5, artikkel 6 nr. 1 og artikkel 9. Det bygges ikke på samtykke, ettersom det i et arbeidsforhold som regel ikke kan gis frivillig.",
+    el: "Η νομική βάση είναι η εκτέλεση της εργασιακής σχέσης (άρθρο 6 παρ. 1 στοιχ. β ΓΚΠΔ) και συμπληρωματικά το έννομο συμφέρον στην απόδειξη της ορθής εκτέλεσης της εργασίας (στοιχ. στ). Τυχόν Betriebsvereinbarung (άρθρο 88 ΓΚΠΔ, § 26 παρ. 4 BDSG) πρέπει να τηρεί και τα άρθρα 5, 6 παρ. 1 και 9 ΓΚΠΔ. Δεν στηριζόμαστε στη συγκατάθεση, επειδή στην εργασιακή σχέση, κατά κανόνα, δεν μπορεί να δοθεί ελεύθερα.",
+    ru: "Правовым основанием является исполнение трудовых отношений (ст. 6(1)(b) GDPR) и дополнительно законный интерес в подтверждении надлежащего выполнения работы (ст. 6(1)(f)). Возможное производственное соглашение (Betriebsvereinbarung, ст. 88 GDPR, § 26(4) BDSG) должно соблюдать также ст. 5, 6(1) и 9 GDPR. Согласие не используется, поскольку в трудовых отношениях оно, как правило, не может быть дано свободно.",
   },
 };
 
@@ -423,6 +451,68 @@ function resolveRetentionLegal(locale: InfLocale, codiceISO?: string): string {
   return ov?.[locale] ?? ov?.en ?? '';
 }
 
+// ── Paesi fuori dal Regolamento UE ──
+// La Svizzera ha una legge sua (LPD/DSG, RS 235.1), il Regno Unito lo UK GDPR:
+// cornice, base giuridica e diritti cambiano. Verificato su fedlex il 29/12/2026.
+const INTRO_OVERRIDE: Record<string, Record<InfLocale, string>> = {
+  CH: {
+ "it": "Ai sensi dell’art. 19 della legge federale sulla protezione dei dati (LPD, RS 235.1), {azienda} fornisce le seguenti informazioni sul trattamento dei dati di geolocalizzazione del personale.",
+ "en": "Pursuant to Art. 19 of the Swiss Federal Act on Data Protection (FADP, SR 235.1), {azienda} provides the following information on the processing of staff geolocation data.",
+ "de": "Gemäss Art. 19 des Datenschutzgesetzes (DSG, SR 235.1) informiert {azienda} über die Bearbeitung der Standortdaten der Mitarbeitenden.",
+ "fr": "Conformément à l’art. 19 de la loi fédérale sur la protection des données (LPD, RS 235.1), {azienda} fournit les informations suivantes sur le traitement des données de géolocalisation du personnel.",
+ "es": "Conforme al art. 19 de la ley federal suiza de protección de datos (LPD, RS 235.1), {azienda} facilita la siguiente información sobre el tratamiento de los datos de geolocalización del personal.",
+ "nl": "Op grond van art. 19 van de Zwitserse federale wet op de gegevensbescherming (FADP, SR 235.1) verstrekt {azienda} de volgende informatie over de verwerking van geolocatiegegevens van het personeel.",
+ "pt": "Nos termos do art. 19.º da lei federal suíça de proteção de dados (FADP, SR 235.1), {azienda} presta as seguintes informações sobre o tratamento dos dados de geolocalização do pessoal.",
+ "da": "I henhold til art. 19 i den schweiziske databeskyttelseslov (FADP, SR 235.1) giver {azienda} følgende oplysninger om behandlingen af medarbejdernes geolokationsdata.",
+ "sv": "Enligt art. 19 i den schweiziska dataskyddslagen (FADP, SR 235.1) lämnar {azienda} följande information om behandlingen av personalens positionsuppgifter.",
+ "nb": "I henhold til art. 19 i den sveitsiske personvernloven (FADP, SR 235.1) gir {azienda} følgende informasjon om behandlingen av de ansattes posisjonsdata.",
+ "el": "Σύμφωνα με το άρθρο 19 του ελβετικού ομοσπονδιακού νόμου για την προστασία δεδομένων (FADP, SR 235.1), η {azienda} παρέχει τις ακόλουθες πληροφορίες για την επεξεργασία των δεδομένων γεωεντοπισμού του προσωπικού.",
+ "ru": "В соответствии со ст. 19 Федерального закона Швейцарии о защите данных (FADP, SR 235.1) {azienda} предоставляет следующую информацию об обработке данных геолокации персонала."
+},
+  GB: {
+ "it": "Ai sensi degli artt. 13 e 14 dello UK GDPR, {azienda} fornisce le seguenti informazioni sul trattamento dei dati di geolocalizzazione del personale.",
+ "en": "Pursuant to Articles 13 and 14 of the UK GDPR, {azienda} provides the following information on the processing of staff geolocation data.",
+ "de": "Gemäss Art. 13 und 14 der UK GDPR informiert {azienda} über die Verarbeitung der Standortdaten der Beschäftigten.",
+ "fr": "Conformément aux art. 13 et 14 du UK GDPR, {azienda} fournit les informations suivantes sur le traitement des données de géolocalisation du personnel.",
+ "es": "Conforme a los arts. 13 y 14 del UK GDPR, {azienda} facilita la siguiente información sobre el tratamiento de los datos de geolocalización del personal.",
+ "nl": "Op grond van art. 13 en 14 van de UK GDPR verstrekt {azienda} de volgende informatie over de verwerking van geolocatiegegevens van het personeel.",
+ "pt": "Nos termos dos arts. 13.º e 14.º do UK GDPR, {azienda} presta as seguintes informações sobre o tratamento dos dados de geolocalização do pessoal.",
+ "da": "I henhold til artikel 13 og 14 i UK GDPR giver {azienda} følgende oplysninger om behandlingen af medarbejdernes geolokationsdata.",
+ "sv": "Enligt artiklarna 13 och 14 i UK GDPR lämnar {azienda} följande information om behandlingen av personalens positionsuppgifter.",
+ "nb": "I henhold til artikkel 13 og 14 i UK GDPR gir {azienda} følgende informasjon om behandlingen av de ansattes posisjonsdata.",
+ "el": "Σύμφωνα με τα άρθρα 13 και 14 του UK GDPR, η {azienda} παρέχει τις ακόλουθες πληροφορίες για την επεξεργασία των δεδομένων γεωεντοπισμού του προσωπικού.",
+ "ru": "В соответствии со ст. 13 и 14 UK GDPR {azienda} предоставляет следующую информацию об обработке данных геолокации персонала."
+},
+};
+
+const CH_DIRITTI: Record<InfLocale, string> = {
+ "it": "Il lavoratore può chiedere l’accesso (art. 25 LPD), la consegna o trasmissione dei dati (art. 28) e la rettifica (art. 32), opporsi al trattamento e agire a tutela della personalità (artt. 30 e 32), e segnalare una violazione all’IFPDT (art. 49). Se i dati sono comunicati all’estero: Stato ______ e garanzie ______.",
+ "en": "The employee may request access (Art. 25 FADP), data release or portability (Art. 28) and rectification (Art. 32), object to processing and bring a personality-rights action (Arts. 30 and 32), and report a breach to the FDPIC (Art. 49). If data is disclosed abroad: country ______ and safeguards ______.",
+ "de": "Die betroffene Person kann Auskunft (Art. 25 DSG), Datenherausgabe oder -übertragung (Art. 28) und Berichtigung (Art. 32) verlangen, der Bearbeitung widersprechen und zum Schutz der Persönlichkeit klagen (Art. 30 und 32) sowie beim EDÖB Anzeige erstatten (Art. 49). Bei Bekanntgabe ins Ausland: Staat ______ und Garantien ______.",
+ "fr": "La personne concernée peut demander l’accès (art. 25 LPD), la remise ou la transmission de ses données (art. 28) et leur rectification (art. 32), s’opposer au traitement et agir pour la protection de sa personnalité (art. 30 et 32), et dénoncer une violation au PFPDT (art. 49). En cas de communication à l’étranger : État ______ et garanties ______.",
+ "es": "El trabajador puede solicitar el acceso (art. 25 LPD), la entrega o transmisión de sus datos (art. 28) y la rectificación (art. 32), oponerse al tratamiento y actuar en defensa de su personalidad (arts. 30 y 32), y denunciar una infracción ante el PFPDT (art. 49). Si los datos se comunican al extranjero: país ______ y garantías ______.",
+ "nl": "De werknemer kan inzage vragen (art. 25 FADP), afgifte of overdracht van gegevens (art. 28) en rectificatie (art. 32), bezwaar maken en een vordering instellen ter bescherming van zijn persoonlijkheid (art. 30 en 32), en een schending melden bij de FDPIC (art. 49). Bij doorgifte naar het buitenland: land ______ en waarborgen ______.",
+ "pt": "O trabalhador pode pedir o acesso (art. 25.º FADP), a entrega ou transmissão dos dados (art. 28.º) e a retificação (art. 32.º), opor-se ao tratamento e agir em defesa da sua personalidade (arts. 30.º e 32.º), e denunciar uma violação ao FDPIC (art. 49.º). Se os dados forem comunicados para o estrangeiro: país ______ e garantias ______.",
+ "da": "Medarbejderen kan anmode om indsigt (art. 25 FADP), udlevering eller overførsel af oplysninger (art. 28) og berigtigelse (art. 32), gøre indsigelse og anlægge sag til beskyttelse af sin personlighed (art. 30 og 32) samt anmelde en overtrædelse til FDPIC (art. 49). Ved videregivelse til udlandet: land ______ og garantier ______.",
+ "sv": "Den anställde kan begära tillgång (art. 25 FADP), utlämnande eller överföring av uppgifter (art. 28) och rättelse (art. 32), invända mot behandlingen och föra talan till skydd för sin personlighet (art. 30 och 32) samt anmäla en överträdelse till FDPIC (art. 49). Vid utlämnande till utlandet: land ______ och skyddsåtgärder ______.",
+ "nb": "Arbeidstakeren kan be om innsyn (art. 25 FADP), utlevering eller overføring av opplysninger (art. 28) og retting (art. 32), protestere mot behandlingen og reise sak til vern av sin personlighet (art. 30 og 32) samt melde et brudd til FDPIC (art. 49). Ved utlevering til utlandet: land ______ og garantier ______.",
+ "el": "Ο εργαζόμενος μπορεί να ζητήσει πρόσβαση (άρθρο 25 FADP), παράδοση ή διαβίβαση των δεδομένων (άρθρο 28) και διόρθωση (άρθρο 32), να αντιταχθεί στην επεξεργασία και να ασκήσει αγωγή για την προστασία της προσωπικότητάς του (άρθρα 30 και 32) και να καταγγείλει παραβίαση στον FDPIC (άρθρο 49). Αν τα δεδομένα διαβιβάζονται στο εξωτερικό: χώρα ______ και εγγυήσεις ______.",
+ "ru": "Работник может запросить доступ (ст. 25 FADP), выдачу или передачу данных (ст. 28) и исправление (ст. 32), возразить против обработки и подать иск о защите личности (ст. 30 и 32), а также сообщить о нарушении в FDPIC (ст. 49). При передаче данных за границу: государство ______ и гарантии ______."
+};
+
+/** Le sezioni comuni, adattate al paese quando il Regolamento UE non è la cornice. */
+function sezioniPerPaese(t: Template, locale: InfLocale, codiceISO?: string): Sezione[] {
+  if (codiceISO?.toUpperCase() !== 'CH') return t.sezioni;
+  return t.sezioni.map((s, n) => (n === 6 ? { ...s, testo: CH_DIRITTI[locale] ?? CH_DIRITTI.en } : s));
+}
+
+function art22Sezione(locale: InfLocale, codiceISO?: string): { titolo: string; testo: string } {
+  const sec = ART22_SECTION[locale] ?? ART22_SECTION.en;
+  if (codiceISO?.toUpperCase() !== 'CH') return sec;
+  const ch = (v: string) => v.replace(/(art\.?|Art\.?|artikel|artikkel|άρθρο|ст\.)\s*22([^0-9]{0,8})(GDPR|DSGVO|RGPD|AVG|ΓΚΠΔ|Databeskyttelsesforordningen|personvernforordningen|dataskyddsförordningen)/i, '$1 21 FADP');
+  return { titolo: sec.titolo, testo: ch(sec.testo) };
+}
+
 function fill(s: string, i: InfInputs): string {
   return s
     .replace(/\{azienda\}/g, i.azienda || '-')
@@ -450,19 +540,17 @@ export function buildInformativa(locale: InfLocale, i: InfInputs, codiceISO?: st
   const baseGiuridica = resolveBaseGiuridica(locale, codiceISO);
   const conservazioneLegale = resolveRetentionLegal(locale, codiceISO);
   const integrita = resolveIntegritaDispositivo(locale, i.integritaDispositivo);
-  const intro = codiceISO?.toUpperCase() === 'GB'
-    ? fill(t.intro, i).replace('Regulation (EU) 2016/679 (GDPR)', 'the UK GDPR')
-    : fill(t.intro, i);
+  const intro = fill(INTRO_OVERRIDE[codiceISO?.toUpperCase() ?? '']?.[locale] ?? t.intro, i);
   const parts: string[] = [t.titolo, '', intro, ''];
   if (i.dpo && i.dpo.trim()) parts.push(fill(t.dpoLine.replace(/\{dpo\}/g, i.dpo), i), '');
-  for (const sez of t.sezioni) {
+  for (const sez of sezioniPerPaese(t, locale, codiceISO)) {
     const testo = sez.testo
       .replace(/\{baseGiuridica\}/g, baseGiuridica)
       .replace(/\{conservazioneLegale\}/g, conservazioneLegale)
       .replace(/\{integritaDispositivo\}/g, integrita);
     parts.push(sez.titolo, fill(testo, i), '');
   }
-  const art22 = ART22_SECTION[locale] ?? ART22_SECTION.en;
+  const art22 = art22Sezione(locale, codiceISO);
   parts.push(art22.titolo, art22.testo, '');
   const cod = codetermSezione(locale, i, codiceISO);
   if (cod) parts.push(cod.titolo, cod.testo, '');
@@ -490,7 +578,7 @@ export function buildInformativaDoc(locale: InfLocale, i: InfInputs, codiceISO?:
   const baseGiuridica = resolveBaseGiuridica(locale, codiceISO);
   const conservazioneLegale = resolveRetentionLegal(locale, codiceISO);
   const integrita = resolveIntegritaDispositivo(locale, i.integritaDispositivo);
-  const sezioni = t.sezioni.map((s) => ({
+  const sezioni = sezioniPerPaese(t, locale, codiceISO).map((s) => ({
     titolo: s.titolo,
     testo: fill(
       s.testo
@@ -500,16 +588,13 @@ export function buildInformativaDoc(locale: InfLocale, i: InfInputs, codiceISO?:
       i,
     ),
   }));
-  const art22 = ART22_SECTION[locale] ?? ART22_SECTION.en;
+  const art22 = art22Sezione(locale, codiceISO);
   sezioni.push(art22);
   const cod = codetermSezione(locale, i, codiceISO);
   if (cod) sezioni.push(cod);
   return {
     titolo: t.titolo,
-    // Nel Regno Unito non si applica il Regolamento UE ma lo UK GDPR.
-    intro: codiceISO?.toUpperCase() === 'GB'
-      ? fill(t.intro, i).replace('Regulation (EU) 2016/679 (GDPR)', 'the UK GDPR')
-      : fill(t.intro, i),
+    intro: fill(INTRO_OVERRIDE[codiceISO?.toUpperCase() ?? '']?.[locale] ?? t.intro, i),
     dpo: i.dpo && i.dpo.trim() ? fill(t.dpoLine.replace(/\{dpo\}/g, i.dpo), i) : undefined,
     sezioni,
     chiusura: t.chiusura,

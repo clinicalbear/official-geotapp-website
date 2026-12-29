@@ -66,7 +66,11 @@ describe('tipoImporto', () => {
     // 'caso-gps' a 'massimale'. Il caso Ceska posta e' provato dalla relazione
     // UOOU 2012 e dalla sentenza 6 A 42/2013, ma la cifra di 80.000 CZK compare
     // solo su epravo.cz: stessa regola applicata ad AL e SK il 17/08.
-    expect(conta).toEqual({ 'caso-gps': 9, 'caso-affine': 10, massimale: 20 });
+    // Aggiornato di proposito il 29/12/2026: l'Italia torna a 'caso-gps'. La cifra
+    // di riferimento ora e' il provvedimento Foodinho del 13/11/2024 (doc-web
+    // 10074601, 5 milioni): fra le violazioni c'e' la geolocalizzazione dei rider
+    // anche fuori dall'orario; il testo dice che la somma copre tutte le violazioni.
+    expect(conta).toEqual({ 'caso-gps': 10, 'caso-affine': 9, massimale: 20 });
   });
 
   it('la maggioranza delle schede NON poggia su un caso GPS: e il motivo per cui la qualifica esiste', () => {

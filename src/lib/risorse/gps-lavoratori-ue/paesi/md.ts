@@ -20,6 +20,11 @@ const FONTE_CNPDCP_RECLAMI = {
   titolo: 'CNPDCP, presentare un reclamo',
   url: 'https://datepersonale.md/about/plingeri-si-petitii/',
 };
+const FONTE_LEGGE_175 = {
+  titolo:
+    'CNPDCP, modifiche alla normativa sui dati personali: la legge n. 175/2021 abolisce l\'obbligo di notifica',
+  url: 'https://datepersonale.md/en/amendment-of-certain-legal-provisions-in-the-field-of-personal-data-protection/',
+};
 const FONTE_DLA_PIPER = {
   titolo:
     'Legge 195/2024 sulla protezione dei dati personali, in vigore dal 23 agosto 2026 (art. 35 DPIA, art. 88 sanzioni), testo inglese pubblicato dal CNPDCP',
@@ -163,7 +168,7 @@ export const moldova: SchedaPaese = {
         ru: "Обязанность уведомлять CNPDCP о системах данных или регистрировать их отменена с 10 января 2022 г. и заменена оценкой воздействия, которую проводит оператор.",
         el: 'Η υποχρέωση γνωστοποίησης/καταχώρισης των συστημάτων δεδομένων στη CNPDCP καταργήθηκε από τις 10 Ιανουαρίου 2022 και αντικαταστάθηκε από εκτίμηση αντικτύπου με ευθύνη του υπευθύνου επεξεργασίας.',
       },
-      fonte: FONTE_DLA_PIPER,
+      fonte: FONTE_LEGGE_175,
     },
     {
       voce: {
@@ -415,6 +420,7 @@ export const moldova: SchedaPaese = {
   fonti: [
     FONTE_CNPDCP_RECLAMI,
     FONTE_DLA_PIPER,
+    FONTE_LEGGE_175,
     FONTE_CODICE_LAVORO,
     FONTE_LISTA_DPIA,
     FONTE_GDPR,

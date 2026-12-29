@@ -279,28 +279,28 @@ export default function VerifierContent({ copy, locale }: VerifierContentProps) 
           <div className="l-code">
             <div className="hd"><i /><i /><i /><span>{copy.download_cli_title}</span></div>
             <pre>{locale.split('-')[0] === 'it'
-              ? `# Verifica un report ZIP\nnpx geotapp-report-verify report.zip\n\n# Output JSON per integrazione\nnpx geotapp-report-verify report.zip --json`
+              ? `# Verifica un report ZIP\nnode geotapp-report-verify.cjs report.zip\n\n# Output JSON per integrazione\nnode geotapp-report-verify.cjs report.zip --json`
               : locale.split('-')[0] === 'de'
-              ? `# Bericht-ZIP prüfen\nnpx geotapp-report-verify report.zip\n\n# JSON-Ausgabe zur Einbindung\nnpx geotapp-report-verify report.zip --json`
+              ? `# Bericht-ZIP prüfen\nnode geotapp-report-verify.cjs report.zip\n\n# JSON-Ausgabe zur Einbindung\nnode geotapp-report-verify.cjs report.zip --json`
               : locale.split('-')[0] === 'nl'
-              ? `# Rapport-ZIP controleren\nnpx geotapp-report-verify report.zip\n\n# JSON-uitvoer voor integratie\nnpx geotapp-report-verify report.zip --json`
+              ? `# Rapport-ZIP controleren\nnode geotapp-report-verify.cjs report.zip\n\n# JSON-uitvoer voor integratie\nnode geotapp-report-verify.cjs report.zip --json`
               : locale.split('-')[0] === 'fr'
-              ? `# Vérifier un rapport ZIP\nnpx geotapp-report-verify report.zip\n\n# Sortie JSON pour l'intégration\nnpx geotapp-report-verify report.zip --json`
+              ? `# Vérifier un rapport ZIP\nnode geotapp-report-verify.cjs report.zip\n\n# Sortie JSON pour l'intégration\nnode geotapp-report-verify.cjs report.zip --json`
               : locale.split('-')[0] === 'es'
-              ? `# Verificar un informe ZIP\nnpx geotapp-report-verify report.zip\n\n# Salida JSON para la integración\nnpx geotapp-report-verify report.zip --json`
+              ? `# Verificar un informe ZIP\nnode geotapp-report-verify.cjs report.zip\n\n# Salida JSON para la integración\nnode geotapp-report-verify.cjs report.zip --json`
               : locale.split('-')[0] === 'pt'
-              ? `# Verificar um relatório ZIP\nnpx geotapp-report-verify report.zip\n\n# Saída JSON para integração\nnpx geotapp-report-verify report.zip --json`
+              ? `# Verificar um relatório ZIP\nnode geotapp-report-verify.cjs report.zip\n\n# Saída JSON para integração\nnode geotapp-report-verify.cjs report.zip --json`
               : locale.split('-')[0] === 'da'
-              ? `# Verificér en rapport-ZIP\nnpx geotapp-report-verify report.zip\n\n# JSON-output til integration\nnpx geotapp-report-verify report.zip --json`
+              ? `# Verificér en rapport-ZIP\nnode geotapp-report-verify.cjs report.zip\n\n# JSON-output til integration\nnode geotapp-report-verify.cjs report.zip --json`
               : locale.split('-')[0] === 'sv'
-              ? `# Kontrollera en rapport-ZIP\nnpx geotapp-report-verify report.zip\n\n# JSON-utdata för integration\nnpx geotapp-report-verify report.zip --json`
+              ? `# Kontrollera en rapport-ZIP\nnode geotapp-report-verify.cjs report.zip\n\n# JSON-utdata för integration\nnode geotapp-report-verify.cjs report.zip --json`
               : locale.split('-')[0] === 'nb'
-              ? `# Verifiser en rapport-ZIP\nnpx geotapp-report-verify report.zip\n\n# JSON-utdata for integrasjon\nnpx geotapp-report-verify report.zip --json`
+              ? `# Verifiser en rapport-ZIP\nnode geotapp-report-verify.cjs report.zip\n\n# JSON-utdata for integrasjon\nnode geotapp-report-verify.cjs report.zip --json`
               : locale.split('-')[0] === 'el'
-              ? `# Επαλήθευση μιας αναφοράς ZIP\nnpx geotapp-report-verify report.zip\n\n# Έξοδος JSON για ενσωμάτωση\nnpx geotapp-report-verify report.zip --json`
+              ? `# Επαλήθευση μιας αναφοράς ZIP\nnode geotapp-report-verify.cjs report.zip\n\n# Έξοδος JSON για ενσωμάτωση\nnode geotapp-report-verify.cjs report.zip --json`
               : locale.split('-')[0] === 'ru'
-              ? `# Проверить отчёт в формате ZIP\nnpx geotapp-report-verify report.zip\n\n# Вывод в формате JSON для интеграции\nnpx geotapp-report-verify report.zip --json`
-              : `# Verify a report ZIP\nnpx geotapp-report-verify report.zip\n\n# JSON output for integration\nnpx geotapp-report-verify report.zip --json`}</pre>
+              ? `# Проверить отчёт в формате ZIP\nnode geotapp-report-verify.cjs report.zip\n\n# Вывод в формате JSON для интеграции\nnode geotapp-report-verify.cjs report.zip --json`
+              : `# Verify a report ZIP\nnode geotapp-report-verify.cjs report.zip\n\n# JSON output for integration\nnode geotapp-report-verify.cjs report.zip --json`}</pre>
           </div>
           <div className="l-code">
             <div className="hd"><i /><i /><i /><span>{copy.download_api_title}</span></div>

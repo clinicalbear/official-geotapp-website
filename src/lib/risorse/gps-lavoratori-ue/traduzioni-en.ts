@@ -291,8 +291,8 @@ export const TESTI_EN: Readonly<Record<string, string>> = {
     "NAIH, fine against Auchan (monitoring of employees)",
   "NAIH (Garante ungherese), pagina ufficiale":
     "NAIH (Hungarian data protection authority), official page",
-  "Legge sulla protezione dei dati (ZZLD), testo consolidato sul sito del CPDP (art. 25д e 25и; ultima modifica ДВ 70/2024)":
-    "Personal Data Protection Act (ZZLD), consolidated text on the CPDP website (arts. 25d and 25i; last amended SG 70/2024)",
+  "Legge sulla protezione dei dati (ZZLD), testo consolidato sul sito del CPDP (art. 25д e 25и; ultima modifica ДВ 69/2026)":
+    "Personal Data Protection Act (ZZLD), consolidated text on the CPDP website (arts. 25d and 25i; last amended SG 69/2026)",
   "CPDP (Garante bulgaro), guida sulla privacy sul luogo di lavoro (2014, anteriore al GDPR), par. 3.5.2 sistemi GPS":
     "CPDP (Bulgarian data protection authority), guide to privacy in the workplace (2014, pre-GDPR), section 3.5.2 GPS systems",
   "CPDP, lista dei trattamenti che richiedono una DPIA (art. 35.4)":
@@ -528,4 +528,10 @@ export const TESTI_EN: Readonly<Record<string, string>> = {
     "VDAI, list of the 2026 decisions (fines, orders and others)",
   "EDPB, linee guida 05/2020 sul consenso ai sensi del regolamento 2016/679, par. 21 (squilibrio di potere nel rapporto di lavoro)":
     "EDPB, Guidelines 05/2020 on consent under Regulation 2016/679, para. 21 (imbalance of power in the employment context)",
+  "Garante Privacy, Provvedimento del 13 novembre 2024 (Foodinho, gruppo Glovo, doc-web 10074601)":
+    "Garante Privacy, decision of 13 November 2024 (Foodinho, Glovo group, doc-web 10074601)",
+  "CNPDCP, modifiche alla normativa sui dati personali: la legge n. 175/2021 abolisce l'obbligo di notifica":
+    "CNPDCP, amendments to the personal data rules: Law no. 175/2021 abolishes the notification obligation",
+  "Legge sulla cooperazione nelle imprese (yhteistoimintalaki 1333/2021), testo consolidato in finlandese (Finlex)":
+    "Act on Co-operation within Undertakings (yhteistoimintalaki 1333/2021), consolidated text in Finnish (Finlex)",
 };
