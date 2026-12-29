@@ -152,7 +152,7 @@ const content: SettoreContent = {
         a: 'Ja. GeoTapp maakt aan het eind van de klus automatisch een verzegeld rapport met gps, foto\'s en tijdstempel. De klant ontvangt het en controleert het zelf, zonder toegang tot uw systeem.',
       },
       {
-        q: 'Is GeoTapp conform de AVG voor de geolocatie van werknemers?',
+        q: 'Is GeoTapp gebouwd om binnen de AVG te blijven bij geolocatie van werknemers?',
         a: 'GeoTapp is gebouwd om binnen de kaders van de AVG te blijven: het legt de locatie alleen vast op het moment van registreren of bij een bewijsfoto, nooit doorlopend, laat de privacyverklaring in de app ondertekenen en verzamelt geen onnodige gegevens.',
       },
       {

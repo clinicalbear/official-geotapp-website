@@ -91,6 +91,21 @@ interface SchedaPaeseViewProps {
   regional?: React.ReactNode;
 }
 
+const IN_BREVE: Record<string, string> = {
+  it: 'In breve: prima di usare il GPS qui servono',
+  en: 'In short: before using GPS here you need',
+  de: 'Kurz gesagt: Vor der GPS-Ortung brauchst du hier',
+  fr: 'En bref : avant d’utiliser le GPS ici, il te faut',
+  es: 'En resumen: antes de usar el GPS aquí necesitas',
+  pt: 'Em resumo: antes de usar o GPS aqui precisas de',
+  nl: 'Kort gezegd: voor je hier gps gebruikt, heb je nodig',
+  sv: 'Kort sagt: innan du använder GPS här behöver du',
+  nb: 'Kort sagt: før du bruker GPS her trenger du',
+  da: 'Kort sagt: før du bruger GPS her, skal du have',
+  el: 'Με λίγα λόγια: πριν χρησιμοποιήσετε GPS εδώ χρειάζεστε',
+  ru: 'Коротко: до использования GPS здесь нужно',
+};
+
 const BADGE_CLASS: Record<RispostaChecklist, string> = {
   si: 'rs-badge--si',
   no: 'rs-badge--no',
@@ -175,6 +190,9 @@ export default function SchedaPaeseView({
   ];
   const nn = (n: number) => <span className="n">{String(n).padStart(2, '0')}</span>;
 
+  const obbligatorie = scheda.checklist
+    .filter((v) => v.risposta === 'si')
+    .map((v) => loc(v.voce, locale));
   return (
     <ResPage locale={locale}>
       {/* testata */}
@@ -220,6 +238,14 @@ export default function SchedaPaeseView({
       </ResSec>
 
       <ResLong locale={locale} toc={toc} current="/risorse/gps-lavoratori-ue/">
+        {/* risposta breve: solo le voci della checklist segnate come obbligatorie */}
+        {obbligatorie.length > 0 && (
+          <div className="rs-note" style={{ borderLeft: '4px solid #1E3A2F', paddingLeft: 16 }}>
+            <b>{IN_BREVE[locale.split('-')[0]] ?? IN_BREVE.en}</b>
+            <ul>{obbligatorie.map((v, i) => <li key={i}>{v}</li>)}</ul>
+          </div>
+        )}
+
         {/* 1. cosa serve */}
         <h2 id="s1">{nn(1)}{dict.titoloChecklist}</h2>
         <p className="rs-note">{dict.cosaServeLegenda}</p>

@@ -858,6 +858,11 @@ const voci = [
   { source: "/blog/en/2026/05/31/gps-tracking-employee-privacy-notice-uk-2026", destination: "/en/blog/", permanent: true },
   { source: "/blog/fr/2026/03/18/gestion-dequipe-comment-organiser-les-departs-et-les-affectations-en-5-minutes/", destination: "/fr/blog/", permanent: true },
   { source: "/blog/fr/2026/03/18/gestion-dequipe-comment-organiser-les-departs-et-les-affectations-en-5-minutes", destination: "/fr/blog/", permanent: true },
+  // 29/12/2026: tre modelli tedeschi quasi uguali uniti nel primo.
+  { source: "/blog/de/2026/05/31/muster-fur-die-gps-mitarbeiterinformation-formular-2026-fertiggestellt-und-dsgvo-konform/", destination: "/blog/de/2026/04/22/muster-datenschutzerklaerung-gps-mitarbeiterortung-2026/", permanent: true },
+  { source: "/blog/de/2026/05/31/muster-fur-die-gps-mitarbeiterinformation-formular-2026-fertiggestellt-und-dsgvo-konform", destination: "/blog/de/2026/04/22/muster-datenschutzerklaerung-gps-mitarbeiterortung-2026/", permanent: true },
+  { source: "/blog/de/2026/07/03/gps-datenschutzerklaerung-mitarbeiter-muster/", destination: "/blog/de/2026/04/22/muster-datenschutzerklaerung-gps-mitarbeiterortung-2026/", permanent: true },
+  { source: "/blog/de/2026/07/03/gps-datenschutzerklaerung-mitarbeiter-muster", destination: "/blog/de/2026/04/22/muster-datenschutzerklaerung-gps-mitarbeiterortung-2026/", permanent: true },
 ];
 
 // 05/10/2026: i 14 post russi qui sopra non scattavano MAI. La richiesta arriva con il

@@ -104,7 +104,7 @@ export const GUIDE_SETTORE: Record<string, Partial<Record<SettoreSlug, GuidaSett
     "pulizie": [
       { titolo: "Contractwisseling schoonmaak: wie neemt het personeel over?", href: "/blog/nl/2026/08/11/contractwisseling-schoonmaak-personeel-overnemen/" },
       { titolo: "CAO Schoonmaak 2026: loonsverhoging en wat het voor je marge betekent", href: "/blog/nl/2026/06/04/cao-schoonmaak-2026-loon-marge/" },
-      { titolo: "Schoonmaaksoftware en de AVG: GPS-registratie zonder boetes", href: "/blog/nl/2026/05/30/software-schoonmaakbedrijven-avg-gps-2026/" },
+      { titolo: "Schoonmaaksoftware en de AVG: zo ga je om met GPS en uren", href: "/blog/nl/2026/05/30/software-schoonmaakbedrijven-avg-gps-2026/" },
       { titolo: "Schoonmaak en de Arbeidstijdenwet: urenregistratie CAO-proof", href: "/blog/nl/2026/05/31/urenregistratie-schoonmaak-cao-arbeidstijdenwet-2026/" },
     ],
     "sicurezza": [

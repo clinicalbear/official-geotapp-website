@@ -153,7 +153,7 @@ const content: SettoreContent = {
       },
       {
         q: 'GeoTapp è conforme al GDPR per la geolocalizzazione dei dipendenti?',
-        a: "GeoTapp è costruito per stare dentro i paletti del GDPR: traccia la posizione solo durante l'orario di lavoro attivo, include modulistica per l'informativa ai dipendenti e non raccoglie dati non necessari, secondo le linee guida del Garante Privacy italiano.",
+        a: "GeoTapp è costruito per stare dentro i paletti del GDPR: registra la posizione solo quando l'operatore timbra (entrata, pause, uscita) o scatta una foto di prova, mai in continuo, include modulistica per l'informativa ai dipendenti e non raccoglie dati non necessari, secondo le linee guida del Garante Privacy italiano.",
       },
       {
         q: 'Come gestisco squadre distribuite su più siti contemporaneamente?',

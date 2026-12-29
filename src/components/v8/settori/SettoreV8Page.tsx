@@ -22,6 +22,7 @@ import RisorsaFaq from '@/components/risorse/RisorsaFaq';
 import { EUR_PRICES, convertEurToLocale, getCurrencyForLocale } from '@/lib/pricing';
 import { CROSS_TITLE, DEEPEN_LABEL, NORM_LINKS, NORM_TITLE, OTHER_SETTORI } from './settore-dati';
 import TrialClickTracker from './TrialClickTracker';
+import ModuloScaricabile from './ModuloScaricabile';
 import V8PressBar from '@/components/v8/V8PressBar';
 import { getDictionary } from '@/lib/i18n/dictionaries';
 
@@ -139,6 +140,7 @@ export default function SettoreV8Page({ model, content, locale, settore, novita,
           </div>
         </div>
       </section>
+      <ModuloScaricabile locale={locale} settore={settore} />
       <section className="sec stx-b stx-b--alt" id="come-funziona">
         <div className="wrap">
           <h2 className="h2" data-rv>{content.workflow.title}</h2>
