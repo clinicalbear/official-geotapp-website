@@ -12,7 +12,7 @@ import Link from 'next/link';
 // nessuna rottura dei signup veri prima che le chiavi siano in env.
 const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || '';
 import { trackEvent, consumeTrialSource } from '@/lib/analytics';
-import { FASCE_OPERATORI, SETTORI, type FasciaOperatori, type Settore, buildTrialPayload, leggiOrigine } from '@/lib/trial/payload';
+import { FASCE_OPERATORI, SETTORI, type FasciaOperatori, type Settore, PASSWORD_MIN, buildTrialPayload, destinazioneDopoIscrizione, leggiOrigine, passwordValida } from '@/lib/trial/payload';
 import { trialErrorMessage, trialErrorForAnalytics } from '@/lib/trial/errors';
 import VideoTutorial from '@/components/VideoTutorial';
 import { V8Folio, ARROW } from '@/components/v8/prodotti/V8Hero';
@@ -45,6 +45,23 @@ export default function TrialForm({ issue, kicker, intro }: { issue: string; kic
   }, [submitted]);
 
   const [email, setEmail] = useState('');
+  // Password scelta qui (30/12/2026): chi si iscrive entra in Flow subito. Prima
+  // arrivava per email, e chi non trovava la mail non entrava mai.
+  const [password, setPassword] = useState('');
+  const [mostraPassword, setMostraPassword] = useState(false);
+  // Iscrizione riuscita, si sta aprendo Flow: il pulsante resta occupato e
+  // l'uscita dalla pagina non e' un abbandono.
+  const [entrando, setEntrando] = useState(false);
+  const iscritto = useRef(false);
+
+  // Chi torna qui col tasto indietro ritrova la pagina com'era: si libera il pulsante.
+  useEffect(() => {
+    const alRitorno = (e: PageTransitionEvent) => {
+      if (e.persisted) setEntrando(false);
+    };
+    window.addEventListener('pageshow', alRitorno);
+    return () => window.removeEventListener('pageshow', alRitorno);
+  }, []);
   // Honeypot anti-bot: hidden from humans, only bots fill it (server drops the signup).
   const [hp, setHp] = useState('');
   const [fascia, setFascia] = useState<FasciaOperatori | ''>('');
@@ -97,7 +114,7 @@ export default function TrialForm({ issue, kicker, intro }: { issue: string; kic
 
     // Track abandonment on page leave
     const handleBeforeUnload = () => {
-      if (formStarted.current && !submitted) {
+      if (formStarted.current && !submitted && !iscritto.current) {
         const timeOnPage = Math.round((Date.now() - pageLoadTime.current) / 1000);
         const lastField = Array.from(touchedFields.current).pop() || 'none';
         trackEvent('trial_form_abandon', {
@@ -174,6 +191,11 @@ export default function TrialForm({ issue, kicker, intro }: { issue: string; kic
       trackEvent('trial_form_error', { error: 'sector_missing', cta_locale: locale || 'it' });
       return;
     }
+    if (!passwordValida(password)) {
+      setError(d.error_weak_password);
+      trackEvent('trial_form_error', { error: 'weak_password', cta_locale: locale || 'it' });
+      return;
+    }
     setLoading(true);
     const elapsedMs = Date.now() - pageLoadTime.current;
     const timeOnPage = Math.round(elapsedMs / 1000);
@@ -225,6 +247,7 @@ export default function TrialForm({ issue, kicker, intro }: { issue: string; kic
             fascia,
             leggiOrigine(window.location.search, document.referrer, trialSource.current),
             settore,
+            password,
           ),
         ),
       });
@@ -241,9 +264,17 @@ export default function TrialForm({ issue, kicker, intro }: { issue: string; kic
           { code },
         );
       }
+      const destinazione = destinazioneDopoIscrizione(data);
+      iscritto.current = true;
+      trackEvent('trial_form_success', { cta_locale: locale || 'it', fascia_operatori: fascia || 'non_risposto', settore, ...(trialSource.current ? { cta_source: trialSource.current } : {}) });
+      if (destinazione) {
+        setEntrando(true);
+        // Un attimo perche' l'evento qui sopra parta prima di cambiare pagina.
+        setTimeout(() => window.location.assign(destinazione), 300);
+        return;
+      }
       setSubmittedEmail(email);
       setSubmitted(true);
-      trackEvent('trial_form_success', { cta_locale: locale || 'it', fascia_operatori: fascia || 'non_risposto', settore, ...(trialSource.current ? { cta_source: trialSource.current } : {}) });
     } catch (err: any) {
       // Qualunque sia il motivo del fallimento il token e' bruciato: senza questo reset il
       // prossimo tentativo torna indietro come `timeout-or-duplicate` e la persona resta
@@ -325,6 +356,37 @@ export default function TrialForm({ issue, kicker, intro }: { issue: string; kic
                       className="pp-in"
                     />
                     <p className="pp-hint">{d.form_email_hint}</p>
+                  </div>
+
+                  <div className="pp-fld">
+                    <label htmlFor="trial-password">
+                      {d.form_password} *
+                    </label>
+                    <div style={{ position: 'relative' }}>
+                      <input
+                        id="trial-password"
+                        type={mostraPassword ? 'text' : 'password'}
+                        required
+                        minLength={PASSWORD_MIN}
+                        maxLength={64}
+                        autoComplete="new-password"
+                        aria-describedby="trial-password-hint"
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
+                        onFocus={() => trackFieldFocus('password')}
+                        className="pp-in"
+                        style={{ paddingRight: 96 }}
+                      />
+                      <button
+                        type="button"
+                        aria-controls="trial-password"
+                        onClick={() => setMostraPassword((v) => !v)}
+                        style={{ position: 'absolute', right: 0, top: 0, bottom: 0, minWidth: 44, padding: '0 14px', background: 'none', border: 0, font: 'inherit', fontSize: 14, textDecoration: 'underline', cursor: 'pointer', color: 'inherit' }}
+                      >
+                        {mostraPassword ? d.form_password_hide : d.form_password_show}
+                      </button>
+                    </div>
+                    <p id="trial-password-hint" className="pp-hint">{d.form_password_hint}</p>
                   </div>
 
                   {/* Settore (14/11/2026): obbligatorio, accanto all'email. Una riga di
@@ -431,11 +493,11 @@ export default function TrialForm({ issue, kicker, intro }: { issue: string; kic
 
                   <button
                     type="submit"
-                    disabled={loading}
+                    disabled={loading || entrando}
                     className="btn btn--terra"
                   >
-                    {loading ? d.form_submitting : d.form_submit_simple}
-                    {!loading && ARROW}
+                    {entrando ? d.form_entering : loading ? d.form_submitting : d.form_submit_simple}
+                    {!loading && !entrando && ARROW}
                   </button>
 
                   <p className="pp-after">

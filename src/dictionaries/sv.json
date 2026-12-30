@@ -1071,7 +1071,13 @@
     "form_seats": "Timetracker-licenser (valfritt)",
     "form_submit": "Starta gratis provperiod",
     "form_submit_simple": "Starta gratis",
-    "form_response_time": "Du får välkomstmailet inom några ögonblick",
+    "form_password": "Välj ett lösenord",
+    "form_password_hint": "Minst 8 tecken. Då kommer du in direkt, utan att vänta på något mejl.",
+    "form_password_show": "Visa",
+    "form_password_hide": "Dölj",
+    "error_weak_password": "Lösenordet måste vara minst 8 tecken långt.",
+    "form_entering": "Du loggas in...",
+    "form_response_time": "Du kommer in direkt. Vi skickar också ett mejl med de första stegen.",
     "form_submitting": "Aktiverar...",
     "form_privacy": "Dina uppgifter behandlas enligt vår",
     "form_privacy_link": "Integritetspolicy",
@@ -1124,7 +1130,7 @@
       },
       {
         "q": "Hur lång tid tar det att komma igång?",
-        "a": "Mindre än 2 minuter: fyll i formuläret, ta emot e-postmeddelandet, ange ditt lösenord och du är igång."
+        "a": "Mindre än 2 minuter: fyll i formuläret, välj ditt lösenord och du är igång."
       }
     ],
     "success_sender": "E-postmeddelandet kommer från:",

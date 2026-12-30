@@ -99,8 +99,34 @@ export function leggiOrigine(
   return Object.keys(pieno).length ? pieno : undefined;
 }
 
+/** Come la reimpostazione password del CRM (MIN_PASSWORD). */
+export const PASSWORD_MIN = 8;
+
+/** Gli spazi ai bordi non contano: li toglie anche l'accesso di Flow. */
+export function passwordValida(p: string): boolean {
+  return p.trim().length >= PASSWORD_MIN;
+}
+
+const FLOW_URL = process.env.NEXT_PUBLIC_FLOW_URL || 'https://flow.geotapp.com';
+
+/**
+ * Dove va chi ha appena finito l'iscrizione. Con il codice monouso entra in Flow
+ * subito; se il CRM ha accettato la password ma non ha dato il codice, va alla
+ * pagina di accesso. `null` = si resta qui e si dice di guardare la posta (email
+ * che aveva gia' un account, o CRM che non conosce ancora la password).
+ */
+export function destinazioneDopoIscrizione(risposta: unknown): string | null {
+  const r = (risposta ?? {}) as { entryCode?: unknown; passwordScelta?: unknown };
+  if (typeof r.entryCode === 'string' && r.entryCode) {
+    return `${FLOW_URL}/#/entra?codice=${encodeURIComponent(r.entryCode)}`;
+  }
+  return r.passwordScelta === true ? `${FLOW_URL}/#/login` : null;
+}
+
 export type TrialPayload = {
   email: string;
+  /** Password scelta nel modulo: con questa si entra subito. */
+  password?: string;
   plan: 'BUSINESS';
   businessUsers: number;
   timetrackerSeats: number;
@@ -129,9 +155,11 @@ export function buildTrialPayload(
   fieldEmployeesBand?: FasciaOperatori | '',
   origine?: TrialOrigine,
   sector?: Settore | '',
+  password?: string,
 ): TrialPayload {
   return {
     email: email.trim(),
+    ...(password?.trim() ? { password: password.trim() } : {}),
     plan: TRIAL_DEFAULTS.plan,
     businessUsers: TRIAL_DEFAULTS.businessUsers,
     timetrackerSeats: TRIAL_DEFAULTS.timetrackerSeats,

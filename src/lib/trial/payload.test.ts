@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { buildTrialPayload, leggiOrigine, TRIAL_DEFAULTS, SETTORI, isSettore } from './payload';
+import { buildTrialPayload, destinazioneDopoIscrizione, leggiOrigine, passwordValida, TRIAL_DEFAULTS, SETTORI, isSettore } from './payload';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -81,6 +81,42 @@ describe('settore del trial', () => {
       const t = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')).trial;
       expect(Object.keys(t.form_sectors).sort(), f).toEqual([...SETTORI].sort());
       for (const k of ['form_field_sector', 'form_field_sector_hint', 'error_sector_required']) expect(t[k], `${f} ${k}`).toBeTruthy();
+    }
+  });
+});
+
+describe('password scelta nel modulo e ingresso immediato', () => {
+  it('manda la password senza spazi ai bordi; assente se non c\'e\'', () => {
+    expect(buildTrialPayload('a@b.com', 'it', undefined, '', undefined, 'other', ' Cantiere-2026 ').password).toBe('Cantiere-2026');
+    expect('password' in buildTrialPayload('a@b.com', 'it')).toBe(false);
+  });
+
+  it('otto caratteri veri, gli spazi ai bordi non contano', () => {
+    expect(passwordValida('12345678')).toBe(true);
+    expect(passwordValida(' 123456 ')).toBe(false);
+  });
+
+  it('con il codice va dritto in Flow, senza password nell\'indirizzo', () => {
+    expect(destinazioneDopoIscrizione({ success: true, passwordScelta: true, entryCode: 'abc123' }))
+      .toBe('https://flow.geotapp.com/#/entra?codice=abc123');
+  });
+
+  it('password accettata ma niente codice: pagina di accesso', () => {
+    expect(destinazioneDopoIscrizione({ success: true, passwordScelta: true })).toBe('https://flow.geotapp.com/#/login');
+  });
+
+  it('account gia\' esistente o CRM vecchio: si resta qui a guardare la posta', () => {
+    expect(destinazioneDopoIscrizione({ success: true, linkedExisting: true })).toBeNull();
+    expect(destinazioneDopoIscrizione(null)).toBeNull();
+  });
+
+  it('ogni lingua ha i testi della password', () => {
+    const dir = path.join(__dirname, '../../dictionaries');
+    for (const l of ['it', 'en', 'de', 'nl', 'fr', 'es', 'pt', 'da', 'sv', 'nb', 'el', 'ru']) {
+      const t = JSON.parse(fs.readFileSync(path.join(dir, `${l}.json`), 'utf8')).trial;
+      for (const k of ['form_password', 'form_password_hint', 'form_password_show', 'form_password_hide', 'error_weak_password', 'form_entering']) {
+        expect(t[k], `${l}.${k}`).toBeTruthy();
+      }
     }
   });
 });

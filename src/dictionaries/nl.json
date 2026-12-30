@@ -812,7 +812,13 @@
     "form_seats": "TimeTracker-licenties (optioneel)",
     "form_submit": "Start de gratis proefperiode",
     "form_submit_simple": "Gratis beginnen",
-    "form_response_time": "U ontvangt de welkomstmail binnen enkele ogenblikken",
+    "form_password": "Kies een wachtwoord",
+    "form_password_hint": "Minimaal 8 tekens. Hiermee bent u meteen binnen, zonder op een e-mail te wachten.",
+    "form_password_show": "Tonen",
+    "form_password_hide": "Verbergen",
+    "error_weak_password": "Het wachtwoord moet minimaal 8 tekens lang zijn.",
+    "form_entering": "U wordt ingelogd…",
+    "form_response_time": "U bent meteen binnen. We sturen u ook een e-mail met de eerste stappen.",
     "form_submitting": "Activeren…",
     "form_privacy": "Uw gegevens worden verwerkt volgens ons",
     "form_privacy_link": "privacyverklaring",
@@ -865,7 +871,7 @@
       },
       {
         "q": "Hoe lang duurt het om te beginnen?",
-        "a": "Minder dan 2 minuten: vul het formulier in, ontvang de e-mail, stel uw wachtwoord in en u bent binnen."
+        "a": "Minder dan 2 minuten: vul het formulier in, kies uw wachtwoord en u bent binnen."
       }
     ],
     "success_sender": "De e-mail komt van:",

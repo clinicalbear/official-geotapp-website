@@ -1071,7 +1071,13 @@
     "form_seats": "Licences TimeTracker (facultatif)",
     "form_submit": "Démarrer l'essai gratuit",
     "form_submit_simple": "Commencer gratuitement",
-    "form_response_time": "Vous recevrez l'e-mail de bienvenue dans quelques instants",
+    "form_password": "Choisissez un mot de passe",
+    "form_password_hint": "8 caractères minimum. Vous entrez tout de suite, sans attendre d'e-mail.",
+    "form_password_show": "Afficher",
+    "form_password_hide": "Masquer",
+    "error_weak_password": "Le mot de passe doit contenir au moins 8 caractères.",
+    "form_entering": "Connexion en cours...",
+    "form_response_time": "Vous entrez tout de suite. Nous vous envoyons aussi un e-mail avec les premières étapes.",
     "form_submitting": "Activation en cours...",
     "form_privacy": "Vos données sont traitées conformément à notre",
     "form_privacy_link": "politique de confidentialité",
@@ -1124,7 +1130,7 @@
       },
       {
         "q": "Combien de temps faut-il pour commencer ?",
-        "a": "Moins de 2 minutes : remplissez le formulaire, recevez l'e-mail, définissez votre mot de passe et vous êtes prêt."
+        "a": "Moins de 2 minutes : remplissez le formulaire, choisissez votre mot de passe et vous êtes prêt."
       }
     ],
     "success_sender": "L'e-mail arrivera de :",

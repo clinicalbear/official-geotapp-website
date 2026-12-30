@@ -812,7 +812,13 @@
     "form_seats": "TimeTracker licences (optional)",
     "form_submit": "Start free trial",
     "form_submit_simple": "Start free",
-    "form_response_time": "You'll receive the welcome email in a few moments",
+    "form_password": "Choose a password",
+    "form_password_hint": "At least 8 characters. It gets you in straight away, with no waiting for an email.",
+    "form_password_show": "Show",
+    "form_password_hide": "Hide",
+    "error_weak_password": "Your password must be at least 8 characters long.",
+    "form_entering": "Taking you in...",
+    "form_response_time": "You get in straight away. We also send you an email with the first steps.",
     "form_submitting": "Setting up...",
     "form_privacy": "Your data is processed according to our",
     "form_privacy_link": "Privacy Policy",
@@ -865,7 +871,7 @@
       },
       {
         "q": "How long does it take to get started?",
-        "a": "Less than 2 minutes: fill in the form, receive the email, set your password and you're in."
+        "a": "Less than 2 minutes: fill in the form, choose your password and you're in."
       }
     ],
     "success_sender": "The email will arrive from:",
