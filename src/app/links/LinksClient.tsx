@@ -350,6 +350,23 @@ const INCLEAN_NOTE: Record<string, string> = {
 };
 
 // Uscita su C de Comunicación, sezione Logística (22/12/2026): tribuna di Michele Angelo Petraroli, il titolo resta quello del pezzo, in spagnolo.
+// Uscita su trans.info (30/12/2026): articolo in polacco, il titolo resta quello del pezzo.
+const TRANSINFO_URL = 'https://trans.info/pl/kurier-na-b2b-po-reformie-pip-aplikacja-moze-dostarczyc-inspektorowi-dowodow-522081';
+const TRANSINFO_NOTE: Record<string, string> = {
+  it: 'Il nostro articolo su trans.info (in polacco)',
+  en: 'Our article in trans.info (in Polish)',
+  de: 'Unser Beitrag bei trans.info (auf Polnisch)',
+  fr: 'Notre article sur trans.info (en polonais)',
+  es: 'Nuestro artículo en trans.info (en polaco)',
+  pt: 'O nosso artigo na trans.info (em polaco)',
+  nl: 'Ons artikel op trans.info (in het Pools)',
+  da: 'Vores artikel på trans.info (på polsk)',
+  sv: 'Vår artikel på trans.info (på polska)',
+  nb: 'Artikkelen vår på trans.info (på polsk)',
+  el: 'Το άρθρο μας στο trans.info (στα πολωνικά)',
+  ru: 'Наша статья на trans.info (на польском)',
+};
+
 const CDECOMUNICACION_URL = 'https://logistica.cdecomunicacion.es/sector-logistico/166540/fichar-sin-que-nadie-te-siga';
 const CDECOMUNICACION_NOTE: Record<string, string> = {
   it: 'La nostra tribuna su C de Comunicación',
@@ -604,6 +621,7 @@ function LinksV8({ articles, locale, sectorList }: { articles: Article[]; locale
 
   const stampa: { url: string; logo: string; outlet: string; title: string; note: string; src: string }[] = [
     ...(textLocale === 'de' ? [{ url: GASTGEWERBE_URL, logo: '/press/gastgewerbemagazin.webp', outlet: 'Gastgewerbe-Magazin', title: 'Zeiterfassung ohne Ortung: Was Gesetz und Datenschutz tatsächlich verlangen', note: 'Unser Beitrag im Gastgewerbe-Magazin', src: 'links_featured_gastgewerbe' }] : []),
+    { url: TRANSINFO_URL, logo: '/press/transinfo.webp', outlet: 'trans.info', title: 'Kurier na B2B po reformie PIP. Aplikacja może dostarczyć inspektorowi dowodów', note: TRANSINFO_NOTE[textLocale] ?? TRANSINFO_NOTE.en, src: 'links_featured_transinfo' },
     { url: CDECOMUNICACION_URL, logo: '/press/cdecomunicacion.webp', outlet: 'C de Comunicación', title: 'Fichar sin que nadie te siga', note: CDECOMUNICACION_NOTE[textLocale] ?? CDECOMUNICACION_NOTE.en, src: 'links_featured_cdecomunicacion' },
     { url: INCLEAN_URL, logo: '/press/inclean.webp', outlet: 'INCLEAN', title: 'What a cleaner’s day on-site should leave behind', note: INCLEAN_NOTE[textLocale] ?? INCLEAN_NOTE.en, src: 'links_featured_inclean' },
     { url: INSTALLATIE_JOURNAAL_URL, logo: '/press/installatiejournaal.webp', outlet: 'Installatie Journaal', title: 'De werkbon als bewijs, niet als controle', note: INSTALLATIE_JOURNAAL_NOTE[textLocale] ?? INSTALLATIE_JOURNAAL_NOTE.en, src: 'links_featured_installatiejournaal' },

@@ -286,7 +286,7 @@ export default function TrialForm({ issue, kicker, intro }: { issue: string; kic
                 <div ref={confermaRef} tabIndex={-1} className="pp-card pp-form pp-done" role="status" style={{ outline: 'none', scrollMarginTop: 92 }}>
                   <h2>{d.success_title}</h2>
                   <p className="pp-txt">
-                    {d.success_desc}<strong>{submittedEmail}</strong>
+                    {d.success_desc}<strong style={{ overflowWrap: 'anywhere' }}>{submittedEmail}</strong>
                   </p>
                   <p className="pp-txt">{d.success_desc2}</p>
                   <div className="pp-warn">

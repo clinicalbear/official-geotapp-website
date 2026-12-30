@@ -61,6 +61,18 @@ export function pressRel(_item: PressItem): string {
 // VUOTI al lancio. Aggiungere una voce = la sezione compare da sola in pagina.
 export const PRESS_RELEASES: PressItem[] = [];
 export const PRESS_COVERAGE: PressItem[] = [
+  // trans.info (PL), articolo a firma Michele Angelo Petraroli, online dal 30/12/2026 (redazione Agnieszka Kulikowska-Wielgus).
+  // Nessun link a geotapp.com: la testata non ne mette nei testi d'autore (risposta del 28/12/2026), quindi niente `referrer`.
+  // Il polacco non e' fra le lingue del sito: `locale` 'en' e' solo un segnaposto del tipo, serve al banner che qui non c'e'.
+  {
+    date: '2026-12-30',
+    outlet: 'trans.info',
+    title: 'Kurier na B2B po reformie PIP. Aplikacja może dostarczyć inspektorowi dowodów',
+    url: 'https://trans.info/pl/kurier-na-b2b-po-reformie-pip-aplikacja-moze-dostarczyc-inspektorowi-dowodow-522081',
+    locale: 'en',
+    country: 'pl',
+    logo: '/press/transinfo.webp',
+  },
   // INCLEAN (AU, gruppo ISSA), articolo a firma Michele Angelo Petraroli, online dal 15/12/2026 (editor Tim McDonald).
   // Link http://geotapp.com/en-au/ nella riga d'autore, nessun rel: DOFOLLOW (letto in Chrome il 16/12/2026).
   // Provato il clic il 16/12/2026: document.referrer arriva vuoto, quindi il banner non puo' scattare.
