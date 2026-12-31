@@ -123,6 +123,19 @@ export function destinazioneDopoIscrizione(risposta: unknown): string | null {
   return r.passwordScelta === true ? `${FLOW_URL}/#/login` : null;
 }
 
+/**
+ * Un segreto che resta in questo browser e va anche al CRM: il link d'ingresso
+ * in Flow vale solo dove c'e' il cookie, quindi non si puo' mandare a un altro.
+ * Cookie tecnico di dieci minuti, comune a geotapp.com e flow.geotapp.com.
+ */
+export function preparaSegretoIngresso(): string {
+  const byte = crypto.getRandomValues(new Uint8Array(16));
+  const segreto = Array.from(byte, (b) => b.toString(16).padStart(2, '0')).join('');
+  const dominio = /(^|\.)geotapp\.com$/.test(window.location.hostname) ? '; Domain=geotapp.com' : '';
+  document.cookie = `gt_entra=${segreto}; Path=/; Max-Age=600; SameSite=Lax; Secure${dominio}`;
+  return segreto;
+}
+
 export type TrialPayload = {
   email: string;
   /** Password scelta nel modulo: con questa si entra subito. */

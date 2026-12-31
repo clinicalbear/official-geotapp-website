@@ -12,7 +12,7 @@ import Link from 'next/link';
 // nessuna rottura dei signup veri prima che le chiavi siano in env.
 const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || '';
 import { trackEvent, consumeTrialSource } from '@/lib/analytics';
-import { FASCE_OPERATORI, SETTORI, type FasciaOperatori, type Settore, PASSWORD_MIN, buildTrialPayload, destinazioneDopoIscrizione, leggiOrigine, passwordValida } from '@/lib/trial/payload';
+import { FASCE_OPERATORI, SETTORI, type FasciaOperatori, type Settore, PASSWORD_MIN, buildTrialPayload, preparaSegretoIngresso, destinazioneDopoIscrizione, leggiOrigine, passwordValida } from '@/lib/trial/payload';
 import { trialErrorMessage, trialErrorForAnalytics } from '@/lib/trial/errors';
 import VideoTutorial from '@/components/VideoTutorial';
 import { V8Folio, ARROW } from '@/components/v8/prodotti/V8Hero';
@@ -239,8 +239,8 @@ export default function TrialForm({ issue, kicker, intro }: { issue: string; kic
       const res = await fetch(`${saasUrl}/api/trial/start`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(
-          buildTrialPayload(
+        body: JSON.stringify({
+          ...buildTrialPayload(
             email,
             detectLanguage(),
             { hp, elapsedMs, turnstileToken },
@@ -249,7 +249,8 @@ export default function TrialForm({ issue, kicker, intro }: { issue: string; kic
             settore,
             password,
           ),
-        ),
+          nonce: preparaSegretoIngresso(),
+        }),
       });
       const data = await res.json();
       if (!res.ok) {
